@@ -3,9 +3,11 @@
 import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 import { Link, useRouter } from "@/i18n/navigation";
-import { Clock, Database, Network, ShieldCheck, Signal, Smartphone, Undo2, Wifi } from "lucide-react";
+import { Check, Clock, Database, Network, ShieldCheck, ShoppingCart, Signal, Smartphone, Undo2, Wifi } from "lucide-react";
 import type { Plan } from "@/lib/types";
 import { useCheckoutStore } from "@/lib/store/checkout-store";
+import { useCartStore } from "@/lib/store/cart-store";
+import { MAX_CART_ESIMS } from "@/lib/cart";
 import { LinkButton, Button } from "@/components/ui/Button";
 import { EsimSalesPausedNotice } from "@/components/checkout/EsimSalesPaused";
 import TopUpCoverageNotice from "@/components/checkout/TopUpCoverageNotice";
@@ -30,6 +32,9 @@ export default function PlanDetailView({
   topUpEnabled?: boolean;
 }) {
   const t = useTranslations("planDetail");
+  const cart = useTranslations("cart");
+  const addToCart = useCartStore((s) => s.add);
+  const [added, setAdded] = useState<"yes" | "full" | null>(null);
   const names = useNames();
   const router = useRouter();
   const startCheckout = useCheckoutStore((s) => s.startCheckout);
@@ -48,6 +53,12 @@ export default function PlanDetailView({
     trackMeta("AddToCart", metaParams);
     startCheckout(plan, mode);
     router.push("/checkout");
+  }
+
+  function handleAddToCart() {
+    const ok = addToCart(plan);
+    if (ok) trackMeta("AddToCart", metaParams);
+    setAdded(ok ? "yes" : "full");
   }
 
   return (
@@ -124,6 +135,33 @@ export default function PlanDetailView({
               <Button onClick={handleBuy} className="mt-6 w-full" size="lg">
                 {mode === "topup" ? t("buyTopUp") : t("buy")}
               </Button>
+              {mode === "new" && (
+                <>
+                  <Button type="button" variant="outline" onClick={handleAddToCart} className="mt-3 w-full" size="lg">
+                    <ShoppingCart className="size-4 shrink-0" aria-hidden />
+                    {cart("add")}
+                  </Button>
+                  <div role="status" className="text-sm">
+                    {added === "yes" && (
+                      <p className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1 rounded-xl bg-emerald-50 px-4 py-3 text-emerald-800">
+                        <Check className="size-4 shrink-0" aria-hidden />
+                        {cart("added")}
+                        <Link href="/cart" className="font-semibold underline">
+                          {cart("view")}
+                        </Link>
+                      </p>
+                    )}
+                    {added === "full" && (
+                      <p className="mt-3 rounded-xl bg-orange/5 px-4 py-3 text-ink">
+                        {cart("full", { max: MAX_CART_ESIMS })}{" "}
+                        <Link href="/cart" className="font-semibold text-orange underline">
+                          {cart("view")}
+                        </Link>
+                      </p>
+                    )}
+                  </div>
+                </>
+              )}
             </>
           )}
           <LinkButton href="/device-compatibility" variant="outline" size="lg" className="mt-3 w-full">

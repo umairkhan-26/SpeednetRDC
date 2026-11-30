@@ -79,6 +79,9 @@ export default function PrivacyAr() {
             <strong>snrdc_consent</strong> — يتذكر لمدة 6 أشهر قبولك أو رفضك ملفات Meta.
           </AdSentence>
         </li>
+        <li>
+          <strong>snrdc_cart</strong> — يتذكر في متصفحك الباقات الموجودة في سلتك إلى أن تشتريها أو تزيلها.
+        </li>
         <SocialSignInCookies locale="ar" />
       </UL>
       <P>

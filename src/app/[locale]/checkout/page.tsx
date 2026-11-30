@@ -12,12 +12,12 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   return pageMetadata(locale, "checkout");
 }
 
-type Query = Record<"plan" | "mode" | "social" | "provider", string | string[] | undefined>;
+type Query = Record<"plan" | "mode" | "cart" | "social" | "provider", string | string[] | undefined>;
 
 export default async function CheckoutPage({ searchParams }: { searchParams: Promise<Query> }) {
   if (!isEsimCheckoutEnabled()) return <EsimSalesPausedPage />;
-  // Only set when coming back from "Continue with Google / Apple".
-  const { plan: planId, mode, social, provider } = await searchParams;
+  // cart=1: paying for the cart. The rest is only set when coming back from "Continue with Google / Apple".
+  const { plan: planId, mode, cart, social, provider } = await searchParams;
   const plan = typeof planId === "string" ? getPlanById(planId) : undefined;
   const failed = social === "failed" && typeof provider === "string" && isSocialProvider(provider) ? PROVIDER_NAMES[provider] : null;
   return (
@@ -25,6 +25,7 @@ export default async function CheckoutPage({ searchParams }: { searchParams: Pro
       customer={await getCheckoutCustomer()}
       providers={enabledProviders()}
       resume={plan ? { plan, topUp: mode === "topup" } : null}
+      fromCart={cart === "1"}
       failedProvider={failed}
     />
   );

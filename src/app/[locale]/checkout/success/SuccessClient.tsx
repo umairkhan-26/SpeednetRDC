@@ -11,6 +11,9 @@ import { acceptedVendors, readConsentCookie } from "@/lib/consent";
 import { trackMeta } from "@/lib/meta/pixel";
 import { trackPurchase } from "@/lib/tracking/events";
 import { trackingSettled } from "@/lib/tracking/scripts";
+import { useCartStore } from "@/lib/store/cart-store";
+import { CART_CHECKOUT_KEY } from "@/lib/store/cart-checkout-flag";
+import CartEsims from "./CartEsims";
 
 const POLL_INTERVAL_MS = 1500;
 // Payment confirmation usually takes a few seconds; setting up the eSIM
@@ -21,6 +24,7 @@ const MAX_ATTEMPTS = 60;
 type ViewState =
   | { kind: "confirming" }
   | { kind: "preparing" }
+  | { kind: "cart"; esims: NonNullable<OrderStatusResult["esims"]> }
   | { kind: "provisioningFailed"; token: string | null }
   | { kind: "stillPreparing"; token: string | null }
   | { kind: "paymentFailed" }
@@ -68,9 +72,26 @@ function trackMetaPurchaseOnce(purchase: OrderStatusResult["metaPurchase"]) {
   }
   trackMeta(
     "Purchase",
-    { value: purchase.value, currency: purchase.currency, content_ids: purchase.contentId ? [purchase.contentId] : [], content_type: "product", num_items: 1 },
+    {
+      value: purchase.value,
+      currency: purchase.currency,
+      content_ids: purchase.contentIds ?? (purchase.contentId ? [purchase.contentId] : []),
+      content_type: "product",
+      num_items: purchase.items ?? 1,
+    },
     purchase.eventId
   );
+}
+
+/** The cart was paid for: empty it (once; a single plan bought with the buy button leaves it alone). */
+function emptyPaidCart() {
+  try {
+    if (sessionStorage.getItem(CART_CHECKOUT_KEY) !== "1") return;
+    sessionStorage.removeItem(CART_CHECKOUT_KEY);
+  } catch {
+    return;
+  }
+  useCartStore.getState().clear();
 }
 
 /** Sends the purchase to whichever tools the buyer accepted (none: does nothing at all). */
@@ -111,7 +132,15 @@ export default function SuccessClient() {
 
         if (result.status === "failed") return setState({ kind: "paymentFailed" });
         if (result.status === "completed") {
+          emptyPaidCart();
           trackCompletedOrder(currentSessionId, result);
+          // A cart: stay here and list every eSIM with its own link as they get ready.
+          if (result.esims) {
+            setState({ kind: "cart", esims: result.esims });
+            const waiting = result.esims.some((e) => e.provisioningStatus === "pending" || e.provisioningStatus === "activating");
+            if (waiting && attempt < MAX_ATTEMPTS) setTimeout(poll, POLL_INTERVAL_MS);
+            return;
+          }
           // A SIM card is posted, not provisioned: its order page shows the shipping status.
           const ready = result.productType === "physical_sim" || result.provisioningStatus === "provisioned";
           if (ready && result.accessToken) {
@@ -148,6 +177,8 @@ export default function SuccessClient() {
           <p className="max-w-sm text-muted">{t("fewSeconds")}</p>
         </>
       )}
+
+      {state.kind === "cart" && <CartEsims esims={state.esims} />}
 
       {(state.kind === "provisioningFailed" || state.kind === "stillPreparing") && (
         <>

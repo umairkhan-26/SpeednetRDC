@@ -10,12 +10,12 @@ const STYLES: Record<SocialProvider, string> = {
   apple: "border border-black bg-black text-white hover:bg-black/85",
 };
 
-export default function SocialSignInButtons({ providers, checkout }: { providers: SocialProvider[]; checkout?: { planId: string; topUp: boolean } }) {
+export default function SocialSignInButtons({ providers, checkout }: { providers: SocialProvider[]; checkout?: { planId: string; topUp: boolean; cart?: boolean } }) {
   const locale = useLocale();
   const t = useTranslations("auth.social");
   if (providers.length === 0) return null;
   // From the checkout, so signing in comes back to the same plan.
-  const back = checkout ? `&plan=${encodeURIComponent(checkout.planId)}${checkout.topUp ? "&mode=topup" : ""}` : "";
+  const back = !checkout ? "" : checkout.cart ? "&cart=1" : `&plan=${encodeURIComponent(checkout.planId)}${checkout.topUp ? "&mode=topup" : ""}`;
 
   return (
     <div className="space-y-3">

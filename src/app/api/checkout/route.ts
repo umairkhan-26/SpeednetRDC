@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { hasLocale } from "next-intl";
 import { routing } from "@/i18n/routing";
 import { getPlanById } from "@/data/plans";
+import { countEsims, parseCart } from "@/lib/cart";
 import { calculateOrderTotals } from "@/lib/pricing";
 import { isValidEmail, isValidFullName } from "@/lib/validation";
 import { resolveDestination } from "@/lib/checkout/destination";
@@ -24,6 +25,8 @@ interface CheckoutRequestBody {
   meta?: unknown;
   /** "Add to my SIM": the ICCID of a SIM the customer already has. */
   topUpIccid?: unknown;
+  /** A cart instead of one plan: [{ planId, quantity }]. */
+  items?: unknown;
 }
 
 /** Meta's _fbp / _fbc cookie values: short, printable, nothing else accepted. */
@@ -43,7 +46,9 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Invalid request body" }, { status: 400 });
   }
 
-  const { planId, fullName, email, locale } = body;
+  const { fullName, email, locale } = body;
+  const isCart = body.items !== undefined;
+  const planId = isCart ? "" : body.planId;
   if (typeof planId !== "string" || typeof fullName !== "string" || typeof email !== "string") {
     return NextResponse.json({ error: "planId, fullName, and email are required" }, { status: 400 });
   }
@@ -51,12 +56,30 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Enter a valid name and email address" }, { status: 400 });
   }
 
-  // The plan's price is looked up server-side from plans data rather than
+  // Each plan's price is looked up server-side from plans data rather than
   // trusted from the request body, so a tampered client-side price can
   // never reach Stripe.
-  const plan = getPlanById(planId);
-  if (!plan) {
-    return NextResponse.json({ error: "Unknown plan" }, { status: 400 });
+  const cart = isCart ? parseCart(body.items) : [{ planId, quantity: 1 }];
+  if (!cart) {
+    return NextResponse.json({ error: "Your cart can't be paid as it is." }, { status: 400 });
+  }
+  const lines = [];
+  for (const line of cart) {
+    const plan = getPlanById(line.planId);
+    if (!plan) {
+      return NextResponse.json({ error: isCart ? "A plan in your cart is no longer available." : "Unknown plan" }, { status: 400 });
+    }
+    lines.push({ plan, quantity: line.quantity });
+  }
+  const quantity = countEsims(lines);
+
+  // A cart creates several orders at once, so it is limited per visitor.
+  if (isCart) {
+    const bucket = rateLimitBucket("cart-checkout-ip", await getClientIp());
+    if (await isRateLimited(bucket, 30, 60 * 60)) {
+      return NextResponse.json({ error: "Too many attempts. Please try again later." }, { status: 429 });
+    }
+    await recordAttempt(bucket);
   }
 
   // Asked only once the legal pages are published (src/lib/legal.ts).
@@ -69,7 +92,8 @@ export async function POST(request: Request) {
   // must be one of our SIMs that reached a customer. Failed lookups are
   // rate-limited so the endpoint can't be used to probe ICCIDs.
   let topUpIccid: string | undefined;
-  if (body.topUpIccid !== undefined && body.topUpIccid !== null && body.topUpIccid !== "") {
+  // (A cart only ever buys new eSIMs.)
+  if (!isCart && body.topUpIccid !== undefined && body.topUpIccid !== null && body.topUpIccid !== "") {
     if (!isTopUpEnabled()) {
       return NextResponse.json({ error: "Adding a plan to an existing SIM isn't available yet." }, { status: 400 });
     }
@@ -90,9 +114,10 @@ export async function POST(request: Request) {
   // failed stock lookup never blocks a sale.
   if (!topUpIccid && process.env.STRIPE_SECRET_KEY?.startsWith("sk_live")) {
     try {
-      if ((await countAvailableEsims()) === 0) {
-        console.error("[checkout] No eSIMs left in stock: checkout refused before payment");
-        return NextResponse.json({ error: ESIM_CHECKOUT_PAUSED_ERROR }, { status: 503 });
+      const inStock = await countAvailableEsims();
+      if (inStock < quantity) {
+        console.error(`[checkout] ${inStock} eSIMs left in stock, ${quantity} wanted: checkout refused before payment`);
+        return NextResponse.json({ error: inStock === 0 ? ESIM_CHECKOUT_PAUSED_ERROR : "Not enough eSIMs in stock for this quantity." }, { status: 503 });
       }
     } catch (error) {
       console.error("[checkout] Stock check failed, continuing:", error instanceof Error ? error.message : error);
@@ -100,21 +125,30 @@ export async function POST(request: Request) {
   }
 
   const resolvedLocale = hasLocale(routing.locales, locale) ? locale : routing.defaultLocale;
-  const totals = calculateOrderTotals(plan.price);
-  const destination = resolveDestination(plan);
 
-  const order = await createPendingOrder({
-    planId: plan.id,
-    planName: plan.name,
-    countryName: destination.name,
-    countryCode: destination.code,
-    customerName: fullName.trim(),
-    customerEmail: email.trim(),
-    amountEur: totals.total,
-    locale: resolvedLocale,
-    topUpIccid,
-  });
-  if (consentRequired) await recordWithdrawalConsent(order.id);
+  // One order per eSIM, so delivery, support and refunds work on each one by
+  // itself; a cart's orders share the Stripe payment.
+  const orders = [];
+  for (const { plan, quantity: copies } of lines) {
+    const destination = resolveDestination(plan);
+    for (let i = 0; i < copies; i++) {
+      const order = await createPendingOrder({
+        planId: plan.id,
+        planName: plan.name,
+        countryName: destination.name,
+        countryCode: destination.code,
+        customerName: fullName.trim(),
+        customerEmail: email.trim(),
+        amountEur: calculateOrderTotals(plan.price).total,
+        locale: resolvedLocale,
+        topUpIccid,
+      });
+      if (consentRequired) await recordWithdrawalConsent(order.id);
+      orders.push(order);
+    }
+  }
+  // The first order stands for the whole payment (Meta's purchase event).
+  const lead = orders[0];
 
   // Only when the buyer accepted Meta cookies: what the server-side Purchase
   // event needs later. A problem here must never stop the checkout.
@@ -122,28 +156,30 @@ export async function POST(request: Request) {
   if (meta?.consent === true) {
     try {
       await recordMetaConsent({
-        orderId: order.id,
+        orderId: lead.id,
         eventId: crypto.randomUUID(),
         fbp: metaId(meta.fbp),
         fbc: metaId(meta.fbc),
         userAgent: request.headers.get("user-agent")?.slice(0, 512) ?? null,
       });
     } catch (error) {
-      console.error(`[meta] Couldn't record consent for ORD-${order.id}:`, error instanceof Error ? error.message : error);
+      console.error(`[meta] Couldn't record consent for ORD-${lead.id}:`, error instanceof Error ? error.message : error);
     }
   }
 
   const appUrl = getAppUrl();
   const stripe = getStripe();
+  const orderMetadata = { order_id: String(lead.id), ...(orders.length > 1 ? { order_ids: orders.map((o) => o.id).join(",") } : {}) };
 
   const session = await stripe.checkout.sessions.create({
     mode: "payment",
     customer_email: email.trim(),
-    line_items: [
-      {
+    line_items: lines.map(({ plan, quantity: copies }) => {
+      const destination = resolveDestination(plan);
+      return {
         price_data: {
           currency: "eur",
-          unit_amount: Math.round(totals.total * 100),
+          unit_amount: Math.round(calculateOrderTotals(plan.price).total * 100),
           product_data: {
             name: plan.name,
             description: topUpIccid
@@ -151,16 +187,16 @@ export async function POST(request: Request) {
               : `${destination.name} — ${plan.validityDays} days`,
           },
         },
-        quantity: 1,
-      },
-    ],
+        quantity: copies,
+      };
+    }),
     success_url: `${appUrl}/${resolvedLocale}/checkout/success?session_id={CHECKOUT_SESSION_ID}`,
     cancel_url: `${appUrl}/${resolvedLocale}/checkout/cancel`,
-    metadata: { order_id: String(order.id) },
-    payment_intent_data: { metadata: { order_id: String(order.id) } },
+    metadata: orderMetadata,
+    payment_intent_data: { metadata: orderMetadata },
   });
 
-  await attachStripeCheckoutSession(order.id, session.id);
+  for (const order of orders) await attachStripeCheckoutSession(order.id, session.id);
 
   if (!session.url) {
     return NextResponse.json({ error: "Stripe did not return a checkout URL" }, { status: 502 });

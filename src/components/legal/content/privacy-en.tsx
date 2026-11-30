@@ -82,6 +82,9 @@ export default function PrivacyEn() {
             <strong>snrdc_consent</strong> — remembers whether you accepted or rejected Meta cookies, for 6 months.
           </AdSentence>
         </li>
+        <li>
+          <strong>snrdc_cart</strong> — remembers the plans in your cart, in your browser, until you buy or remove them.
+        </li>
         <SocialSignInCookies locale="en" />
       </UL>
       <P>

@@ -89,6 +89,9 @@ export default function PrivacyPt() {
             <strong>snrdc_consent</strong> — memoriza se aceitou ou recusou os cookies da Meta, durante 6 meses.
           </AdSentence>
         </li>
+        <li>
+          <strong>snrdc_cart</strong> — memoriza no seu navegador os planos do carrinho até os comprar ou remover.
+        </li>
         <SocialSignInCookies locale="pt" />
       </UL>
       <P>

@@ -7,11 +7,11 @@ import { recordStripeFeeForOrder } from "@/lib/checkout/stripe-fees";
 import { sendMetaPurchase } from "@/lib/meta/capi";
 import { fulfilPaidPhysicalSim } from "@/lib/checkout/physical-fulfilment";
 
-function orderIdFromMetadata(metadata: Stripe.Metadata | null | undefined): number | null {
-  const raw = metadata?.order_id;
-  if (!raw) return null;
-  const id = Number(raw);
-  return Number.isFinite(id) ? id : null;
+/** The orders a payment is for: one, or several for a cart (order_ids), the lead order first. */
+function orderIdsFromMetadata(metadata: Stripe.Metadata | null | undefined): number[] {
+  const raw = metadata?.order_ids || metadata?.order_id;
+  if (!raw) return [];
+  return raw.split(",").map(Number).filter((id) => Number.isInteger(id) && id > 0);
 }
 
 export async function POST(request: Request) {
@@ -34,12 +34,16 @@ export async function POST(request: Request) {
   switch (event.type) {
     case "checkout.session.completed": {
       const session = event.data.object as Stripe.Checkout.Session;
-      const orderId = orderIdFromMetadata(session.metadata);
-      if (orderId !== null && session.payment_status === "paid") {
+      const orderIds = orderIdsFromMetadata(session.metadata);
+      if (orderIds.length > 0 && session.payment_status === "paid") {
+        const [orderId] = orderIds;
         const paymentIntentId =
           typeof session.payment_intent === "string" ? session.payment_intent : (session.payment_intent?.id ?? null);
-        await markOrderPaid(orderId, paymentIntentId);
-        await recordBillingCountry(orderId, session.customer_details?.address?.country);
+        // All marked paid before anything slow, so none is left behind.
+        for (const id of orderIds) {
+          await markOrderPaid(id, paymentIntentId);
+          await recordBillingCountry(id, session.customer_details?.address?.country);
+        }
         // SIM card orders: save the shipping address, email "on its way".
         // No-op for eSIM and top-up orders (provisioned just below).
         await fulfilPaidPhysicalSim(orderId, session);
@@ -51,26 +55,28 @@ export async function POST(request: Request) {
         // order paid first — gating this on "we flipped it to paid" used to
         // skip provisioning entirely in that race. provisionEsimOrder claims
         // the order atomically, so duplicate deliveries are no-ops.
-        await provisionEsimOrder(orderId);
-        // After provisioning, so it can never delay or block the eSIM.
-        await recordStripeFeeForOrder(orderId, paymentIntentId);
+        const deliver = async () => {
+          // One eSIM at a time; a failure is recorded on its order and the rest carry on.
+          for (const id of orderIds) await provisionEsimOrder(id);
+          // After provisioning, so it can never delay or block an eSIM.
+          for (const id of orderIds) await recordStripeFeeForOrder(id, paymentIntentId);
+        };
+        // Several eSIMs take longer than Stripe waits for an answer, so a
+        // cart is delivered right after replying. A cart interrupted by a
+        // restart shows on the admin dashboard as needing attention.
+        if (orderIds.length > 1) after(deliver);
+        else await deliver();
       }
       break;
     }
     case "checkout.session.expired": {
       const session = event.data.object as Stripe.Checkout.Session;
-      const orderId = orderIdFromMetadata(session.metadata);
-      if (orderId !== null) {
-        await markOrderFailed(orderId);
-      }
+      for (const orderId of orderIdsFromMetadata(session.metadata)) await markOrderFailed(orderId);
       break;
     }
     case "payment_intent.payment_failed": {
       const paymentIntent = event.data.object as Stripe.PaymentIntent;
-      const orderId = orderIdFromMetadata(paymentIntent.metadata);
-      if (orderId !== null) {
-        await markOrderFailed(orderId);
-      }
+      for (const orderId of orderIdsFromMetadata(paymentIntent.metadata)) await markOrderFailed(orderId);
       break;
     }
   }

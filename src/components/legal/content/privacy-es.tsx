@@ -89,6 +89,9 @@ export default function PrivacyEs() {
             <strong>snrdc_consent</strong>: recuerda si aceptaste o rechazaste las cookies de Meta, durante 6 meses.
           </AdSentence>
         </li>
+        <li>
+          <strong>snrdc_cart</strong> — recuerda en tu navegador los planes de tu carrito hasta que los compres o los quites.
+        </li>
         <SocialSignInCookies locale="es" />
       </UL>
       <P>

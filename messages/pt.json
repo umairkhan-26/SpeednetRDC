@@ -337,7 +337,8 @@
     "checkoutCancelled": "Compra cancelada",
     "order": "O seu eSIM",
     "account": "Os meus eSIM",
-    "physicalSim": "Cartão SIM físico"
+    "physicalSim": "Cartão SIM físico",
+    "cart": "O seu carrinho"
   },
   "format": {
     "unlimited": "Ilimitado",
@@ -653,7 +654,11 @@
       "errorTopUpUnavailable": "Ainda não é possível adicionar um tarifário a um SIM existente.",
       "errorTooMany": "Demasiadas tentativas. Tente novamente mais tarde.",
       "errorSimNotFound": "Não encontrámos esse SIM. Verifique o número impresso no seu cartão SIM.",
-      "errorChooseSim": "Antes de pagar, escolha a SIM a que quer adicionar este tarifário."
+      "errorChooseSim": "Antes de pagar, escolha a SIM a que quer adicionar este tarifário.",
+      "consentCart": "Entreguem as minhas eSIM logo após o pagamento. Compreendo que, depois de entregues, deixa de se aplicar o habitual direito de livre resolução de 14 dias. Continuo a poder ser reembolsado nos casos indicados na <refunds>Política de Reembolso</refunds>.",
+      "errorCart": "Não é possível pagar o carrinho tal como está. Verifique-o e tente novamente.",
+      "errorCartPlan": "Um plano do carrinho já não está disponível. Verifique o carrinho.",
+      "errorStock": "De momento não temos tantas eSIM disponíveis. Compre menos ou contacte-nos."
     },
     "summary": {
       "title": "Resumo da encomenda",
@@ -669,11 +674,12 @@
       "simEnding": "SIM terminado em {last4}",
       "chooseSim": "O seu SIM (escolha-o)",
       "plainTotal": "Paga {total} num único pagamento: o plano ({price}) mais impostos e taxas ({fees}).",
-      "footerTopUp": "Pagamento encriptado · Adicionado ao seu SIM em minutos · Pedidos de reembolso: contact@speednetrdc.com"
+      "footerTopUp": "Pagamento encriptado · Adicionado ao seu SIM em minutos · Pedidos de reembolso: contact@speednetrdc.com",
+      "cartTotal": "Paga {total} num único pagamento: os planos ({price}) mais impostos e taxas ({fees})."
     },
     "cancelled": {
       "title": "Compra cancelada",
-      "text": "Não lhe foi cobrado nada. O carrinho não foi guardado, mas pode voltar a escolher o seu plano em poucos toques.",
+      "text": "Não lhe foi cobrado nada. O que tem no carrinho continua lá e pode tentar novamente quando quiser.",
       "backToPlans": "Voltar aos planos",
       "getHelp": "Obter ajuda"
     },
@@ -694,7 +700,19 @@
       "notConfirmedText": "Isto pode acontecer quando a confirmação demora mais do que o habitual. Se lhe foi cobrado algum valor, contacte o apoio e resolvemos a situação.",
       "missingSession": "Sessão de pagamento em falta.",
       "somethingWrong": "Ocorreu um erro.",
-      "backToPlans": "Voltar aos planos"
+      "backToPlans": "Voltar aos planos",
+      "cartTitle": "Pagamento recebido: as suas {count} eSIM",
+      "cartText": "Cada eSIM tem a sua própria página com o código QR, e enviamos-lhe por e-mail uma ligação para cada uma. Partilhe uma ligação apenas com a pessoa que vai instalar essa eSIM.",
+      "esimNumber": "eSIM {number} · Encomenda ORD-{id}",
+      "esimReady": "Pronta a instalar",
+      "esimPreparing": "A ser preparada…",
+      "esimDelayed": "Demora um pouco mais: avisamo-lo por e-mail",
+      "openEsim": "Abrir esta eSIM"
+    },
+    "cartStep": {
+      "title": "Confirme os seus planos",
+      "subtitle": "Verifique onde funciona cada plano antes de pagar.",
+      "edit": "Alterar o carrinho"
     }
   },
   "orderPage": {
@@ -1050,5 +1068,24 @@
       "failed": "Algo correu mal. Tente novamente.",
       "chooseIssue": "Escolha qual é o problema."
     }
+  },
+  "cart": {
+    "title": "O seu carrinho",
+    "count": "{count, plural, one {# eSIM} other {# eSIM}}",
+    "emptyTitle": "O seu carrinho está vazio",
+    "emptyText": "Adicione um ou mais planos eSIM e pague-os todos de uma vez.",
+    "browse": "Ver planos eSIM",
+    "add": "Adicionar ao carrinho",
+    "added": "Adicionado ao carrinho.",
+    "view": "Ver carrinho",
+    "full": "O carrinho está cheio: {max} eSIM por pagamento.",
+    "quantity": "Quantidade",
+    "decrease": "Menos uma",
+    "increase": "Mais uma",
+    "remove": "Remover",
+    "each": "{price} cada",
+    "ownCode": "Cada eSIM tem o seu próprio código QR e instala-se num único telemóvel.",
+    "addMore": "Adicionar outro plano",
+    "checkout": "Finalizar compra"
   }
 }

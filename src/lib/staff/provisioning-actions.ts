@@ -1,7 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { dismissOrderAttention, getOrderById, resetProvisioningForRetry } from "@/lib/checkout/orders-repository";
+import { dismissOrderAttention, getOrderById, getPaymentTotals, resetProvisioningForRetry } from "@/lib/checkout/orders-repository";
 import { getStripe } from "@/lib/checkout/stripe";
 import { logAudit } from "./accounts";
 import { orderKind } from "@/lib/checkout/order-kind";
@@ -81,8 +81,10 @@ export async function fetchStripeFeesAction(): Promise<RetryProvisioningResult> 
 
 /**
  * Admin-only: removes a paid order from the dashboard's "needing attention"
- * list. "refunded" first checks with Stripe (read-only) that the payment was
- * fully refunded, then marks the order refunded; "resolved" only hides the
+ * list. "refunded" first checks with Stripe (read-only) that the order was
+ * refunded — the whole payment, or, for one eSIM of a cart, at least its
+ * amount on top of the cart's orders already marked refunded — then marks
+ * the order refunded; "resolved" only hides the
  * alert (e.g. the customer was helped another way). The order is kept.
  */
 export async function dismissOrderAttentionAction(orderId: number, reason: "refunded" | "resolved"): Promise<RetryProvisioningResult> {
@@ -96,7 +98,9 @@ export async function dismissOrderAttentionAction(orderId: number, reason: "refu
     try {
       const intent = await getStripe().paymentIntents.retrieve(order.stripePaymentIntentId, { expand: ["latest_charge"] });
       const charge = typeof intent.latest_charge === "object" ? intent.latest_charge : null;
-      if (!charge?.refunded) {
+      const { refundedEur } = await getPaymentTotals(order.stripePaymentIntentId);
+      const owed = Math.round((refundedEur + order.amountEur) * 100);
+      if (!charge?.refunded && !(charge && charge.amount_refunded >= owed)) {
         return {
           ok: false,
           message: await msg(charge && charge.amount_refunded > 0 ? "dismiss.partialRefund" : "dismiss.noRefund"),

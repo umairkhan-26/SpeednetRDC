@@ -91,6 +91,9 @@ export default function PrivacyIt() {
             <strong>snrdc_consent</strong>: ricorda per 6 mesi se hai accettato o rifiutato i cookie di Meta.
           </AdSentence>
         </li>
+        <li>
+          <strong>snrdc_cart</strong> — ricorda nel tuo browser i piani nel carrello finché non li acquisti o li rimuovi.
+        </li>
         <SocialSignInCookies locale="it" />
       </UL>
       <P>

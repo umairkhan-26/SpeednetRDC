@@ -7,6 +7,8 @@ import { Menu, Phone, X } from "lucide-react";
 import { clsx } from "clsx";
 import Logo from "./Logo";
 import LanguageSwitcher from "./LanguageSwitcher";
+import CartLink from "./CartLink";
+import { useCartReady, useCartStore } from "@/lib/store/cart-store";
 
 export default function Header() {
   const [open, setOpen] = useState(false);
@@ -16,6 +18,9 @@ export default function Header() {
   // French, Spanish and Portuguese labels are longer than the English ones, so
   // those languages use slightly smaller text and tighter gaps to fit on one line.
   const compact = locale !== "en";
+  // The cart button needs room: the links close up a little while it shows.
+  const cartReady = useCartReady();
+  const hasCart = useCartStore((s) => s.items.length > 0) && cartReady;
 
   const navLinks = [
     { label: t("esimStore"), href: "/esim-store" },
@@ -34,7 +39,7 @@ export default function Header() {
           <Logo href={`/${locale}`} />
         </div>
 
-        <nav className={clsx("hidden min-w-0 items-center xl:flex", compact ? "gap-4" : "gap-7")}>
+        <nav className={clsx("hidden min-w-0 items-center xl:flex", compact ? (hasCart ? "gap-2.5" : "gap-4") : hasCart ? "gap-5" : "gap-7")}>
           {navLinks.map((link) => {
             const active = pathname === link.href || pathname.startsWith(`${link.href}/`);
             return (
@@ -53,7 +58,8 @@ export default function Header() {
           })}
         </nav>
 
-        <div className={clsx("hidden shrink-0 items-center xl:flex", compact ? "gap-3" : "gap-4")}>
+        <div className={clsx("hidden shrink-0 items-center xl:flex", hasCart ? "gap-2" : compact ? "gap-3" : "gap-4")}>
+          <CartLink className="size-9" />
           <LanguageSwitcher />
           <Link
             href="/account"
@@ -64,14 +70,17 @@ export default function Header() {
           </Link>
         </div>
 
-        <button
-          type="button"
-          aria-label={t("toggleMenu")}
-          onClick={() => setOpen((v) => !v)}
-          className="flex size-10 shrink-0 items-center justify-center rounded-full border border-line xl:hidden"
-        >
-          {open ? <X className="size-5" /> : <Menu className="size-5" />}
-        </button>
+        <div className="flex items-center gap-2 xl:hidden">
+          <CartLink />
+          <button
+            type="button"
+            aria-label={t("toggleMenu")}
+            onClick={() => setOpen((v) => !v)}
+            className="flex size-10 shrink-0 items-center justify-center rounded-full border border-line"
+          >
+            {open ? <X className="size-5" /> : <Menu className="size-5" />}
+          </button>
+        </div>
       </div>
 
       {open && (

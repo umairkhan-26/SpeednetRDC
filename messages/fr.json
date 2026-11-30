@@ -337,7 +337,8 @@
     "checkoutCancelled": "Paiement annulé",
     "order": "Votre eSIM",
     "account": "Mes eSIM",
-    "physicalSim": "Carte SIM physique"
+    "physicalSim": "Carte SIM physique",
+    "cart": "Votre panier"
   },
   "format": {
     "unlimited": "Illimité",
@@ -653,7 +654,11 @@
       "errorTopUpUnavailable": "L’ajout d’un forfait à une SIM existante n’est pas encore disponible.",
       "errorTooMany": "Trop de tentatives. Réessayez plus tard.",
       "errorSimNotFound": "Nous n’avons pas trouvé cette SIM. Vérifiez le numéro imprimé sur votre carte SIM.",
-      "errorChooseSim": "Avant de payer, choisissez la SIM sur laquelle ajouter ce forfait."
+      "errorChooseSim": "Avant de payer, choisissez la SIM sur laquelle ajouter ce forfait.",
+      "consentCart": "Livrez mes eSIM dès le paiement. Je comprends qu'une fois livrées, le droit de rétractation habituel de 14 jours ne s'applique plus. Je peux toujours être remboursé dans les cas prévus par la <refunds>politique de remboursement</refunds>.",
+      "errorCart": "Votre panier ne peut pas être payé tel quel. Vérifiez-le et réessayez.",
+      "errorCartPlan": "Un forfait de votre panier n'est plus disponible. Vérifiez votre panier.",
+      "errorStock": "Nous n'avons pas autant d'eSIM disponibles pour le moment. Réduisez la quantité ou contactez-nous."
     },
     "summary": {
       "title": "Récapitulatif de la commande",
@@ -669,11 +674,12 @@
       "simEnding": "SIM se terminant par {last4}",
       "chooseSim": "Votre SIM (à choisir)",
       "plainTotal": "Vous payez {total} en un seul paiement : le forfait ({price}) plus les taxes et frais ({fees}).",
-      "footerTopUp": "Paiement chiffré · Ajouté à votre SIM en quelques minutes · Demandes de remboursement : contact@speednetrdc.com"
+      "footerTopUp": "Paiement chiffré · Ajouté à votre SIM en quelques minutes · Demandes de remboursement : contact@speednetrdc.com",
+      "cartTotal": "Vous payez {total} en une fois : les forfaits ({price}) plus taxes et frais ({fees})."
     },
     "cancelled": {
       "title": "Paiement annulé",
-      "text": "Vous n'avez pas été débité. Votre panier n'a pas été conservé, mais vous pouvez rechoisir votre forfait en quelques clics.",
+      "text": "Vous n'avez pas été débité. Le contenu de votre panier est conservé et vous pouvez réessayer quand vous voulez.",
       "backToPlans": "Retour aux forfaits",
       "getHelp": "Obtenir de l'aide"
     },
@@ -694,7 +700,19 @@
       "notConfirmedText": "Cela peut arriver quand la confirmation prend plus de temps que d'habitude. Si vous avez été débité, contactez-nous et nous réglerons le problème.",
       "missingSession": "Session de paiement introuvable.",
       "somethingWrong": "Une erreur s'est produite.",
-      "backToPlans": "Retour aux forfaits"
+      "backToPlans": "Retour aux forfaits",
+      "cartTitle": "Paiement reçu : vos {count} eSIM",
+      "cartText": "Chaque eSIM a sa propre page avec son code QR, et nous vous envoyons un lien par e-mail pour chacune. Ne partagez un lien qu'avec la personne qui installera cette eSIM.",
+      "esimNumber": "eSIM {number} · Commande ORD-{id}",
+      "esimReady": "Prête à installer",
+      "esimPreparing": "En préparation…",
+      "esimDelayed": "Un peu plus long : nous vous enverrons un e-mail",
+      "openEsim": "Ouvrir cette eSIM"
+    },
+    "cartStep": {
+      "title": "Confirmez vos forfaits",
+      "subtitle": "Vérifiez où fonctionne chaque forfait avant de payer.",
+      "edit": "Modifier le panier"
     }
   },
   "orderPage": {
@@ -1050,5 +1068,24 @@
       "failed": "Un problème est survenu. Réessayez.",
       "chooseIssue": "Veuillez choisir le problème."
     }
+  },
+  "cart": {
+    "title": "Votre panier",
+    "count": "{count, plural, one {# eSIM} other {# eSIM}}",
+    "emptyTitle": "Votre panier est vide",
+    "emptyText": "Ajoutez un ou plusieurs forfaits eSIM, puis payez-les en une seule fois.",
+    "browse": "Voir les forfaits eSIM",
+    "add": "Ajouter au panier",
+    "added": "Ajouté à votre panier.",
+    "view": "Voir le panier",
+    "full": "Votre panier est plein : {max} eSIM par paiement.",
+    "quantity": "Quantité",
+    "decrease": "Une de moins",
+    "increase": "Une de plus",
+    "remove": "Retirer",
+    "each": "{price} l'unité",
+    "ownCode": "Chaque eSIM a son propre code QR et s'installe sur un seul téléphone.",
+    "addMore": "Ajouter un autre forfait",
+    "checkout": "Passer au paiement"
   }
 }

@@ -2,7 +2,10 @@ import type { Plan } from "../types";
 import type { TrackedPurchase } from "../tracking/types";
 
 export interface CheckoutPayload {
-  plan: Plan;
+  /** The one plan being bought; leave out when paying for the cart. */
+  plan?: Plan;
+  /** The cart. */
+  items?: { planId: string; quantity: number }[];
   fullName: string;
   email: string;
   locale: string;
@@ -28,7 +31,9 @@ export interface OrderStatusResult {
   /** Token for the private order page (/order/[token]); set once the order is paid. */
   accessToken: string | null;
   /** Present only when the buyer accepted Meta cookies; event_id shared with the server event. */
-  metaPurchase: { eventId: string; value: number; currency: string; contentId: string | null } | null;
+  metaPurchase: { eventId: string; value: number; currency: string; contentId: string | null; contentIds?: string[]; items?: number } | null;
+  /** A cart's eSIMs, each with its own private order page; null for a single order. */
+  esims?: { orderId: number; planName: string; plan?: Plan | null; provisioningStatus: OrderProvisioningStatus; accessToken: string | null }[] | null;
   /** The finished order, for the Google and TikTok purchase events (older servers don't send it). */
   purchase?: TrackedPurchase | null;
   /** esim | physical_sim | topup (older servers don't send it: treat as esim). */
@@ -44,7 +49,7 @@ export async function submitOrder(payload: CheckoutPayload): Promise<CheckoutSes
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
-      planId: payload.plan.id,
+      ...(payload.items ? { items: payload.items } : { planId: payload.plan?.id }),
       fullName: payload.fullName,
       email: payload.email,
       locale: payload.locale,

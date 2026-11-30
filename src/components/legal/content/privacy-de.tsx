@@ -90,6 +90,9 @@ export default function PrivacyDe() {
             <strong>snrdc_consent</strong> – merkt sich 6 Monate lang, ob Sie Meta-Cookies akzeptiert oder abgelehnt haben.
           </AdSentence>
         </li>
+        <li>
+          <strong>snrdc_cart</strong> — merkt sich in Ihrem Browser die Tarife in Ihrem Warenkorb, bis Sie sie kaufen oder entfernen.
+        </li>
         <SocialSignInCookies locale="de" />
       </UL>
       <P>

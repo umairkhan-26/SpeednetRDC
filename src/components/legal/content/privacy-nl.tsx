@@ -90,6 +90,9 @@ export default function PrivacyNl() {
             <strong>snrdc_consent</strong>: onthoudt 6 maanden of je Meta-cookies hebt aanvaard of geweigerd.
           </AdSentence>
         </li>
+        <li>
+          <strong>snrdc_cart</strong> — onthoudt in je browser de abonnementen in je winkelmandje totdat je ze koopt of verwijdert.
+        </li>
         <SocialSignInCookies locale="nl" />
       </UL>
       <P>

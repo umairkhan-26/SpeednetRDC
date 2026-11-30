@@ -337,7 +337,8 @@
     "checkoutCancelled": "Betaling geannuleerd",
     "order": "Je eSIM",
     "account": "Mijn eSIM’s",
-    "physicalSim": "Fysieke simkaart"
+    "physicalSim": "Fysieke simkaart",
+    "cart": "Je winkelmandje"
   },
   "format": {
     "unlimited": "Onbeperkt",
@@ -653,7 +654,11 @@
       "errorTopUpUnavailable": "Een pakket aan een bestaande simkaart toevoegen kan nog niet.",
       "errorTooMany": "Te veel pogingen. Probeer het later opnieuw.",
       "errorSimNotFound": "We vinden die simkaart niet. Controleer het nummer op je simkaart.",
-      "errorChooseSim": "Kies vóór het betalen de simkaart waarop dit pakket moet."
+      "errorChooseSim": "Kies vóór het betalen de simkaart waarop dit pakket moet.",
+      "consentCart": "Lever mijn eSIM’s direct na betaling. Ik begrijp dat het gebruikelijke herroepingsrecht van 14 dagen na levering niet meer geldt. In de gevallen uit het <refunds>Terugbetalingsbeleid</refunds> kan ik nog steeds mijn geld terugkrijgen.",
+      "errorCart": "Je winkelmandje kan zo niet worden betaald. Controleer het en probeer het opnieuw.",
+      "errorCartPlan": "Een abonnement in je winkelmandje is niet meer beschikbaar. Controleer je winkelmandje.",
+      "errorStock": "We hebben nu niet zoveel eSIM’s beschikbaar. Koop er minder of neem contact op."
     },
     "summary": {
       "title": "Besteloverzicht",
@@ -669,11 +674,12 @@
       "simEnding": "Simkaart eindigend op {last4}",
       "chooseSim": "Je simkaart (kies ze)",
       "plainTotal": "Je betaalt {total} in één keer: het pakket ({price}) plus belastingen en kosten ({fees}).",
-      "footerTopUp": "Versleuteld afrekenen · Binnen enkele minuten op je simkaart · Terugbetalingen: contact@speednetrdc.com"
+      "footerTopUp": "Versleuteld afrekenen · Binnen enkele minuten op je simkaart · Terugbetalingen: contact@speednetrdc.com",
+      "cartTotal": "Je betaalt {total} in één keer: de abonnementen ({price}) plus belastingen en kosten ({fees})."
     },
     "cancelled": {
       "title": "Betaling geannuleerd",
-      "text": "Er is niets aangerekend. Je winkelmandje is niet bewaard, maar je kiest je pakket zo opnieuw.",
+      "text": "Er is niets afgeschreven. Wat in je winkelmandje zit, blijft staan en je kunt het opnieuw proberen wanneer je wilt.",
       "backToPlans": "Terug naar pakketten",
       "getHelp": "Hulp krijgen"
     },
@@ -694,7 +700,19 @@
       "notConfirmedText": "Dit kan gebeuren als de bevestiging langer duurt dan normaal. Is er toch aangerekend, neem dan contact op en we lossen het op.",
       "missingSession": "Betaalsessie ontbreekt.",
       "somethingWrong": "Er ging iets mis.",
-      "backToPlans": "Terug naar pakketten"
+      "backToPlans": "Terug naar pakketten",
+      "cartTitle": "Betaling ontvangen: je {count} eSIM’s",
+      "cartText": "Elke eSIM heeft een eigen pagina met QR-code en we mailen je voor elke een link. Deel een link alleen met degene die die eSIM gaat installeren.",
+      "esimNumber": "eSIM {number} · Bestelling ORD-{id}",
+      "esimReady": "Klaar om te installeren",
+      "esimPreparing": "Wordt klaargezet…",
+      "esimDelayed": "Duurt iets langer: we mailen je",
+      "openEsim": "Deze eSIM openen"
+    },
+    "cartStep": {
+      "title": "Controleer je abonnementen",
+      "subtitle": "Controleer waar elk abonnement werkt voordat je betaalt.",
+      "edit": "Winkelmandje wijzigen"
     }
   },
   "orderPage": {
@@ -1050,5 +1068,24 @@
       "failed": "Er ging iets mis. Probeer het opnieuw.",
       "chooseIssue": "Kies wat het probleem is."
     }
+  },
+  "cart": {
+    "title": "Je winkelmandje",
+    "count": "{count, plural, one {# eSIM} other {# eSIM’s}}",
+    "emptyTitle": "Je winkelmandje is leeg",
+    "emptyText": "Voeg een of meer eSIM-abonnementen toe en betaal ze in één keer.",
+    "browse": "eSIM-abonnementen bekijken",
+    "add": "In winkelmandje",
+    "added": "Toegevoegd aan je winkelmandje.",
+    "view": "Winkelmandje bekijken",
+    "full": "Je winkelmandje is vol: {max} eSIM’s per betaling.",
+    "quantity": "Aantal",
+    "decrease": "Eén minder",
+    "increase": "Eén meer",
+    "remove": "Verwijderen",
+    "each": "{price} per stuk",
+    "ownCode": "Elke eSIM heeft een eigen QR-code en wordt op één telefoon geïnstalleerd.",
+    "addMore": "Nog een abonnement toevoegen",
+    "checkout": "Afrekenen"
   }
 }

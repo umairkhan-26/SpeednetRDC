@@ -357,6 +357,26 @@ export async function getOrderByStripeCheckoutSessionId(sessionId: string): Prom
   return row ? toCheckoutOrder(row) : null;
 }
 
+/**
+ * Every order paid by one Stripe Checkout payment, first one first: one order
+ * for a normal purchase, several for a cart (one per eSIM).
+ */
+export async function listOrdersByStripeCheckoutSessionId(sessionId: string): Promise<CheckoutOrder[]> {
+  const pool = await getPool();
+  const [rows] = await pool.query<OrderRow[]>("SELECT * FROM orders WHERE stripe_checkout_session_id = ? ORDER BY id", [sessionId]);
+  return rows.map(toCheckoutOrder);
+}
+
+/** What the orders sharing one payment cost together, and what has been marked refunded of it. */
+export async function getPaymentTotals(paymentIntentId: string): Promise<{ amountEur: number; refundedEur: number }> {
+  const pool = await getPool();
+  const [rows] = await pool.query<(RowDataPacket & { amount: string | null; refunded: string | null })[]>(
+    "SELECT SUM(amount_eur) AS amount, SUM(CASE WHEN status = 'refunded' THEN amount_eur ELSE 0 END) AS refunded FROM orders WHERE stripe_payment_intent_id = ?",
+    [paymentIntentId]
+  );
+  return { amountEur: Number(rows[0]?.amount ?? 0), refundedEur: Number(rows[0]?.refunded ?? 0) };
+}
+
 export async function getOrderByAccessToken(token: string): Promise<CheckoutOrder | null> {
   if (!token) return null;
   const pool = await getPool();

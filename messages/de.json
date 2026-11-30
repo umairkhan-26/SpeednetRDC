@@ -337,7 +337,8 @@
     "checkoutCancelled": "Bezahlvorgang abgebrochen",
     "order": "Ihre eSIM",
     "account": "Meine eSIMs",
-    "physicalSim": "Physische SIM-Karte"
+    "physicalSim": "Physische SIM-Karte",
+    "cart": "Ihr Warenkorb"
   },
   "format": {
     "unlimited": "Unbegrenzt",
@@ -653,7 +654,11 @@
       "errorTopUpUnavailable": "Das Buchen auf eine vorhandene SIM ist noch nicht möglich.",
       "errorTooMany": "Zu viele Versuche. Bitte versuchen Sie es später erneut.",
       "errorSimNotFound": "Diese SIM wurde nicht gefunden. Prüfen Sie die Nummer auf Ihrer Karte.",
-      "errorChooseSim": "Wählen Sie vor dem Bezahlen die SIM, auf die dieser Tarif soll."
+      "errorChooseSim": "Wählen Sie vor dem Bezahlen die SIM, auf die dieser Tarif soll.",
+      "consentCart": "Liefern Sie meine eSIMs direkt nach der Zahlung. Mir ist bekannt, dass nach der Lieferung das übliche 14-tägige Widerrufsrecht erlischt. In den in der <refunds>Erstattungsrichtlinie</refunds> genannten Fällen kann ich dennoch eine Erstattung erhalten.",
+      "errorCart": "Der Warenkorb kann so nicht bezahlt werden. Bitte prüfen Sie ihn und versuchen Sie es erneut.",
+      "errorCartPlan": "Ein Tarif in Ihrem Warenkorb ist nicht mehr verfügbar. Bitte prüfen Sie den Warenkorb.",
+      "errorStock": "So viele eSIMs sind derzeit nicht verfügbar. Bitte bestellen Sie weniger oder kontaktieren Sie uns."
     },
     "summary": {
       "title": "Bestellübersicht",
@@ -669,11 +674,12 @@
       "simEnding": "SIM mit Endziffern {last4}",
       "chooseSim": "Ihre SIM (auswählen)",
       "plainTotal": "Sie zahlen {total} in einer Zahlung: Tarif ({price}) plus Steuern und Gebühren ({fees}).",
-      "footerTopUp": "Verschlüsselte Zahlung · In wenigen Minuten auf Ihrer SIM · Erstattungen: contact@speednetrdc.com"
+      "footerTopUp": "Verschlüsselte Zahlung · In wenigen Minuten auf Ihrer SIM · Erstattungen: contact@speednetrdc.com",
+      "cartTotal": "Sie zahlen {total} in einer Zahlung: die Tarife ({price}) plus Steuern und Gebühren ({fees})."
     },
     "cancelled": {
       "title": "Bezahlvorgang abgebrochen",
-      "text": "Es wurde nichts abgebucht. Ihr Warenkorb wurde nicht gespeichert, Sie können den Tarif schnell erneut wählen.",
+      "text": "Es wurde nichts abgebucht. Ihr Warenkorb bleibt erhalten, und Sie können es jederzeit erneut versuchen.",
       "backToPlans": "Zurück zu den Tarifen",
       "getHelp": "Hilfe erhalten"
     },
@@ -694,7 +700,19 @@
       "notConfirmedText": "Das kann passieren, wenn die Bestätigung länger dauert. Falls abgebucht wurde, melden Sie sich beim Support, wir klären das.",
       "missingSession": "Bezahlsitzung fehlt.",
       "somethingWrong": "Etwas ist schiefgelaufen.",
-      "backToPlans": "Zurück zu den Tarifen"
+      "backToPlans": "Zurück zu den Tarifen",
+      "cartTitle": "Zahlung erhalten: Ihre {count} eSIMs",
+      "cartText": "Jede eSIM hat eine eigene Seite mit QR-Code, und wir senden Ihnen für jede einen Link per E-Mail. Geben Sie einen Link nur an die Person weiter, die diese eSIM installiert.",
+      "esimNumber": "eSIM {number} · Bestellung ORD-{id}",
+      "esimReady": "Bereit zur Installation",
+      "esimPreparing": "Wird eingerichtet…",
+      "esimDelayed": "Dauert etwas länger: Wir schreiben Ihnen",
+      "openEsim": "Diese eSIM öffnen"
+    },
+    "cartStep": {
+      "title": "Tarife prüfen",
+      "subtitle": "Prüfen Sie vor dem Bezahlen, wo jeder Tarif funktioniert.",
+      "edit": "Warenkorb ändern"
     }
   },
   "orderPage": {
@@ -1050,5 +1068,24 @@
       "failed": "Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut.",
       "chooseIssue": "Bitte wählen Sie das Problem aus."
     }
+  },
+  "cart": {
+    "title": "Ihr Warenkorb",
+    "count": "{count, plural, one {# eSIM} other {# eSIMs}}",
+    "emptyTitle": "Ihr Warenkorb ist leer",
+    "emptyText": "Fügen Sie einen oder mehrere eSIM-Tarife hinzu und bezahlen Sie alle auf einmal.",
+    "browse": "eSIM-Tarife ansehen",
+    "add": "In den Warenkorb",
+    "added": "Zum Warenkorb hinzugefügt.",
+    "view": "Warenkorb ansehen",
+    "full": "Ihr Warenkorb ist voll: {max} eSIMs pro Zahlung.",
+    "quantity": "Anzahl",
+    "decrease": "Eine weniger",
+    "increase": "Eine mehr",
+    "remove": "Entfernen",
+    "each": "{price} pro Stück",
+    "ownCode": "Jede eSIM hat einen eigenen QR-Code und wird auf einem Telefon installiert.",
+    "addMore": "Weiteren Tarif hinzufügen",
+    "checkout": "Zur Kasse"
   }
 }

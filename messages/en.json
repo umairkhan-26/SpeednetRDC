@@ -337,7 +337,8 @@
     "checkoutCancelled": "Checkout cancelled",
     "order": "Your eSIM",
     "account": "My eSIMs",
-    "physicalSim": "Physical SIM card"
+    "physicalSim": "Physical SIM card",
+    "cart": "Your cart"
   },
   "format": {
     "unlimited": "Unlimited",
@@ -653,7 +654,11 @@
       "errorTopUpUnavailable": "Adding a plan to an existing SIM isn’t available yet.",
       "errorTooMany": "Too many attempts. Please try again later.",
       "errorSimNotFound": "We couldn’t find that SIM. Check the number printed on your SIM card.",
-      "errorChooseSim": "Choose the SIM to add this plan to before you pay."
+      "errorChooseSim": "Choose the SIM to add this plan to before you pay.",
+      "consentCart": "Deliver my eSIMs right after payment. I understand that once they are delivered, the usual 14-day right to cancel no longer applies. I can still get a refund in the cases listed in the <refunds>Refund Policy</refunds>.",
+      "errorCart": "Your cart can't be paid as it is. Please check it and try again.",
+      "errorCartPlan": "A plan in your cart is no longer available. Please check your cart.",
+      "errorStock": "We don't have that many eSIMs available right now. Please buy fewer or contact us."
     },
     "summary": {
       "title": "Order summary",
@@ -669,11 +674,12 @@
       "simEnding": "SIM ending {last4}",
       "chooseSim": "Your SIM (choose it)",
       "plainTotal": "You pay {total} in one payment: the plan ({price}) plus taxes & fees ({fees}).",
-      "footerTopUp": "Encrypted checkout · Added to your SIM within minutes · Refund requests: contact@speednetrdc.com"
+      "footerTopUp": "Encrypted checkout · Added to your SIM within minutes · Refund requests: contact@speednetrdc.com",
+      "cartTotal": "You pay {total} in one payment: the plans ({price}) plus taxes & fees ({fees})."
     },
     "cancelled": {
       "title": "Checkout cancelled",
-      "text": "You weren't charged. Your cart wasn't saved, but you can pick your plan again in a couple of taps.",
+      "text": "You weren't charged. Anything in your cart is still there, and you can try again whenever you like.",
       "backToPlans": "Back to plans",
       "getHelp": "Get help"
     },
@@ -694,7 +700,19 @@
       "notConfirmedText": "This can happen if confirmation is taking longer than usual. If you were charged, contact support and we'll sort it out.",
       "missingSession": "Missing checkout session.",
       "somethingWrong": "Something went wrong.",
-      "backToPlans": "Back to plans"
+      "backToPlans": "Back to plans",
+      "cartTitle": "Payment received: your {count} eSIMs",
+      "cartText": "Each eSIM has its own page with its QR code, and we email you a link for each one. Share a link only with the person who will install that eSIM.",
+      "esimNumber": "eSIM {number} · Order ORD-{id}",
+      "esimReady": "Ready to install",
+      "esimPreparing": "Being set up…",
+      "esimDelayed": "Needs a little longer: we'll email you",
+      "openEsim": "Open this eSIM"
+    },
+    "cartStep": {
+      "title": "Confirm your plans",
+      "subtitle": "Check where each plan works before you pay.",
+      "edit": "Change your cart"
     }
   },
   "orderPage": {
@@ -1050,5 +1068,24 @@
       "failed": "Something went wrong. Please try again.",
       "chooseIssue": "Please choose what the problem is."
     }
+  },
+  "cart": {
+    "title": "Your cart",
+    "count": "{count, plural, one {# eSIM} other {# eSIMs}}",
+    "emptyTitle": "Your cart is empty",
+    "emptyText": "Add one or more eSIM plans, then pay for them all at once.",
+    "browse": "Browse eSIM Plans",
+    "add": "Add to cart",
+    "added": "Added to your cart.",
+    "view": "View cart",
+    "full": "Your cart is full: {max} eSIMs per payment.",
+    "quantity": "Quantity",
+    "decrease": "One less",
+    "increase": "One more",
+    "remove": "Remove",
+    "each": "{price} each",
+    "ownCode": "Each eSIM comes with its own QR code and is installed on one phone.",
+    "addMore": "Add another plan",
+    "checkout": "Checkout"
   }
 }

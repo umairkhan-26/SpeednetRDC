@@ -6,10 +6,13 @@ export interface CheckoutReturn {
   planId: string;
   /** "Add to my SIM" was chosen. */
   topUp: boolean;
+  /** Paying for the cart (kept in the browser) rather than one plan. */
+  cart?: boolean;
 }
 
 export function checkoutPath(locale: string, checkout: CheckoutReturn, extra: Record<string, string> = {}): string {
-  const query = new URLSearchParams({ plan: checkout.planId, ...(checkout.topUp ? { mode: "topup" } : {}), ...extra });
+  const plan: Record<string, string> = checkout.cart ? { cart: "1" } : { plan: checkout.planId, ...(checkout.topUp ? { mode: "topup" } : {}) };
+  const query = new URLSearchParams({ ...plan, ...extra });
   return `/${locale}/checkout?${query}`;
 }
 

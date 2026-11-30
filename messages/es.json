@@ -337,7 +337,8 @@
     "checkoutCancelled": "Pago cancelado",
     "order": "Tu eSIM",
     "account": "Mis eSIM",
-    "physicalSim": "Tarjeta SIM física"
+    "physicalSim": "Tarjeta SIM física",
+    "cart": "Tu carrito"
   },
   "format": {
     "unlimited": "Ilimitado",
@@ -653,7 +654,11 @@
       "errorTopUpUnavailable": "Aún no se puede añadir un plan a una SIM existente.",
       "errorTooMany": "Demasiados intentos. Inténtalo más tarde.",
       "errorSimNotFound": "No hemos encontrado esa SIM. Comprueba el número impreso en tu tarjeta SIM.",
-      "errorChooseSim": "Antes de pagar, elige la SIM a la que añadir este plan."
+      "errorChooseSim": "Antes de pagar, elige la SIM a la que añadir este plan.",
+      "consentCart": "Entregad mis eSIM justo después del pago. Entiendo que, una vez entregadas, deja de aplicarse el derecho de desistimiento habitual de 14 días. Aun así puedo obtener un reembolso en los casos de la <refunds>Política de reembolso</refunds>.",
+      "errorCart": "Tu carrito no se puede pagar así. Revísalo e inténtalo de nuevo.",
+      "errorCartPlan": "Un plan de tu carrito ya no está disponible. Revisa tu carrito.",
+      "errorStock": "Ahora mismo no tenemos tantas eSIM disponibles. Compra menos o contáctanos."
     },
     "summary": {
       "title": "Resumen del pedido",
@@ -669,11 +674,12 @@
       "simEnding": "SIM terminada en {last4}",
       "chooseSim": "Tu SIM (elígela)",
       "plainTotal": "Pagas {total} en un solo pago: el plan ({price}) más impuestos y tasas ({fees}).",
-      "footerTopUp": "Pago cifrado · Se añade a tu SIM en minutos · Solicitudes de reembolso: contact@speednetrdc.com"
+      "footerTopUp": "Pago cifrado · Se añade a tu SIM en minutos · Solicitudes de reembolso: contact@speednetrdc.com",
+      "cartTotal": "Pagas {total} en un solo pago: los planes ({price}) más impuestos y tasas ({fees})."
     },
     "cancelled": {
       "title": "Pago cancelado",
-      "text": "No se te ha cobrado nada. Tu carrito no se ha guardado, pero puedes volver a elegir tu plan en un par de toques.",
+      "text": "No se te ha cobrado nada. Lo que tengas en el carrito sigue ahí y puedes volver a intentarlo cuando quieras.",
       "backToPlans": "Volver a los planes",
       "getHelp": "Obtener ayuda"
     },
@@ -694,7 +700,19 @@
       "notConfirmedText": "Puede pasar cuando la confirmación tarda más de lo habitual. Si se te ha cobrado, contacta con nosotros y lo solucionaremos.",
       "missingSession": "Falta la sesión de pago.",
       "somethingWrong": "Algo ha salido mal.",
-      "backToPlans": "Volver a los planes"
+      "backToPlans": "Volver a los planes",
+      "cartTitle": "Pago recibido: tus {count} eSIM",
+      "cartText": "Cada eSIM tiene su propia página con su código QR, y te enviamos por correo un enlace para cada una. Comparte un enlace solo con la persona que instalará esa eSIM.",
+      "esimNumber": "eSIM {number} · Pedido ORD-{id}",
+      "esimReady": "Lista para instalar",
+      "esimPreparing": "En preparación…",
+      "esimDelayed": "Tarda un poco más: te avisaremos por correo",
+      "openEsim": "Abrir esta eSIM"
+    },
+    "cartStep": {
+      "title": "Confirma tus planes",
+      "subtitle": "Comprueba dónde funciona cada plan antes de pagar.",
+      "edit": "Modificar el carrito"
     }
   },
   "orderPage": {
@@ -1050,5 +1068,24 @@
       "failed": "Algo ha salido mal. Inténtalo de nuevo.",
       "chooseIssue": "Elige cuál es el problema."
     }
+  },
+  "cart": {
+    "title": "Tu carrito",
+    "count": "{count, plural, one {# eSIM} other {# eSIM}}",
+    "emptyTitle": "Tu carrito está vacío",
+    "emptyText": "Añade uno o varios planes eSIM y págalos todos de una vez.",
+    "browse": "Ver planes eSIM",
+    "add": "Añadir al carrito",
+    "added": "Añadido a tu carrito.",
+    "view": "Ver carrito",
+    "full": "Tu carrito está lleno: {max} eSIM por pago.",
+    "quantity": "Cantidad",
+    "decrease": "Una menos",
+    "increase": "Una más",
+    "remove": "Quitar",
+    "each": "{price} cada una",
+    "ownCode": "Cada eSIM tiene su propio código QR y se instala en un solo teléfono.",
+    "addMore": "Añadir otro plan",
+    "checkout": "Ir al pago"
   }
 }

@@ -8,7 +8,13 @@ import OrderSummarySidebar from "@/components/checkout/OrderSummarySidebar";
 import PlanSection from "@/components/checkout/PlanSection";
 import DetailsSection from "@/components/checkout/DetailsSection";
 import PaymentSection from "@/components/checkout/PaymentSection";
-import { calculateOrderTotals } from "@/lib/pricing";
+import CartSection from "@/components/checkout/CartSection";
+import CartSummarySidebar from "@/components/checkout/CartSummarySidebar";
+import { calculateCartTotals } from "@/lib/pricing";
+import { useCartReady, useCartStore } from "@/lib/store/cart-store";
+import { useFreshCart } from "@/lib/store/use-fresh-cart";
+import { countEsims } from "@/lib/cart";
+import { CART_CHECKOUT_KEY } from "@/lib/store/cart-checkout-flag";
 import { LinkButton } from "@/components/ui/Button";
 import { ESIM_CHECKOUT_PAUSED_ERROR } from "@/lib/checkout/availability";
 import { submitOrder } from "@/lib/api/checkout";
@@ -31,6 +37,9 @@ const API_ERRORS: Record<string, string> = {
   "Adding a plan to an existing SIM isn't available yet.": "errorTopUpUnavailable",
   "Too many attempts. Please try again later.": "errorTooMany",
   "We couldn't find that SIM. Check the number printed on your SIM card.": "errorSimNotFound",
+  "Your cart can't be paid as it is.": "errorCart",
+  "A plan in your cart is no longer available.": "errorCartPlan",
+  "Not enough eSIMs in stock for this quantity.": "errorStock",
 };
 
 const CARD = "rounded-2xl border border-line bg-white p-5 sm:p-7 lg:col-start-1";
@@ -41,6 +50,7 @@ export default function CheckoutClient({
   providers,
   resume,
   failedProvider,
+  fromCart,
 }: {
   customer: CheckoutCustomer | null;
   /** The "Continue with …" buttons that are switched on. */
@@ -48,6 +58,8 @@ export default function CheckoutClient({
   /** Back from Google or Apple: the plan the visitor was buying (the page was reloaded, so the store is empty). */
   resume: { plan: Plan; topUp: boolean } | null;
   failedProvider: string | null;
+  /** Paying for the cart rather than the one plan chosen with the buy button. */
+  fromCart: boolean;
 }) {
   const t = useTranslations("checkout");
   const locale = useLocale();
@@ -58,15 +70,21 @@ export default function CheckoutClient({
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const startCheckout = useCheckoutStore((s) => s.startCheckout);
+  const cartItems = useCartStore((s) => s.items);
+  const cartReady = useCartReady();
+  useFreshCart(fromCart);
 
   useEffect(() => {
     if (!useCheckoutStore.getState().plan && resume) startCheckout(resume.plan, resume.topUp ? "topup" : "new");
   }, [resume, startCheckout]);
 
-  // The plan is on its way into the store: don't flash "no plan chosen".
-  if (!plan && resume) return <div className="container-page py-24" aria-busy="true" />;
+  // The cart, or the plan on its way into the store: don't flash "nothing chosen".
+  if (fromCart ? !cartReady : !plan && resume) return <div className="container-page py-24" aria-busy="true" />;
 
-  if (!plan) {
+  // What is being paid for.
+  const items = fromCart ? cartItems : plan ? [{ plan, quantity: 1 }] : [];
+
+  if (items.length === 0) {
     return (
       <div className="container-page flex flex-col items-center gap-4 py-24 text-center">
         <h1 className="text-2xl font-bold text-ink">{t("noPlanTitle")}</h1>
@@ -76,8 +94,9 @@ export default function CheckoutClient({
     );
   }
 
-  const totals = calculateOrderTotals(plan.price);
-  const isTopUp = mode === "topup";
+  const totals = calculateCartTotals(items);
+  const count = countEsims(items);
+  const isTopUp = !fromCart && mode === "topup";
   const account = editingAccount ? null : customer;
   const fullName = account?.fullName ?? typedName;
   const email = account?.email ?? typedEmail;
@@ -89,7 +108,7 @@ export default function CheckoutClient({
 
   async function handlePay(e: React.FormEvent) {
     e.preventDefault();
-    if (!plan || submitting || (legalPagesLive() && !withdrawalConsent)) return;
+    if (items.length === 0 || submitting || (legalPagesLive() && !withdrawalConsent)) return;
     setError(null);
     setShowErrors(true);
 
@@ -106,10 +125,19 @@ export default function CheckoutClient({
 
     setSubmitting(true);
     try {
-      trackMeta("InitiateCheckout", { content_ids: [plan.id], content_type: "product", num_items: 1, value: totals.total, currency: "EUR" });
-      trackBeginCheckout({ contentId: plan.id, contentName: plan.name, value: totals.total, currency: "EUR" });
+      const [first] = items;
+      trackMeta("InitiateCheckout", { content_ids: items.map((i) => i.plan.id), content_type: "product", num_items: count, value: totals.total, currency: "EUR" });
+      trackBeginCheckout({ contentId: first.plan.id, contentName: count > 1 ? `${count} eSIMs` : first.plan.name, value: totals.total, currency: "EUR" });
       const meta = hasConsent("meta") ? { consent: true as const, ...readMetaBrowserIds() } : undefined;
-      const session = await submitOrder({ plan, fullName, email, locale, withdrawalConsent, meta, topUpIccid: isTopUp ? topUpIccid : null });
+      const what = fromCart ? { items: items.map((i) => ({ planId: i.plan.id, quantity: i.quantity })) } : { plan: first.plan, topUpIccid: isTopUp ? topUpIccid : null };
+      const session = await submitOrder({ ...what, fullName, email, locale, withdrawalConsent, meta });
+      // So the payment-success page knows to empty the cart.
+      try {
+        if (fromCart) sessionStorage.setItem(CART_CHECKOUT_KEY, "1");
+        else sessionStorage.removeItem(CART_CHECKOUT_KEY);
+      } catch {
+        // Without storage the cart simply stays.
+      }
       window.location.href = session.url;
     } catch (err) {
       setSubmitting(false);
@@ -124,7 +152,11 @@ export default function CheckoutClient({
       {/* On phones the order summary sits just above payment; on wide screens it stays beside all three parts. */}
       <form noValidate onSubmit={handlePay} className="mt-6 grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1fr)_340px] lg:grid-rows-[auto_auto_1fr] lg:gap-x-8">
         <section id="checkout-plan" className={`${CARD} scroll-mt-24 lg:row-start-1`}>
-          <PlanSection plan={plan} simError={showErrors && isTopUp && !topUpIccid ? t("paymentStep.errorChooseSim") : null} />
+          {fromCart ? (
+            <CartSection items={items} />
+          ) : (
+            <PlanSection plan={items[0].plan} simError={showErrors && isTopUp && !topUpIccid ? t("paymentStep.errorChooseSim") : null} />
+          )}
         </section>
 
         <section className={`${CARD} lg:row-start-2`}>
@@ -135,16 +167,21 @@ export default function CheckoutClient({
             email={email}
             onChange={setAccountDetails}
             showErrors={showErrors}
-            signIn={customer ? null : { providers, checkout: { planId: plan.id, topUp: isTopUp }, failedProvider }}
+            signIn={customer ? null : { providers, checkout: { planId: fromCart ? "" : items[0].plan.id, topUp: isTopUp, cart: fromCart }, failedProvider }}
           />
         </section>
 
-        <OrderSummarySidebar plan={plan} className="lg:col-start-2 lg:row-span-3 lg:row-start-1 lg:self-start" />
+        {fromCart ? (
+          <CartSummarySidebar items={items} className="lg:col-start-2 lg:row-span-3 lg:row-start-1 lg:self-start" />
+        ) : (
+          <OrderSummarySidebar plan={items[0].plan} className="lg:col-start-2 lg:row-span-3 lg:row-start-1 lg:self-start" />
+        )}
 
         <section className={`${CARD} lg:row-start-3 lg:self-start`}>
           <PaymentSection
             total={totals.total}
             isTopUp={isTopUp}
+            several={count > 1}
             withdrawalConsent={withdrawalConsent}
             onConsentChange={setWithdrawalConsent}
             submitting={submitting}

@@ -11,6 +11,7 @@ import SectionHeading from "./SectionHeading";
 export default function PaymentSection({
   total,
   isTopUp,
+  several = false,
   withdrawalConsent,
   onConsentChange,
   submitting,
@@ -18,6 +19,8 @@ export default function PaymentSection({
 }: {
   total: number;
   isTopUp: boolean;
+  /** A cart with more than one eSIM. */
+  several?: boolean;
   withdrawalConsent: boolean;
   onConsentChange: (checked: boolean) => void;
   submitting: boolean;
@@ -48,7 +51,7 @@ export default function PaymentSection({
               onChange={(e) => onConsentChange(e.target.checked)}
               className="mt-0.5 size-4 shrink-0 accent-orange"
             />
-            <span>{t.rich(isTopUp ? "consentTopUp" : "consent", { refunds: (chunks) => (<a href={`/${locale}/refunds`} target="_blank" rel="noopener" className="font-semibold underline hover:text-orange">{chunks}</a>) })}</span>
+            <span>{t.rich(isTopUp ? "consentTopUp" : several ? "consentCart" : "consent", { refunds: (chunks) => (<a href={`/${locale}/refunds`} target="_blank" rel="noopener" className="font-semibold underline hover:text-orange">{chunks}</a>) })}</span>
           </label>
           <p className="text-xs text-muted">
             {t.rich("legal", {

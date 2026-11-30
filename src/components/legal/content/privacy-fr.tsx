@@ -88,6 +88,9 @@ export default function PrivacyFr() {
             <strong>snrdc_consent</strong> — mémorise si vous avez accepté ou refusé les cookies Meta, pendant 6 mois.
           </AdSentence>
         </li>
+        <li>
+          <strong>snrdc_cart</strong> — mémorise dans votre navigateur les forfaits de votre panier, jusqu&apos;à leur achat ou leur retrait.
+        </li>
         <SocialSignInCookies locale="fr" />
       </UL>
       <P>

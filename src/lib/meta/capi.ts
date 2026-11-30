@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { getOrderById } from "@/lib/checkout/orders-repository";
+import { getOrderById, listOrdersByStripeCheckoutSessionId } from "@/lib/checkout/orders-repository";
 import { orderKind } from "@/lib/checkout/order-kind";
 import { getAppUrl } from "@/lib/checkout/stripe";
 import { claimCapiSend, getMetaConsent, releaseCapiSend } from "./consent-repository";
@@ -34,6 +34,10 @@ export async function sendMetaPurchase(orderId: number): Promise<void> {
     if (kind !== "live" && !testEventCode) return;
     if (!(await claimCapiSend(orderId))) return;
 
+    // A cart is one purchase in several orders: report them together.
+    const paid = order.stripeCheckoutSessionId ? await listOrdersByStripeCheckoutSessionId(order.stripeCheckoutSessionId) : [];
+    const bought = paid.length > 0 ? paid : [order];
+
     const event = {
       event_name: "Purchase",
       event_time: Math.floor(Date.now() / 1000),
@@ -49,10 +53,10 @@ export async function sendMetaPurchase(orderId: number): Promise<void> {
       },
       custom_data: {
         currency: "EUR",
-        value: Number(order.amountEur),
-        content_ids: order.planId ? [order.planId] : [],
+        value: Math.round(bought.reduce((sum, o) => sum + Number(o.amountEur), 0) * 100) / 100,
+        content_ids: [...new Set(bought.flatMap((o) => (o.planId ? [o.planId] : [])))],
         content_type: "product",
-        num_items: 1,
+        num_items: bought.length,
         order_id: `ORD-${order.id}`,
       },
     };

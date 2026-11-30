@@ -29,7 +29,12 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
   const codeVerifier = randomBytes(32).toString("base64url");
   // From the checkout: come back to it, with the same plan.
   const planId = request.nextUrl.searchParams.get("plan") ?? "";
-  const checkout = getPlanById(planId) ? { planId, topUp: request.nextUrl.searchParams.get("mode") === "topup" } : undefined;
+  const checkout =
+    request.nextUrl.searchParams.get("cart") === "1"
+      ? { planId: "", topUp: false, cart: true }
+      : getPlanById(planId)
+        ? { planId, topUp: request.nextUrl.searchParams.get("mode") === "topup" }
+        : undefined;
   await savePendingSignIn({ provider, state, nonce, codeVerifier, locale, checkout });
   const codeChallenge = createHash("sha256").update(codeVerifier).digest("base64url");
   return NextResponse.redirect(authorizationUrl(provider, { state, nonce, codeChallenge, locale }), 303);

@@ -28,7 +28,7 @@ export default function DetailsSection({
   /** True once pay was pressed. */
   showErrors: boolean;
   /** "Continue with Google" above the fields, for visitors who aren't signed in. */
-  signIn: { providers: SocialProvider[]; checkout: { planId: string; topUp: boolean }; failedProvider: string | null } | null;
+  signIn: { providers: SocialProvider[]; checkout: { planId: string; topUp: boolean; cart?: boolean }; failedProvider: string | null } | null;
 }) {
   const t = useTranslations("checkout.accountStep");
   const social = useTranslations("auth.social");
