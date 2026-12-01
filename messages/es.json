@@ -551,7 +551,7 @@
     "statNetwork": "Red",
     "statSpeed": "Velocidad",
     "statValidity": "Validez",
-    "validityRange": "De 3 a 30 días"
+    "validityRange": "De {min} a {max, plural, one {# día} other {# días}}"
   },
   "globalPlans": {
     "budget": {

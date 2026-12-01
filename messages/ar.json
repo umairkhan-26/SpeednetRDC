@@ -551,7 +551,7 @@
     "statNetwork": "الشبكة",
     "statSpeed": "السرعة",
     "statValidity": "الصلاحية",
-    "validityRange": "3–30 يوماً"
+    "validityRange": "{min}–{max, plural, zero {# يوم} one {يوم واحد} two {يومان} few {# أيام} many {# يوماً} other {# يوم}}"
   },
   "globalPlans": {
     "budget": {

@@ -39,6 +39,14 @@ export default async function RegionPlansPage({ params }: { params: Promise<{ re
   // Plans of a region cover different sets of countries (each card shows its
   // own); the coverage section lists every country at least one of them covers.
   const countriesIncluded = [...new Set(plans.flatMap((p) => p.countriesIncluded ?? []))].sort();
+  // The stats are worked out from the plans shown, so they stay right after a
+  // price grid change or after the catalogue guard hides a plan.
+  const validities = plans.map((p) => p.validityDays);
+  const shortest = Math.min(...validities);
+  const longest = Math.max(...validities);
+  const tFilters = await getTranslations({ locale, namespace: "filters" });
+  const validityStat =
+    shortest === longest ? tFilters("days", { count: longest }) : t("validityRange", { min: shortest, max: longest });
 
   return (
     <MultiPlansHero
@@ -50,9 +58,9 @@ export default async function RegionPlansPage({ params }: { params: Promise<{ re
       }
       subtitle={t("subtitle", { count: region.countryCount, region: regionName })}
       stats={[
-        { label: t("statCountries"), value: `${region.countryCount}` },
+        { label: t("statCountries"), value: `${countriesIncluded.length}` },
         { label: t("statNetwork"), value: "SpeedNetRDC" },
-        { label: t("statValidity"), value: t("validityRange") },
+        ...(plans.length ? [{ label: t("statValidity"), value: validityStat }] : []),
       ]}
       plans={plans}
       countriesIncluded={countriesIncluded}

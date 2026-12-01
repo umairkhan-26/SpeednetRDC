@@ -551,7 +551,7 @@
     "statNetwork": "Réseau",
     "statSpeed": "Débit",
     "statValidity": "Validité",
-    "validityRange": "3 à 30 jours"
+    "validityRange": "{min} à {max, plural, one {# jour} other {# jours}}"
   },
   "globalPlans": {
     "budget": {

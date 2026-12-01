@@ -551,7 +551,7 @@
     "statNetwork": "Netz",
     "statSpeed": "Geschwindigkeit",
     "statValidity": "Laufzeit",
-    "validityRange": "3–30 Tage"
+    "validityRange": "{min}–{max, plural, one {# Tag} other {# Tage}}"
   },
   "globalPlans": {
     "budget": {

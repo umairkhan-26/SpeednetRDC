@@ -551,7 +551,7 @@
     "statNetwork": "Netwerk",
     "statSpeed": "Snelheid",
     "statValidity": "Geldigheid",
-    "validityRange": "3–30 dagen"
+    "validityRange": "{min}–{max, plural, one {# dag} other {# dagen}}"
   },
   "globalPlans": {
     "budget": {
