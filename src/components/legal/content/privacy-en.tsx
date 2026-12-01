@@ -3,6 +3,7 @@ import { COMPANY, POLICY } from "@/lib/legal";
 import { H2, P, UL, V } from "@/components/legal/LegalPage";
 import { AdSentence, ExtraAdCookies, ExtraAdSharing } from "./ad-partners";
 import { SocialSignInCookies, SocialSignInData, SocialSignInRetention } from "./social-sign-in";
+import { ReviewsData, ReviewsRetention } from "./reviews";
 
 export default function PrivacyEn() {
   return (
@@ -47,6 +48,7 @@ export default function PrivacyEn() {
           performance of our contract.
         </li>
         <SocialSignInData locale="en" />
+        <ReviewsData locale="en" />
         <li>
           <strong>Security:</strong> to stop people guessing sign-in links and passwords, we count failed attempts using a scrambled
           (hashed) form of your IP address, which we delete after 24 hours. We do not store your IP address with your order. Legal basis:
@@ -142,6 +144,7 @@ export default function PrivacyEn() {
         </li>
         <li>Sign-in links: deleted one day after they expire (they expire after 15 minutes).</li>
         <SocialSignInRetention locale="en" />
+        <ReviewsRetention locale="en" />
         <li>Hashed IP addresses used for security: 24 hours.</li>
         <li>
           <AdSentence locale="en" name="retention">

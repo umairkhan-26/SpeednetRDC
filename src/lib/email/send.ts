@@ -18,6 +18,8 @@ export interface SendEmailInput {
   text: string;
   /** Resend drops a second send with the same key (within 24h), so retries can't double-send. */
   idempotencyKey?: string;
+  /** Extra message headers, e.g. List-Unsubscribe. */
+  headers?: Record<string, string>;
 }
 
 export type SendEmailResult = { ok: true; id: string } | { ok: false; error: string };
@@ -50,6 +52,7 @@ export async function sendEmail(input: SendEmailInput): Promise<SendEmailResult>
         subject: input.subject,
         html: input.html,
         text: input.text,
+        ...(input.headers ? { headers: input.headers } : {}),
         ...(process.env.EMAIL_REPLY_TO ? { reply_to: process.env.EMAIL_REPLY_TO } : {}),
       }),
       signal: AbortSignal.timeout(15_000),

@@ -77,6 +77,7 @@ export default async function Footer({ locale }: { locale: AppLocale }) {
   const help = [
     { label: t("helpCenter"), href: "/help" },
     { label: tNav("myEsims"), href: "/account" },
+    { label: t("reviews"), href: "/reviews" },
   ];
 
   const showCookieSettings = enabledVendors().length > 0;

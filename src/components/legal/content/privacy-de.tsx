@@ -3,6 +3,7 @@ import { COMPANY, POLICY } from "@/lib/legal";
 import { H2, P, UL, V } from "@/components/legal/LegalPage";
 import { AdSentence, ExtraAdCookies, ExtraAdSharing } from "./ad-partners";
 import { SocialSignInCookies, SocialSignInData, SocialSignInRetention } from "./social-sign-in";
+import { ReviewsData, ReviewsRetention } from "./reviews";
 
 export default function PrivacyDe() {
   return (
@@ -54,6 +55,7 @@ export default function PrivacyDe() {
           Rechtsgrundlage: Vertragserfüllung.
         </li>
         <SocialSignInData locale="de" />
+        <ReviewsData locale="de" />
         <li>
           <strong>Sicherheit:</strong> Damit niemand Anmeldelinks und Passwörter erraten kann, zählen wir Fehlversuche anhand einer
           verschlüsselten (gehashten) Form Ihrer IP-Adresse, die wir nach 24 Stunden löschen. Ihre IP-Adresse speichern wir nicht mit Ihrer
@@ -152,6 +154,7 @@ export default function PrivacyDe() {
         </li>
         <li>Anmeldelinks: gelöscht einen Tag nach Ablauf (sie laufen nach 15 Minuten ab).</li>
         <SocialSignInRetention locale="de" />
+        <ReviewsRetention locale="de" />
         <li>Gehashte IP-Adressen für die Sicherheit: 24 Stunden.</li>
         <li>
           <AdSentence locale="de" name="retention">

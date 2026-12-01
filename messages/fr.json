@@ -32,7 +32,8 @@
     "legalNotice": "Mentions légales",
     "securePayments": "Paiements sécurisés par Stripe",
     "operatedBy": "SpeedNetRDC est exploité par une société de télécommunications établie en Belgique.",
-    "companyDetails": "{address} · N° d’entreprise (BCE/KBO) {registration} · TVA {vat} · {email}"
+    "companyDetails": "{address} · N° d’entreprise (BCE/KBO) {registration} · TVA {vat} · {email}",
+    "reviews": "Avis clients"
   },
   "home": {
     "hero": {
@@ -338,7 +339,10 @@
     "order": "Votre eSIM",
     "account": "Mes eSIM",
     "physicalSim": "Carte SIM physique",
-    "cart": "Votre panier"
+    "cart": "Votre panier",
+    "reviews": "Avis clients",
+    "review": "Donner un avis",
+    "unsubscribe": "E-mails de demande d’avis"
   },
   "format": {
     "unlimited": "Illimité",
@@ -1087,5 +1091,56 @@
     "ownCode": "Chaque eSIM a son propre code QR et s'installe sur un seul téléphone.",
     "addMore": "Ajouter un autre forfait",
     "checkout": "Passer au paiement"
+  },
+  "reviews": {
+    "title": "Avis clients",
+    "subtitle": "Ce que disent, avec leurs mots, les personnes qui ont acheté chez nous.",
+    "homeTitle": "Ce que disent nos clients",
+    "summary": "{average} sur 5 · {count, plural, one {# avis} other {# avis}}",
+    "stars": "{rating} étoiles sur 5",
+    "verified": "Achat vérifié",
+    "reply": "Réponse de SpeedNetRDC",
+    "seeAll": "Voir tous les avis",
+    "empty": "Pas encore d’avis.",
+    "simCard": "Carte SIM",
+    "rulesTitle": "Comment fonctionnent les avis",
+    "rule1": "Seuls les clients qui ont payé une commande peuvent laisser un avis, un par commande, grâce au lien privé de notre e-mail ou de leur page de commande.",
+    "rule2": "Nous ne payons ni ne récompensons personne pour un avis.",
+    "rule3": "Nous vérifions chaque avis avant de l’afficher. Nous publions les bonnes comme les mauvaises notes et ne modifions jamais ce que vous avez écrit.",
+    "rule4": "Nous ne publions pas les avis contenant des insultes ou des propos haineux, des données personnelles (numéros de téléphone, adresses ou numéros de SIM, par exemple), de la publicité ou du spam, ou un texte sans rapport avec notre service.",
+    "rule5": "La moyenne affichée tient compte de tous les avis publiés.",
+    "rule6": "Pour faire retirer votre avis, écrivez à {email}.",
+    "form": {
+      "title": "Comment s’est passée votre expérience ?",
+      "intro": "Commande ORD-{id} · {plan}",
+      "rating": "Votre note",
+      "comment": "Votre avis",
+      "commentHint": "Au moins {min} caractères. Qu’est-ce qui a bien marché, ou non ? N’indiquez pas de numéro de téléphone, d’adresse ni de numéro de SIM.",
+      "name": "Nom à afficher",
+      "nameHint": "Votre prénom, par exemple. Il apparaît à côté de votre avis.",
+      "publish": "Votre note, votre avis et le nom choisi sont publiés sur notre site après vérification.",
+      "privacy": "Politique de confidentialité",
+      "send": "Envoyer mon avis",
+      "sending": "Envoi…",
+      "thanksTitle": "Merci pour votre avis",
+      "thanksText": "Il apparaîtra sur notre site après vérification.",
+      "alreadyTitle": "Nous avons déjà votre avis pour cette commande",
+      "googleText": "Vous pouvez aussi partager votre expérience sur Google.",
+      "googleButton": "Nous noter sur Google",
+      "errorInvalid": "Choisissez une note, écrivez au moins 10 caractères et indiquez un nom de 2 à 40 caractères.",
+      "errorFailed": "Votre avis n’a pas pu être enregistré. Veuillez réessayer."
+    },
+    "orderCard": {
+      "title": "Comment cela s’est-il passé ?",
+      "text": "Racontez votre expérience aux autres voyageurs. Cela prend une minute.",
+      "button": "Donner mon avis"
+    },
+    "stop": {
+      "title": "E-mails de demande d’avis",
+      "text": "Ne plus envoyer de demande d’avis à {email} ?",
+      "button": "Arrêter ces e-mails",
+      "done": "C’est fait. Nous ne vous demanderons plus d’avis par e-mail.",
+      "error": "Cela n’a pas fonctionné. Veuillez réessayer."
+    }
   }
 }

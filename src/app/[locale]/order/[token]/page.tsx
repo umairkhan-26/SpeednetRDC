@@ -13,6 +13,9 @@ import { isTopUpEnabled } from "@/lib/topup";
 import { getPlanForOrder } from "@/data/plans";
 import { coveredPlaces } from "@/lib/plan-coverage";
 import { getNames } from "@/i18n/get-names";
+import { canReview } from "@/lib/reviews/eligibility";
+import { getReviewForOrder } from "@/lib/reviews/repository";
+import { reviewToken } from "@/lib/reviews/tokens";
 
 // The URL token is the only thing protecting the activation code shown
 // here: keep the page out of search engines, and never send it as a
@@ -55,6 +58,7 @@ export default async function PrivateOrderPage({ params }: { params: Promise<{ t
       ) : (
         <NotReadyYet order={order} t={t} />
       )}
+      <LeaveReview order={order} locale={locale} />
     </div>
   );
 }
@@ -277,6 +281,25 @@ function TopUpOrder({ order, locale, t }: { order: CheckoutOrder; locale: string
       </p>
       <HelpLine t={t} />
     </>
+  );
+}
+
+async function LeaveReview({ order, locale }: { order: CheckoutOrder; locale: string }) {
+  const delivered = order.productType === "physical_sim" ? Boolean(order.shippedAt) : order.provisioningStatus === "provisioned";
+  const token = delivered && canReview(order) ? reviewToken(order.id) : null;
+  if (!token) return null;
+  // The order page must open even if the reviews table can't be read.
+  const existing = await getReviewForOrder(order.id).catch(() => ({ status: "pending" as const }));
+  if (existing) return null;
+  const t = await getTranslations({ locale, namespace: "reviews.orderCard" });
+  return (
+    <div className="mt-8 rounded-2xl border border-line bg-white p-5 text-sm">
+      <p className="font-semibold text-ink">{t("title")}</p>
+      <p className="mt-1 text-muted">{t("text")}</p>
+      <Link href={`/review/${token}`} className="mt-3 inline-block font-semibold text-orange hover:underline">
+        {t("button")} <span aria-hidden className="inline-block rtl:-scale-x-100">→</span>
+      </Link>
+    </div>
   );
 }
 

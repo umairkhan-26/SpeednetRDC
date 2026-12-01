@@ -32,7 +32,8 @@
     "legalNotice": "Juridische informatie",
     "securePayments": "Veilig betalen via Stripe",
     "operatedBy": "SpeedNetRDC wordt geëxploiteerd door een telecommunicatiebedrijf gevestigd in België.",
-    "companyDetails": "{address} · Ondernemingsnr. (BCE/KBO) {registration} · Btw {vat} · {email}"
+    "companyDetails": "{address} · Ondernemingsnr. (BCE/KBO) {registration} · Btw {vat} · {email}",
+    "reviews": "Klantreviews"
   },
   "home": {
     "hero": {
@@ -338,7 +339,10 @@
     "order": "Je eSIM",
     "account": "Mijn eSIM’s",
     "physicalSim": "Fysieke simkaart",
-    "cart": "Je winkelmandje"
+    "cart": "Je winkelmandje",
+    "reviews": "Klantreviews",
+    "review": "Schrijf een review",
+    "unsubscribe": "Reviewmails"
   },
   "format": {
     "unlimited": "Onbeperkt",
@@ -1087,5 +1091,56 @@
     "ownCode": "Elke eSIM heeft een eigen QR-code en wordt op één telefoon geïnstalleerd.",
     "addMore": "Nog een abonnement toevoegen",
     "checkout": "Afrekenen"
+  },
+  "reviews": {
+    "title": "Klantreviews",
+    "subtitle": "Wat mensen die bij ons kochten zeggen, in hun eigen woorden.",
+    "homeTitle": "Wat onze klanten zeggen",
+    "summary": "{average} van de 5 · {count, plural, one {# review} other {# reviews}}",
+    "stars": "{rating} van de 5 sterren",
+    "verified": "Geverifieerde aankoop",
+    "reply": "Reactie van SpeedNetRDC",
+    "seeAll": "Alle reviews bekijken",
+    "empty": "Nog geen reviews.",
+    "simCard": "Simkaart",
+    "rulesTitle": "Zo werken reviews",
+    "rule1": "Alleen klanten die een bestelling hebben betaald, kunnen een review schrijven, één per bestelling, via de privélink in onze e-mail of op hun bestelpagina.",
+    "rule2": "We betalen of belonen niemand voor een review.",
+    "rule3": "We controleren elke review voordat die verschijnt. We publiceren goede en slechte beoordelingen en veranderen nooit wat je hebt geschreven.",
+    "rule4": "We publiceren geen reviews met beledigingen of haatdragende taal, persoonsgegevens (zoals telefoonnummers, adressen of simnummers), reclame of spam, of tekst die niet over onze dienst gaat.",
+    "rule5": "Het getoonde gemiddelde telt elke gepubliceerde review mee.",
+    "rule6": "Wil je je review laten verwijderen? Mail {email}.",
+    "form": {
+      "title": "Hoe was je ervaring?",
+      "intro": "Bestelling ORD-{id} · {plan}",
+      "rating": "Je beoordeling",
+      "comment": "Je review",
+      "commentHint": "Minstens {min} tekens. Wat ging goed en wat niet? Vermeld geen telefoonnummers, adressen of simnummers.",
+      "name": "Weergavenaam",
+      "nameHint": "Bijvoorbeeld je voornaam. Die staat bij je review.",
+      "publish": "Je beoordeling, review en gekozen naam worden na controle op onze site gepubliceerd.",
+      "privacy": "Privacybeleid",
+      "send": "Review versturen",
+      "sending": "Versturen…",
+      "thanksTitle": "Bedankt voor je review",
+      "thanksText": "Na controle verschijnt die op onze site.",
+      "alreadyTitle": "We hebben je review voor deze bestelling al",
+      "googleText": "Je kunt je ervaring ook op Google delen.",
+      "googleButton": "Review ons op Google",
+      "errorInvalid": "Kies een aantal sterren, schrijf minstens 10 tekens en vul een naam van 2 tot 40 tekens in.",
+      "errorFailed": "Je review kon niet worden opgeslagen. Probeer het opnieuw."
+    },
+    "orderCard": {
+      "title": "Hoe ging het?",
+      "text": "Vertel andere reizigers over je ervaring. Het kost een minuutje.",
+      "button": "Schrijf een review"
+    },
+    "stop": {
+      "title": "Reviewmails",
+      "text": "Geen reviewverzoeken meer sturen naar {email}?",
+      "button": "Deze e-mails stoppen",
+      "done": "Gebeurd. We vragen je niet meer per e-mail om een review.",
+      "error": "Dat lukte niet. Probeer het opnieuw."
+    }
   }
 }

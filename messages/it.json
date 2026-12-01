@@ -32,7 +32,8 @@
     "legalNotice": "Note legali",
     "securePayments": "Pagamenti sicuri con Stripe",
     "operatedBy": "SpeedNetRDC è gestito da una società di telecomunicazioni con sede in Belgio.",
-    "companyDetails": "{address} · N. impresa (BCE/KBO) {registration} · P. IVA {vat} · {email}"
+    "companyDetails": "{address} · N. impresa (BCE/KBO) {registration} · P. IVA {vat} · {email}",
+    "reviews": "Recensioni dei clienti"
   },
   "home": {
     "hero": {
@@ -338,7 +339,10 @@
     "order": "La tua eSIM",
     "account": "Le mie eSIM",
     "physicalSim": "SIM fisica",
-    "cart": "Il tuo carrello"
+    "cart": "Il tuo carrello",
+    "reviews": "Recensioni dei clienti",
+    "review": "Scrivi una recensione",
+    "unsubscribe": "Email di recensione"
   },
   "format": {
     "unlimited": "Illimitati",
@@ -1087,5 +1091,56 @@
     "ownCode": "Ogni eSIM ha il proprio codice QR e si installa su un solo telefono.",
     "addMore": "Aggiungi un altro piano",
     "checkout": "Vai al pagamento"
+  },
+  "reviews": {
+    "title": "Recensioni dei clienti",
+    "subtitle": "Cosa dice, con le proprie parole, chi ha acquistato da noi.",
+    "homeTitle": "Cosa dicono i nostri clienti",
+    "summary": "{average} su 5 · {count, plural, one {# recensione} other {# recensioni}}",
+    "stars": "{rating} stelle su 5",
+    "verified": "Acquisto verificato",
+    "reply": "Risposta di SpeedNetRDC",
+    "seeAll": "Vedi tutte le recensioni",
+    "empty": "Ancora nessuna recensione.",
+    "simCard": "Scheda SIM",
+    "rulesTitle": "Come funzionano le recensioni",
+    "rule1": "Solo i clienti che hanno pagato un ordine possono scrivere una recensione, una per ordine, tramite il link privato nella nostra email o nella pagina dell’ordine.",
+    "rule2": "Non paghiamo né premiamo nessuno per una recensione.",
+    "rule3": "Controlliamo ogni recensione prima di mostrarla. Pubblichiamo voti positivi e negativi e non modifichiamo mai ciò che hai scritto.",
+    "rule4": "Non pubblichiamo recensioni con insulti o linguaggio d’odio, dati personali (come numeri di telefono, indirizzi o numeri SIM), pubblicità o spam, né testi che non riguardano il nostro servizio.",
+    "rule5": "La media indicata conta tutte le recensioni pubblicate.",
+    "rule6": "Per far rimuovere la tua recensione, scrivi a {email}.",
+    "form": {
+      "title": "Com’è stata la tua esperienza?",
+      "intro": "Ordine ORD-{id} · {plan}",
+      "rating": "Il tuo voto",
+      "comment": "La tua recensione",
+      "commentHint": "Almeno {min} caratteri. Cosa è andato bene e cosa no? Non inserire numeri di telefono, indirizzi o numeri SIM.",
+      "name": "Nome da mostrare",
+      "nameHint": "Per esempio il tuo nome di battesimo. Compare accanto alla recensione.",
+      "publish": "Voto, recensione e nome scelto vengono pubblicati sul nostro sito dopo il nostro controllo.",
+      "privacy": "Informativa sulla privacy",
+      "send": "Invia la recensione",
+      "sending": "Invio in corso…",
+      "thanksTitle": "Grazie per la tua recensione",
+      "thanksText": "Comparirà sul nostro sito dopo il controllo.",
+      "alreadyTitle": "Abbiamo già la tua recensione per questo ordine",
+      "googleText": "Puoi raccontare la tua esperienza anche su Google.",
+      "googleButton": "Recensiscici su Google",
+      "errorInvalid": "Scegli un voto, scrivi almeno 10 caratteri e indica un nome da 2 a 40 caratteri.",
+      "errorFailed": "Non è stato possibile salvare la recensione. Riprova."
+    },
+    "orderCard": {
+      "title": "Com’è andata?",
+      "text": "Racconta la tua esperienza ad altri viaggiatori. Basta un minuto.",
+      "button": "Scrivi una recensione"
+    },
+    "stop": {
+      "title": "Email di recensione",
+      "text": "Non inviare più richieste di recensione a {email}?",
+      "button": "Interrompi queste email",
+      "done": "Fatto. Non ti chiederemo più recensioni via email.",
+      "error": "Non ha funzionato. Riprova."
+    }
   }
 }

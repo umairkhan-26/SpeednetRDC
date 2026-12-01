@@ -22,7 +22,21 @@ interface EmailSection {
   link?: { label: string; url: string };
 }
 
-function layout(opts: { heading: string; paragraphs: string[]; sections?: EmailSection[]; button?: { label: string; url: string }; footnote?: string }): string {
+export function layout(opts: {
+  heading: string;
+  paragraphs: string[];
+  sections?: EmailSection[];
+  button?: { label: string; url: string };
+  /** An outlined button under the main one. */
+  secondButton?: { label: string; url: string };
+  /** Leave out the "copy this link" line under the button. */
+  hideLinkText?: boolean;
+  footnote?: string;
+  /** A small link at the very end (e.g. to stop these emails). */
+  footerLink?: { label: string; url: string };
+  /** "rtl" for Arabic. */
+  dir?: "ltr" | "rtl";
+}): string {
   const paragraphs = opts.paragraphs
     .map((p) => `<p style="margin:0 0 16px;font-size:15px;line-height:1.6;color:#0a0a0a;">${escapeHtml(p)}</p>`)
     .join("");
@@ -38,24 +52,35 @@ function layout(opts: { heading: string; paragraphs: string[]; sections?: EmailS
       return `<div style="margin:0 0 16px;padding:14px 16px;background:#fcf0e6;border-radius:12px;"><p style="margin:0 0 6px;font-size:14px;font-weight:700;color:#0a0a0a;">${escapeHtml(sec.title)}</p>${text}${steps}${link}</div>`;
     })
     .join("");
+  const linkText =
+    opts.button && !opts.hideLinkText
+      ? `<p style="margin:0 0 16px;font-size:12px;line-height:1.5;color:#6b6b6b;">Or copy this link into your browser:<br><span style="word-break:break-all;">${escapeHtml(opts.button.url)}</span></p>`
+      : "";
   const button = opts.button
     ? `<p style="margin:24px 0;"><a href="${escapeHtml(opts.button.url)}" style="display:inline-block;background:#f06104;color:#ffffff;text-decoration:none;font-weight:600;font-size:15px;padding:12px 22px;border-radius:999px;">${escapeHtml(opts.button.label)}</a></p>
-       <p style="margin:0 0 16px;font-size:12px;line-height:1.5;color:#6b6b6b;">Or copy this link into your browser:<br><span style="word-break:break-all;">${escapeHtml(opts.button.url)}</span></p>`
+       ${linkText}`
+    : "";
+  const secondButton = opts.secondButton
+    ? `<p style="margin:0 0 24px;"><a href="${escapeHtml(opts.secondButton.url)}" style="display:inline-block;border:2px solid #f06104;color:#f06104;text-decoration:none;font-weight:600;font-size:15px;padding:10px 20px;border-radius:999px;">${escapeHtml(opts.secondButton.label)}</a></p>`
+    : "";
+  const footerLink = opts.footerLink
+    ? `<p style="margin:12px 0 0;font-size:12px;"><a href="${escapeHtml(opts.footerLink.url)}" style="color:#6b6b6b;">${escapeHtml(opts.footerLink.label)}</a></p>`
     : "";
   const footnote = opts.footnote
     ? `<p style="margin:24px 0 0;font-size:12px;line-height:1.5;color:#6b6b6b;">${escapeHtml(opts.footnote)}</p>`
     : "";
-  return `<!doctype html><html><body style="margin:0;padding:0;background:#fcf0e6;font-family:Arial,Helvetica,sans-serif;">
+  const dir = opts.dir === "rtl" ? ' dir="rtl"' : "";
+  return `<!doctype html><html${dir}><body${dir} style="margin:0;padding:0;background:#fcf0e6;font-family:Arial,Helvetica,sans-serif;">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#fcf0e6;padding:32px 16px;"><tr><td align="center">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#ffffff;border-radius:16px;padding:32px;">
 <tr><td>
 <p style="margin:0 0 24px;font-size:18px;font-weight:700;color:#0a0a0a;">SpeedNet<span style="color:#f06104;">RDC</span></p>
 <h1 style="margin:0 0 16px;font-size:22px;line-height:1.3;color:#0a0a0a;">${escapeHtml(opts.heading)}</h1>
-${paragraphs}${sections}${button}${footnote}
+${paragraphs}${sections}${button}${secondButton}${footnote}${footerLink}
 </td></tr></table></td></tr></table></body></html>`;
 }
 
-function plain(lines: (string | false | undefined)[]): string {
+export function plain(lines: (string | false | null | undefined)[]): string {
   return lines.filter(Boolean).join("\n\n") + "\n\n— SpeedNetRDC\n";
 }
 

@@ -26,7 +26,8 @@
     "staffView": "Vista de empleado",
     "logOut": "Cerrar sesión",
     "shipping": "Envíos",
-    "support": "Soporte"
+    "support": "Soporte",
+    "reviews": "Opiniones"
   },
   "clock": {
     "clockedInSince": "En turno desde las {time}",
@@ -671,5 +672,49 @@
       "outside": "Vista fuera de los países del plan: el cliente probablemente no tiene datos allí.",
       "notChecked": "Aún no comprobada en Transatel: pulsa Actualizar en la página de la SIM."
     }
+  },
+  "reviews": {
+    "title": "Opiniones de clientes",
+    "subtitle": "Pide una opinión a los clientes y publica lo que escriban. Una opinión solo aparece en la web cuando la publicas.",
+    "request": {
+      "title": "Pedir opiniones por correo",
+      "explain": "Clientes que pagaron hace al menos 3 días y recibieron su eSIM, recarga o tarjeta SIM. Cada dirección se contacta una sola vez, en el idioma de la compra. Todos reciben los mismos enlaces: nunca ofrezcas nada a cambio de una opinión.",
+      "eligible": "{count, plural, one {Se puede pedir a # cliente} other {Se puede pedir a # clientes}}",
+      "asked": "Ya contactados: {count}",
+      "optedOut": "Pidieron no recibir más: {count}",
+      "leaveOut": "Excluir a los clientes facturados en Alemania o Austria (pedirles por correo exige su consentimiento previo; consúltalo con tu abogado)",
+      "nobody": "No hay a quién pedir ahora.",
+      "confirm": "{count, plural, one {Quiero enviar # correo ahora} other {Quiero enviar # correos ahora}}",
+      "send": "{count, plural, one {Enviar al siguiente cliente} other {Enviar a los # siguientes clientes}}",
+      "result": "Enviados: {sent}, no enviados: {failed}.",
+      "emailOff": "El correo no está configurado: no se puede enviar nada.",
+      "secretMissing": "CUSTOMER_SESSION_SECRET no está definido: no se pueden crear los enlaces privados.",
+      "googleSet": "El enlace de opiniones de Google está configurado: el correo pide una opinión en la web y en Google.",
+      "googleMissing": "Aún no hay enlace de opiniones de Google: el correo solo pide una opinión en la web. Añade GOOGLE_REVIEW_URL en Hostinger y vuelve a desplegar antes de enviar, ya que cada cliente se contacta una sola vez.",
+      "preview": "Ver el correo",
+      "subject": "Asunto:",
+      "sendTest": "Enviarme este ejemplo",
+      "testSent": "Ejemplo enviado a tu dirección.",
+      "testFailed": "No se pudo enviar el ejemplo."
+    },
+    "tabs": {
+      "pending": "Pendientes",
+      "approved": "Publicadas",
+      "hidden": "No publicadas"
+    },
+    "empty": "No hay opiniones aquí.",
+    "stars": "{rating} de 5 estrellas",
+    "publish": "Publicar",
+    "hide": "No publicar",
+    "reason": "Motivo (una mala nota no lo es)",
+    "reasons": {
+      "abusive": "Insultos o lenguaje de odio",
+      "personal_data": "Contiene datos personales",
+      "spam": "Publicidad o spam",
+      "off_topic": "No trata de nuestro servicio"
+    },
+    "replyPlaceholder": "Respuesta pública (opcional)",
+    "saveReply": "Guardar respuesta",
+    "replyNote": "Se muestra bajo la opinión publicada. Vacío = sin respuesta."
   }
 }

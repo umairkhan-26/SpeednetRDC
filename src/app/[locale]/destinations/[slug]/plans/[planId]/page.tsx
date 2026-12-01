@@ -1,7 +1,8 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { getCountryBySlug } from "@/data/countries";
-import { getPlanById } from "@/data/plans";
+import { getPlanById, getPlansForCountry } from "@/data/plans";
+import Testimonials from "@/components/reviews/Testimonials";
 import { getTranslations } from "next-intl/server";
 import { getNames } from "@/i18n/get-names";
 import { pageMetadata, pageUrls } from "@/i18n/metadata";
@@ -36,17 +37,20 @@ export default async function CountryPlanDetailPage({
   const names = await getNames(locale);
 
   return (
-    <PlanDetailView
-      plan={plan}
-      salesPaused={!isEsimCheckoutEnabled()}
-      topUpEnabled={isTopUpEnabled()}
-      title={t("title", { area: names.country(country) })}
-      subtitle={`${names.data(plan.dataAmountGb)} · ${names.validity(plan.validityDays)}`}
-      iconSlot={
-        <span className="flex h-10 w-[3.75rem] shrink-0 items-center justify-center rounded-md bg-cream text-xs font-bold text-ink">
-          {country.iso}
-        </span>
-      }
-    />
+    <>
+      <PlanDetailView
+        plan={plan}
+        salesPaused={!isEsimCheckoutEnabled()}
+        topUpEnabled={isTopUpEnabled()}
+        title={t("title", { area: names.country(country) })}
+        subtitle={`${names.data(plan.dataAmountGb)} · ${names.validity(plan.validityDays)}`}
+        iconSlot={
+          <span className="flex h-10 w-[3.75rem] shrink-0 items-center justify-center rounded-md bg-cream text-xs font-bold text-ink">
+            {country.iso}
+          </span>
+        }
+      />
+      <Testimonials locale={locale} planIds={getPlansForCountry(slug).map((p) => p.id)} />
+    </>
   );
 }

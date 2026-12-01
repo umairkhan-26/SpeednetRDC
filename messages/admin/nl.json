@@ -26,7 +26,8 @@
     "staffView": "Personeelsweergave",
     "logOut": "Uitloggen",
     "shipping": "Verzending",
-    "support": "Support"
+    "support": "Support",
+    "reviews": "Reviews"
   },
   "clock": {
     "clockedInSince": "Ingeklokt sinds {time}",
@@ -671,5 +672,49 @@
       "outside": "Laatst gezien buiten de landen van het pakket: de klant heeft daar waarschijnlijk geen data.",
       "notChecked": "Nog niet gecontroleerd bij Transatel: druk op Vernieuwen op de simpagina."
     }
+  },
+  "reviews": {
+    "title": "Klantreviews",
+    "subtitle": "Vraag klanten om een review en publiceer wat ze schrijven. Een review verschijnt pas op de site nadat je die publiceert.",
+    "request": {
+      "title": "Om reviews vragen per e-mail",
+      "explain": "Klanten die minstens 3 dagen geleden betaalden en hun eSIM, opwaardering of simkaart ontvingen. Elk adres wordt één keer gevraagd, in de taal van de aankoop. Iedereen krijgt dezelfde links: bied nooit iets aan voor een review.",
+      "eligible": "{count, plural, one {# klant kan worden gevraagd} other {# klanten kunnen worden gevraagd}}",
+      "asked": "Al gevraagd: {count}",
+      "optedOut": "Afgemeld: {count}",
+      "leaveOut": "Klanten met factuurland Duitsland of Oostenrijk overslaan (hen per e-mail vragen vereist voorafgaande toestemming; controleer dit met je jurist)",
+      "nobody": "Nu niemand om te vragen.",
+      "confirm": "{count, plural, one {Ik wil nu # e-mail versturen} other {Ik wil nu # e-mails versturen}}",
+      "send": "{count, plural, one {Naar de volgende klant sturen} other {Naar de volgende # klanten sturen}}",
+      "result": "Verstuurd: {sent}, niet verstuurd: {failed}.",
+      "emailOff": "E-mail is niet ingesteld, er kan niets worden verstuurd.",
+      "secretMissing": "CUSTOMER_SESSION_SECRET is niet ingesteld, privélinks kunnen niet worden gemaakt.",
+      "googleSet": "De Google-reviewlink is ingesteld: de e-mail vraagt om een review op de site en op Google.",
+      "googleMissing": "Nog geen Google-reviewlink: de e-mail vraagt alleen om een review op de site. Voeg GOOGLE_REVIEW_URL toe in Hostinger en deploy opnieuw vóór het versturen, want elke klant wordt maar één keer gevraagd.",
+      "preview": "E-mail bekijken",
+      "subject": "Onderwerp:",
+      "sendTest": "Dit voorbeeld naar mij sturen",
+      "testSent": "Voorbeeld naar je adres verstuurd.",
+      "testFailed": "Het voorbeeld kon niet worden verstuurd."
+    },
+    "tabs": {
+      "pending": "Wachtend",
+      "approved": "Gepubliceerd",
+      "hidden": "Niet gepubliceerd"
+    },
+    "empty": "Geen reviews hier.",
+    "stars": "{rating} van de 5 sterren",
+    "publish": "Publiceren",
+    "hide": "Niet publiceren",
+    "reason": "Reden (een lage score telt niet)",
+    "reasons": {
+      "abusive": "Beledigingen of haatdragende taal",
+      "personal_data": "Bevat persoonsgegevens",
+      "spam": "Reclame of spam",
+      "off_topic": "Gaat niet over onze dienst"
+    },
+    "replyPlaceholder": "Openbare reactie (optioneel)",
+    "saveReply": "Reactie opslaan",
+    "replyNote": "Verschijnt onder de gepubliceerde review. Leeg = geen reactie."
   }
 }

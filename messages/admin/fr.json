@@ -26,7 +26,8 @@
     "staffView": "Vue employé",
     "logOut": "Se déconnecter",
     "shipping": "Expéditions",
-    "support": "Assistance"
+    "support": "Assistance",
+    "reviews": "Avis"
   },
   "clock": {
     "clockedInSince": "En service depuis {time}",
@@ -671,5 +672,49 @@
       "outside": "Vue en dehors des pays du forfait : le client n’a probablement pas de données là-bas.",
       "notChecked": "Pas encore vérifiée chez Transatel : appuyez sur Actualiser sur la page de la SIM."
     }
+  },
+  "reviews": {
+    "title": "Avis clients",
+    "subtitle": "Demandez un avis aux clients, puis publiez ce qu’ils écrivent. Un avis n’apparaît sur le site qu’après votre publication.",
+    "request": {
+      "title": "Demander des avis par e-mail",
+      "explain": "Clients qui ont payé il y a au moins 3 jours et reçu leur eSIM, recharge ou carte SIM. Chaque adresse n’est sollicitée qu’une fois, dans la langue de l’achat. Tout le monde reçoit les mêmes liens : n’offrez jamais rien contre un avis.",
+      "eligible": "{count, plural, one {# client peut être sollicité} other {# clients peuvent être sollicités}}",
+      "asked": "Déjà sollicités : {count}",
+      "optedOut": "Ont demandé l’arrêt : {count}",
+      "leaveOut": "Exclure les clients facturés en Allemagne ou en Autriche (les solliciter par e-mail exige leur accord préalable ; à vérifier avec votre juriste)",
+      "nobody": "Personne à solliciter pour le moment.",
+      "confirm": "{count, plural, one {Je veux envoyer # e-mail maintenant} other {Je veux envoyer # e-mails maintenant}}",
+      "send": "{count, plural, one {Envoyer au client suivant} other {Envoyer aux # clients suivants}}",
+      "result": "Envoyés : {sent}, non envoyés : {failed}.",
+      "emailOff": "L’envoi d’e-mails n’est pas configuré : rien ne peut être envoyé.",
+      "secretMissing": "CUSTOMER_SESSION_SECRET n’est pas défini : impossible de créer les liens privés.",
+      "googleSet": "Le lien d’avis Google est configuré : l’e-mail demande un avis sur le site et sur Google.",
+      "googleMissing": "Pas encore de lien d’avis Google : l’e-mail ne demande qu’un avis sur le site. Ajoutez GOOGLE_REVIEW_URL dans Hostinger et redéployez avant d’envoyer, car chaque client n’est sollicité qu’une fois.",
+      "preview": "Voir l’e-mail",
+      "subject": "Objet :",
+      "sendTest": "M’envoyer cet exemple",
+      "testSent": "Exemple envoyé à votre adresse.",
+      "testFailed": "L’exemple n’a pas pu être envoyé."
+    },
+    "tabs": {
+      "pending": "En attente",
+      "approved": "Publiés",
+      "hidden": "Non publiés"
+    },
+    "empty": "Aucun avis ici.",
+    "stars": "{rating} étoiles sur 5",
+    "publish": "Publier",
+    "hide": "Ne pas publier",
+    "reason": "Motif (une mauvaise note n’en est pas un)",
+    "reasons": {
+      "abusive": "Insultes ou propos haineux",
+      "personal_data": "Contient des données personnelles",
+      "spam": "Publicité ou spam",
+      "off_topic": "Sans rapport avec notre service"
+    },
+    "replyPlaceholder": "Réponse publique (facultative)",
+    "saveReply": "Enregistrer la réponse",
+    "replyNote": "Affichée sous l’avis une fois publié. Vide = pas de réponse."
   }
 }

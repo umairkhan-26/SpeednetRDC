@@ -3,6 +3,7 @@ import { COMPANY, POLICY } from "@/lib/legal";
 import { H2, P, UL, V } from "@/components/legal/LegalPage";
 import { AdSentence, ExtraAdCookies, ExtraAdSharing } from "./ad-partners";
 import { SocialSignInCookies, SocialSignInData, SocialSignInRetention } from "./social-sign-in";
+import { ReviewsData, ReviewsRetention } from "./reviews";
 
 const linkClass = "font-semibold text-orange hover:underline";
 
@@ -52,6 +53,7 @@ export default function PrivacyFr() {
           adresse e-mail. Base légale : exécution de notre contrat.
         </li>
         <SocialSignInData locale="fr" />
+        <ReviewsData locale="fr" />
         <li>
           <strong>Sécurité :</strong> pour empêcher que l’on devine des liens de connexion et des mots de passe, nous comptons les
           tentatives échouées à l’aide d’une forme brouillée (hachée) de votre adresse IP, que nous supprimons après 24 heures. Nous ne
@@ -152,6 +154,7 @@ export default function PrivacyFr() {
         </li>
         <li>Liens de connexion : supprimés un jour après leur expiration (ils expirent après 15 minutes).</li>
         <SocialSignInRetention locale="fr" />
+        <ReviewsRetention locale="fr" />
         <li>Adresses IP hachées utilisées pour la sécurité : 24 heures.</li>
         <li>
           <AdSentence locale="fr" name="retention">

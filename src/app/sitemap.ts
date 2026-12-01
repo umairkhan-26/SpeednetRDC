@@ -16,6 +16,7 @@ const STATIC_PATHS = [
   "/help",
   "/login",
   "/physical-sim",
+  "/reviews",
 ];
 
 // Hidden until the company details are filled in (see src/lib/legal.ts).

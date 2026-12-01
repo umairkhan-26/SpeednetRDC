@@ -3,6 +3,7 @@ import { COMPANY, POLICY } from "@/lib/legal";
 import { H2, P, UL, V } from "@/components/legal/LegalPage";
 import { AdSentence, ExtraAdCookies, ExtraAdSharing } from "./ad-partners";
 import { SocialSignInCookies, SocialSignInData, SocialSignInRetention } from "./social-sign-in";
+import { ReviewsData, ReviewsRetention } from "./reviews";
 
 const linkClass = "font-semibold text-orange hover:underline";
 
@@ -53,6 +54,7 @@ export default function PrivacyEs() {
           electrónico. Base jurídica: ejecución de nuestro contrato.
         </li>
         <SocialSignInData locale="es" />
+        <ReviewsData locale="es" />
         <li>
           <strong>Seguridad:</strong> para impedir que se adivinen enlaces de acceso y contraseñas, contamos los intentos fallidos usando una
           forma codificada (hash) de tu dirección IP, que eliminamos tras 24 horas. No conservamos tu dirección IP junto con tu pedido. Base
@@ -152,6 +154,7 @@ export default function PrivacyEs() {
         </li>
         <li>Enlaces de acceso: se eliminan un día después de que caduquen (caducan a los 15 minutos).</li>
         <SocialSignInRetention locale="es" />
+        <ReviewsRetention locale="es" />
         <li>Direcciones IP codificadas usadas para la seguridad: 24 horas.</li>
         <li>
           <AdSentence locale="es" name="retention">

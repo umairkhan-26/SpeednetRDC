@@ -7,6 +7,7 @@ import { Radio, ShieldCheck, Signal } from "lucide-react";
 import { getCountryBySlug, countries } from "@/data/countries";
 import { getMultiCountryPlansCovering, getPlansForCountry } from "@/data/plans";
 import PlanCard from "@/components/plans/PlanCard";
+import Testimonials from "@/components/reviews/Testimonials";
 import InstallSteps from "@/components/destinations/InstallSteps";
 import Accordion from "@/components/ui/Accordion";
 import SectionHeading from "@/components/ui/SectionHeading";
@@ -111,6 +112,8 @@ export default async function DestinationPage({ params }: { params: Promise<{ sl
           </div>
         )}
       </section>
+
+      <Testimonials locale={locale} planIds={plans.map((p) => p.id)} />
 
       <section className="bg-white py-16">
         <div className="container-page">

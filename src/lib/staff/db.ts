@@ -274,6 +274,34 @@ const SCHEMA_STATEMENTS = [
     INDEX (ticket_id),
     FOREIGN KEY (ticket_id) REFERENCES support_tickets(id)
   )`,
+  // Customer reviews: one per paid order, shown on the site only once an
+  // admin publishes it (rules in src/lib/reviews/rules.ts).
+  `CREATE TABLE IF NOT EXISTS reviews (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    order_id INT NOT NULL UNIQUE,
+    rating TINYINT NOT NULL,
+    comment TEXT NOT NULL,
+    display_name VARCHAR(60) NOT NULL,
+    locale VARCHAR(8) NULL,
+    status ENUM('pending', 'approved', 'hidden') NOT NULL DEFAULT 'pending',
+    hidden_reason VARCHAR(32) NULL,
+    reply TEXT NULL,
+    replied_at DATETIME NULL,
+    moderated_by INT NULL,
+    moderated_at DATETIME NULL,
+    created_at DATETIME NOT NULL,
+    INDEX (status, created_at),
+    FOREIGN KEY (order_id) REFERENCES orders(id)
+  ) DEFAULT CHARSET=utf8mb4`,
+  // Who has been emailed a review request (once per address, ever) and who
+  // asked us to stop.
+  `CREATE TABLE IF NOT EXISTS review_requests (
+    email VARCHAR(255) PRIMARY KEY,
+    order_id INT NULL,
+    claimed_at DATETIME NOT NULL,
+    sent_at DATETIME NULL,
+    opted_out_at DATETIME NULL
+  ) DEFAULT CHARSET=utf8mb4`,
 ];
 
 // Columns added after a table already existed in production. Plain ADD

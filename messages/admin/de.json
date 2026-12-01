@@ -26,7 +26,8 @@
     "staffView": "Mitarbeiteransicht",
     "logOut": "Abmelden",
     "shipping": "Versand",
-    "support": "Support"
+    "support": "Support",
+    "reviews": "Bewertungen"
   },
   "clock": {
     "clockedInSince": "Eingestempelt seit {time}",
@@ -671,5 +672,49 @@
       "outside": "Zuletzt außerhalb der Tarifländer gesehen: Der Kunde hat dort wohl keine Daten.",
       "notChecked": "Noch nicht bei Transatel geprüft: Auf der SIM-Seite „Aktualisieren“ drücken."
     }
+  },
+  "reviews": {
+    "title": "Kundenbewertungen",
+    "subtitle": "Bitten Sie Kunden um eine Bewertung und veröffentlichen Sie, was sie schreiben. Eine Bewertung erscheint erst nach Ihrer Veröffentlichung auf der Website.",
+    "request": {
+      "title": "Per E-Mail um Bewertungen bitten",
+      "explain": "Kunden, die vor mindestens 3 Tagen bezahlt und ihre eSIM, Aufladung oder SIM-Karte erhalten haben. Jede Adresse wird nur einmal angeschrieben, in der Sprache des Kaufs. Alle erhalten dieselben Links: Bieten Sie nie etwas für eine Bewertung an.",
+      "eligible": "{count, plural, one {# Kunde kann angeschrieben werden} other {# Kunden können angeschrieben werden}}",
+      "asked": "Bereits angeschrieben: {count}",
+      "optedOut": "Abbestellt: {count}",
+      "leaveOut": "Kunden mit Rechnungsland Deutschland oder Österreich auslassen (die Anfrage per E-Mail braucht ihre vorherige Einwilligung; bitte anwaltlich prüfen)",
+      "nobody": "Zurzeit ist niemand anzuschreiben.",
+      "confirm": "{count, plural, one {Ich möchte jetzt # E-Mail senden} other {Ich möchte jetzt # E-Mails senden}}",
+      "send": "{count, plural, one {An den nächsten Kunden senden} other {An die nächsten # Kunden senden}}",
+      "result": "Gesendet: {sent}, nicht gesendet: {failed}.",
+      "emailOff": "E-Mail ist nicht eingerichtet, es kann nichts gesendet werden.",
+      "secretMissing": "CUSTOMER_SESSION_SECRET ist nicht gesetzt, private Links können nicht erstellt werden.",
+      "googleSet": "Der Google-Bewertungslink ist eingerichtet: Die E-Mail bittet um eine Bewertung auf der Website und bei Google.",
+      "googleMissing": "Noch kein Google-Bewertungslink: Die E-Mail bittet nur um eine Bewertung auf der Website. Tragen Sie vor dem Senden GOOGLE_REVIEW_URL bei Hostinger ein und deployen Sie neu, denn jeder Kunde wird nur einmal angeschrieben.",
+      "preview": "E-Mail ansehen",
+      "subject": "Betreff:",
+      "sendTest": "Dieses Beispiel an mich senden",
+      "testSent": "Beispiel an Ihre Adresse gesendet.",
+      "testFailed": "Das Beispiel konnte nicht gesendet werden."
+    },
+    "tabs": {
+      "pending": "Offen",
+      "approved": "Veröffentlicht",
+      "hidden": "Nicht veröffentlicht"
+    },
+    "empty": "Hier gibt es keine Bewertungen.",
+    "stars": "{rating} von 5 Sternen",
+    "publish": "Veröffentlichen",
+    "hide": "Nicht veröffentlichen",
+    "reason": "Grund (eine schlechte Note ist keiner)",
+    "reasons": {
+      "abusive": "Beleidigungen oder Hassrede",
+      "personal_data": "Enthält persönliche Angaben",
+      "spam": "Werbung oder Spam",
+      "off_topic": "Betrifft nicht unseren Dienst"
+    },
+    "replyPlaceholder": "Öffentliche Antwort (optional)",
+    "saveReply": "Antwort speichern",
+    "replyNote": "Erscheint unter der veröffentlichten Bewertung. Leer = keine Antwort."
   }
 }

@@ -1,7 +1,8 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { Globe } from "lucide-react";
-import { getPlanById } from "@/data/plans";
+import { getPlanById, getPlansForRegion } from "@/data/plans";
+import Testimonials from "@/components/reviews/Testimonials";
 import { getRegionBySlug } from "@/data/regions";
 import { getTranslations } from "next-intl/server";
 import { getNames } from "@/i18n/get-names";
@@ -40,17 +41,20 @@ export default async function RegionalPlanDetailPage({
   const names = await getNames(locale);
 
   return (
-    <PlanDetailView
-      plan={plan}
-      salesPaused={!isEsimCheckoutEnabled()}
-      topUpEnabled={isTopUpEnabled()}
-      title={t("title", { area: plan.zone ? names.planArea(plan) : names.region(region.slug, region.name) })}
-      subtitle={`${names.data(plan.dataAmountGb)} · ${names.validity(plan.validityDays)}`}
-      iconSlot={
-        <span className="flex h-10 w-[3.75rem] shrink-0 items-center justify-center rounded-md bg-orange/10 text-orange">
-          <Globe className="size-6" />
-        </span>
-      }
-    />
+    <>
+      <PlanDetailView
+        plan={plan}
+        salesPaused={!isEsimCheckoutEnabled()}
+        topUpEnabled={isTopUpEnabled()}
+        title={t("title", { area: plan.zone ? names.planArea(plan) : names.region(region.slug, region.name) })}
+        subtitle={`${names.data(plan.dataAmountGb)} · ${names.validity(plan.validityDays)}`}
+        iconSlot={
+          <span className="flex h-10 w-[3.75rem] shrink-0 items-center justify-center rounded-md bg-orange/10 text-orange">
+            <Globe className="size-6" />
+          </span>
+        }
+      />
+      <Testimonials locale={locale} planIds={getPlansForRegion(plan.regionSlug as RegionSlug).map((p) => p.id)} />
+    </>
   );
 }

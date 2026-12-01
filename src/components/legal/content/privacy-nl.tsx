@@ -3,6 +3,7 @@ import { COMPANY, POLICY } from "@/lib/legal";
 import { H2, P, UL, V } from "@/components/legal/LegalPage";
 import { AdSentence, ExtraAdCookies, ExtraAdSharing } from "./ad-partners";
 import { SocialSignInCookies, SocialSignInData, SocialSignInRetention } from "./social-sign-in";
+import { ReviewsData, ReviewsRetention } from "./reviews";
 
 export default function PrivacyNl() {
   return (
@@ -54,6 +55,7 @@ export default function PrivacyNl() {
           uitvoering van de overeenkomst.
         </li>
         <SocialSignInData locale="nl" />
+        <ReviewsData locale="nl" />
         <li>
           <strong>Beveiliging:</strong> om te voorkomen dat iemand inloglinks en wachtwoorden raadt, tellen we mislukte pogingen met een
           versleutelde (gehashte) vorm van je IP-adres, die we na 24 uur wissen. We bewaren je IP-adres niet bij je bestelling. Rechtsgrond:
@@ -152,6 +154,7 @@ export default function PrivacyNl() {
         </li>
         <li>Inloglinks: gewist een dag nadat ze verlopen (ze verlopen na 15 minuten).</li>
         <SocialSignInRetention locale="nl" />
+        <ReviewsRetention locale="nl" />
         <li>Gehashte IP-adressen voor beveiliging: 24 uur.</li>
         <li>
           <AdSentence locale="nl" name="retention">

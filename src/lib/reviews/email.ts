@@ -1,0 +1,170 @@
+import { hasLocale } from "next-intl";
+import { routing, textDirection, type AppLocale } from "@/i18n/routing";
+import { layout, plain, type EmailContent } from "@/lib/email/templates";
+
+// The one email that asks a customer for a review, in the language they
+// bought in. Everyone gets the same two links whatever their experience:
+// nothing is offered in exchange.
+
+interface Texts {
+  subject: string;
+  heading: string;
+  hi: (name: string) => string;
+  intro: (plan: string, order: string) => string;
+  ask: string;
+  askWithGoogle: string;
+  website: string;
+  google: string;
+  help: (email: string) => string;
+  why: string;
+  stop: string;
+}
+
+const TEXTS: Record<AppLocale, Texts> = {
+  en: {
+    subject: "How was your SpeedNetRDC data plan?",
+    heading: "How did it go?",
+    hi: (name) => `Hi ${name},`,
+    intro: (plan, order) => `thank you for buying ${plan} from us (order ${order}).`,
+    ask: "Would you tell us how it went? A few lines are enough, and honest feedback, good or bad, helps other travellers.",
+    askWithGoogle: "Would you tell us how it went? You can write a review on our website, on our Google profile, or both. A few lines are enough, and honest feedback, good or bad, helps other travellers.",
+    website: "Review on our website",
+    google: "Review on Google",
+    help: (email) => `Something not working? Write to ${email} and we will help you.`,
+    why: "You are receiving this because you bought from SpeedNetRDC. We ask only once.",
+    stop: "Stop review emails",
+  },
+  fr: {
+    subject: "Comment s’est passé votre forfait SpeedNetRDC ?",
+    heading: "Comment cela s’est-il passé ?",
+    hi: (name) => `Bonjour ${name},`,
+    intro: (plan, order) => `merci d’avoir acheté ${plan} chez nous (commande ${order}).`,
+    ask: "Pouvez-vous nous dire comment cela s’est passé ? Quelques lignes suffisent, et un avis sincère, positif ou négatif, aide les autres voyageurs.",
+    askWithGoogle: "Pouvez-vous nous dire comment cela s’est passé ? Vous pouvez laisser un avis sur notre site, sur notre profil Google, ou les deux. Quelques lignes suffisent, et un avis sincère, positif ou négatif, aide les autres voyageurs.",
+    website: "Donner mon avis sur le site",
+    google: "Donner mon avis sur Google",
+    help: (email) => `Un problème ? Écrivez à ${email} et nous vous aiderons.`,
+    why: "Vous recevez cet e-mail parce que vous avez acheté chez SpeedNetRDC. Nous ne le demandons qu’une fois.",
+    stop: "Ne plus recevoir ces demandes d’avis",
+  },
+  es: {
+    subject: "¿Qué tal tu plan de datos SpeedNetRDC?",
+    heading: "¿Qué tal te fue?",
+    hi: (name) => `Hola ${name},`,
+    intro: (plan, order) => `gracias por comprarnos ${plan} (pedido ${order}).`,
+    ask: "¿Nos cuentas cómo te fue? Bastan unas líneas, y una opinión sincera, buena o mala, ayuda a otros viajeros.",
+    askWithGoogle: "¿Nos cuentas cómo te fue? Puedes dejar una opinión en nuestra web, en nuestro perfil de Google o en ambos. Bastan unas líneas, y una opinión sincera, buena o mala, ayuda a otros viajeros.",
+    website: "Opinar en nuestra web",
+    google: "Opinar en Google",
+    help: (email) => `¿Algo no funciona? Escribe a ${email} y te ayudaremos.`,
+    why: "Recibes este correo porque compraste en SpeedNetRDC. Solo lo pedimos una vez.",
+    stop: "No recibir más peticiones de opinión",
+  },
+  pt: {
+    subject: "Como correu o seu plano de dados SpeedNetRDC?",
+    heading: "Como correu?",
+    hi: (name) => `Olá ${name},`,
+    intro: (plan, order) => `obrigado por nos ter comprado ${plan} (encomenda ${order}).`,
+    ask: "Pode contar-nos como correu? Bastam algumas linhas, e uma opinião sincera, boa ou má, ajuda outros viajantes.",
+    askWithGoogle: "Pode contar-nos como correu? Pode deixar uma opinião no nosso site, no nosso perfil Google, ou em ambos. Bastam algumas linhas, e uma opinião sincera, boa ou má, ajuda outros viajantes.",
+    website: "Opinar no nosso site",
+    google: "Opinar no Google",
+    help: (email) => `Algo não funciona? Escreva para ${email} e ajudamos.`,
+    why: "Recebe este e-mail porque fez uma compra na SpeedNetRDC. Só pedimos uma vez.",
+    stop: "Não receber mais pedidos de opinião",
+  },
+  nl: {
+    subject: "Hoe beviel je databundel van SpeedNetRDC?",
+    heading: "Hoe ging het?",
+    hi: (name) => `Hallo ${name},`,
+    intro: (plan, order) => `bedankt dat je ${plan} bij ons hebt gekocht (bestelling ${order}).`,
+    ask: "Wil je ons laten weten hoe het ging? Een paar regels zijn genoeg, en een eerlijke mening, goed of slecht, helpt andere reizigers.",
+    askWithGoogle: "Wil je ons laten weten hoe het ging? Je kunt een review schrijven op onze website, op ons Google-profiel, of allebei. Een paar regels zijn genoeg, en een eerlijke mening, goed of slecht, helpt andere reizigers.",
+    website: "Review op onze website",
+    google: "Review op Google",
+    help: (email) => `Werkt er iets niet? Mail ${email} en we helpen je.`,
+    why: "Je krijgt deze e-mail omdat je bij SpeedNetRDC hebt gekocht. We vragen het maar één keer.",
+    stop: "Geen reviewverzoeken meer ontvangen",
+  },
+  de: {
+    subject: "Wie war Ihr Datentarif von SpeedNetRDC?",
+    heading: "Wie ist es gelaufen?",
+    hi: (name) => `Hallo ${name},`,
+    intro: (plan, order) => `vielen Dank für Ihren Kauf von ${plan} (Bestellung ${order}).`,
+    ask: "Erzählen Sie uns, wie es gelaufen ist? Ein paar Zeilen genügen, und eine ehrliche Meinung, ob gut oder schlecht, hilft anderen Reisenden.",
+    askWithGoogle: "Erzählen Sie uns, wie es gelaufen ist? Sie können eine Bewertung auf unserer Website, in unserem Google-Profil oder auf beiden abgeben. Ein paar Zeilen genügen, und eine ehrliche Meinung, ob gut oder schlecht, hilft anderen Reisenden.",
+    website: "Auf unserer Website bewerten",
+    google: "Bei Google bewerten",
+    help: (email) => `Etwas funktioniert nicht? Schreiben Sie an ${email}, wir helfen Ihnen.`,
+    why: "Sie erhalten diese E-Mail, weil Sie bei SpeedNetRDC gekauft haben. Wir fragen nur einmal.",
+    stop: "Keine Bewertungsanfragen mehr erhalten",
+  },
+  it: {
+    subject: "Com’è andato il tuo piano dati SpeedNetRDC?",
+    heading: "Com’è andata?",
+    hi: (name) => `Ciao ${name},`,
+    intro: (plan, order) => `grazie per aver acquistato ${plan} da noi (ordine ${order}).`,
+    ask: "Ci racconti com’è andata? Bastano poche righe, e un parere sincero, positivo o negativo, aiuta altri viaggiatori.",
+    askWithGoogle: "Ci racconti com’è andata? Puoi lasciare una recensione sul nostro sito, sul nostro profilo Google o su entrambi. Bastano poche righe, e un parere sincero, positivo o negativo, aiuta altri viaggiatori.",
+    website: "Recensisci sul nostro sito",
+    google: "Recensisci su Google",
+    help: (email) => `Qualcosa non funziona? Scrivi a ${email} e ti aiutiamo.`,
+    why: "Ricevi questa email perché hai acquistato da SpeedNetRDC. Lo chiediamo una sola volta.",
+    stop: "Non ricevere più richieste di recensione",
+  },
+  ar: {
+    subject: "كيف كانت تجربتك مع باقة بيانات SpeedNetRDC؟",
+    heading: "كيف كانت تجربتك؟",
+    hi: (name) => `مرحباً ${name}،`,
+    intro: (plan, order) => `شكراً لشرائك ${plan} منا (الطلب ${order}).`,
+    ask: "هل تخبرنا كيف كانت تجربتك؟ تكفي بضعة أسطر، ورأيك الصادق، إيجابياً كان أم سلبياً، يساعد مسافرين آخرين.",
+    askWithGoogle: "هل تخبرنا كيف كانت تجربتك؟ يمكنك كتابة تقييم على موقعنا أو على صفحتنا في Google أو على كليهما. تكفي بضعة أسطر، ورأيك الصادق، إيجابياً كان أم سلبياً، يساعد مسافرين آخرين.",
+    website: "قيّمنا على موقعنا",
+    google: "قيّمنا على Google",
+    help: (email) => `هناك ما لا يعمل؟ راسلنا على ${email} وسنساعدك.`,
+    why: "تصلك هذه الرسالة لأنك اشتريت من SpeedNetRDC. نطلب ذلك مرة واحدة فقط.",
+    stop: "إيقاف رسائل طلب التقييم",
+  },
+};
+
+export function reviewRequestEmail(opts: {
+  locale: string | null;
+  customerName: string;
+  planName: string;
+  orderNumber: number;
+  /** Our review form for this order. */
+  reviewUrl: string;
+  /** null while no Google profile link is configured: the email then asks for a website review only. */
+  googleUrl: string | null;
+  stopUrl: string;
+  supportEmail: string;
+}): EmailContent {
+  const locale: AppLocale = hasLocale(routing.locales, opts.locale) ? opts.locale : routing.defaultLocale;
+  const t = TEXTS[locale];
+  const greeting = t.hi(opts.customerName);
+  const intro = t.intro(opts.planName, `ORD-${opts.orderNumber}`);
+  const ask = opts.googleUrl ? t.askWithGoogle : t.ask;
+  const help = t.help(opts.supportEmail);
+  return {
+    subject: t.subject,
+    html: layout({
+      dir: textDirection(locale),
+      heading: t.heading,
+      paragraphs: [`${greeting} ${intro}`, ask],
+      button: { label: t.website, url: opts.reviewUrl },
+      secondButton: opts.googleUrl ? { label: t.google, url: opts.googleUrl } : undefined,
+      hideLinkText: true,
+      footnote: `${help} ${t.why}`,
+      footerLink: { label: t.stop, url: opts.stopUrl },
+    }),
+    text: plain([
+      `${greeting} ${intro}`,
+      ask,
+      `${t.website}: ${opts.reviewUrl}`,
+      opts.googleUrl && `${t.google}: ${opts.googleUrl}`,
+      help,
+      t.why,
+      `${t.stop}: ${opts.stopUrl}`,
+    ]),
+  };
+}

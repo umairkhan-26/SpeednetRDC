@@ -32,7 +32,8 @@
     "legalNotice": "Aviso legal",
     "securePayments": "Pagamentos seguros com a Stripe",
     "operatedBy": "A SpeedNetRDC é operada por uma empresa de telecomunicações sediada na Bélgica.",
-    "companyDetails": "{address} · N.º de empresa (BCE/KBO) {registration} · IVA {vat} · {email}"
+    "companyDetails": "{address} · N.º de empresa (BCE/KBO) {registration} · IVA {vat} · {email}",
+    "reviews": "Opiniões de clientes"
   },
   "home": {
     "hero": {
@@ -338,7 +339,10 @@
     "order": "O seu eSIM",
     "account": "Os meus eSIM",
     "physicalSim": "Cartão SIM físico",
-    "cart": "O seu carrinho"
+    "cart": "O seu carrinho",
+    "reviews": "Opiniões de clientes",
+    "review": "Escrever uma opinião",
+    "unsubscribe": "E-mails de opinião"
   },
   "format": {
     "unlimited": "Ilimitado",
@@ -1087,5 +1091,56 @@
     "ownCode": "Cada eSIM tem o seu próprio código QR e instala-se num único telemóvel.",
     "addMore": "Adicionar outro plano",
     "checkout": "Finalizar compra"
+  },
+  "reviews": {
+    "title": "Opiniões de clientes",
+    "subtitle": "O que dizem, por palavras suas, as pessoas que nos compraram.",
+    "homeTitle": "O que dizem os nossos clientes",
+    "summary": "{average} em 5 · {count, plural, one {# opinião} other {# opiniões}}",
+    "stars": "{rating} em 5 estrelas",
+    "verified": "Compra verificada",
+    "reply": "Resposta da SpeedNetRDC",
+    "seeAll": "Ver todas as opiniões",
+    "empty": "Ainda não há opiniões.",
+    "simCard": "Cartão SIM",
+    "rulesTitle": "Como funcionam as opiniões",
+    "rule1": "Só os clientes que pagaram uma encomenda podem deixar uma opinião, uma por encomenda, através da ligação privada do nosso e-mail ou da página da encomenda.",
+    "rule2": "Não pagamos nem premiamos ninguém por uma opinião.",
+    "rule3": "Verificamos cada opinião antes de a mostrar. Publicamos por igual as classificações boas e más e nunca alteramos o que escreveu.",
+    "rule4": "Não publicamos opiniões com insultos ou discurso de ódio, dados pessoais (como números de telefone, moradas ou números de SIM), publicidade ou spam, nem textos que não sejam sobre o nosso serviço.",
+    "rule5": "A média apresentada inclui todas as opiniões publicadas.",
+    "rule6": "Para retirarmos a sua opinião, escreva para {email}.",
+    "form": {
+      "title": "Como foi a sua experiência?",
+      "intro": "Encomenda ORD-{id} · {plan}",
+      "rating": "A sua classificação",
+      "comment": "A sua opinião",
+      "commentHint": "Pelo menos {min} caracteres. O que correu bem e o que não correu? Não indique números de telefone, moradas nem números de SIM.",
+      "name": "Nome a apresentar",
+      "nameHint": "Por exemplo, o seu primeiro nome. Aparece junto à sua opinião.",
+      "publish": "A sua classificação, a opinião e o nome escolhido são publicados no nosso site depois de os verificarmos.",
+      "privacy": "Política de Privacidade",
+      "send": "Enviar a minha opinião",
+      "sending": "A enviar…",
+      "thanksTitle": "Obrigado pela sua opinião",
+      "thanksText": "Aparecerá no nosso site depois de a verificarmos.",
+      "alreadyTitle": "Já temos a sua opinião sobre esta encomenda",
+      "googleText": "Também pode partilhar a sua experiência no Google.",
+      "googleButton": "Opinar no Google",
+      "errorInvalid": "Escolha uma classificação, escreva pelo menos 10 caracteres e indique um nome com 2 a 40 caracteres.",
+      "errorFailed": "Não foi possível guardar a sua opinião. Tente novamente."
+    },
+    "orderCard": {
+      "title": "Como correu?",
+      "text": "Conte a sua experiência a outros viajantes. Demora um minuto.",
+      "button": "Escrever uma opinião"
+    },
+    "stop": {
+      "title": "E-mails de opinião",
+      "text": "Deixar de enviar pedidos de opinião para {email}?",
+      "button": "Parar estes e-mails",
+      "done": "Feito. Não voltaremos a pedir opiniões por e-mail.",
+      "error": "Não funcionou. Tente novamente."
+    }
   }
 }

@@ -32,7 +32,8 @@
     "legalNotice": "Impressum",
     "securePayments": "Sichere Zahlung über Stripe",
     "operatedBy": "SpeedNetRDC wird von einem Telekommunikationsunternehmen mit Sitz in Belgien betrieben.",
-    "companyDetails": "{address} · Unternehmensnr. (BCE/KBO) {registration} · USt-IdNr. {vat} · {email}"
+    "companyDetails": "{address} · Unternehmensnr. (BCE/KBO) {registration} · USt-IdNr. {vat} · {email}",
+    "reviews": "Kundenbewertungen"
   },
   "home": {
     "hero": {
@@ -338,7 +339,10 @@
     "order": "Ihre eSIM",
     "account": "Meine eSIMs",
     "physicalSim": "Physische SIM-Karte",
-    "cart": "Ihr Warenkorb"
+    "cart": "Ihr Warenkorb",
+    "reviews": "Kundenbewertungen",
+    "review": "Bewertung schreiben",
+    "unsubscribe": "Bewertungs-E-Mails"
   },
   "format": {
     "unlimited": "Unbegrenzt",
@@ -1087,5 +1091,56 @@
     "ownCode": "Jede eSIM hat einen eigenen QR-Code und wird auf einem Telefon installiert.",
     "addMore": "Weiteren Tarif hinzufügen",
     "checkout": "Zur Kasse"
+  },
+  "reviews": {
+    "title": "Kundenbewertungen",
+    "subtitle": "Was Menschen, die bei uns gekauft haben, in eigenen Worten sagen.",
+    "homeTitle": "Das sagen unsere Kunden",
+    "summary": "{average} von 5 · {count, plural, one {# Bewertung} other {# Bewertungen}}",
+    "stars": "{rating} von 5 Sternen",
+    "verified": "Verifizierter Kauf",
+    "reply": "Antwort von SpeedNetRDC",
+    "seeAll": "Alle Bewertungen ansehen",
+    "empty": "Noch keine Bewertungen.",
+    "simCard": "SIM-Karte",
+    "rulesTitle": "So funktionieren die Bewertungen",
+    "rule1": "Nur Kunden, die eine Bestellung bezahlt haben, können eine Bewertung schreiben, eine pro Bestellung, über den privaten Link in unserer E-Mail oder auf ihrer Bestellseite.",
+    "rule2": "Wir bezahlen oder belohnen niemanden für eine Bewertung.",
+    "rule3": "Wir prüfen jede Bewertung, bevor sie erscheint. Wir veröffentlichen gute wie schlechte Noten und ändern nie, was Sie geschrieben haben.",
+    "rule4": "Wir veröffentlichen keine Bewertungen mit Beleidigungen oder Hassrede, persönlichen Angaben (etwa Telefonnummern, Adressen oder SIM-Nummern), Werbung oder Spam oder mit Text, der nicht unseren Dienst betrifft.",
+    "rule5": "Der angezeigte Durchschnitt berücksichtigt jede veröffentlichte Bewertung.",
+    "rule6": "Um Ihre Bewertung entfernen zu lassen, schreiben Sie an {email}.",
+    "form": {
+      "title": "Wie war Ihre Erfahrung?",
+      "intro": "Bestellung ORD-{id} · {plan}",
+      "rating": "Ihre Note",
+      "comment": "Ihre Bewertung",
+      "commentHint": "Mindestens {min} Zeichen. Was lief gut, was nicht? Bitte keine Telefonnummern, Adressen oder SIM-Nummern angeben.",
+      "name": "Angezeigter Name",
+      "nameHint": "Zum Beispiel Ihr Vorname. Er erscheint neben Ihrer Bewertung.",
+      "publish": "Ihre Note, Ihr Text und der gewählte Name werden nach unserer Prüfung auf der Website veröffentlicht.",
+      "privacy": "Datenschutzerklärung",
+      "send": "Bewertung senden",
+      "sending": "Wird gesendet…",
+      "thanksTitle": "Vielen Dank für Ihre Bewertung",
+      "thanksText": "Sie erscheint nach unserer Prüfung auf der Website.",
+      "alreadyTitle": "Zu dieser Bestellung liegt Ihre Bewertung bereits vor",
+      "googleText": "Sie können Ihre Erfahrung auch bei Google teilen.",
+      "googleButton": "Bei Google bewerten",
+      "errorInvalid": "Wählen Sie eine Sternzahl, schreiben Sie mindestens 10 Zeichen und geben Sie einen Namen mit 2 bis 40 Zeichen an.",
+      "errorFailed": "Ihre Bewertung konnte nicht gespeichert werden. Bitte versuchen Sie es erneut."
+    },
+    "orderCard": {
+      "title": "Wie ist es gelaufen?",
+      "text": "Erzählen Sie anderen Reisenden von Ihrer Erfahrung. Das dauert eine Minute.",
+      "button": "Bewertung schreiben"
+    },
+    "stop": {
+      "title": "Bewertungs-E-Mails",
+      "text": "Keine Bewertungsanfragen mehr an {email} senden?",
+      "button": "Diese E-Mails abbestellen",
+      "done": "Erledigt. Wir bitten Sie nicht mehr per E-Mail um eine Bewertung.",
+      "error": "Das hat nicht geklappt. Bitte versuchen Sie es erneut."
+    }
   }
 }

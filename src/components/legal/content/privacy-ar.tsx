@@ -3,6 +3,7 @@ import { COMPANY, POLICY } from "@/lib/legal";
 import { H2, P, UL, V } from "@/components/legal/LegalPage";
 import { AdSentence, ExtraAdCookies, ExtraAdSharing } from "./ad-partners";
 import { SocialSignInCookies, SocialSignInData, SocialSignInRetention } from "./social-sign-in";
+import { ReviewsData, ReviewsRetention } from "./reviews";
 
 export default function PrivacyAr() {
   return (
@@ -47,6 +48,7 @@ export default function PrivacyAr() {
           <strong>تسجيل الدخول:</strong> عند طلب رابط دخول نحفظ رمزاً لمرة واحدة مرتبطاً ببريدك. الأساس: تنفيذ العقد.
         </li>
         <SocialSignInData locale="ar" />
+        <ReviewsData locale="ar" />
         <li>
           <strong>الأمان:</strong> لمنع تخمين روابط الدخول وكلمات المرور نعدّ المحاولات الفاشلة باستخدام صيغة مشفّرة (مُجزّأة) من عنوان IP
           نحذفها بعد 24 ساعة. لا نحفظ عنوان IP مع طلبك. الأساس: مصلحة مشروعة (أمن الحسابات والخدمة).
@@ -136,6 +138,7 @@ export default function PrivacyAr() {
         </li>
         <li>روابط الدخول: تُحذف بعد يوم من انتهائها (تنتهي بعد 15 دقيقة).</li>
         <SocialSignInRetention locale="ar" />
+        <ReviewsRetention locale="ar" />
         <li>عناوين IP المشفّرة للأمان: 24 ساعة.</li>
         <li>
           <AdSentence locale="ar" name="retention">

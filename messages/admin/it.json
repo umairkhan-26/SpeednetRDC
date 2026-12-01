@@ -26,7 +26,8 @@
     "staffView": "Vista personale",
     "logOut": "Esci",
     "shipping": "Spedizioni",
-    "support": "Assistenza"
+    "support": "Assistenza",
+    "reviews": "Recensioni"
   },
   "clock": {
     "clockedInSince": "Entrata alle {time}",
@@ -671,5 +672,49 @@
       "outside": "Vista fuori dai paesi del piano: il cliente probabilmente lì non ha dati.",
       "notChecked": "Non ancora verificata in Transatel: premi Aggiorna nella pagina SIM."
     }
+  },
+  "reviews": {
+    "title": "Recensioni dei clienti",
+    "subtitle": "Chiedi una recensione ai clienti e pubblica ciò che scrivono. Una recensione appare sul sito solo dopo che la pubblichi.",
+    "request": {
+      "title": "Chiedi recensioni via email",
+      "explain": "Clienti che hanno pagato da almeno 3 giorni e ricevuto eSIM, ricarica o scheda SIM. Ogni indirizzo viene contattato una sola volta, nella lingua dell’acquisto. Tutti ricevono gli stessi link: non offrire mai nulla in cambio di una recensione.",
+      "eligible": "{count, plural, one {# cliente può essere contattato} other {# clienti possono essere contattati}}",
+      "asked": "Già contattati: {count}",
+      "optedOut": "Hanno chiesto di smettere: {count}",
+      "leaveOut": "Escludi i clienti fatturati in Germania o Austria (contattarli via email richiede il consenso preventivo; verifica con il tuo legale)",
+      "nobody": "Nessuno da contattare al momento.",
+      "confirm": "{count, plural, one {Voglio inviare # email adesso} other {Voglio inviare # email adesso}}",
+      "send": "{count, plural, one {Invia al prossimo cliente} other {Invia ai prossimi # clienti}}",
+      "result": "Inviate: {sent}, non inviate: {failed}.",
+      "emailOff": "L’email non è configurata: non si può inviare nulla.",
+      "secretMissing": "CUSTOMER_SESSION_SECRET non è impostato: impossibile creare i link privati.",
+      "googleSet": "Il link per le recensioni Google è configurato: l’email chiede una recensione sul sito e su Google.",
+      "googleMissing": "Manca il link per le recensioni Google: l’email chiede solo una recensione sul sito. Aggiungi GOOGLE_REVIEW_URL in Hostinger e ripubblica prima di inviare, perché ogni cliente viene contattato una sola volta.",
+      "preview": "Vedi l’email",
+      "subject": "Oggetto:",
+      "sendTest": "Invia questo esempio a me",
+      "testSent": "Esempio inviato al tuo indirizzo.",
+      "testFailed": "Impossibile inviare l’esempio."
+    },
+    "tabs": {
+      "pending": "In attesa",
+      "approved": "Pubblicate",
+      "hidden": "Non pubblicate"
+    },
+    "empty": "Nessuna recensione qui.",
+    "stars": "{rating} stelle su 5",
+    "publish": "Pubblica",
+    "hide": "Non pubblicare",
+    "reason": "Motivo (un voto basso non lo è)",
+    "reasons": {
+      "abusive": "Insulti o linguaggio d’odio",
+      "personal_data": "Contiene dati personali",
+      "spam": "Pubblicità o spam",
+      "off_topic": "Non riguarda il nostro servizio"
+    },
+    "replyPlaceholder": "Risposta pubblica (facoltativa)",
+    "saveReply": "Salva risposta",
+    "replyNote": "Appare sotto la recensione pubblicata. Vuoto = nessuna risposta."
   }
 }

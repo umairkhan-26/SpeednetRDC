@@ -32,7 +32,8 @@
     "legalNotice": "Legal notice",
     "securePayments": "Secure payments by Stripe",
     "operatedBy": "SpeedNetRDC is operated by a telecommunications company based in Belgium.",
-    "companyDetails": "{address} · Company no. (BCE/KBO) {registration} · VAT {vat} · {email}"
+    "companyDetails": "{address} · Company no. (BCE/KBO) {registration} · VAT {vat} · {email}",
+    "reviews": "Customer reviews"
   },
   "home": {
     "hero": {
@@ -338,7 +339,10 @@
     "order": "Your eSIM",
     "account": "My eSIMs",
     "physicalSim": "Physical SIM card",
-    "cart": "Your cart"
+    "cart": "Your cart",
+    "reviews": "Customer reviews",
+    "review": "Write a review",
+    "unsubscribe": "Review emails"
   },
   "format": {
     "unlimited": "Unlimited",
@@ -1087,5 +1091,56 @@
     "ownCode": "Each eSIM comes with its own QR code and is installed on one phone.",
     "addMore": "Add another plan",
     "checkout": "Checkout"
+  },
+  "reviews": {
+    "title": "Customer reviews",
+    "subtitle": "What people who bought from us say, in their own words.",
+    "homeTitle": "What our customers say",
+    "summary": "{average} out of 5 · {count, plural, one {# review} other {# reviews}}",
+    "stars": "{rating} out of 5 stars",
+    "verified": "Verified purchase",
+    "reply": "Reply from SpeedNetRDC",
+    "seeAll": "See all reviews",
+    "empty": "No reviews yet.",
+    "simCard": "SIM card",
+    "rulesTitle": "How reviews work",
+    "rule1": "Only customers who paid for an order can write a review, one per order, through the private link in our email or on their order page.",
+    "rule2": "We don’t pay or reward anyone for a review.",
+    "rule3": "We check every review before it appears. We publish good and bad ratings alike and never change what you wrote.",
+    "rule4": "We don’t publish reviews containing insults or hateful language, personal details (such as phone numbers, addresses or SIM numbers), advertising or spam, or text that isn’t about our service.",
+    "rule5": "The average shown counts every published review.",
+    "rule6": "To have your review removed, email {email}.",
+    "form": {
+      "title": "How was your experience?",
+      "intro": "Order ORD-{id} · {plan}",
+      "rating": "Your rating",
+      "comment": "Your review",
+      "commentHint": "At least {min} characters. What went well, what didn’t? Please leave out phone numbers, addresses and SIM numbers.",
+      "name": "Name to show",
+      "nameHint": "For example your first name. It appears next to your review.",
+      "publish": "Your rating, review and chosen name are published on our site after we check them.",
+      "privacy": "Privacy Policy",
+      "send": "Send my review",
+      "sending": "Sending…",
+      "thanksTitle": "Thank you for your review",
+      "thanksText": "It will appear on our site after we have checked it.",
+      "alreadyTitle": "We already have your review for this order",
+      "googleText": "You can also share your experience on Google.",
+      "googleButton": "Review us on Google",
+      "errorInvalid": "Choose a star rating, write at least 10 characters and give a name of 2 to 40 characters.",
+      "errorFailed": "Your review couldn’t be saved. Please try again."
+    },
+    "orderCard": {
+      "title": "How did it go?",
+      "text": "Tell other travellers about your experience. It takes a minute.",
+      "button": "Write a review"
+    },
+    "stop": {
+      "title": "Review emails",
+      "text": "Stop emails asking for a review at {email}?",
+      "button": "Stop these emails",
+      "done": "Done. We won’t ask you for a review by email.",
+      "error": "That didn’t work. Please try again."
+    }
   }
 }

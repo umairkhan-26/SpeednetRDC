@@ -26,7 +26,8 @@
     "staffView": "Staff view",
     "logOut": "Log out",
     "shipping": "Shipping",
-    "support": "Support"
+    "support": "Support",
+    "reviews": "Reviews"
   },
   "clock": {
     "clockedInSince": "Clocked in since {time}",
@@ -671,5 +672,49 @@
       "outside": "Last seen outside this plan’s countries: the customer probably has no data there.",
       "notChecked": "Not checked at Transatel yet: press Refresh on the SIM page."
     }
+  },
+  "reviews": {
+    "title": "Customer reviews",
+    "subtitle": "Ask customers for a review, then publish what they write. A review appears on the website only after you publish it.",
+    "request": {
+      "title": "Ask for reviews by email",
+      "explain": "Customers who paid at least 3 days ago and received their eSIM, top-up or SIM card. Each address is asked once, in the language they bought in. Everyone gets the same links: never offer anything for a review.",
+      "eligible": "{count, plural, one {# customer can be asked} other {# customers can be asked}}",
+      "asked": "Already asked: {count}",
+      "optedOut": "Asked us to stop: {count}",
+      "leaveOut": "Leave out customers billed in Germany or Austria (asking them by email needs their prior consent; check with your lawyer)",
+      "nobody": "Nobody to ask right now.",
+      "confirm": "{count, plural, one {I want to send # email now} other {I want to send # emails now}}",
+      "send": "{count, plural, one {Send to the next customer} other {Send to the next # customers}}",
+      "result": "{sent} sent, {failed} not sent.",
+      "emailOff": "Email isn’t configured, so nothing can be sent.",
+      "secretMissing": "CUSTOMER_SESSION_SECRET isn’t set, so private review links can’t be made.",
+      "googleSet": "Google review link is set: the email asks for a review on the website and on Google.",
+      "googleMissing": "No Google review link yet: the email asks for a website review only. Add GOOGLE_REVIEW_URL in Hostinger and redeploy before sending, as each customer is asked only once.",
+      "preview": "See the email",
+      "subject": "Subject:",
+      "sendTest": "Send this example to my email",
+      "testSent": "Example sent to your address.",
+      "testFailed": "The example couldn’t be sent."
+    },
+    "tabs": {
+      "pending": "Waiting",
+      "approved": "Published",
+      "hidden": "Not published"
+    },
+    "empty": "No reviews here.",
+    "stars": "{rating} out of 5 stars",
+    "publish": "Publish",
+    "hide": "Don’t publish",
+    "reason": "Reason (a low rating is not one)",
+    "reasons": {
+      "abusive": "Insults or hateful language",
+      "personal_data": "Contains personal details",
+      "spam": "Advertising or spam",
+      "off_topic": "Not about our service"
+    },
+    "replyPlaceholder": "Public reply (optional)",
+    "saveReply": "Save reply",
+    "replyNote": "Shown under the review once it is published. Empty = no reply."
   }
 }

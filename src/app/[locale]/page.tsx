@@ -5,6 +5,7 @@ import PopularDestinations from "@/components/home/PopularDestinations";
 import RegionalStrip from "@/components/home/RegionalStrip";
 import StepsSection from "@/components/home/StepsSection";
 import ValueProps from "@/components/home/ValueProps";
+import Testimonials from "@/components/reviews/Testimonials";
 import PhysicalSimPromo from "@/components/home/PhysicalSimPromo";
 import { includedPlanFacts } from "@/lib/physical-sim";
 
@@ -13,13 +14,15 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   return pageUrls(locale, "");
 }
 
-export default function HomePage() {
+export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
   return (
     <>
       <Hero />
       <PopularDestinations />
       <RegionalStrip />
       <StepsSection />
+      <Testimonials locale={locale} />
       <PhysicalSimPromo gb={includedPlanFacts().gb} />
       <ValueProps />
     </>

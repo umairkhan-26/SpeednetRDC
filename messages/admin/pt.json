@@ -26,7 +26,8 @@
     "staffView": "Vista de colaborador",
     "logOut": "Terminar sessão",
     "shipping": "Envios",
-    "support": "Apoio"
+    "support": "Apoio",
+    "reviews": "Opiniões"
   },
   "clock": {
     "clockedInSince": "Em serviço desde as {time}",
@@ -671,5 +672,49 @@
       "outside": "Vista fora dos países do tarifário: o cliente provavelmente não tem dados aí.",
       "notChecked": "Ainda não verificado na Transatel: prima Atualizar na página do SIM."
     }
+  },
+  "reviews": {
+    "title": "Opiniões de clientes",
+    "subtitle": "Peça uma opinião aos clientes e publique o que escreverem. Uma opinião só aparece no site depois de a publicar.",
+    "request": {
+      "title": "Pedir opiniões por e-mail",
+      "explain": "Clientes que pagaram há pelo menos 3 dias e receberam o eSIM, o carregamento ou o cartão SIM. Cada endereço é contactado uma única vez, no idioma da compra. Todos recebem as mesmas ligações: nunca ofereça nada em troca de uma opinião.",
+      "eligible": "{count, plural, one {É possível pedir a # cliente} other {É possível pedir a # clientes}}",
+      "asked": "Já contactados: {count}",
+      "optedOut": "Pediram para parar: {count}",
+      "leaveOut": "Excluir os clientes faturados na Alemanha ou na Áustria (pedir-lhes por e-mail exige consentimento prévio; confirme com o seu advogado)",
+      "nobody": "Não há a quem pedir agora.",
+      "confirm": "{count, plural, one {Quero enviar # e-mail agora} other {Quero enviar # e-mails agora}}",
+      "send": "{count, plural, one {Enviar ao cliente seguinte} other {Enviar aos # clientes seguintes}}",
+      "result": "Enviados: {sent}, não enviados: {failed}.",
+      "emailOff": "O e-mail não está configurado: nada pode ser enviado.",
+      "secretMissing": "CUSTOMER_SESSION_SECRET não está definido: não é possível criar as ligações privadas.",
+      "googleSet": "A ligação de opiniões do Google está configurada: o e-mail pede uma opinião no site e no Google.",
+      "googleMissing": "Ainda não há ligação de opiniões do Google: o e-mail só pede uma opinião no site. Adicione GOOGLE_REVIEW_URL no Hostinger e volte a publicar antes de enviar, pois cada cliente só é contactado uma vez.",
+      "preview": "Ver o e-mail",
+      "subject": "Assunto:",
+      "sendTest": "Enviar-me este exemplo",
+      "testSent": "Exemplo enviado para o seu endereço.",
+      "testFailed": "Não foi possível enviar o exemplo."
+    },
+    "tabs": {
+      "pending": "Pendentes",
+      "approved": "Publicadas",
+      "hidden": "Não publicadas"
+    },
+    "empty": "Não há opiniões aqui.",
+    "stars": "{rating} em 5 estrelas",
+    "publish": "Publicar",
+    "hide": "Não publicar",
+    "reason": "Motivo (uma nota baixa não conta)",
+    "reasons": {
+      "abusive": "Insultos ou discurso de ódio",
+      "personal_data": "Contém dados pessoais",
+      "spam": "Publicidade ou spam",
+      "off_topic": "Não é sobre o nosso serviço"
+    },
+    "replyPlaceholder": "Resposta pública (opcional)",
+    "saveReply": "Guardar resposta",
+    "replyNote": "Aparece sob a opinião publicada. Vazio = sem resposta."
   }
 }
