@@ -3,6 +3,8 @@
 // styles only, for email-client compatibility. English for now (like the
 // rest of the checkout and account pages).
 
+import { SITE_URL } from "@/lib/site";
+
 export interface EmailContent {
   subject: string;
   html: string;
@@ -74,7 +76,7 @@ export function layout(opts: {
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#fcf0e6;padding:32px 16px;"><tr><td align="center">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#ffffff;border-radius:16px;padding:32px;">
 <tr><td>
-<p style="margin:0 0 24px;font-size:18px;font-weight:700;color:#0a0a0a;">SpeedNet<span style="color:#f06104;">RDC</span></p>
+<table role="presentation" cellpadding="0" cellspacing="0" style="margin:0 0 24px;"><tr><td style="padding:0 10px 0 0;vertical-align:middle;"><img src="${SITE_URL}/email/logo-mark.png" width="40" height="40" alt="" style="display:block;border:0;width:40px;height:40px;"></td><td style="vertical-align:middle;font-size:18px;font-weight:700;color:#0a0a0a;">SpeedNet<span style="color:#f06104;">RDC</span></td></tr></table>
 <h1 style="margin:0 0 16px;font-size:22px;line-height:1.3;color:#0a0a0a;">${escapeHtml(opts.heading)}</h1>
 ${paragraphs}${sections}${button}${secondButton}${footnote}${footerLink}
 </td></tr></table></td></tr></table></body></html>`;
