@@ -1,7 +1,7 @@
 import { defineRouting } from "next-intl/routing";
 
 export const routing = defineRouting({
-  locales: ["en", "fr", "es", "pt", "nl", "de", "it", "ar", "zh", "ja"],
+  locales: ["en", "fr", "es", "pt", "nl", "de", "it", "ar", "zh", "ja", "ko"],
   defaultLocale: "en",
   localePrefix: "always",
 });
@@ -19,6 +19,7 @@ export const LOCALE_LABELS: Record<AppLocale, string> = {
   ar: "العربية",
   zh: "简体中文",
   ja: "日本語",
+  ko: "한국어",
 };
 
 /**
@@ -36,6 +37,7 @@ export const LANGUAGE_TAGS: Record<AppLocale, string> = {
   ar: "ar",
   zh: "zh-CN",
   ja: "ja",
+  ko: "ko",
 };
 
 export function languageTag(locale: string): string {

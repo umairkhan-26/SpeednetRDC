@@ -151,6 +151,19 @@ const TEXTS: Record<AppLocale, Texts> = {
     why: "SpeedNetRDCでご購入いただいたため、このメールをお送りしています。お願いするのは一度だけです。",
     stop: "レビュー依頼メールを停止する",
   },
+  ko: {
+    subject: "SpeedNetRDC 데이터 요금제는 어떠셨나요?",
+    heading: "이용 경험은 어땠나요?",
+    hi: (name) => `${name}님, 안녕하세요.`,
+    intro: (plan, order) => `${plan} 상품(주문 ${order})을 구매해 주셔서 감사합니다.`,
+    ask: "이용 경험을 알려 주시겠어요? 몇 줄이면 충분합니다. 좋은 점이든 아쉬운 점이든 솔직한 의견은 다른 여행자에게 도움이 됩니다.",
+    askWithGoogle: "이용 경험을 알려 주시겠어요? 당사 웹사이트, Google 비즈니스 페이지 또는 두 곳 모두에 후기를 남길 수 있습니다. 몇 줄이면 충분합니다. 좋은 점이든 아쉬운 점이든 솔직한 의견은 다른 여행자에게 도움이 됩니다.",
+    website: "웹사이트에 후기 남기기",
+    google: "Google에 후기 남기기",
+    help: (email) => `작동하지 않는 것이 있었나요? ${email}(으)로 알려 주시면 도와 드리겠습니다.`,
+    why: "SpeedNetRDC에서 구매하셨기에 이 이메일을 보내 드립니다. 요청은 한 번만 합니다.",
+    stop: "후기 요청 이메일 그만 받기",
+  },
 };
 
 export function reviewRequestEmail(opts: {

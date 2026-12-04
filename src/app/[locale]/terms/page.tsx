@@ -11,8 +11,9 @@ import TermsIt from "@/components/legal/content/terms-it";
 import TermsAr from "@/components/legal/content/terms-ar";
 import TermsZh from "@/components/legal/content/terms-zh";
 import TermsJa from "@/components/legal/content/terms-ja";
+import TermsKo from "@/components/legal/content/terms-ko";
 
-const TITLES: Record<string, string> = { en: "Terms & Conditions", fr: "Conditions générales", es: "Términos y condiciones", pt: "Termos e Condições", nl: "Algemene voorwaarden", de: "Allgemeine Geschäftsbedingungen", it: "Termini e condizioni", ar: "الشروط والأحكام", zh: "条款和条件", ja: "利用規約" };
+const TITLES: Record<string, string> = { en: "Terms & Conditions", fr: "Conditions générales", es: "Términos y condiciones", pt: "Termos e Condições", nl: "Algemene voorwaarden", de: "Allgemeine Geschäftsbedingungen", it: "Termini e condizioni", ar: "الشروط والأحكام", zh: "条款和条件", ja: "利用規約", ko: "이용약관" };
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
@@ -21,7 +22,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 
 export default async function TermsPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
-  const CONTENT = { en: TermsEn, fr: TermsFr, es: TermsEs, pt: TermsPt, nl: TermsNl, de: TermsDe, it: TermsIt, ar: TermsAr, zh: TermsZh, ja: TermsJa };
+  const CONTENT = { en: TermsEn, fr: TermsFr, es: TermsEs, pt: TermsPt, nl: TermsNl, de: TermsDe, it: TermsIt, ar: TermsAr, zh: TermsZh, ja: TermsJa, ko: TermsKo };
   const Content = CONTENT[locale as keyof typeof CONTENT] ?? TermsEn;
   return <LegalPage title={TITLES[locale] ?? TITLES.en} locale={locale}><Content /></LegalPage>;
 }

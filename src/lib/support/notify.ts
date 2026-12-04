@@ -42,6 +42,7 @@ const REPLY_COPY: Record<string, { subject: (id: number) => string; intro: (id: 
   ar: { subject: (id) => `ردّت SpeedNetRDC على طلبك (ORD-${id})`, intro: (id) => `ردّ فريقنا على استفسارك بشأن الطلب ORD-${id}:`, cta: "افتح حسابك للرد" },
   zh: { subject: (id) => `SpeedNetRDC 已回复您的请求（ORD-${id}）`, intro: (id) => `我们的团队已回复您关于订单 ORD-${id} 的咨询：`, cta: "打开账户进行回复" },
   ja: { subject: (id) => `SpeedNetRDCがお問い合わせに返信しました（ORD-${id}）`, intro: (id) => `注文 ORD-${id} に関するお問い合わせに、担当チームが回答しました：`, cta: "アカウントを開いて返信" },
+  ko: { subject: (id) => `SpeedNetRDC가 문의에 답변했습니다(ORD-${id})`, intro: (id) => `주문 ORD-${id} 관련 문의에 담당 팀이 답변했습니다:`, cta: "계정을 열어 답장하기" },
 };
 
 /** Tells the customer the team replied, with the reply and a link to their account. */

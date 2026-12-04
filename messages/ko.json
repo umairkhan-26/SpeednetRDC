@@ -1,0 +1,1146 @@
+{
+  "nav": {
+    "esimStore": "eSIM 스토어",
+    "destinations": "여행지",
+    "regionalPlans": "지역 요금제",
+    "globalPlans": "글로벌 요금제",
+    "howItWorks": "이용 방법",
+    "help": "도움말",
+    "myEsims": "내 eSIM",
+    "language": "언어",
+    "physicalSim": "실물 SIM",
+    "toggleMenu": "메뉴 열기/닫기"
+  },
+  "footer": {
+    "tagline": "어디서나 연결하세요. 180개 이상의 국가와 지역에서 쓸 수 있는 eSIM 데이터를 이메일로 바로 보내 드립니다.",
+    "shopHeading": "쇼핑",
+    "supportHeading": "고객 지원",
+    "languageHeading": "언어",
+    "globalEsim": "글로벌 eSIM",
+    "deviceCompatibility": "지원 기기",
+    "helpCenter": "고객센터",
+    "copyright": "© {year} SpeedNetRDC. All rights reserved.",
+    "designedBy": "디자인:",
+    "privacy": "개인정보 처리방침",
+    "terms": "이용약관",
+    "refunds": "환불 정책",
+    "cookieSettings": "쿠키 설정",
+    "followUs": "팔로우",
+    "followOn": "{network}의 SpeedNetRDC",
+    "popularDestinations": "인기 여행지",
+    "contactUs": "문의하기",
+    "legalNotice": "사업자 정보",
+    "securePayments": "Stripe 안전 결제",
+    "operatedBy": "SpeedNetRDC는 벨기에에 소재한 통신 회사가 운영합니다.",
+    "companyDetails": "{address} · 기업 번호(BCE/KBO) {registration} · VAT 번호 {vat} · {email}",
+    "reviews": "고객 후기"
+  },
+  "home": {
+    "hero": {
+      "titleLine1": "계속 연결하세요.",
+      "titleLine2": "어디서나.",
+      "subtitle": "180개 이상의 국가와 지역에서 바로 쓰는 eSIM 데이터. 약정 없이, 도착하면 바로 연결됩니다.",
+      "explorePlans": "eSIM 요금제 보기",
+      "howItWorks": "이용 방법",
+      "searchPlaceholder": "어디로 여행하시나요?",
+      "search": "검색"
+    },
+    "valueProps": {
+      "instantDeliveryTitle": "즉시 발송",
+      "instantDeliveryDescription": "결제하는 즉시 QR 코드와 개통 정보를 받습니다.",
+      "securePaymentsTitle": "안전한 결제",
+      "securePaymentsDescription": "암호화된 카드 결제. 지원 기기에서는 Apple Pay와 Google Pay도 사용할 수 있습니다.",
+      "keepNumberTitle": "번호 그대로",
+      "keepNumberDescription": "전화와 문자는 기존 SIM으로, 데이터는 eSIM으로 사용합니다.",
+      "supportTitle": "이메일 및 WhatsApp 지원",
+      "supportDescription": "담당자가 직접 답변하며, 보통 영업일 기준 하루 안에 회신합니다."
+    },
+    "steps": {
+      "eyebrow": "이용 방법",
+      "title": "4단계로 간편하게 연결",
+      "searchTitle": "여행지 검색",
+      "searchDescription": "어디로 가는지 알려 주시면 그곳에서 쓸 수 있는 모든 요금제를 보여 드립니다.",
+      "pickTitle": "요금제 선택 후 결제",
+      "pickDescription": "데이터와 사용 기간을 고르고 1분 안에 안전하게 결제하세요.",
+      "scanTitle": "QR 코드 스캔",
+      "scanDescription": "QR 코드를 스캔하거나 개통 정보를 입력하면 바로 설치됩니다.",
+      "landTitle": "도착 후 연결",
+      "landDescription": "지원 네트워크에 처음 접속하면 eSIM이 자동으로 개통됩니다."
+    },
+    "popularDestinations": {
+      "eyebrow": "인기 여행지",
+      "title": "여행자가 가장 많이 접속하는 곳",
+      "allDestinations": "모든 여행지",
+      "names": {
+        "australia": "오스트레일리아",
+        "canada": "캐나다",
+        "europe": "유럽",
+        "global": "글로벌",
+        "japan": "일본",
+        "saudi-arabia": "사우디아라비아",
+        "thailand": "태국",
+        "turkey": "튀르키예",
+        "uae": "아랍에미리트",
+        "united-kingdom": "영국"
+      },
+      "subtitles": {
+        "australia": "오세아니아",
+        "canada": "북아메리카",
+        "japan": "아시아",
+        "saudi-arabia": "중동",
+        "thailand": "아시아",
+        "turkey": "유럽",
+        "uae": "중동",
+        "united-kingdom": "유럽"
+      }
+    },
+    "regionalStrip": {
+      "eyebrow": "여러 나라 지원",
+      "title": "eSIM 하나로 전 일정을",
+      "subtitle": "국경을 넘으시나요? 요금제 하나로 해당 지역의 여러 나라에서 사용합니다.",
+      "seeAllRegions": "모든 지역 보기",
+      "global": "글로벌",
+      "countriesCount": "{count}개국 이상",
+      "countriesCountPlain": "최대 {count}개국",
+      "fromPrice": "{price}부터"
+    }
+  },
+  "auth": {
+    "login": {
+      "title": "로그인",
+      "subtitle": "결제할 때 사용한 이메일을 입력하세요. 로그인 링크를 보내 드립니다. 비밀번호는 필요 없습니다.",
+      "emailLabel": "이메일",
+      "emailPlaceholder": "you@example.com",
+      "emailError": "올바른 이메일 주소를 입력하세요.",
+      "submit": "로그인 링크 받기",
+      "sending": "보내는 중…",
+      "sentTitle": "받은편지함을 확인하세요",
+      "sentBody": "{email} 주소로 주문한 내역이 있으면 로그인 링크를 보내 드렸습니다. 링크는 한 번만 사용할 수 있으며 15분 후 만료됩니다.",
+      "tooMany": "시도 횟수가 너무 많습니다. 잠시 후 다시 시도하세요.",
+      "useDifferent": "다른 이메일 사용",
+      "unavailable": "지금은 로그인할 수 없습니다. eSIM 링크는 주문 확인 이메일에 있습니다. 또는 고객 지원에 문의하세요."
+    },
+    "verify": {
+      "title": "SpeedNetRDC 로그인",
+      "body": "{email} 계정으로 로그인합니다.",
+      "submit": "로그인",
+      "signingIn": "로그인 중…",
+      "invalidTitle": "만료된 링크입니다",
+      "invalidBody": "로그인 링크는 한 번만 사용할 수 있으며 15분 후 만료됩니다.",
+      "newLink": "새 로그인 링크 받기",
+      "tooMany": "시도 횟수가 너무 많습니다. 잠시 후 다시 시도하세요.",
+      "unavailable": "지금은 로그인할 수 없습니다. eSIM 링크는 주문 확인 이메일에 있습니다. 또는 고객 지원에 문의하세요."
+    },
+    "social": {
+      "or": "또는",
+      "continueGoogle": "Google로 계속하기",
+      "continueApple": "Apple로 계속하기",
+      "failed": "{provider} 로그인에 실패했습니다. 다시 시도하거나 이메일 링크를 사용하세요.",
+      "linkTitle": "한 단계 남았습니다",
+      "linkRelayBody": "Apple 이메일이 숨겨져 있고, 해당 주소의 주문 내역이 없습니다. 이전에 주문하신 적이 있다면 그때 사용한 이메일을 입력하세요. 로그인 링크를 보내 드리며, 이후에는 Apple로 그 계정이 열립니다.",
+      "linkConfirmBody": "주문 보호를 위해 이메일을 한 번만 확인해 주세요. 로그인 링크를 보내 드립니다. 이후에는 {provider}(으)로 바로 로그인됩니다.",
+      "linkSubmit": "로그인 링크 받기",
+      "linkSentBody": "사용할 수 있는 주소라면 로그인 링크를 보내 드렸습니다. 15분 안에 같은 브라우저에서 열어 완료하세요.",
+      "continueWithout": "처음 이용합니다: 이 Apple 계정으로 계속",
+      "expiredTitle": "처음부터 다시 해 주세요",
+      "expiredBody": "이 단계가 만료되었습니다.",
+      "backToLogin": "로그인으로 돌아가기",
+      "failedCheckout": "{provider} 로그인에 실패했습니다. 다시 시도하거나 아래에 정보를 입력하세요."
+    }
+  },
+  "regions": {
+    "africa": "아프리카",
+    "americas": "아메리카",
+    "asia": "아시아",
+    "caribbean": "카리브해",
+    "europe": "유럽",
+    "middle-east": "중동",
+    "global": "글로벌",
+    "latin-america": "라틴아메리카",
+    "oceania": "오세아니아",
+    "north-america": "북아메리카",
+    "africa-plus": "아프리카 플러스",
+    "asia-plus": "아시아 플러스",
+    "malaysia-singapore": "말레이시아·싱가포르",
+    "caribbean-plus": "카리브해 플러스",
+    "europe-plus": "유럽 플러스",
+    "europe-mediterranean": "유럽·지중해",
+    "scandinavia-baltics": "북유럽·발트 3국",
+    "middle-east-plus": "중동 플러스",
+    "australia-new-zealand": "호주·뉴질랜드",
+    "isle-of-man-channel-islands": "맨섬·채널 제도",
+    "french-caribbean": "프랑스령 카리브·기아나"
+  },
+  "account": {
+    "title": "내 eSIM",
+    "subtitle": "{email} 계정으로 로그인했습니다. 이 이메일로 구매한 모든 eSIM입니다.",
+    "signOut": "로그아웃",
+    "emptyTitle": "이 이메일의 주문이 아직 없습니다",
+    "emptyBody": "결제가 완료된 주문이 여기에 표시됩니다.",
+    "emptyCta": "eSIM 요금제 보기",
+    "orderNumber": "주문 ORD-{id}",
+    "bought": "구매일: {date}",
+    "statusReady": "설치 가능",
+    "statusPreparing": "준비 중",
+    "statusRefunded": "환불됨",
+    "viewEsim": "eSIM 및 QR 코드 보기",
+    "preparingNote": "준비되면 바로 이메일로 알려 드립니다.",
+    "help": "주문이 보이지 않나요? 결제에 사용한 이메일에 표시됩니다. 도움이 필요하신가요?",
+    "contactSupport": "고객 지원 문의",
+    "mySimsTitle": "내 SIM",
+    "mySimsSubtitle": "보유한 SIM과 데이터 요금제입니다.",
+    "simCard": "SIM 카드",
+    "esim": "eSIM",
+    "ending": "끝자리 {digits}",
+    "noPlan": "현재 이 SIM에는 데이터 요금제가 없습니다.",
+    "planActive": "사용 중",
+    "planWaiting": "지원 국가에서 처음 접속하면 시작됩니다",
+    "dataLeft": "{total} 중 {left} 남음",
+    "expires": "만료일: {date}",
+    "buyMore": "데이터 추가 구매",
+    "checkedAt": "확인 시각: {time}",
+    "viewOrder": "주문 보기",
+    "recharge": "충전",
+    "emptyOtherEmail": "다른 이메일로 주문하셨나요? 로그아웃한 뒤 해당 주소로 로그인 링크를 요청하세요."
+  },
+  "homePhysicalSim": {
+    "eyebrow": "실물 SIM 카드 · 판매 중",
+    "title": "휴대폰이 eSIM을 지원하지 않나요? 실물 SIM을 받으세요",
+    "text": "통신사 잠금이 없는 모든 휴대폰에서 쓰는 SpeedNetRDC SIM 카드. 국제 데이터가 포함되며, 벨기에에서 전 세계로 영업일 3~5일 안에 배송합니다.",
+    "price": "모두 포함 €{total}: SIM 카드, 데이터 {gb}, 전 세계 배송, VAT",
+    "cta": "자세히 보기"
+  },
+  "physicalSim": {
+    "metaTitle": "실물 SIM 카드 — SpeedNetRDC",
+    "eyebrow": "실물 SIM 카드",
+    "title": "휴대폰이 eSIM을 지원하지 않나요? SpeedNetRDC SIM 카드를 받으세요",
+    "subtitle": "통신사 잠금이 없는 모든 휴대폰용 실물 SIM 카드. 국제 데이터 {gb} 포함, 벨기에에서 전 세계로 배송합니다.",
+    "priceTitle": "가격",
+    "simLine": "SIM 카드 + 데이터 {gb}",
+    "shippingLine": "전 세계 배송",
+    "total": "합계",
+    "taxNote": "VAT 포함({vat}).",
+    "features": {
+      "shipsFrom": "벨기에에서 발송",
+      "delivery": "전 세계 영업일 3~5일 배송",
+      "unlocked": "잠금 해제된 모든 휴대폰에서 사용",
+      "data": "국제 데이터 {gb} 포함"
+    },
+    "howTitle": "이용 방법",
+    "steps": {
+      "shipTitle": "발송합니다",
+      "shipText": "벨기에에서 SIM 카드를 우편으로 보냅니다. 어디에 계시든 영업일 3~5일이면 도착합니다.",
+      "insertTitle": "끼우기",
+      "insertText": "잠금 해제된 휴대폰에 SIM을 끼웁니다.",
+      "dataTitle": "연결",
+      "dataText": "데이터가 카드에 이미 들어 있습니다. 데이터 로밍을 켜면 바로 연결됩니다."
+    },
+    "orderTitle": "판매 중",
+    "orderText": "이메일로 주문하세요. 이름과 배송 주소를 보내 주시면 다음 절차를 회신해 드립니다.",
+    "contactButton": "이메일로 주문",
+    "contactSubject": "실물 SIM 카드 주문",
+    "faqTitle": "자주 묻는 질문",
+    "faq": {
+      "whatQ": "SpeedNetRDC SIM 카드란 무엇인가요?",
+      "whatA": "eSIM을 지원하지 않는 휴대폰을 위한 실물 SIM 카드입니다. 국제 데이터 {gb}({days}일 유효, {countries}개국)가 포함되어 도착하는 즉시 사용할 수 있습니다.",
+      "phonesQ": "어떤 휴대폰에서 쓸 수 있나요?",
+      "phonesA": "통신사 잠금이 없고 일반 SIM 카드를 사용하는 모든 휴대폰입니다.",
+      "priceQ": "가격은 얼마인가요?",
+      "priceA": "모두 포함 {total}입니다: SIM 카드, 국제 데이터 {gb}, 전 세계 배송, VAT.",
+      "shippingQ": "어디로 배송하며 얼마나 걸리나요?",
+      "shippingA": "벨기에에서 전 세계로 발송합니다. 배송은 영업일 3~5일 걸립니다.",
+      "whenQ": "지금 주문할 수 있나요?",
+      "whenA": "네. 이름과 배송 주소를 {email}(으)로 보내 주시면 다음 절차를 회신해 드립니다."
+    }
+  },
+  "physicalSimShop": {
+    "metaTitle": "실물 SIM 카드 — SpeedNetRDC",
+    "eyebrow": "실물 SIM 카드",
+    "title": "휴대폰이 eSIM을 지원하지 않나요? SpeedNetRDC SIM 카드를 받으세요",
+    "subtitle": "국제 데이터가 포함된, 잠금 해제된 모든 휴대폰용 실물 SIM 카드. 계속 보관하면서 여행할 때마다 사이트에서 데이터를 추가하세요.",
+    "priceTitle": "가격",
+    "simLine": "SIM 카드 + 데이터 {gb}",
+    "shippingLine": "전 세계 배송",
+    "feesLine": "세금 및 수수료",
+    "total": "합계",
+    "taxFinal": "VAT 포함({vat}).",
+    "taxSurcharge": "세금 및 수수료 5%가 포함됩니다.",
+    "taxVat": "VAT {vat}(21%)가 포함됩니다.",
+    "features": {
+      "shipsFrom": "벨기에에서 발송",
+      "delivery": "전 세계 영업일 3~5일 배송",
+      "unlocked": "잠금 해제된 모든 휴대폰에서 사용",
+      "keep": "데이터 포함 — 카드는 계속 보관하고 여행 때마다 충전"
+    },
+    "howTitle": "이용 방법",
+    "steps": {
+      "orderTitle": "주문",
+      "orderText": "여기에서 SIM 카드를 주문하고 안전하게 결제하세요.",
+      "shipTitle": "발송",
+      "shipText": "벨기에에서 우편으로 보냅니다. 전 세계 어디든 영업일 3~5일이면 도착합니다.",
+      "insertTitle": "끼우기",
+      "insertText": "잠금 해제된 휴대폰에 SIM을 끼우고 데이터 로밍을 켭니다.",
+      "buyTitle": "데이터 사용",
+      "buyText": "데이터가 카드에 이미 들어 있습니다. 더 필요하면 요금제를 고르고 ‘내 SIM에 추가’를 선택하세요.",
+      "connectTitle": "연결",
+      "connectText": "지원 국가에서 처음 접속하면 요금제가 시작됩니다."
+    },
+    "orderTitle": "SIM 카드 주문",
+    "nameLabel": "이름(성명)",
+    "emailLabel": "이메일 주소",
+    "emailHint": "주문 상황을 이 주소로 보내 드립니다. 나중에 이 이메일로 로그인하면 ‘내 SIM’에서 SIM을 볼 수 있습니다.",
+    "addressNote": "배송 주소는 안전 결제 페이지에서 입력합니다. 전 세계로 배송합니다.",
+    "oneSim": "주문당 SIM 카드 1장.",
+    "submit": "결제로 계속 · {total}",
+    "submitting": "안전 결제 페이지를 여는 중…",
+    "invalid": "이름과 올바른 이메일 주소를 입력하세요.",
+    "error": "문제가 발생했습니다. 다시 시도하세요.",
+    "faqTitle": "자주 묻는 질문",
+    "faq": {
+      "whatQ": "SpeedNetRDC SIM 카드란 무엇인가요?",
+      "whatA": "eSIM이 없는 휴대폰을 위한 실물 SIM 카드입니다. 국제 데이터 {gb}가 포함되어 도착 즉시 사용할 수 있고, 필요할 때 언제든 데이터를 추가할 수 있습니다.",
+      "includedQ": "가격에 무엇이 포함되나요?",
+      "includedA": "모두 포함 {total}입니다: SIM 카드, {countries}개국에서 {days}일 유효한 국제 데이터 {gb}, 전 세계 배송, VAT. 데이터는 발송 전에 카드에 넣으며, {days}일 사용 기간은 처음 접속할 때 시작됩니다.",
+      "phonesQ": "어떤 휴대폰에서 쓸 수 있나요?",
+      "phonesA": "통신사 잠금이 없고 일반 SIM 카드를 사용하는 모든 휴대폰입니다.",
+      "shippingQ": "어디로 배송하며 얼마나 걸리나요?",
+      "shippingA": "유럽, 아메리카, 아프리카를 포함해 벨기에에서 전 세계로 발송합니다. 발송 후 영업일 3~5일이면 도착합니다.",
+      "customsQ": "EU 밖에서는 관세가 있나요?",
+      "customsA": "표시 가격에는 VAT가 포함되어 있습니다. EU 밖에서는 도착국이 자체 통관 절차나 수입 비용을 적용할 수 있으며, 그 경우 수령할 때 지불합니다.",
+      "keepQ": "SIM은 얼마나 오래 쓸 수 있나요?",
+      "keepA": "고객님 소유이며 정해진 종료일이 없습니다. {period} 동안 사용하지 않은 SIM은 정지됩니다.",
+      "dataQ": "데이터는 어떻게 추가하나요?",
+      "dataA": "사이트에서 원하는 요금제를 고르고 ‘내 SIM에 추가’를 선택한 뒤 SIM 카드에 인쇄된 번호를 입력하세요. 로그인 상태라면 ‘내 SIM’에서 고를 수도 있습니다.",
+      "startQ": "요금제는 언제 시작되나요?",
+      "startA": "요금제 지원 국가에서 휴대폰이 처음 접속할 때입니다{window}.",
+      "twoQ": "같은 나라의 요금제가 두 개면 어떻게 되나요?",
+      "twoA": "요금제는 함께 쌓이며 각각의 데이터와 만료일이 유지됩니다. {priority}",
+      "returnsQ": "SIM 카드를 반품할 수 있나요?",
+      "returnsA": "{returns}"
+    }
+  },
+  "meta": {
+    "siteTitle": "SpeedNetRDC — 어디서나 바로 쓰는 eSIM 데이터",
+    "siteDescription": "바로 쓰는 eSIM 데이터로 180개 이상의 국가와 지역에서 연결하세요. 약정 없음.",
+    "store": "eSIM 스토어",
+    "destinations": "여행지",
+    "destination": "{country} eSIM",
+    "destinationFallback": "여행지",
+    "regionalPlans": "지역 요금제",
+    "regionPlans": "{region} 요금제",
+    "planFallback": "요금제",
+    "globalPlans": "글로벌 요금제",
+    "help": "고객센터",
+    "howItWorks": "이용 방법",
+    "deviceCompatibility": "지원 기기",
+    "checkout": "결제",
+    "checkoutSuccess": "주문 완료",
+    "checkoutCancelled": "결제 취소",
+    "order": "내 eSIM",
+    "account": "내 eSIM",
+    "physicalSim": "실물 SIM 카드",
+    "cart": "장바구니",
+    "reviews": "고객 후기",
+    "review": "후기 작성",
+    "unsubscribe": "후기 요청 이메일"
+  },
+  "format": {
+    "unlimited": "무제한",
+    "days": "{count, plural, other {#일}}",
+    "global": "글로벌",
+    "globalPlus": "글로벌 플러스",
+    "planName": "{area} {data} / {validity}"
+  },
+  "planCard": {
+    "bestValue": "최고 가성비",
+    "badgePriceDrop": "가격 인하",
+    "badgeNew": "신규",
+    "data": "데이터",
+    "validity": "사용 기간",
+    "from": "최저",
+    "viewPlan": "요금제 보기",
+    "countries": "{count, plural, other {#개국}}",
+    "fairUse": "공정 사용: {gb} GB"
+  },
+  "store": {
+    "title": "‘{destination}’ 요금제",
+    "everywhere": "전 지역",
+    "subtitle": "여행지, 지역, 데이터, 기간으로 걸러 딱 맞는 eSIM을 찾으세요.",
+    "found": "{count, plural, other {요금제 #개}}",
+    "capped": " — 처음 {cap}개를 표시합니다. 더 보려면 검색 조건을 좁히세요",
+    "noResultsTitle": "조건에 맞는 요금제가 없습니다",
+    "noResultsText": "필터를 해제하거나 다른 여행지를 검색해 보세요."
+  },
+  "sort": {
+    "sortBy": "정렬",
+    "recommended": "추천순",
+    "price": "낮은 가격순",
+    "data": "데이터 많은 순",
+    "validity": "사용 기간 긴 순",
+    "value": "가성비순"
+  },
+  "filters": {
+    "destination": "여행지",
+    "destinationPlaceholder": "국가 또는 지역 검색",
+    "region": "지역",
+    "allRegions": "모든 지역",
+    "dataAmount": "데이터 용량",
+    "anyData": "전체",
+    "dataMin": "{amount}GB 이상",
+    "duration": "기간",
+    "anyDuration": "전체",
+    "days": "{count, plural, other {#일}}",
+    "maxPrice": "최대 가격",
+    "anyPrice": "전체",
+    "under": "{price} 미만",
+    "network": "네트워크",
+    "allNetworks": "모든 네트워크",
+    "unlimitedOnly": "무제한 데이터만",
+    "fiveG": "5G 지원"
+  },
+  "destinations": {
+    "title": "모든 나라를 한 번에",
+    "subtitle": "180개 이상의 국가와 지역의 eSIM 데이터 요금제를 지역별로 둘러보세요.",
+    "filterPlaceholder": "국가 검색…",
+    "noMatch": "‘{query}’와(과) 일치하는 국가가 없습니다."
+  },
+  "destinationTile": {
+    "from": "최저"
+  },
+  "installSteps": {
+    "openSettings": "휴대폰 설정 열기",
+    "selectMobile": "‘모바일/셀룰러’ 선택",
+    "addEsim": "‘eSIM 추가’ 선택",
+    "scanQr": "SpeedNetRDC QR 코드 스캔",
+    "enableData": "모바일 데이터에 SpeedNetRDC 지정"
+  },
+  "destination": {
+    "title": "{country} eSIM",
+    "oneCountry": "1개국 지원",
+    "networks": "{count, plural, other {네트워크 #개}}",
+    "plansEyebrow": "요금제",
+    "plansTitle": "요금제를 선택하세요",
+    "setupEyebrow": "설정",
+    "installTitle": "5단계 설치",
+    "deviceEyebrow": "기기 확인",
+    "deviceTitle": "휴대폰이 지원되나요?",
+    "needDifferent": "다른 나라가 필요하신가요?",
+    "browseAll": "모든 여행지 보기",
+    "alsoEyebrow": "다른 선택",
+    "alsoTitle": "{country}에서도 쓸 수 있는 지역·글로벌 요금제",
+    "alsoText": "이 나라를 포함해 여러 나라를 지원하는 요금제입니다. 요금제마다 지원 국가가 표시됩니다."
+  },
+  "coverage": {
+    "eyebrow": "지원 지역",
+    "title": "지원 지역 및 네트워크",
+    "countriesCovered": "지원 국가({count})",
+    "availableNetworks": "이용 가능한 네트워크",
+    "speed": "속도",
+    "dataOptions": "데이터 옵션",
+    "worksIn": "{count, plural, other {#개국에서 사용 가능}}",
+    "worksOnly": "{country}에서만 사용 가능",
+    "noInternet": "이 나라들 밖에서는 인터넷이 되지 않습니다.",
+    "noInternetSingle": "{country} 밖에서는 인터넷이 되지 않습니다.",
+    "notIncluded": "미포함",
+    "notIncludedHint": "같은 지역이지만 이 요금제를 쓸 수 없는 곳:",
+    "showMore": "+{count}개 더 보기",
+    "showLess": "접기"
+  },
+  "taglines": {
+    "default": "{country}에서 바로 쓰는 eSIM 데이터.",
+    "custom": {
+      "argentina": "부에노스아이레스에서 파타고니아까지.",
+      "australia": "시드니에서 아웃백까지 든든하게.",
+      "bahamas": "섬을 오가도 끊김 없이.",
+      "brazil": "리우에서 아마존까지, 믿을 수 있는 데이터.",
+      "canada": "밴쿠버에서 토론토까지 언제나 연결.",
+      "colombia": "보고타에서 카르타헤나까지 끊김 없이.",
+      "dominican-republic": "리조트에서 도심까지 언제나 연결.",
+      "egypt": "카이로에서 홍해까지 계속 연결.",
+      "fiji": "섬 리조트에서도 안정적인 데이터.",
+      "france": "에펠탑에서 리비에라까지 어디서나 온라인.",
+      "germany": "16개 주 전역에서 빠르고 안정적인 데이터.",
+      "indonesia": "발리 해변에서 자카르타 도심까지.",
+      "israel": "해안에서 사막까지 연락 유지.",
+      "italy": "이탈리아 여행에 발맞추는 데이터.",
+      "japan": "도쿄에서 교토까지 초고속 5G.",
+      "kenya": "나이로비와 사파리 지역까지.",
+      "mexico": "해변 마을에서 멕시코시티까지 항상 연결.",
+      "morocco": "마라케시 시장에서 사하라까지.",
+      "new-zealand": "북섬에서 남섬까지 항상 연결.",
+      "qatar": "도하의 스카이라인과 함께하는 데이터.",
+      "saudi-arabia": "리야드에서 제다까지 믿을 수 있는 커버리지.",
+      "singapore": "도시 전역 5G, 음영 지역 없음.",
+      "south-africa": "케이프타운에서 크루거까지 언제나 연락 가능.",
+      "south-korea": "세계에서 손꼽히게 빠른 네트워크.",
+      "spain": "해안에서 도시까지 스페인 전역 끊김 없이.",
+      "thailand": "방콕 거리에서 섬 해변까지 항상 연결.",
+      "turkey": "이스탄불에서 해안까지 신호를 놓치지 않게.",
+      "uae": "두바이와 아부다비 모두 연결.",
+      "united-kingdom": "런던에서 하일랜드까지 언제나 연결.",
+      "united-states": "동부에서 서부까지, 로밍 요금 걱정 없이.",
+      "vietnam": "긴 해안선 끝까지 안정적인 데이터."
+    }
+  },
+  "faq": {
+    "eyebrow": "FAQ",
+    "title": "자주 묻는 질문",
+    "destination": [
+      {
+        "id": "what-is-esim",
+        "question": "eSIM이란 무엇인가요?",
+        "answer": "eSIM은 휴대폰에 내장된 디지털 SIM입니다. 실물 카드를 바꾸는 대신 QR 코드를 스캔하거나 링크를 눌러 요금제를 설치합니다. 매장 방문도 대기도 필요 없습니다."
+      },
+      {
+        "id": "when-install",
+        "question": "eSIM은 언제 설치해야 하나요?",
+        "answer": "구매 후 언제든 설치할 수 있지만, Wi-Fi를 쓸 수 있는 출발 전을 권장합니다. 요금제는 여행지에서 지원 네트워크에 접속해야 개통됩니다."
+      },
+      {
+        "id": "keep-number",
+        "question": "기존 번호를 유지할 수 있나요?",
+        "answer": "네. eSIM은 기존 SIM에 데이터 전용 회선을 하나 더 추가하므로, 전화와 문자는 계속 기존 번호로 받습니다."
+      },
+      {
+        "id": "hotspot",
+        "question": "핫스팟을 사용할 수 있나요?",
+        "answer": "대부분의 SpeedNetRDC 요금제는 추가 비용 없이 핫스팟/테더링을 지원합니다. 해당 요금제는 상세 페이지의 ‘핫스팟’ 항목에서 확인하세요."
+      }
+    ],
+    "help": [
+      {
+        "id": "delivery",
+        "question": "eSIM은 얼마나 빨리 받나요?",
+        "answer": "즉시 받습니다. 결제가 완료되면 바로 계정과 받은편지함에서 QR 코드와 개통 정보를 확인할 수 있습니다."
+      },
+      {
+        "id": "compatible",
+        "question": "휴대폰이 eSIM을 지원하지 않으면요?",
+        "answer": "구매 전에 지원 기기 페이지에서 확인하세요. eSIM 요금제는 eSIM 지원 휴대폰에서만 작동합니다."
+      },
+      {
+        "id": "refund",
+        "question": "환불받을 수 있나요?",
+        "answer": "환불 요청은 contact@speednetrdc.com으로 문의하세요."
+      },
+      {
+        "id": "payment",
+        "question": "어떤 결제 수단을 사용할 수 있나요?",
+        "answer": "Stripe의 안전 결제 페이지에서 체크카드와 신용카드를 사용할 수 있습니다. 지원 기기에서는 Apple Pay와 Google Pay도 제공됩니다."
+      },
+      {
+        "id": "recharge",
+        "question": "eSIM은 어떻게 충전하나요?",
+        "answer": "결제에 사용한 이메일로 로그인해 ‘내 SIM’을 열고, eSIM 옆의 ‘충전’을 누른 뒤 현재 계신 나라를 지원하는 요금제를 고르세요. 요금제 페이지의 ‘내 SIM에 추가’를 선택해도 됩니다. 새 데이터는 같은 eSIM에 추가됩니다."
+      },
+      {
+        "id": "contact",
+        "question": "담당자에게 어떻게 연락하나요?",
+        "answer": "contact@speednetrdc.com으로 이메일을 보내 주세요. 보통 영업일 기준 하루 안에 답변합니다. 자주 묻는 질문은 오른쪽 아래의 채팅 버튼에서 바로 확인하세요."
+      }
+    ]
+  },
+  "regionalPlans": {
+    "title": "eSIM 하나로 전 일정을",
+    "subtitle": "한 지역에서 여러 국경을 넘으시나요? 요금제 하나로 여러 나라에서 사용합니다.",
+    "countries": "{count, plural, one {#개국} other {최대 #개국}}",
+    "from": "{price}부터"
+  },
+  "regionPage": {
+    "eyebrow": "{region} eSIM",
+    "titleStart": "eSIM 하나로.",
+    "titleEnd": "{region} 전체를.",
+    "subtitle": "{region}에서 최대 {count}개국을 지원하는 요금제로, 국경마다 SIM을 바꿀 필요가 없습니다. 요금제마다 지원 국가가 정확히 표시됩니다.",
+    "statCountries": "지원 국가",
+    "statNetwork": "네트워크",
+    "statSpeed": "속도",
+    "statValidity": "사용 기간",
+    "validityRange": "{min}~{max, plural, other {#일}}"
+  },
+  "globalPlans": {
+    "budget": {
+      "label": "글로벌",
+      "eyebrow": "글로벌 eSIM",
+      "titleStart": "eSIM 하나로.",
+      "titleEnd": "세계가 당신의 것.",
+      "subtitle": "일상용 글로벌 요금제 — GB당 가장 낮은 가격으로 넓게 지원합니다."
+    },
+    "premium": {
+      "label": "글로벌 플러스",
+      "eyebrow": "글로벌 플러스 eSIM",
+      "titleStart": "글로벌 플러스.",
+      "titleEnd": "더 넓게, 더 빠르게.",
+      "subtitle": "프리미엄 글로벌 등급 — 어디서나 연결이 필요한 여행자를 위해 더 많은 통신사를 지원합니다."
+    },
+    "statCountries": "지원 국가",
+    "statNetwork": "네트워크",
+    "statSpeed": "속도",
+    "statPlans": "요금제"
+  },
+  "planDetail": {
+    "title": "{area} eSIM",
+    "dataAllowance": "데이터 제공량",
+    "validity": "사용 기간",
+    "network": "네트워크",
+    "speed": "속도",
+    "hotspot": "핫스팟",
+    "supported": "지원",
+    "notSupported": "미지원",
+    "activationPolicy": "개통 방식",
+    "activationPolicyValue": "지원 네트워크에 처음 접속하면 자동 개통",
+    "supportedDevices": "지원 기기",
+    "supportedDevicesValue": "eSIM을 지원하고 잠금 해제된 휴대폰",
+    "refunds": "환불",
+    "refundsValue": "환불 요청: contact@speednetrdc.com",
+    "totalPrice": "총 가격",
+    "buy": "이 eSIM 구매",
+    "checkDevice": "지원 기기 확인",
+    "instantSecure": "즉시 발송 · 안전 결제",
+    "whereTitle": "이 요금제를 어디에 넣을까요?",
+    "newEsim": "새 eSIM",
+    "newEsimHint": "이 요금제로 새 eSIM 받기",
+    "addToSim": "내 SIM에 추가",
+    "addToSimHint": "이미 가진 SIM에 넣기",
+    "buyTopUp": "이 요금제를 내 SIM에 추가",
+    "fairUse": "공정 사용",
+    "fairUseValue": "공정 사용 한도 {gb} GB",
+    "multiCountryNote": "이 요금제는 한 나라에서만 사용할 수 있습니다. 여러 나라를 방문한다면 지역 또는 글로벌 요금제를 선택하세요.",
+    "multiCountryRegional": "지역 요금제",
+    "multiCountryGlobal": "글로벌 요금제"
+  },
+  "salesPaused": {
+    "title": "eSIM 주문이 일시 중단되었습니다",
+    "notice": "개선 작업 중이며 곧 재개합니다.",
+    "page": "몇 가지 개선 작업을 하고 있으며 곧 재개합니다. 그동안에도 요금제를 둘러보고 휴대폰의 eSIM 지원 여부를 확인할 수 있습니다.",
+    "browsePlans": "요금제 보기",
+    "checkPhone": "내 휴대폰 확인",
+    "questions": "궁금한 점이 있나요?",
+    "getHelp": "도움받기"
+  },
+  "checkout": {
+    "title": "결제",
+    "noPlanTitle": "선택한 요금제가 없습니다",
+    "noPlanText": "먼저 eSIM 요금제를 고른 다음 결제로 돌아오세요.",
+    "browsePlans": "eSIM 요금제 보기",
+    "trouble": "문제가 있나요?",
+    "getHelp": "도움받기",
+    "planStep": {
+      "title": "요금제 확인",
+      "subtitle": "계속하기 전에 내용을 확인하세요.",
+      "changePlan": "다른 요금제인가요? 변경하기",
+      "subtitleTopUp": "이 요금제는 이미 가진 SIM에 추가됩니다. 새 eSIM을 설치할 필요가 없습니다."
+    },
+    "accountStep": {
+      "title": "고객 정보",
+      "subtitle": "eSIM과 영수증을 이 이메일로 보내 드립니다.",
+      "fullName": "이름(성명)",
+      "namePlaceholder": "홍길동",
+      "nameError": "이름을 입력하세요.",
+      "email": "이메일 주소",
+      "emailPlaceholder": "you@example.com",
+      "emailError": "올바른 이메일 주소를 입력하세요.",
+      "signedIn": "로그인 상태입니다",
+      "change": "다른 정보 사용"
+    },
+    "paymentStep": {
+      "title": "결제 수단",
+      "intro": "카드 정보는 Stripe의 안전 결제 페이지에서 입력합니다. 당사는 카드 번호를 보거나 저장하지 않습니다.",
+      "methods": "다음 화면에서 카드, Apple Pay, Google Pay 등 당사 계정에서 사용 가능한 결제 수단이 표시됩니다. 결제는 Stripe가 처리하며, 그곳에서 확인하기 전에는 청구되지 않습니다.",
+      "consent": "결제 직후 eSIM을 제공해 주세요. 제공된 후에는 통상의 14일 청약 철회권이 더 이상 적용되지 않음을 이해합니다. <refunds>환불 정책</refunds>에 명시된 경우에는 계속 환불받을 수 있습니다.",
+      "legal": "계속하면 <terms>이용약관</terms>과 <refunds>환불 정책</refunds>에 동의하는 것입니다. 데이터 사용 방식은 <privacy>개인정보 처리방침</privacy>에서 확인하세요.",
+      "pay": "안전 결제로 계속 · {total}",
+      "errorPaused": "eSIM 주문이 일시 중단되었습니다. 곧 재개하니 나중에 다시 시도하세요.",
+      "errorDetails": "올바른 이름과 이메일 주소를 입력하세요",
+      "errorPlan": "알 수 없는 요금제입니다",
+      "errorConsent": "eSIM 즉시 제공을 확인하는 칸에 체크해 주세요.",
+      "errorGeneric": "결제를 시작할 수 없습니다. 다시 시도하세요.",
+      "consentTopUp": "결제 직후 데이터 요금제를 제공해 주세요. 제공된 후에는 통상의 14일 청약 철회권이 더 이상 적용되지 않음을 이해합니다. <refunds>환불 정책</refunds>에 명시된 경우에는 계속 환불받을 수 있습니다.",
+      "errorTopUpUnavailable": "기존 SIM에 요금제를 추가하는 기능은 아직 사용할 수 없습니다.",
+      "errorTooMany": "시도 횟수가 너무 많습니다. 잠시 후 다시 시도하세요.",
+      "errorSimNotFound": "해당 SIM을 찾을 수 없습니다. SIM 카드에 인쇄된 번호를 확인하세요.",
+      "errorChooseSim": "결제하기 전에 요금제를 추가할 SIM을 선택하세요.",
+      "consentCart": "결제 직후 eSIM을 제공해 주세요. 제공된 후에는 통상의 14일 청약 철회권이 더 이상 적용되지 않음을 이해합니다. <refunds>환불 정책</refunds>에 명시된 경우에는 계속 환불받을 수 있습니다.",
+      "errorCart": "장바구니를 현재 상태로는 결제할 수 없습니다. 확인 후 다시 시도하세요.",
+      "errorCartPlan": "장바구니의 요금제 하나가 더 이상 판매되지 않습니다. 장바구니를 확인하세요.",
+      "errorStock": "현재 그 수량의 eSIM이 없습니다. 수량을 줄이거나 문의해 주세요."
+    },
+    "summary": {
+      "title": "주문 요약",
+      "destination": "여행지",
+      "plan": "요금제",
+      "validity": "사용 기간",
+      "data": "데이터",
+      "price": "가격",
+      "taxes": "세금 및 수수료",
+      "total": "합계",
+      "footer": "암호화 결제 · 즉시 발송 · 환불 요청: contact@speednetrdc.com",
+      "addedTo": "추가 대상",
+      "simEnding": "끝자리 {last4} SIM",
+      "chooseSim": "내 SIM(선택하세요)",
+      "plainTotal": "한 번에 {total}을 결제합니다: 요금제({price}) + 세금 및 수수료({fees}).",
+      "footerTopUp": "암호화 결제 · 몇 분 안에 SIM에 추가 · 환불 요청: contact@speednetrdc.com",
+      "cartTotal": "한 번에 {total}을 결제합니다: 요금제({price}) + 세금 및 수수료({fees})."
+    },
+    "cancelled": {
+      "title": "결제가 취소되었습니다",
+      "text": "청구되지 않았습니다. 장바구니 내용은 그대로 있으며 언제든 다시 시도할 수 있습니다.",
+      "backToPlans": "요금제로 돌아가기",
+      "getHelp": "도움받기"
+    },
+    "success": {
+      "confirming": "결제를 확인하는 중…",
+      "settingUp": "결제 완료 — eSIM을 설정하는 중…",
+      "fewSeconds": "보통 몇 초면 됩니다. 이 페이지를 닫지 마세요.",
+      "needsMomentTitle": "결제 완료 — eSIM에 시간이 조금 더 필요합니다",
+      "stillPreparingTitle": "결제 완료 — eSIM을 아직 준비 중입니다",
+      "needsMomentText": "eSIM 자동 설정 중 문제가 발생했습니다. 담당 팀에 전달되었으며 설정을 마무리해 드립니다.",
+      "stillPreparingText": "평소보다 오래 걸리고 있습니다.",
+      "orderPageNote": "eSIM과 QR 코드는 전용 주문 페이지에 표시됩니다. 즐겨찾기에 추가하세요. 링크를 가진 사람은 누구나 eSIM을 볼 수 있습니다.",
+      "openOrderPage": "내 주문 페이지 열기",
+      "getHelp": "도움받기",
+      "paymentFailedTitle": "결제가 완료되지 않았습니다",
+      "notConfirmedTitle": "아직 결제를 확인할 수 없습니다",
+      "paymentFailedText": "카드에서 청구되지 않았습니다. 다시 시도하거나 다른 결제 수단을 사용하세요.",
+      "notConfirmedText": "확인이 평소보다 오래 걸릴 때 나타날 수 있습니다. 청구되었다면 고객 지원에 문의하세요. 해결해 드립니다.",
+      "missingSession": "결제 세션이 없습니다.",
+      "somethingWrong": "문제가 발생했습니다.",
+      "backToPlans": "요금제로 돌아가기",
+      "cartTitle": "결제 완료: eSIM {count}개",
+      "cartText": "eSIM마다 QR 코드가 있는 별도 페이지가 있으며, 각각의 링크를 이메일로 보내 드립니다. 링크는 그 eSIM을 설치할 사람에게만 공유하세요.",
+      "esimNumber": "eSIM {number} · 주문 ORD-{id}",
+      "esimReady": "설치 가능",
+      "esimPreparing": "설정 중…",
+      "esimDelayed": "조금 더 걸립니다. 이메일로 알려 드립니다",
+      "openEsim": "이 eSIM 열기"
+    },
+    "cartStep": {
+      "title": "요금제 확인",
+      "subtitle": "결제 전에 각 요금제를 어디에서 쓸 수 있는지 확인하세요.",
+      "edit": "장바구니 변경"
+    }
+  },
+  "orderPage": {
+    "orderNumber": "주문 ORD-{id}",
+    "readyTitle": "eSIM을 설치할 수 있습니다",
+    "readyText": "요금제는 지원 국가에서 휴대폰이 네트워크에 처음 접속할 때 시작되며, 그 전에는 시작되지 않습니다.",
+    "installOnPhone": "이 iPhone에 설치",
+    "installOnPhoneHint": "한 번 누르면 이 iPhone의 eSIM 설정이 열립니다(iOS 17.4 이상). 다른 휴대폰에 설치하려면 그 휴대폰으로 아래 QR 코드를 스캔하세요.",
+    "qrAlt": "eSIM 설치 QR 코드",
+    "scanTitle": "eSIM을 설치할 휴대폰으로 이 QR 코드를 스캔하세요",
+    "iphoneSteps": "설정 › 셀룰러 › eSIM 추가 › QR 코드 사용",
+    "androidSteps": "설정 › 네트워크 및 인터넷 › SIM › eSIM 추가(표현은 제조사마다 다름)",
+    "roaming": "도착하면 이 eSIM의 데이터 로밍을 켜세요.",
+    "wifi": "Wi-Fi가 있을 때, 가능하면 출발 전에 설치하세요.",
+    "manualTitle": "스캔이 안 되나요? 직접 입력하세요",
+    "smdpAddress": "SM-DP+ 주소",
+    "activationCode": "활성화 코드",
+    "keepPrivate": "이 페이지를 공개하지 마세요. 링크나 QR 코드를 가진 사람은 누구나 eSIM을 설치할 수 있으며 설치는 한 번만 가능합니다. 다시 볼 수 있도록 즐겨찾기에 추가하세요.",
+    "failedTitle": "eSIM에 시간이 조금 더 필요합니다",
+    "settingUpTitle": "eSIM을 설정하고 있습니다",
+    "failedText": "결제는 완료되었으나 eSIM 자동 설정 중 문제가 발생했습니다. 담당 팀에 전달되었으며, 마무리한 뒤 필요하면 {email}(으)로 연락드립니다.",
+    "settingUpText": "결제가 완료되었습니다. 보통 1분 이내에 준비됩니다. 잠시 후 페이지를 새로고침하세요.",
+    "qrWillAppear": "준비되면 여기에 QR 코드가 표시됩니다. 이 페이지를 즐겨찾기에 추가하세요.",
+    "yourEmail": "고객님의 이메일",
+    "questions": "궁금한 점이 있나요?",
+    "getHelp": "도움받기",
+    "sim": {
+      "awaitingTitle": "SIM 발송을 준비하고 있습니다",
+      "shippedTitle": "SIM이 발송되었습니다",
+      "deliveredTitle": "SIM이 배달되었습니다",
+      "awaitingText": "SIM 카드를 준비 중입니다. 벨기에에서 발송하며 보통 발송 후 영업일 3~5일이면 도착합니다. 발송하면 이메일로 알려 드립니다.",
+      "shippedText": "SIM 카드를 발송했습니다. 보통 영업일 3~5일이면 도착합니다.",
+      "deliveredText": "SIM 카드가 도착했습니다. 끼운 다음 데이터 요금제를 추가하세요.",
+      "shippingTo": "배송지",
+      "status": "상태",
+      "paid": "결제 완료 · {date}",
+      "posted": "발송 · {date}",
+      "tracking": "송장 번호:",
+      "delivered": "배달 완료 · {date}",
+      "iccid": "SIM 번호(ICCID):",
+      "whenArrives": "도착하면",
+      "step1": "잠금 해제된 휴대폰에 SIM을 끼웁니다.",
+      "step2": "국제 데이터가 카드에 이미 들어 있습니다. 나중에 더 필요하면 사이트에서 요금제를 고르고 ‘내 SIM에 추가’를 선택하세요.",
+      "step3": "이 SIM의 데이터 로밍을 켭니다. 요금제는 지원 국가에서 처음 접속할 때 시작됩니다.",
+      "keep": "카드는 고객님 소유입니다. 여행할 때마다 데이터를 추가하세요. {period} 동안 사용하지 않은 SIM은 정지됩니다.",
+      "productName": "SpeedNetRDC SIM 카드"
+    },
+    "topup": {
+      "readyTitle": "요금제가 SIM에 추가되었습니다",
+      "readyText": "끝자리 {ending} SIM에 {plan} 요금제를 추가했습니다. 설치할 것은 없습니다. 요금제는 지원 국가에서 휴대폰이 처음 접속할 때 시작됩니다{window}. 이 SIM의 데이터 로밍이 켜져 있는지 확인하세요.",
+      "failedTitle": "요금제에 시간이 조금 더 필요합니다",
+      "addingTitle": "끝자리 {ending} SIM에 요금제를 추가하는 중",
+      "failedText": "결제는 완료되었으나 요금제 자동 추가 중 문제가 발생했습니다. 담당 팀에 전달되었으며, 마무리한 뒤 필요하면 {email}(으)로 연락드립니다.",
+      "addingText": "결제가 완료되었습니다. 보통 1분 이내에 끝납니다. 잠시 후 페이지를 새로고침하세요."
+    },
+    "coverageTitle": "이 요금제를 쓸 수 있는 곳",
+    "coverageText": "데이터는 이 나라들에서만 작동합니다. 그 밖에서는 휴대폰에 신호가 보여도 인터넷이 되지 않습니다.",
+    "coverageTextSingle": "데이터는 {country}에서만 작동합니다. 다른 곳에서는 휴대폰에 신호가 보여도 인터넷이 되지 않습니다.",
+    "noInternetTitle": "인터넷이 안 되나요?",
+    "noInternet1": "eSIM 회선을 켜세요: 설정 → 모바일 데이터(셀룰러) → 이 eSIM 선택.",
+    "noInternet2": "모바일 데이터를 이 eSIM으로 지정하고 해당 회선의 데이터 로밍을 켜세요.",
+    "noInternet3": "위에 표시된 나라 중 한 곳에 있는지 확인하세요.",
+    "noInternet4": "휴대폰을 다시 시작하고 1분 기다리세요. 그래도 안 되면 주문 번호와 함께 문의해 주세요.",
+    "keepEsim": "작동하지 않아도 휴대폰에서 eSIM을 삭제하지 마세요. 다시 설치할 수 없습니다. 먼저 문의해 주세요.",
+    "reportIntro": "여전히 인터넷이 안 되나요?",
+    "reportLink": "내 계정에서 문제 신고"
+  },
+  "help": {
+    "title": "무엇을 도와드릴까요?",
+    "subtitle": "빠른 답을 찾거나 이메일 또는 WhatsApp으로 담당자에게 연락하세요.",
+    "categories": {
+      "installation": {
+        "title": "설치 도움",
+        "description": "QR 및 수동 설정 단계별 안내."
+      },
+      "compatibility": {
+        "title": "지원 기기",
+        "description": "휴대폰이 eSIM을 지원하는지 확인."
+      },
+      "payment": {
+        "title": "결제 도움",
+        "description": "카드, 전자지갑, 영수증, 환불."
+      },
+      "activation": {
+        "title": "eSIM 개통",
+        "description": "도착해서 요금제 사용 시작하기."
+      }
+    },
+    "whatsappTitle": "WhatsApp",
+    "whatsappText": "WhatsApp으로 메시지를 보내 주세요.",
+    "whatsappButton": "WhatsApp으로 상담",
+    "emailSupport": "이메일 지원",
+    "emailSupportText": "보통 영업일 기준 하루 안에 답변합니다."
+  },
+  "howItWorks": {
+    "title": "검색부터 <accent>연결</accent>까지 몇 분",
+    "subtitle": "SIM 트레이도, 매장 방문도, 로밍 요금 폭탄도 없습니다. SpeedNetRDC로 접속하는 방법을 소개합니다.",
+    "explore": "eSIM 요금제 보기",
+    "setupEyebrow": "설정",
+    "setupTitle": "eSIM 설치하기"
+  },
+  "deviceChecker": {
+    "pickBrand": "1 · 제조사 선택",
+    "otherBrand": "기타",
+    "selectModel": "2 · 모델 선택",
+    "chooseModel": "모델을 선택하세요…",
+    "compatible": "eSIM 지원",
+    "mayNotSupport": "eSIM 미지원일 수 있음",
+    "compatibleText": "{model}은(는) eSIM을 지원합니다. 구매 전에 통신사 잠금이 해제되어 있고 최신 소프트웨어인지, 설치에 쓸 Wi-Fi가 있는지 확인하세요.",
+    "unconfirmedText": "{model}의 eSIM 지원을 확인하지 못했습니다. 기기 설정을 확인하거나 고객 지원에 문의하세요.",
+    "models": [
+      {
+        "model": "iPhone 13 series",
+        "label": "iPhone 13 시리즈"
+      },
+      {
+        "model": "iPhone 12 series",
+        "label": "iPhone 12 시리즈"
+      },
+      {
+        "model": "iPhone 11 series",
+        "label": "iPhone 11 시리즈"
+      },
+      {
+        "model": "iPhone SE (2nd gen or later)",
+        "label": "iPhone SE (2세대 이상)"
+      },
+      {
+        "model": "iPhone SE (1st gen)",
+        "label": "iPhone SE (1세대)"
+      },
+      {
+        "model": "iPhone X / 8 / 8 Plus or earlier",
+        "label": "iPhone X / 8 / 8 Plus 이하"
+      },
+      {
+        "model": "Galaxy S25 series",
+        "label": "Galaxy S25 시리즈"
+      },
+      {
+        "model": "Galaxy S24 series",
+        "label": "Galaxy S24 시리즈"
+      },
+      {
+        "model": "Galaxy S23 series",
+        "label": "Galaxy S23 시리즈"
+      },
+      {
+        "model": "Galaxy S22 series",
+        "label": "Galaxy S22 시리즈"
+      },
+      {
+        "model": "Galaxy S21 series",
+        "label": "Galaxy S21 시리즈"
+      },
+      {
+        "model": "Galaxy S20 series",
+        "label": "Galaxy S20 시리즈",
+        "notes": "일부 통신사 모델은 eSIM이 해당 통신사 전용으로 잠겨 출고됩니다."
+      },
+      {
+        "model": "Galaxy Z Fold / Z Flip (all generations)",
+        "label": "Galaxy Z Fold / Z Flip (전 세대)"
+      },
+      {
+        "model": "Galaxy Note 20 series",
+        "label": "Galaxy Note 20 시리즈"
+      },
+      {
+        "model": "Galaxy S10 series or earlier",
+        "label": "Galaxy S10 시리즈 이하"
+      },
+      {
+        "model": "Galaxy A-series (budget line)",
+        "label": "Galaxy A 시리즈 (보급형)",
+        "notes": "대부분의 A 시리즈 휴대폰에는 eSIM 칩이 없습니다."
+      },
+      {
+        "model": "Pixel 9 series",
+        "label": "Pixel 9 시리즈"
+      },
+      {
+        "model": "Pixel 8 series",
+        "label": "Pixel 8 시리즈"
+      },
+      {
+        "model": "Pixel 7 series",
+        "label": "Pixel 7 시리즈"
+      },
+      {
+        "model": "Pixel 6 series",
+        "label": "Pixel 6 시리즈"
+      },
+      {
+        "model": "Pixel 4 series",
+        "label": "Pixel 4 시리즈"
+      },
+      {
+        "model": "Pixel 3a / 3a XL",
+        "label": "Pixel 3a / 3a XL",
+        "notes": "3a 시리즈는 eSIM 칩 없이 출시되었습니다."
+      },
+      {
+        "model": "Xiaomi 14 / 14 Ultra",
+        "label": "Xiaomi 14 / 14 Ultra",
+        "notes": "eSIM 지원은 지역마다 다릅니다. 기기가 eSIM 지원 시장에서 판매된 것인지 확인하세요."
+      },
+      {
+        "model": "Xiaomi 13 / 13 Pro",
+        "label": "Xiaomi 13 / 13 Pro",
+        "notes": "eSIM 지원은 지역마다 다릅니다. 기기가 eSIM 지원 시장에서 판매된 것인지 확인하세요."
+      },
+      {
+        "model": "Redmi / Poco series",
+        "label": "Redmi / Poco 시리즈",
+        "notes": "Redmi와 Poco 휴대폰은 현재 eSIM 없이 출고됩니다."
+      },
+      {
+        "model": "Other Xiaomi model",
+        "label": "기타 Xiaomi 모델"
+      },
+      {
+        "model": "Razr / Razr+ (all generations)",
+        "label": "Razr / Razr+ (전 세대)"
+      },
+      {
+        "model": "Edge 40 / 50 series",
+        "label": "Edge 40 / 50 시리즈"
+      },
+      {
+        "model": "Moto G series",
+        "label": "Moto G 시리즈",
+        "notes": "G 시리즈에는 eSIM 칩이 없습니다."
+      },
+      {
+        "model": "Other Motorola model",
+        "label": "기타 Motorola 모델"
+      },
+      {
+        "model": "My device isn't listed",
+        "label": "목록에 없는 기기",
+        "notes": "eSIM 지원을 자동으로 확인하지 못했습니다. 기기 설정의 모바일/셀룰러에서 ‘eSIM 추가’가 있는지 확인하거나 고객 지원에 문의하세요."
+      }
+    ]
+  },
+  "devicePage": {
+    "title": "내 휴대폰에서 SpeedNetRDC를 쓸 수 있나요?",
+    "subtitle": "아래에서 기기를 선택하면 eSIM 지원 여부를 바로 알려 드립니다.",
+    "cards": {
+      "capable": {
+        "title": "eSIM 지원 휴대폰",
+        "description": "2018년 이후 출시된 대부분의 휴대폰이 eSIM을 지원합니다. 위에서 모델을 확인하세요."
+      },
+      "unlocked": {
+        "title": "통신사 잠금 해제",
+        "description": "잠긴 휴대폰에는 다른 업체의 eSIM을 설치할 수 없습니다. 먼저 통신사에 해제를 요청하세요."
+      },
+      "wifi": {
+        "title": "설치용 Wi-Fi",
+        "description": "약 2분의 설정 동안 인터넷 연결이 필요합니다. Wi-Fi를 권장합니다."
+      }
+    }
+  },
+  "chat": {
+    "title": "SpeedNetRDC 도움말",
+    "subtitle": "자주 묻는 질문 답변",
+    "greeting": "안녕하세요! 가장 많이 받는 질문입니다. 눌러서 답변을 확인하세요.",
+    "more": "더 궁금한 점이 있나요? 다른 질문을 선택하세요.",
+    "whatsapp": "WhatsApp으로 상담",
+    "whatsappMessage": "안녕하세요 SpeedNetRDC, 질문이 있습니다.",
+    "emailUs": "이메일 보내기",
+    "open": "도움말 열기",
+    "close": "도움말 닫기"
+  },
+  "consent": {
+    "title": "쿠키",
+    "text": "광고 효과를 측정하고 관련 광고를 보여 드리기 위해 Meta(Facebook) 쿠키를 사용하려고 합니다. 동의하는 경우에만 Meta가 고객님이 본 페이지와 요금제, 구매 내용을 이메일과 청구 국가(암호화된 해시 형태)와 함께 알게 됩니다. 페이지 하단의 ‘쿠키 설정’에서 언제든 변경할 수 있습니다.",
+    "textPartners": "광고 효과를 측정하고 관련 광고를 보여 드리기 위해 광고 및 분석 쿠키를 사용하려고 합니다. 동의하는 경우에만 고객님이 본 페이지와 요금제, 구매 내용 정보가 {partners}에 전송됩니다.",
+    "textMetaHashed": "Meta는 이메일과 청구 국가도 해시 형태로 받습니다.",
+    "textChange": "페이지 하단의 ‘쿠키 설정’에서 언제든 변경할 수 있습니다.",
+    "accept": "동의",
+    "reject": "거부",
+    "learnMore": "개인정보 처리방침"
+  },
+  "topUpPicker": {
+    "title": "어느 SIM에 이 요금제를 추가할까요?",
+    "simCard": "끝자리 {last4} SIM 카드",
+    "esim": "끝자리 {last4} eSIM",
+    "orAnother": "또는 아래에 다른 SIM의 번호를 입력하세요.",
+    "iccidLabel": "SIM 번호(ICCID)",
+    "check": "SIM 확인",
+    "checking": "확인 중…",
+    "hint": "SIM 카드에 인쇄되어 있습니다. 여기서 구매한 eSIM은 주문 이메일로 로그인해 SIM 목록에서 선택하세요.",
+    "errors": {
+      "unavailable": "기존 SIM에 데이터를 추가하는 기능은 아직 사용할 수 없습니다.",
+      "tooMany": "시도 횟수가 너무 많습니다. 잠시 후 다시 시도하세요.",
+      "notFound": "해당 SIM을 찾을 수 없습니다. SIM 카드에 인쇄된 번호를 확인하세요."
+    },
+    "willAddCard": "이 요금제는 끝자리 {last4} SIM 카드에 추가됩니다.",
+    "willAddEsim": "이 요금제는 끝자리 {last4} eSIM에 추가됩니다."
+  },
+  "recharge": {
+    "coverage": {
+      "generic": "결제 전 확인: 요금제는 지원 국가에서만 작동합니다. 이 SIM을 사용하는 나라가 포함되는지 확인하세요.",
+      "warning": "주의: 이 요금제는 이 SIM의 구매 대상 국가인 {country}을(를) 지원하지 않는 것으로 보입니다. {country}에 계시다면 해당 국가를 지원하는 요금제를 고르세요. 그렇지 않으면 데이터가 작동하지 않습니다."
+    },
+    "how": {
+      "title": "eSIM 충전 방법",
+      "step1": "이 주문에 사용한 이메일로 로그인해 ‘내 SIM’을 엽니다.",
+      "step2": "eSIM 옆의 ‘충전’을 누르고 현재 계신 나라를 지원하는 요금제를 고릅니다.",
+      "step3": "결제하면 새 데이터가 같은 eSIM에 추가됩니다.",
+      "note": "요금제 페이지의 ‘내 SIM에 추가’를 선택해도 됩니다.",
+      "signIn": "로그인하고 충전"
+    }
+  },
+  "support": {
+    "title": "SIM에 문제가 있나요?",
+    "subtitle": "어떤 문제인지 알려 주시면 담당 팀이 해당 SIM을 확인합니다. 답변은 여기와 이메일로 드립니다.",
+    "report": "문제 신고",
+    "whichOrder": "어떤 주문 또는 SIM인가요?",
+    "whichIssue": "어떤 문제인가요?",
+    "categories": {
+      "no_internet": "인터넷/데이터가 안 됨",
+      "cant_install": "eSIM 설치 또는 스캔이 안 됨",
+      "wrong_country": "현재 나라가 요금제에 미포함",
+      "data_gone": "데이터가 소진되었거나 없음",
+      "billing": "결제 또는 환불",
+      "other": "기타"
+    },
+    "messageLabel": "자세한 내용(선택)",
+    "messagePlaceholder": "예: 현재 계신 나라, 휴대폰에 보이는 내용…",
+    "send": "팀에 보내기",
+    "sending": "보내는 중…",
+    "cancel": "취소",
+    "sent": "감사합니다. 담당 팀에 전달되었으며 여기와 이메일로 답변드립니다.",
+    "yourRequests": "내 문의",
+    "status": {
+      "open": "답변 대기",
+      "answered": "답변 완료",
+      "resolved": "해결됨"
+    },
+    "newReply": "새 답변",
+    "you": "나",
+    "team": "SpeedNetRDC 팀",
+    "noMessage": "메시지 없음.",
+    "replyPlaceholder": "답글 작성…",
+    "reply": "보내기",
+    "errors": {
+      "notSignedIn": "다시 로그인해 주세요.",
+      "invalid": "입력 내용을 확인하고 다시 시도하세요.",
+      "tooMany": "요청이 너무 많습니다. 잠시 후 다시 시도하세요.",
+      "noOrder": "해당 주문을 찾을 수 없습니다.",
+      "failed": "문제가 발생했습니다. 다시 시도하세요.",
+      "chooseIssue": "문제 유형을 선택하세요."
+    }
+  },
+  "cart": {
+    "title": "장바구니",
+    "count": "{count, plural, other {eSIM #개}}",
+    "emptyTitle": "장바구니가 비어 있습니다",
+    "emptyText": "eSIM 요금제를 담은 다음 한 번에 결제하세요.",
+    "browse": "eSIM 요금제 보기",
+    "add": "장바구니에 담기",
+    "added": "장바구니에 담았습니다.",
+    "view": "장바구니 보기",
+    "full": "장바구니가 가득 찼습니다. 한 번에 eSIM {max}개까지 결제할 수 있습니다.",
+    "quantity": "수량",
+    "decrease": "하나 빼기",
+    "increase": "하나 더하기",
+    "remove": "삭제",
+    "each": "개당 {price}",
+    "ownCode": "eSIM마다 별도의 QR 코드가 있으며 휴대폰 한 대에 설치합니다.",
+    "addMore": "다른 요금제 추가",
+    "checkout": "결제하기"
+  },
+  "reviews": {
+    "title": "고객 후기",
+    "subtitle": "당사에서 구매한 고객이 직접 남긴 이야기입니다.",
+    "homeTitle": "고객의 목소리",
+    "summary": "5점 만점에 {average}점 · {count, plural, other {후기 #개}}",
+    "stars": "별 5개 중 {rating}개",
+    "verified": "구매 확인",
+    "reply": "SpeedNetRDC의 답변",
+    "seeAll": "모든 후기 보기",
+    "empty": "아직 후기가 없습니다.",
+    "simCard": "SIM 카드",
+    "rulesTitle": "후기 운영 방식",
+    "rule1": "주문 금액을 결제한 고객만 주문당 하나의 후기를 쓸 수 있으며, 이메일의 전용 링크나 주문 페이지에서 작성합니다.",
+    "rule2": "후기에 대해 돈이나 보상을 지급하지 않습니다.",
+    "rule3": "모든 후기는 게시 전에 확인합니다. 좋은 평가와 나쁜 평가를 똑같이 게시하며 작성 내용을 바꾸지 않습니다.",
+    "rule4": "욕설이나 혐오 표현, 개인정보(전화번호, 주소, SIM 번호 등), 광고나 스팸, 당사 서비스와 무관한 내용이 담긴 후기는 게시하지 않습니다.",
+    "rule5": "표시되는 평균에는 게시된 모든 후기가 반영됩니다.",
+    "rule6": "후기 삭제를 원하시면 {email}(으)로 이메일을 보내 주세요.",
+    "form": {
+      "title": "이용 경험은 어땠나요?",
+      "intro": "주문 ORD-{id} · {plan}",
+      "rating": "평점",
+      "comment": "후기",
+      "commentHint": "{min}자 이상 입력하세요. 좋았던 점과 아쉬웠던 점은 무엇인가요? 전화번호, 주소, SIM 번호는 적지 마세요.",
+      "name": "표시할 이름",
+      "nameHint": "예: 성을 뺀 이름. 후기 옆에 표시됩니다.",
+      "publish": "평점, 후기, 선택한 이름은 확인 후 당사 사이트에 게시됩니다.",
+      "privacy": "개인정보 처리방침",
+      "send": "후기 보내기",
+      "sending": "보내는 중…",
+      "thanksTitle": "후기 감사합니다",
+      "thanksText": "확인 후 사이트에 표시됩니다.",
+      "alreadyTitle": "이 주문의 후기는 이미 받았습니다",
+      "googleText": "Google에도 경험을 공유할 수 있습니다.",
+      "googleButton": "Google에 후기 남기기",
+      "errorInvalid": "별점을 선택하고, 10자 이상의 내용과 2~40자의 이름을 입력하세요.",
+      "errorFailed": "후기를 저장하지 못했습니다. 다시 시도하세요."
+    },
+    "orderCard": {
+      "title": "어떠셨나요?",
+      "text": "다른 여행자에게 경험을 알려 주세요. 1분이면 됩니다.",
+      "button": "후기 작성"
+    },
+    "stop": {
+      "title": "후기 요청 이메일",
+      "text": "{email}(으)로 보내는 후기 요청 이메일을 중단할까요?",
+      "button": "이 이메일 중단",
+      "done": "완료되었습니다. 이메일로 후기를 요청하지 않겠습니다.",
+      "error": "처리하지 못했습니다. 다시 시도하세요."
+    }
+  }
+}

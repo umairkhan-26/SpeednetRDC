@@ -69,6 +69,17 @@ html[lang^="ja"] body * {
   letter-spacing: normal !important;
 }
 
+/* Korean: system fonts for Hangul; lines break between words, not inside them. */
+html[lang^="ko"] body {
+  font-family: "manrope", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans CJK KR", "Noto Sans KR", sans-serif;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+html[lang^="ko"] body * {
+  letter-spacing: normal !important;
+}
+
 /* Codes, card numbers, addresses and passwords are always read left to right. */
 html[dir="rtl"] :is(.font-mono, input[type="email"], input[type="password"], input[type="tel"], input[type="url"], input[inputmode="numeric"]) {
   direction: ltr;

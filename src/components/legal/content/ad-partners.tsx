@@ -253,6 +253,28 @@ const TEXTS: Record<AppLocale, Texts> = {
     tiktokTool: "TikTok Pixel",
     upTo: { twoYears: "最長2年", ninetyDays: "90日", thirteenMonths: "最長13か月" },
   },
+  ko: {
+    noSale: (p) => `당사는 개인정보를 판매하지 않습니다. 광고 및 분석 쿠키에 동의한 경우에만 광고 측정과 개선을 위해 제한된 정보를 ${p}와(과) 공유합니다(제3항 참조).`,
+    consentCookie: "광고 및 분석 쿠키 동의 또는 거부 선택을 6개월간 기억합니다.",
+    retention: (c) => `쿠키 선택: 6개월(이후 다시 묻습니다). 광고 및 분석 쿠키는 만료되거나 거부할 때까지 유지합니다: ${c}.`,
+    lasts: (company, d) => `${company}: ${d}`,
+    durations: { meta: "최대 90일", google: "최대 2년", tiktok: "최대 13개월" },
+    googleTitle: "Google 광고 및 분석 쿠키",
+    tiktokTitle: "TikTok 광고 쿠키",
+    onlyIfAccept: "(동의한 경우에만).",
+    nothingLoaded: (c) => `‘동의’를 누르기 전에는 ${c}의 어떤 것도 불러오지 않습니다.`,
+    sets: (tool, cookies) => `동의하면 ${tool}에서 ${cookies} 등의 쿠키를 설정합니다.`,
+    receives: (c) => `이후 ${c}에 전달되는 정보:`,
+    items: ["방문한 페이지와 스크롤, 링크 클릭 같은 기본 동작.", "결제를 시작한 시점.", "구매 시: 주문 금액, 통화, 요금제, 주문 번호."],
+    technical: (c) => `브라우저의 모든 요청과 마찬가지로 ${c}에는 IP 주소와 브라우저 정보도 전달됩니다. 당사는 이름이나 이메일 주소를 ${c}에 보내지 않습니다.`,
+    basis: (c, address) => `법적 근거: 고객의 동의. ${c}의 정보 처리에는 해당 업체의 개인정보 처리방침(${address})이 적용됩니다.`,
+    together: "‘동의’와 ‘거부’는 이 모든 도구에 함께 적용됩니다. 나중에 ‘거부’를 선택하면 해당 쿠키도 브라우저에서 삭제됩니다. 이미 전송된 정보는 각 업체에 남습니다.",
+    shareGoogle: "Google Ireland Limited(광고 및 분석 측정), 해당 쿠키에 동의한 경우에만",
+    shareTiktok: "TikTok Technology Limited(광고 측정), 해당 쿠키에 동의한 경우에만",
+    googleTool: "Google 태그",
+    tiktokTool: "TikTok Pixel",
+    upTo: { twoYears: "최대 2년", ninetyDays: "90일", thirteenMonths: "최대 13개월" },
+  },
 };
 
 const textsFor = (locale: string) => TEXTS[locale as AppLocale] ?? TEXTS.en;

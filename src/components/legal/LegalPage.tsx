@@ -34,6 +34,7 @@ const LAST_UPDATED_LABEL: Record<string, string> = {
   ar: "آخر تحديث:",
   zh: "最后更新：",
   ja: "最終更新：",
+  ko: "최종 업데이트:",
 };
 
 const OPERATED_BY: Record<string, string> = {
@@ -47,6 +48,7 @@ const OPERATED_BY: Record<string, string> = {
   ar: "تدير SpeedNetRDC شركة اتصالات مقرها بلجيكا.",
   zh: "SpeedNetRDC 由一家总部位于比利时的电信公司运营。",
   ja: "SpeedNetRDCは、ベルギーに拠点を置く通信会社が運営しています。",
+  ko: "SpeedNetRDC는 벨기에에 소재한 통신 회사가 운영합니다.",
 };
 
 /** Shared frame for the Privacy Policy, Terms and Refund Policy (every site language; any other shows the English text with a note). */
