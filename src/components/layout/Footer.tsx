@@ -47,6 +47,7 @@ function MastercardBadge() {
 export default async function Footer({ locale }: { locale: AppLocale }) {
   const t = await getTranslations({ locale, namespace: "footer" });
   const tNav = await getTranslations({ locale, namespace: "nav" });
+  const tRegions = await getTranslations({ locale, namespace: "regions" });
 
   // Country names in the visitor's own language for this list ("Maroc", "États-Unis"), falling back to English.
   let display: Intl.DisplayNames | null = null;
@@ -99,6 +100,11 @@ export default async function Footer({ locale }: { locale: AppLocale }) {
                 </Link>
               </li>
             ))}
+            <li>
+              <Link locale={locale} href="/regional-plans/caribbean" className={linkClass}>
+                {tRegions("caribbean")}
+              </Link>
+            </li>
           </ul>
         </div>
 
