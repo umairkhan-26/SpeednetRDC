@@ -1,7 +1,7 @@
 import { defineRouting } from "next-intl/routing";
 
 export const routing = defineRouting({
-  locales: ["en", "fr", "es", "pt", "nl", "de", "it", "ar"],
+  locales: ["en", "fr", "es", "pt", "nl", "de", "it", "ar", "zh"],
   defaultLocale: "en",
   localePrefix: "always",
 });
@@ -17,11 +17,12 @@ export const LOCALE_LABELS: Record<AppLocale, string> = {
   de: "Deutsch",
   it: "Italiano",
   ar: "العربية",
+  zh: "简体中文",
 };
 
 /**
  * The language tag for each site language: used for <html lang>, hreflang
- * and number/date/country-name formatting. /pt is European Portuguese.
+ * and number/date/country-name formatting. /pt is European Portuguese, /zh is Simplified Chinese.
  */
 export const LANGUAGE_TAGS: Record<AppLocale, string> = {
   en: "en",
@@ -32,6 +33,7 @@ export const LANGUAGE_TAGS: Record<AppLocale, string> = {
   de: "de",
   it: "it",
   ar: "ar",
+  zh: "zh-CN",
 };
 
 export function languageTag(locale: string): string {

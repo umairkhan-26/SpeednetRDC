@@ -11,7 +11,7 @@ import { formatTag, languageTag, textDirection } from "./routing";
 // pages are fully translated, so a page never mixes English text with
 // translated names. Add a language here once its pages are fully translated.
 // (French and Spanish joined on 23 Nov 2026, once every text key was translated.)
-const LOCALIZED_NAME_LOCALES = new Set(["fr", "es", "pt", "nl", "de", "it", "ar"]);
+const LOCALIZED_NAME_LOCALES = new Set(["fr", "es", "pt", "nl", "de", "it", "ar", "zh"]);
 
 export function localizesNames(locale: string): boolean {
   return LOCALIZED_NAME_LOCALES.has(locale);
@@ -28,6 +28,7 @@ const NAME_OVERRIDES: Record<string, Record<string, string>> = {
   de: { CD: "DR Kongo", HK: "Hongkong", MO: "Macau" },
   it: { CD: "RD del Congo", HK: "Hong Kong", MO: "Macao" },
   ar: { CD: "الكونغو الديمقراطية", HK: "هونغ كونغ", MO: "ماكاو", PS: "فلسطين" },
+  zh: { HK: "香港", MO: "澳门", PS: "巴勒斯坦" },
 };
 
 /** The provider's "Netherlands Antilles" has no ISO code any more, so it is matched by its English name. */
@@ -39,6 +40,7 @@ const NAME_OVERRIDES_BY_ENGLISH_NAME: Record<string, Record<string, string>> = {
   de: { "Netherlands Antilles": "Niederländische Antillen" },
   it: { "Netherlands Antilles": "Antille Olandesi" },
   ar: { "Netherlands Antilles": "جزر الأنتيل الهولندية" },
+  zh: { "Netherlands Antilles": "荷属安的列斯" },
 };
 
 const displayNames = new Map<string, Intl.DisplayNames | null>();
@@ -78,14 +80,14 @@ export function createNames(locale: string, tFormat: Translate, tRegions: Transl
   };
 
   /** Joins place names into one sentence-style list, with the comma this language uses. */
-  const list = (items: string[]): string => items.join(rightToLeft ? "\u060C " : ", ");
+  const list = (items: string[]): string => items.join(rightToLeft ? "\u060C " : locale === "zh" ? "、" : ", ");
 
   const region = (slug: string, englishName?: string): string => {
     const fallback = englishName ?? getRegionBySlug(slug)?.name ?? slug;
     return localized ? tRegions(slug) : fallback;
   };
 
-  const decimalMark = localized && !rightToLeft ? "," : ".";
+  const decimalMark = localized && !rightToLeft && locale !== "zh" ? "," : ".";
   const data = (gb: number | "unlimited"): string =>
     gb === "unlimited" ? tFormat("unlimited") : (gb < 1 ? `${Math.round(gb * 1000)}MB` : `${String(gb).replace(".", decimalMark)}GB`) + rtlMark;
 

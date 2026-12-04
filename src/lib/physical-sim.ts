@@ -184,6 +184,7 @@ export const PENDING_ANSWERS = {
     de: "lange Zeit",
     it: "molto tempo",
     ar: "طويلة",
+    zh: "很长时间",
   },
   /** Which plan is used first when two plans cover the same country. */
   planPriority: {
@@ -196,6 +197,7 @@ export const PENDING_ANSWERS = {
     de: "",
     it: "",
     ar: "",
+    zh: "",
   },
   /** Plans have a 6-month deferred-activation period at Transatel; what happens at its end. */
   startWindow: {
@@ -208,6 +210,7 @@ export const PENDING_ANSWERS = {
     de: "innerhalb von 6 Monaten nach dem Kauf",
     it: "entro 6 mesi dall'acquisto",
     ar: "خلال 6 أشهر من الشراء",
+    zh: "（须在购买后 6 个月内）",
   },
   /** Returns for the card: 14 days from delivery, unused, customer pays return postage (confirmed by the client). */
   returns: {
@@ -220,12 +223,13 @@ export const PENDING_ANSWERS = {
     de: "Sie können die ungenutzte SIM-Karte innerhalb von 14 Tagen nach Zustellung zurücksenden und erhalten Karte und ursprünglichen Versand vollständig erstattet; die Rücksendekosten tragen Sie. Schreiben Sie dazu an contact@speednetrdc.com.",
     it: "Puoi restituire la SIM non usata entro 14 giorni dalla consegna con rimborso completo della scheda e della spedizione originale; le spese di reso sono a tuo carico. Per restituirla scrivi a contact@speednetrdc.com.",
     ar: "يمكنك إرجاع الشريحة غير المستخدمة خلال 14 يوماً من التسليم واسترداد كامل ثمن البطاقة والشحن الأصلي، وتكاليف الإرجاع عليك. لإرجاعها راسل contact@speednetrdc.com.",
+    zh: "您可以在收货后 14 天内退回未使用的 SIM 卡，我们将全额退还卡费和原配送费；退货邮费由您承担。退货请发送邮件至 contact@speednetrdc.com。",
   },
 } as const;
 
-type Locale = "en" | "fr" | "es" | "pt" | "nl" | "de" | "it" | "ar";
+type Locale = "en" | "fr" | "es" | "pt" | "nl" | "de" | "it" | "ar" | "zh";
 
 export function pendingAnswer(key: keyof typeof PENDING_ANSWERS, locale: string): string {
   const answer = PENDING_ANSWERS[key];
-  return answer[(["en", "fr", "es", "pt", "nl", "de", "it", "ar"].includes(locale) ? locale : "en") as Locale];
+  return answer[(["en", "fr", "es", "pt", "nl", "de", "it", "ar", "zh"].includes(locale) ? locale : "en") as Locale];
 }

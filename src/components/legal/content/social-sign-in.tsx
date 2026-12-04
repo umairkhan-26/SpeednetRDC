@@ -90,6 +90,15 @@ const TEXTS: Record<AppLocale, Texts> = {
     linkCookie: "يتذكر تسجيل دخول باستخدام Google أو Apple ما زال بحاجة إلى تأكيد بريدك، لمدة لا تتجاوز 30 دقيقة.",
     retention: (p) => `الربط بين حسابك لدى ${p} وبريدك الإلكتروني: إلى أن تطلب منا حذفه.`,
   },
+  zh: {
+    or: "或",
+    title: (p) => `通过 ${p} 登录：`,
+    data: (p) => `如果您选择此方式，${p} 会向我们提供您的邮箱地址、该邮箱是否已验证以及您账户的标识符，并知晓您正在登录本站。我们不会收到您的密码或联系人。如果您确认订单使用的是哪个邮箱，我们会保存这一关联（账户标识符和邮箱）。法律依据：履行合同。${p} 对此的处理适用其自己的隐私政策。`,
+    googleName: "Google 还会向我们提供您的姓名，以及头像等基本资料。我们只使用姓名在结账时代为填写，并保存在您的登录 Cookie 中；其余信息不保存。",
+    oauthCookie: "在 Google 或 Apple 登录进行过程中提供保护，最长 10 分钟。",
+    linkCookie: "记住仍需确认邮箱的 Google 或 Apple 登录，最长 30 分钟。",
+    retention: (p) => `您的 ${p} 账户与邮箱地址之间的关联：保存至您要求我们删除。`,
+  },
 };
 
 function enabled(locale: AppLocale): { texts: Texts; providers: string } | null {

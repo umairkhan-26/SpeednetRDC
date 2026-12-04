@@ -125,6 +125,19 @@ const TEXTS: Record<AppLocale, Texts> = {
     why: "تصلك هذه الرسالة لأنك اشتريت من SpeedNetRDC. نطلب ذلك مرة واحدة فقط.",
     stop: "إيقاف رسائل طلب التقييم",
   },
+  zh: {
+    subject: "您的 SpeedNetRDC 流量套餐用得如何？",
+    heading: "体验如何？",
+    hi: (name) => `${name}，您好：`,
+    intro: (plan, order) => `感谢您向我们购买 ${plan}（订单 ${order}）。`,
+    ask: "能告诉我们使用体验吗？几句话就够了。无论好评还是差评，真实的反馈都能帮助其他旅行者。",
+    askWithGoogle: "能告诉我们使用体验吗？您可以在我们的网站、Google 商家页面或两处撰写评价。几句话就够了。无论好评还是差评，真实的反馈都能帮助其他旅行者。",
+    website: "在我们的网站评价",
+    google: "在 Google 上评价",
+    help: (email) => `有什么无法使用？请写信至 ${email}，我们会帮助您。`,
+    why: "您收到此邮件是因为您在 SpeedNetRDC 购买过产品。我们只询问一次。",
+    stop: "不再接收评价邀请",
+  },
 };
 
 export function reviewRequestEmail(opts: {

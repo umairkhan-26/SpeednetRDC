@@ -31,6 +31,7 @@ export const COMPANY = {
   legalNameDe: "SpeedNetRDC, ein Telekommunikationsunternehmen mit Sitz in Belgien",
   legalNameIt: "SpeedNetRDC, società di telecomunicazioni con sede in Belgio",
   legalNameAr: "SpeedNetRDC، شركة اتصالات مقرها بلجيكا",
+  legalNameZh: "SpeedNetRDC（总部位于比利时的电信公司）",
   tradingName: "SpeedNetRDC",
   address: "Avenue Louise 163, 1050 Brussels, Belgium",
   /** French wording of address (keep in step with it). */
@@ -43,6 +44,7 @@ export const COMPANY = {
   addressDe: "Avenue Louise 163, 1050 Brüssel, Belgien",
   addressIt: "Avenue Louise 163, 1050 Bruxelles, Belgio",
   addressAr: "Avenue Louise 163, 1050 بروكسل، بلجيكا",
+  addressZh: "Avenue Louise 163, 1050 Brussels（比利时布鲁塞尔）",
   registrationNumber: "BE0676820270",
   vatNumber: "BE0676820270",
   privacyEmail: "contact@speednetrdc.com",
@@ -58,6 +60,7 @@ export const COMPANY = {
   governingLawDe: "Belgien",
   governingLawIt: "Belgio",
   governingLawAr: "بلجيكا",
+  governingLawZh: "比利时",
   /** Lead data protection authority, e.g. "the CNIL (France)". */
   supervisoryAuthority: "the Belgian Data Protection Authority (APD-GBA)",
   /** French wording of supervisoryAuthority (keep in step with it). */
@@ -69,6 +72,7 @@ export const COMPANY = {
   supervisoryAuthorityDe: "die belgische Datenschutzbehörde (APD-GBA)",
   supervisoryAuthorityIt: "l’Autorità belga per la protezione dei dati (APD-GBA)",
   supervisoryAuthorityAr: "هيئة حماية البيانات البلجيكية (APD-GBA)",
+  supervisoryAuthorityZh: "比利时数据保护局（APD-GBA）",
   /** Consumer mediation / ADR body named in the Terms. Owner, 2026-11-21: none for now; the lawyer must confirm. */
   mediationBody:
     "the Belgian Consumer Mediation Service (Service de médiation pour le consommateur), Boulevard du Roi Albert II 8, box 1, 1000 Brussels, www.mediationconsommateur.be (free of charge)",
@@ -89,6 +93,8 @@ export const COMPANY = {
     "il Servizio belga di mediazione per i consumatori (Service de médiation pour le consommateur), Boulevard du Roi Albert II 8, casella 1, 1000 Bruxelles, www.mediationconsommateur.be (gratuito)",
   mediationBodyAr:
     "الخدمة البلجيكية لوساطة المستهلك (Service de médiation pour le consommateur)، Boulevard du Roi Albert II 8، صندوق 1، 1000 بروكسل، www.mediationconsommateur.be (مجانية)",
+  mediationBodyZh:
+    "比利时消费者调解服务处（Service de médiation pour le consommateur），Boulevard du Roi Albert II 8, box 1, 1000 Brussels，www.mediationconsommateur.be（免费）",
 };
 
 export const POLICY = {
@@ -121,6 +127,7 @@ export const LEGAL_LAST_UPDATED_BY_LOCALE: Record<string, string> = {
   de: "1. Dezember 2026",
   it: "1° dicembre 2026",
   ar: "1 ديسمبر 2026",
+  zh: "2026年12月1日",
 };
 
 export const isPlaceholder = (value: string) => value.startsWith("[") && value.endsWith("]");

@@ -1,0 +1,1146 @@
+{
+  "nav": {
+    "esimStore": "eSIM 商店",
+    "destinations": "目的地",
+    "regionalPlans": "区域套餐",
+    "globalPlans": "全球套餐",
+    "howItWorks": "使用方法",
+    "help": "帮助",
+    "myEsims": "我的 eSIM",
+    "language": "语言",
+    "physicalSim": "实体 SIM 卡",
+    "toggleMenu": "打开或关闭菜单"
+  },
+  "footer": {
+    "tagline": "随时随地，保持在线。180 多个国家和地区的即时 eSIM 流量，通过电子邮件发送。",
+    "shopHeading": "商店",
+    "supportHeading": "支持",
+    "languageHeading": "语言",
+    "globalEsim": "全球 eSIM",
+    "deviceCompatibility": "设备兼容性",
+    "helpCenter": "帮助中心",
+    "copyright": "© {year} SpeedNetRDC。保留所有权利。",
+    "designedBy": "设计：",
+    "privacy": "隐私政策",
+    "terms": "条款和条件",
+    "refunds": "退款政策",
+    "cookieSettings": "Cookie 设置",
+    "followUs": "关注我们",
+    "followOn": "{network} 上的 SpeedNetRDC",
+    "popularDestinations": "热门目的地",
+    "contactUs": "联系我们",
+    "legalNotice": "法律声明",
+    "securePayments": "由 Stripe 提供安全支付",
+    "operatedBy": "SpeedNetRDC 由一家总部位于比利时的电信公司运营。",
+    "companyDetails": "{address} · 公司编号（BCE/KBO）{registration} · 增值税号 {vat} · {email}",
+    "reviews": "客户评价"
+  },
+  "home": {
+    "hero": {
+      "titleLine1": "保持在线。",
+      "titleLine2": "随时随地。",
+      "subtitle": "180 多个国家和地区的即时 eSIM 流量。无需合约，落地即可上网。",
+      "explorePlans": "浏览 eSIM 套餐",
+      "howItWorks": "使用方法",
+      "searchPlaceholder": "您要去哪里旅行？",
+      "search": "搜索"
+    },
+    "valueProps": {
+      "instantDeliveryTitle": "即时发送",
+      "instantDeliveryDescription": "付款后立即获得二维码和激活信息。",
+      "securePaymentsTitle": "安全支付",
+      "securePaymentsDescription": "加密银行卡结账，支持的设备可使用 Apple Pay 和 Google Pay。",
+      "keepNumberTitle": "保留原号码",
+      "keepNumberDescription": "原来的 SIM 卡照常接打电话和收发短信，流量由 eSIM 提供。",
+      "supportTitle": "电子邮件和 WhatsApp 支持",
+      "supportDescription": "由真人回复，通常在一个工作日内答复。"
+    },
+    "steps": {
+      "eyebrow": "使用方法",
+      "title": "四步即可上网",
+      "searchTitle": "搜索目的地",
+      "searchDescription": "告诉我们您要去哪里，我们会显示所有覆盖该地的套餐。",
+      "pickTitle": "选择套餐并付款",
+      "pickDescription": "选择流量和有效期，一分钟内即可安全结账。",
+      "scanTitle": "扫描二维码",
+      "scanDescription": "扫描二维码或输入激活信息，即可立即安装。",
+      "landTitle": "落地上网",
+      "landDescription": "连接到第一个受支持的网络时，eSIM 会自动激活。"
+    },
+    "popularDestinations": {
+      "eyebrow": "热门目的地",
+      "title": "旅行者最常上网的地方",
+      "allDestinations": "全部目的地",
+      "names": {
+        "australia": "澳大利亚",
+        "canada": "加拿大",
+        "europe": "欧洲",
+        "global": "全球",
+        "japan": "日本",
+        "saudi-arabia": "沙特阿拉伯",
+        "thailand": "泰国",
+        "turkey": "土耳其",
+        "uae": "阿联酋",
+        "united-kingdom": "英国"
+      },
+      "subtitles": {
+        "australia": "大洋洲",
+        "canada": "北美洲",
+        "japan": "亚洲",
+        "saudi-arabia": "中东",
+        "thailand": "亚洲",
+        "turkey": "欧洲",
+        "uae": "中东",
+        "united-kingdom": "欧洲"
+      }
+    },
+    "regionalStrip": {
+      "eyebrow": "多国覆盖",
+      "title": "一张 eSIM 走完全程",
+      "subtitle": "要跨越国境？一个套餐覆盖区域内的各个国家。",
+      "seeAllRegions": "查看所有区域",
+      "global": "全球",
+      "countriesCount": "{count} 个以上国家和地区",
+      "countriesCountPlain": "最多 {count} 个国家和地区",
+      "fromPrice": "{price} 起"
+    }
+  },
+  "auth": {
+    "login": {
+      "title": "登录",
+      "subtitle": "请输入结账时使用的电子邮箱。我们会向您发送登录链接，无需密码。",
+      "emailLabel": "电子邮箱",
+      "emailPlaceholder": "you@example.com",
+      "emailError": "请输入有效的电子邮箱。",
+      "submit": "向我发送登录链接",
+      "sending": "正在发送…",
+      "sentTitle": "请查看收件箱",
+      "sentBody": "如果 {email} 曾在我们这里下过订单，我们已向其发送登录链接。链接只能使用一次，15 分钟后失效。",
+      "tooMany": "尝试次数过多，请稍后再试。",
+      "useDifferent": "使用其他邮箱",
+      "unavailable": "目前无法登录。您的 eSIM 链接在订单确认邮件中，您也可以联系支持团队。"
+    },
+    "verify": {
+      "title": "登录 SpeedNetRDC",
+      "body": "您正在以 {email} 登录。",
+      "submit": "登录",
+      "signingIn": "正在登录…",
+      "invalidTitle": "此链接已失效",
+      "invalidBody": "登录链接只能使用一次，15 分钟后失效。",
+      "newLink": "获取新的登录链接",
+      "tooMany": "尝试次数过多，请稍后再试。",
+      "unavailable": "目前无法登录。您的 eSIM 链接在订单确认邮件中，您也可以联系支持团队。"
+    },
+    "social": {
+      "or": "或",
+      "continueGoogle": "使用 Google 账号继续",
+      "continueApple": "通过 Apple 继续",
+      "failed": "无法通过 {provider} 登录。请重试，或使用邮件链接。",
+      "linkTitle": "还差一步",
+      "linkRelayBody": "您的 Apple 邮箱已隐藏，我们没有找到它对应的订单。如果您以前下过单，请输入当时使用的邮箱。我们会向该邮箱发送登录链接，此后通过 Apple 登录将打开该账户。",
+      "linkConfirmBody": "为保护您的订单，请验证一次邮箱：我们会向它发送登录链接。之后即可直接通过 {provider} 登录。",
+      "linkSubmit": "向我发送登录链接",
+      "linkSentBody": "如果该地址可用，我们已向其发送登录链接。请在 15 分钟内用同一浏览器打开链接以完成操作。",
+      "continueWithout": "我是新用户：继续使用此 Apple 账户",
+      "expiredTitle": "请重新开始",
+      "expiredBody": "此步骤已过期。",
+      "backToLogin": "返回登录",
+      "failedCheckout": "无法通过 {provider} 登录。请重试，或在下方填写您的信息。"
+    }
+  },
+  "regions": {
+    "africa": "非洲",
+    "americas": "美洲",
+    "asia": "亚洲",
+    "caribbean": "加勒比地区",
+    "europe": "欧洲",
+    "middle-east": "中东",
+    "global": "全球",
+    "latin-america": "拉丁美洲",
+    "oceania": "大洋洲",
+    "north-america": "北美洲",
+    "africa-plus": "非洲增强版",
+    "asia-plus": "亚洲增强版",
+    "malaysia-singapore": "马来西亚和新加坡",
+    "caribbean-plus": "加勒比增强版",
+    "europe-plus": "欧洲增强版",
+    "europe-mediterranean": "欧洲和地中海",
+    "scandinavia-baltics": "北欧和波罗的海",
+    "middle-east-plus": "中东增强版",
+    "australia-new-zealand": "澳大利亚和新西兰",
+    "isle-of-man-channel-islands": "马恩岛和海峡群岛",
+    "french-caribbean": "法属加勒比和法属圭亚那"
+  },
+  "account": {
+    "title": "我的 eSIM",
+    "subtitle": "当前登录：{email}。这里列出用此邮箱购买的所有 eSIM。",
+    "signOut": "退出登录",
+    "emptyTitle": "此邮箱暂无订单",
+    "emptyBody": "订单付款后会显示在这里。",
+    "emptyCta": "浏览 eSIM 套餐",
+    "orderNumber": "订单 ORD-{id}",
+    "bought": "购买日期：{date}",
+    "statusReady": "可以安装",
+    "statusPreparing": "正在准备",
+    "statusRefunded": "已退款",
+    "viewEsim": "查看 eSIM 和二维码",
+    "preparingNote": "准备好后我们会立即发邮件通知您。",
+    "help": "找不到订单？订单记录在结账时使用的邮箱下。需要帮助？",
+    "contactSupport": "联系支持团队",
+    "mySimsTitle": "我的 SIM 卡",
+    "mySimsSubtitle": "您的 SIM 卡及卡上的流量套餐。",
+    "simCard": "SIM 卡",
+    "esim": "eSIM",
+    "ending": "尾号 {digits}",
+    "noPlan": "此 SIM 卡目前没有流量套餐。",
+    "planActive": "使用中",
+    "planWaiting": "首次在覆盖国家连接网络时开始计算",
+    "dataLeft": "剩余 {left}，共 {total}",
+    "expires": "{date} 到期",
+    "buyMore": "购买更多流量",
+    "checkedAt": "查询时间：{time}",
+    "viewOrder": "查看订单",
+    "recharge": "充值",
+    "emptyOtherEmail": "下单时用的是其他邮箱？请退出登录，然后向该地址申请登录链接。"
+  },
+  "homePhysicalSim": {
+    "eyebrow": "实体 SIM 卡 · 现已上市",
+    "title": "手机不支持 eSIM？试试实体 SIM 卡",
+    "text": "适用于任何无锁手机的 SpeedNetRDC SIM 卡，内含国际流量，从比利时发往全球各地，3–5 个工作日送达。",
+    "price": "全包价 €{total}：含 SIM 卡、{gb} 流量、全球配送和增值税",
+    "cta": "了解详情"
+  },
+  "physicalSim": {
+    "metaTitle": "实体 SIM 卡 — SpeedNetRDC",
+    "eyebrow": "实体 SIM 卡",
+    "title": "手机不支持 eSIM？试试 SpeedNetRDC SIM 卡",
+    "subtitle": "适用于任何无锁手机的实体 SIM 卡，内含 {gb} 国际流量，从比利时发往全球各地。",
+    "priceTitle": "价格",
+    "simLine": "SIM 卡 + {gb} 流量",
+    "shippingLine": "全球配送",
+    "total": "合计",
+    "taxNote": "已含增值税（{vat}）。",
+    "features": {
+      "shipsFrom": "从比利时发货",
+      "delivery": "全球配送，3–5 个工作日送达",
+      "unlocked": "适用于任何无锁手机",
+      "data": "内含 {gb} 国际流量"
+    },
+    "howTitle": "使用方法",
+    "steps": {
+      "shipTitle": "我们发货",
+      "shipText": "我们从比利时寄出您的 SIM 卡，无论您在哪里，3–5 个工作日即可送达。",
+      "insertTitle": "插入卡片",
+      "insertText": "将 SIM 卡插入任何无锁手机。",
+      "dataTitle": "上网",
+      "dataText": "附赠流量已在卡内：开启数据漫游即可上网。"
+    },
+    "orderTitle": "现已上市",
+    "orderText": "通过电子邮件订购 SIM 卡：请把姓名和收货地址发给我们，我们会回复后续步骤。",
+    "contactButton": "邮件订购",
+    "contactSubject": "订购实体 SIM 卡",
+    "faqTitle": "常见问题",
+    "faq": {
+      "whatQ": "什么是 SpeedNetRDC SIM 卡？",
+      "whatA": "一张面向不支持 eSIM 手机的实体 SIM 卡。内含 {gb} 国际流量（有效期 {days} 天，覆盖 {countries} 个国家和地区），收到即可使用。",
+      "phonesQ": "哪些手机可以使用？",
+      "phonesA": "任何未锁定运营商且支持标准 SIM 卡的手机。",
+      "priceQ": "价格是多少？",
+      "priceA": "全包价 {total}：SIM 卡、{gb} 国际流量、全球配送和增值税。",
+      "shippingQ": "配送到哪里？需要多久？",
+      "shippingA": "我们从比利时发往全球各地，3–5 个工作日送达。",
+      "whenQ": "现在可以订购吗？",
+      "whenA": "可以。请把您的姓名和收货地址发送至 {email}，我们会回复后续步骤。"
+    }
+  },
+  "physicalSimShop": {
+    "metaTitle": "实体 SIM 卡 — SpeedNetRDC",
+    "eyebrow": "实体 SIM 卡",
+    "title": "手机不支持 eSIM？试试 SpeedNetRDC SIM 卡",
+    "subtitle": "适用于任何无锁手机的实体 SIM 卡，内含国际流量。卡片归您所有，每次出行都可在本站充值流量。",
+    "priceTitle": "价格",
+    "simLine": "SIM 卡 + {gb} 流量",
+    "shippingLine": "全球配送",
+    "feesLine": "税费和手续费",
+    "total": "合计",
+    "taxFinal": "已含增值税（{vat}）。",
+    "taxSurcharge": "含 5% 税费和手续费。",
+    "taxVat": "含 {vat} 增值税（21%）。",
+    "features": {
+      "shipsFrom": "从比利时发货",
+      "delivery": "全球配送，3–5 个工作日送达",
+      "unlocked": "适用于任何无锁手机",
+      "keep": "内含流量，卡片归您所有，出行时随时充值"
+    },
+    "howTitle": "使用方法",
+    "steps": {
+      "orderTitle": "下单",
+      "orderText": "在此订购 SIM 卡并安全付款。",
+      "shipTitle": "我们发货",
+      "shipText": "我们从比利时寄出，全球各地 3–5 个工作日送达。",
+      "insertTitle": "插卡",
+      "insertText": "将 SIM 卡插入任何无锁手机，并开启数据漫游。",
+      "buyTitle": "使用流量",
+      "buyText": "附赠流量已在卡内。需要更多？选择套餐后点击“添加到我的 SIM 卡”。",
+      "connectTitle": "上网",
+      "connectText": "首次在覆盖国家连接网络时，套餐开始计算。"
+    },
+    "orderTitle": "订购 SIM 卡",
+    "nameLabel": "姓名",
+    "emailLabel": "电子邮箱",
+    "emailHint": "订单动态会发送到此邮箱。以后用此邮箱登录，即可在“我的 SIM 卡”中查看。",
+    "addressNote": "收货地址将在安全支付页面填写。支持全球配送。",
+    "oneSim": "每个订单限一张 SIM 卡。",
+    "submit": "继续付款 · {total}",
+    "submitting": "正在打开安全支付…",
+    "invalid": "请输入姓名和有效的电子邮箱。",
+    "error": "出错了，请重试。",
+    "faqTitle": "常见问题",
+    "faq": {
+      "whatQ": "什么是 SpeedNetRDC SIM 卡？",
+      "whatA": "一张面向不支持 eSIM 手机的实体 SIM 卡。内含 {gb} 国际流量，收到即可使用，需要时可随时添加流量。",
+      "includedQ": "价格包含什么？",
+      "includedA": "全包价 {total}：SIM 卡、{gb} 国际流量（有效期 {days} 天，覆盖 {countries} 个国家和地区）、全球配送和增值税。流量在寄出前已充入卡内，{days} 天有效期从首次连接时开始计算。",
+      "phonesQ": "哪些手机可以使用？",
+      "phonesA": "任何未锁定运营商且支持标准 SIM 卡的手机。",
+      "shippingQ": "配送到哪里？需要多久？",
+      "shippingA": "我们从比利时发往全球各地，包括欧洲、美洲和非洲。寄出后 3–5 个工作日送达。",
+      "customsQ": "欧盟以外需要缴纳关税吗？",
+      "customsA": "我们的价格已含增值税。在欧盟以外，目的地国家可能适用其海关手续或进口费用；如有，需在收货时支付。",
+      "keepQ": "SIM 卡可以保留多久？",
+      "keepA": "卡片归您所有，没有固定的终止日期。闲置 {period} 的 SIM 卡会被停用。",
+      "dataQ": "如何添加更多流量？",
+      "dataA": "在本站任选套餐，点击“添加到我的 SIM 卡”，然后输入 SIM 卡上印的号码；登录后也可从“我的 SIM 卡”中选择。",
+      "startQ": "套餐何时开始？",
+      "startA": "手机首次在套餐覆盖国家连接网络时开始 {window}。",
+      "twoQ": "同一国家有两个套餐会怎样？",
+      "twoA": "套餐可以叠加：各自保留自己的流量和到期日。{priority}",
+      "returnsQ": "SIM 卡可以退货吗？",
+      "returnsA": "{returns}"
+    }
+  },
+  "meta": {
+    "siteTitle": "SpeedNetRDC — 随处可用的即时 eSIM 流量",
+    "siteDescription": "用即时 eSIM 流量在 180 多个国家和地区保持在线。无需合约。",
+    "store": "eSIM 商店",
+    "destinations": "目的地",
+    "destination": "{country} eSIM",
+    "destinationFallback": "目的地",
+    "regionalPlans": "区域套餐",
+    "regionPlans": "{region}套餐",
+    "planFallback": "套餐",
+    "globalPlans": "全球套餐",
+    "help": "帮助中心",
+    "howItWorks": "使用方法",
+    "deviceCompatibility": "设备兼容性",
+    "checkout": "结账",
+    "checkoutSuccess": "订单已确认",
+    "checkoutCancelled": "结账已取消",
+    "order": "您的 eSIM",
+    "account": "我的 eSIM",
+    "physicalSim": "实体 SIM 卡",
+    "cart": "购物车",
+    "reviews": "客户评价",
+    "review": "撰写评价",
+    "unsubscribe": "评价邀请邮件"
+  },
+  "format": {
+    "unlimited": "无限流量",
+    "days": "{count, plural, other {# 天}}",
+    "global": "全球",
+    "globalPlus": "Global Plus",
+    "planName": "{area} {data} / {validity}"
+  },
+  "planCard": {
+    "bestValue": "超值之选",
+    "badgePriceDrop": "降价",
+    "badgeNew": "新品",
+    "data": "流量",
+    "validity": "有效期",
+    "from": "低至",
+    "viewPlan": "查看套餐",
+    "countries": "{count, plural, other {# 个国家和地区}}",
+    "fairUse": "公平使用额度：{gb} GB"
+  },
+  "store": {
+    "title": "“{destination}”的套餐",
+    "everywhere": "全部地区",
+    "subtitle": "按目的地、区域、流量和时长筛选，找到合适的 eSIM。",
+    "found": "{count, plural, other {找到 # 个套餐}}",
+    "capped": "，当前显示前 {cap} 个，请缩小搜索范围查看更多",
+    "noResultsTitle": "没有符合条件的套餐",
+    "noResultsText": "请清除某个筛选条件，或搜索其他目的地。"
+  },
+  "sort": {
+    "sortBy": "排序方式",
+    "recommended": "推荐",
+    "price": "价格最低",
+    "data": "流量最多",
+    "validity": "有效期最长",
+    "value": "性价比最高"
+  },
+  "filters": {
+    "destination": "目的地",
+    "destinationPlaceholder": "搜索国家或区域",
+    "region": "区域",
+    "allRegions": "所有区域",
+    "dataAmount": "流量大小",
+    "anyData": "不限",
+    "dataMin": "{amount}GB 以上",
+    "duration": "时长",
+    "anyDuration": "不限",
+    "days": "{count, plural, other {# 天}}",
+    "maxPrice": "最高价格",
+    "anyPrice": "不限价格",
+    "under": "{price} 以下",
+    "network": "网络",
+    "allNetworks": "所有网络",
+    "unlimitedOnly": "仅看无限流量",
+    "fiveG": "支持 5G"
+  },
+  "destinations": {
+    "title": "每个国家，一点即达",
+    "subtitle": "按区域浏览 180 多个国家和地区的 eSIM 流量套餐。",
+    "filterPlaceholder": "筛选国家…",
+    "noMatch": "没有与“{query}”匹配的国家。"
+  },
+  "destinationTile": {
+    "from": "低至"
+  },
+  "installSteps": {
+    "openSettings": "打开手机设置",
+    "selectMobile": "选择“移动网络”/“蜂窝网络”",
+    "addEsim": "添加 eSIM",
+    "scanQr": "扫描 SpeedNetRDC 二维码",
+    "enableData": "将 SpeedNetRDC 设为移动数据线路"
+  },
+  "destination": {
+    "title": "{country} eSIM",
+    "oneCountry": "覆盖 1 个国家",
+    "networks": "{count, plural, other {# 个网络}}",
+    "plansEyebrow": "套餐",
+    "plansTitle": "选择套餐",
+    "setupEyebrow": "设置",
+    "installTitle": "五步完成安装",
+    "deviceEyebrow": "设备检查",
+    "deviceTitle": "您的手机兼容吗？",
+    "needDifferent": "需要其他国家？",
+    "browseAll": "浏览全部目的地",
+    "alsoEyebrow": "更多选择",
+    "alsoTitle": "同样覆盖{country}的区域和全球套餐",
+    "alsoText": "这些套餐覆盖多个国家，其中包括该国。每个套餐都列出其覆盖的国家。"
+  },
+  "coverage": {
+    "eyebrow": "覆盖范围",
+    "title": "覆盖范围和网络",
+    "countriesCovered": "覆盖的国家和地区（{count}）",
+    "availableNetworks": "可用网络",
+    "speed": "网速",
+    "dataOptions": "流量选项",
+    "worksIn": "{count, plural, other {可在 # 个国家和地区使用}}",
+    "worksOnly": "仅限在{country}使用",
+    "noInternet": "在这些国家和地区以外无法上网。",
+    "noInternetSingle": "在{country}以外无法上网。",
+    "notIncluded": "不包含",
+    "notIncludedHint": "位于同一区域，但本套餐在以下地区无法使用：",
+    "showMore": "还有 {count} 个",
+    "showLess": "收起"
+  },
+  "taglines": {
+    "default": "{country}即时 eSIM 流量。",
+    "custom": {
+      "argentina": "从布宜诺斯艾利斯到巴塔哥尼亚。",
+      "australia": "从悉尼到内陆腹地，全面覆盖。",
+      "bahamas": "跳岛畅游，信号不断。",
+      "brazil": "从里约到亚马逊，流量稳定可靠。",
+      "canada": "从温哥华到多伦多，时刻在线。",
+      "colombia": "从波哥大到卡塔赫纳，畅连无阻。",
+      "dominican-republic": "从度假村到城市，时刻在线。",
+      "egypt": "从开罗到红海，保持联络。",
+      "fiji": "海岛度假村，流量可靠。",
+      "france": "从埃菲尔铁塔到蔚蓝海岸，处处在线。",
+      "germany": "遍及 16 个联邦州的高速稳定流量。",
+      "indonesia": "从巴厘岛海滩到雅加达街头。",
+      "israel": "从海岸到沙漠，保持联系。",
+      "italy": "畅游意大利，流量一路相随。",
+      "japan": "从东京到京都的极速 5G。",
+      "kenya": "内罗毕与野生动物保护区，均有覆盖。",
+      "mexico": "从海滨小镇到墨西哥城，永远在线。",
+      "morocco": "从马拉喀什集市到撒哈拉。",
+      "new-zealand": "从北岛到南岛，永远在线。",
+      "qatar": "多哈天际线下，流量随身。",
+      "saudi-arabia": "从利雅得到吉达，覆盖稳定。",
+      "singapore": "全城 5G，没有信号盲区。",
+      "south-africa": "从开普敦到克鲁格，随时联络。",
+      "south-korea": "体验全球顶尖的高速网络。",
+      "spain": "从海岸到城市，畅连西班牙全境。",
+      "thailand": "从曼谷街头到海岛沙滩，永远在线。",
+      "turkey": "从伊斯坦布尔到海岸，信号不丢失。",
+      "uae": "迪拜与阿布扎比，全面连接。",
+      "united-kingdom": "从伦敦到苏格兰高地，时刻在线。",
+      "united-states": "横跨东西海岸，漫游费用无意外。",
+      "vietnam": "沿着漫长海岸线，流量稳定可靠。"
+    }
+  },
+  "faq": {
+    "eyebrow": "常见问题",
+    "title": "常见问题解答",
+    "destination": [
+      {
+        "id": "what-is-esim",
+        "question": "什么是 eSIM？",
+        "answer": "eSIM 是内置于手机的数字 SIM 卡。无需更换实体卡，扫描二维码或点击链接即可安装套餐，不用去门店，也不用等待。"
+      },
+      {
+        "id": "when-install",
+        "question": "什么时候安装 eSIM？",
+        "answer": "购买后随时可以安装，但建议出发前在有 Wi-Fi 时安装。只有在目的地连接到受支持的网络后，套餐才会激活。"
+      },
+      {
+        "id": "keep-number",
+        "question": "可以保留原来的号码吗？",
+        "answer": "可以。eSIM 会在现有 SIM 卡之外增加一条仅限流量的线路，您原来的号码照常接打电话和收发短信。"
+      },
+      {
+        "id": "hotspot",
+        "question": "套餐支持热点吗？",
+        "answer": "大多数 SpeedNetRDC 套餐支持个人热点/网络共享，不额外收费。请查看套餐详情页的“热点”一栏确认。"
+      }
+    ],
+    "help": [
+      {
+        "id": "delivery",
+        "question": "eSIM 多久能送达？",
+        "answer": "即时送达。付款完成后，二维码和激活信息立即出现在您的账户和邮箱中。"
+      },
+      {
+        "id": "compatible",
+        "question": "如果手机不支持 eSIM 怎么办？",
+        "answer": "购买前请在设备兼容性页面检查手机。eSIM 套餐只能在支持 eSIM 的手机上使用。"
+      },
+      {
+        "id": "refund",
+        "question": "可以退款吗？",
+        "answer": "如需申请退款，请发送邮件至 contact@speednetrdc.com。"
+      },
+      {
+        "id": "payment",
+        "question": "支持哪些付款方式？",
+        "answer": "可在 Stripe 的安全结账页面使用借记卡和信用卡。支持的设备上还提供 Apple Pay 和 Google Pay。"
+      },
+      {
+        "id": "recharge",
+        "question": "如何给 eSIM 充值？",
+        "answer": "用结账时使用的邮箱登录，打开“我的 SIM 卡”，点击 eSIM 旁的“充值”，选择覆盖您所在国家的套餐。也可以在任意套餐页面选择“添加到我的 SIM 卡”。新流量会添加到同一张 eSIM。"
+      },
+      {
+        "id": "contact",
+        "question": "如何联系人工客服？",
+        "answer": "请发送邮件至 contact@speednetrdc.com，我们通常在一个工作日内回复。常见问题可点击右下角的聊天按钮快速查询。"
+      }
+    ]
+  },
+  "regionalPlans": {
+    "title": "一张 eSIM 走完全程",
+    "subtitle": "要在一个区域内跨越多国？一个套餐覆盖区域内各国。",
+    "countries": "{count, plural, one {# 个国家} other {最多 # 个国家和地区}}",
+    "from": "{price} 起"
+  },
+  "regionPage": {
+    "eyebrow": "{region} eSIM",
+    "titleStart": "一张 eSIM。",
+    "titleEnd": "畅游{region}。",
+    "subtitle": "套餐在{region}最多覆盖 {count} 个国家和地区，跨境无需换卡。每个套餐都列明具体覆盖的国家。",
+    "statCountries": "覆盖国家和地区",
+    "statNetwork": "网络",
+    "statSpeed": "网速",
+    "statValidity": "有效期",
+    "validityRange": "{min}–{max, plural, other {# 天}}"
+  },
+  "globalPlans": {
+    "budget": {
+      "label": "全球",
+      "eyebrow": "全球 eSIM",
+      "titleStart": "一张 eSIM。",
+      "titleEnd": "世界任您行。",
+      "subtitle": "日常之选的全球套餐：覆盖广泛，每 GB 价格最低。"
+    },
+    "premium": {
+      "label": "Global Plus",
+      "eyebrow": "Global Plus eSIM",
+      "titleStart": "Global Plus。",
+      "titleEnd": "覆盖更广，网络更快。",
+      "subtitle": "高级全球套餐：接入更多运营商，适合需要处处在线的旅行者。"
+    },
+    "statCountries": "覆盖国家和地区",
+    "statNetwork": "网络",
+    "statSpeed": "网速",
+    "statPlans": "套餐数"
+  },
+  "planDetail": {
+    "title": "{area} eSIM",
+    "dataAllowance": "流量额度",
+    "validity": "有效期",
+    "network": "网络",
+    "speed": "网速",
+    "hotspot": "热点",
+    "supported": "支持",
+    "notSupported": "不支持",
+    "activationPolicy": "激活规则",
+    "activationPolicyValue": "首次连接到受支持的网络时自动激活",
+    "supportedDevices": "支持的设备",
+    "supportedDevicesValue": "支持 eSIM 的无锁手机",
+    "refunds": "退款",
+    "refundsValue": "申请退款请联系 contact@speednetrdc.com",
+    "totalPrice": "总价",
+    "buy": "购买此 eSIM",
+    "checkDevice": "检查设备兼容性",
+    "instantSecure": "即时发送 · 安全结账",
+    "whereTitle": "这个套餐装到哪里？",
+    "newEsim": "新的 eSIM",
+    "newEsimHint": "购买带此套餐的新 eSIM",
+    "addToSim": "添加到我的 SIM 卡",
+    "addToSimHint": "装到您已有的 SIM 卡上",
+    "buyTopUp": "将此套餐添加到我的 SIM 卡",
+    "fairUse": "公平使用",
+    "fairUseValue": "公平使用上限 {gb} GB",
+    "multiCountryNote": "此套餐仅限一个国家使用。要去多个国家？请改选区域或全球套餐。",
+    "multiCountryRegional": "区域套餐",
+    "multiCountryGlobal": "全球套餐"
+  },
+  "salesPaused": {
+    "title": "eSIM 暂时无法下单",
+    "notice": "我们正在进行一些改进，很快恢复。",
+    "page": "我们正在后台进行一些改进，很快恢复。在此期间，您仍可浏览套餐并检查手机是否支持 eSIM。",
+    "browsePlans": "浏览套餐",
+    "checkPhone": "检查我的手机",
+    "questions": "有疑问？",
+    "getHelp": "获取帮助"
+  },
+  "checkout": {
+    "title": "结账",
+    "noPlanTitle": "尚未选择套餐",
+    "noPlanText": "请先选择 eSIM 套餐，再回到这里结账。",
+    "browsePlans": "浏览 eSIM 套餐",
+    "trouble": "遇到问题？",
+    "getHelp": "获取帮助",
+    "planStep": {
+      "title": "确认套餐",
+      "subtitle": "继续之前请核对详情。",
+      "changePlan": "套餐不对？更换套餐",
+      "subtitleTopUp": "此套餐将添加到您已有的 SIM 卡，无需安装新的 eSIM。"
+    },
+    "accountStep": {
+      "title": "您的账户",
+      "subtitle": "eSIM 和收据将发送到此邮箱。",
+      "fullName": "姓名",
+      "namePlaceholder": "张伟",
+      "nameError": "请输入姓名。",
+      "email": "电子邮箱",
+      "emailPlaceholder": "you@example.com",
+      "emailError": "请输入有效的电子邮箱。",
+      "signedIn": "您已登录",
+      "change": "使用其他信息"
+    },
+    "paymentStep": {
+      "title": "付款",
+      "intro": "您将在 Stripe 的安全结账页面输入银行卡信息，我们不会看到或保存您的卡号。",
+      "methods": "下一页将提供银行卡、Apple Pay、Google Pay 以及我们账户启用的其他方式。付款由 Stripe 处理，在您确认之前不会扣款。",
+      "consent": "付款后立即交付我的 eSIM。我了解，一旦交付，通常的 14 天撤销权将不再适用。在<refunds>退款政策</refunds>所列情形下，我仍可获得退款。",
+      "legal": "继续即表示您同意我们的<terms>条款和条件</terms>及<refunds>退款政策</refunds>。我们如何使用您的数据，请阅读<privacy>隐私政策</privacy>。",
+      "pay": "继续安全支付 · {total}",
+      "errorPaused": "eSIM 暂时无法下单。我们很快恢复，请稍后再试。",
+      "errorDetails": "请输入有效的姓名和电子邮箱",
+      "errorPlan": "未知套餐",
+      "errorConsent": "请勾选方框，确认立即交付您的 eSIM。",
+      "errorGeneric": "无法开始结账，请重试。",
+      "consentTopUp": "付款后立即交付我的流量套餐。我了解，一旦交付，通常的 14 天撤销权将不再适用。在<refunds>退款政策</refunds>所列情形下，我仍可获得退款。",
+      "errorTopUpUnavailable": "目前还不能向现有 SIM 卡添加套餐。",
+      "errorTooMany": "尝试次数过多，请稍后再试。",
+      "errorSimNotFound": "找不到该 SIM 卡。请核对卡上印的号码。",
+      "errorChooseSim": "付款前请选择要添加此套餐的 SIM 卡。",
+      "consentCart": "付款后立即交付我的 eSIM。我了解，一旦交付，通常的 14 天撤销权将不再适用。在<refunds>退款政策</refunds>所列情形下，我仍可获得退款。",
+      "errorCart": "购物车目前无法付款，请检查后重试。",
+      "errorCartPlan": "购物车中的某个套餐已下架，请检查购物车。",
+      "errorStock": "目前没有这么多 eSIM 库存。请减少数量或联系我们。"
+    },
+    "summary": {
+      "title": "订单摘要",
+      "destination": "目的地",
+      "plan": "套餐",
+      "validity": "有效期",
+      "data": "流量",
+      "price": "价格",
+      "taxes": "税费和手续费",
+      "total": "合计",
+      "footer": "加密结账 · 即时发送 · 退款申请：contact@speednetrdc.com",
+      "addedTo": "添加到",
+      "simEnding": "尾号 {last4} 的 SIM 卡",
+      "chooseSim": "您的 SIM 卡（请选择）",
+      "plainTotal": "您一次性支付 {total}：套餐价格（{price}）加税费和手续费（{fees}）。",
+      "footerTopUp": "加密结账 · 几分钟内添加到您的 SIM 卡 · 退款申请：contact@speednetrdc.com",
+      "cartTotal": "您一次性支付 {total}：各套餐价格（{price}）加税费和手续费（{fees}）。"
+    },
+    "cancelled": {
+      "title": "结账已取消",
+      "text": "未向您扣款。购物车中的商品仍然保留，您随时可以重试。",
+      "backToPlans": "返回套餐",
+      "getHelp": "获取帮助"
+    },
+    "success": {
+      "confirming": "正在确认您的付款…",
+      "settingUp": "已收到付款，正在设置您的 eSIM…",
+      "fewSeconds": "通常只需几秒钟，请勿关闭此页面。",
+      "needsMomentTitle": "已收到付款，您的 eSIM 还需稍等",
+      "stillPreparingTitle": "已收到付款，eSIM 仍在准备中",
+      "needsMomentText": "自动设置 eSIM 时遇到问题。已通知我们的团队，他们会为您完成设置。",
+      "stillPreparingText": "这次用时比平常长。",
+      "orderPageNote": "您的 eSIM 和二维码将显示在专属订单页面上。请收藏该页面，任何持有链接的人都能看到您的 eSIM。",
+      "openOrderPage": "打开我的订单页面",
+      "getHelp": "获取帮助",
+      "paymentFailedTitle": "付款未成功",
+      "notConfirmedTitle": "暂时无法确认您的付款",
+      "paymentFailedText": "您的银行卡未被扣款。您可以重试或换用其他付款方式。",
+      "notConfirmedText": "确认时间比平常长时可能出现这种情况。如果您已被扣款，请联系支持团队，我们会为您处理。",
+      "missingSession": "缺少结账会话。",
+      "somethingWrong": "出错了。",
+      "backToPlans": "返回套餐",
+      "cartTitle": "已收到付款：您的 {count} 张 eSIM",
+      "cartText": "每张 eSIM 都有带二维码的独立页面，我们会逐一发送链接。链接只应分享给将安装该 eSIM 的人。",
+      "esimNumber": "eSIM {number} · 订单 ORD-{id}",
+      "esimReady": "可以安装",
+      "esimPreparing": "正在设置…",
+      "esimDelayed": "还需稍等：我们会发邮件通知您",
+      "openEsim": "打开此 eSIM"
+    },
+    "cartStep": {
+      "title": "确认套餐",
+      "subtitle": "付款前请查看每个套餐的适用地区。",
+      "edit": "修改购物车"
+    }
+  },
+  "orderPage": {
+    "orderNumber": "订单 ORD-{id}",
+    "readyTitle": "您的 eSIM 可以安装了",
+    "readyText": "手机首次在覆盖国家连接网络时套餐才开始计算，之前不计。",
+    "installOnPhone": "安装到此 iPhone",
+    "installOnPhoneHint": "点一下即可在此 iPhone 上打开 eSIM 设置（iOS 17.4 或更高版本）。要装到另一部手机？请用那部手机扫描下方二维码。",
+    "qrAlt": "eSIM 安装二维码",
+    "scanTitle": "请用要安装 eSIM 的手机扫描此二维码",
+    "iphoneSteps": "设置 › 蜂窝网络 › 添加 eSIM › 使用二维码",
+    "androidSteps": "设置 › 网络和互联网 › SIM 卡 › 添加 eSIM（不同品牌措辞略有不同）",
+    "roaming": "抵达后请为此 eSIM 开启数据漫游。",
+    "wifi": "请在有 Wi-Fi 时安装，最好在出发前完成。",
+    "manualTitle": "无法扫描？请手动输入",
+    "smdpAddress": "SM-DP+ 地址",
+    "activationCode": "激活码",
+    "keepPrivate": "请勿外传此页面：任何持有此链接或二维码的人都能安装您的 eSIM，且只能安装一次。请收藏以便随时返回。",
+    "failedTitle": "您的 eSIM 还需要一点时间",
+    "settingUpTitle": "正在设置您的 eSIM",
+    "failedText": "付款已成功，但自动设置 eSIM 时遇到问题。已通知我们的团队，他们会完成设置，必要时通过 {email} 联系您。",
+    "settingUpText": "付款已成功。通常不到一分钟即可完成，请稍后刷新本页。",
+    "qrWillAppear": "二维码准备好后会显示在这里，请收藏此页面。",
+    "yourEmail": "您的邮箱",
+    "questions": "有疑问？",
+    "getHelp": "获取帮助",
+    "sim": {
+      "awaitingTitle": "您的 SIM 卡即将寄出",
+      "shippedTitle": "您的 SIM 卡已寄出",
+      "deliveredTitle": "您的 SIM 卡已送达",
+      "awaitingText": "我们正在准备您的 SIM 卡。卡片从比利时发出，通常在寄出后 3–5 个工作日内送达。寄出时会发邮件通知您。",
+      "shippedText": "您的 SIM 卡已寄出，通常 3–5 个工作日内送达。",
+      "deliveredText": "您的 SIM 卡已送达。请插入手机，然后为它添加流量套餐。",
+      "shippingTo": "收货地址",
+      "status": "状态",
+      "paid": "已付款 · {date}",
+      "posted": "已寄出 · {date}",
+      "tracking": "运单号：",
+      "delivered": "已送达 · {date}",
+      "iccid": "SIM 卡号（ICCID）：",
+      "whenArrives": "收到卡片后",
+      "step1": "将 SIM 卡插入任何无锁手机。",
+      "step2": "附赠的国际流量已在卡内。以后需要更多？在本站选择套餐，再选“添加到我的 SIM 卡”。",
+      "step3": "为此 SIM 卡开启数据漫游。首次在覆盖国家连接网络时套餐开始计算。",
+      "keep": "卡片归您所有：出行时随时添加流量。闲置 {period} 的 SIM 卡会被停用。",
+      "productName": "SpeedNetRDC SIM 卡"
+    },
+    "topup": {
+      "readyTitle": "套餐已添加到您的 SIM 卡",
+      "readyText": "{plan} 已添加到尾号 {ending} 的 SIM 卡。无需安装任何内容：手机首次在覆盖国家连接网络时套餐开始计算 {window}。请确保此 SIM 卡已开启数据漫游。",
+      "failedTitle": "您的套餐还需要一点时间",
+      "addingTitle": "正在为尾号 {ending} 的 SIM 卡添加套餐",
+      "failedText": "付款已成功，但自动添加套餐时遇到问题。已通知我们的团队，他们会完成操作，必要时通过 {email} 联系您。",
+      "addingText": "付款已成功。通常不到一分钟即可完成，请稍后刷新本页。"
+    },
+    "coverageTitle": "本套餐的适用地区",
+    "coverageText": "流量仅在以下国家和地区可用。在此范围之外将无法上网，即使手机显示有信号。",
+    "coverageTextSingle": "流量仅在{country}可用。在其他任何地方都无法上网，即使手机显示有信号。",
+    "noInternetTitle": "无法上网？",
+    "noInternet1": "开启 eSIM 线路：设置 → 移动数据（蜂窝网络）→ 选择此 eSIM。",
+    "noInternet2": "将此 eSIM 设为移动数据线路，并为该线路开启数据漫游。",
+    "noInternet3": "确认您身处上面列出的某个国家或地区。",
+    "noInternet4": "重启手机并等待一分钟。如仍无法使用，请带上订单号联系我们。",
+    "keepEsim": "即使无法使用，也请不要从手机中删除 eSIM：删除后无法重新安装。请先联系我们。",
+    "reportIntro": "还是无法上网？",
+    "reportLink": "在账户中报告问题"
+  },
+  "help": {
+    "title": "需要什么帮助？",
+    "subtitle": "快速查找答案，或通过邮件、WhatsApp 联系真人客服。",
+    "categories": {
+      "installation": {
+        "title": "安装帮助",
+        "description": "二维码安装与手动设置的分步说明。"
+      },
+      "compatibility": {
+        "title": "设备兼容性",
+        "description": "查看手机是否支持 eSIM。"
+      },
+      "payment": {
+        "title": "付款帮助",
+        "description": "银行卡、电子钱包、收据和退款。"
+      },
+      "activation": {
+        "title": "eSIM 激活",
+        "description": "落地后启用套餐。"
+      }
+    },
+    "whatsappTitle": "WhatsApp",
+    "whatsappText": "通过 WhatsApp 给我们发消息。",
+    "whatsappButton": "通过 WhatsApp 与我们联系",
+    "emailSupport": "邮件支持",
+    "emailSupportText": "我们通常在一个工作日内回复。"
+  },
+  "howItWorks": {
+    "title": "几分钟内，从搜索到<accent>联网</accent>",
+    "subtitle": "无需卡托、无需跑门店、没有意外漫游费。SpeedNetRDC 让您上网的步骤如下。",
+    "explore": "浏览 eSIM 套餐",
+    "setupEyebrow": "设置",
+    "setupTitle": "安装您的 eSIM"
+  },
+  "deviceChecker": {
+    "pickBrand": "1 · 选择品牌",
+    "otherBrand": "其他",
+    "selectModel": "2 · 选择型号",
+    "chooseModel": "请选择型号…",
+    "compatible": "支持 eSIM",
+    "mayNotSupport": "可能不支持 eSIM",
+    "compatibleText": "您的 {model} 支持 eSIM。购买前请确认手机未被运营商锁定、系统为最新版本，并且有 Wi-Fi 用于安装。",
+    "unconfirmedText": "无法确认 {model} 是否支持 eSIM。请查看手机设置或联系支持团队。",
+    "models": [
+      {
+        "model": "iPhone 13 series",
+        "label": "iPhone 13 系列"
+      },
+      {
+        "model": "iPhone 12 series",
+        "label": "iPhone 12 系列"
+      },
+      {
+        "model": "iPhone 11 series",
+        "label": "iPhone 11 系列"
+      },
+      {
+        "model": "iPhone SE (2nd gen or later)",
+        "label": "iPhone SE（第 2 代或更新）"
+      },
+      {
+        "model": "iPhone SE (1st gen)",
+        "label": "iPhone SE（第 1 代）"
+      },
+      {
+        "model": "iPhone X / 8 / 8 Plus or earlier",
+        "label": "iPhone X / 8 / 8 Plus 及更早机型"
+      },
+      {
+        "model": "Galaxy S25 series",
+        "label": "Galaxy S25 系列"
+      },
+      {
+        "model": "Galaxy S24 series",
+        "label": "Galaxy S24 系列"
+      },
+      {
+        "model": "Galaxy S23 series",
+        "label": "Galaxy S23 系列"
+      },
+      {
+        "model": "Galaxy S22 series",
+        "label": "Galaxy S22 系列"
+      },
+      {
+        "model": "Galaxy S21 series",
+        "label": "Galaxy S21 系列"
+      },
+      {
+        "model": "Galaxy S20 series",
+        "label": "Galaxy S20 系列",
+        "notes": "部分运营商定制版本的 eSIM 锁定为该运营商专用。"
+      },
+      {
+        "model": "Galaxy Z Fold / Z Flip (all generations)",
+        "label": "Galaxy Z Fold / Z Flip（全系列）"
+      },
+      {
+        "model": "Galaxy Note 20 series",
+        "label": "Galaxy Note 20 系列"
+      },
+      {
+        "model": "Galaxy S10 series or earlier",
+        "label": "Galaxy S10 系列及更早机型"
+      },
+      {
+        "model": "Galaxy A-series (budget line)",
+        "label": "Galaxy A 系列（入门系列）",
+        "notes": "大多数 A 系列手机不带 eSIM 芯片。"
+      },
+      {
+        "model": "Pixel 9 series",
+        "label": "Pixel 9 系列"
+      },
+      {
+        "model": "Pixel 8 series",
+        "label": "Pixel 8 系列"
+      },
+      {
+        "model": "Pixel 7 series",
+        "label": "Pixel 7 系列"
+      },
+      {
+        "model": "Pixel 6 series",
+        "label": "Pixel 6 系列"
+      },
+      {
+        "model": "Pixel 4 series",
+        "label": "Pixel 4 系列"
+      },
+      {
+        "model": "Pixel 3a / 3a XL",
+        "label": "Pixel 3a / 3a XL",
+        "notes": "3a 系列出厂时不带 eSIM 芯片。"
+      },
+      {
+        "model": "Xiaomi 14 / 14 Ultra",
+        "label": "Xiaomi 14 / 14 Ultra",
+        "notes": "eSIM 支持情况因地区而异，请确认您的手机是在支持 eSIM 的市场销售的。"
+      },
+      {
+        "model": "Xiaomi 13 / 13 Pro",
+        "label": "Xiaomi 13 / 13 Pro",
+        "notes": "eSIM 支持情况因地区而异，请确认您的手机是在支持 eSIM 的市场销售的。"
+      },
+      {
+        "model": "Redmi / Poco series",
+        "label": "Redmi / Poco 系列",
+        "notes": "Redmi 和 Poco 手机目前出厂时不带 eSIM。"
+      },
+      {
+        "model": "Other Xiaomi model",
+        "label": "其他 Xiaomi 型号"
+      },
+      {
+        "model": "Razr / Razr+ (all generations)",
+        "label": "Razr / Razr+（全系列）"
+      },
+      {
+        "model": "Edge 40 / 50 series",
+        "label": "Edge 40 / 50 系列"
+      },
+      {
+        "model": "Moto G series",
+        "label": "Moto G 系列",
+        "notes": "G 系列不带 eSIM 芯片。"
+      },
+      {
+        "model": "Other Motorola model",
+        "label": "其他 Motorola 型号"
+      },
+      {
+        "model": "My device isn't listed",
+        "label": "列表中没有我的设备",
+        "notes": "无法自动确认是否支持 eSIM。请在手机设置的“移动网络/蜂窝网络”中查找“添加 eSIM”，或联系支持团队。"
+      }
+    ]
+  },
+  "devicePage": {
+    "title": "SpeedNetRDC 能在我的手机上使用吗？",
+    "subtitle": "在下方选择设备，立即告诉您是否支持 eSIM。",
+    "cards": {
+      "capable": {
+        "title": "支持 eSIM 的手机",
+        "description": "2018 年后发布的大多数手机支持 eSIM，请在上方查看您的型号。"
+      },
+      "unlocked": {
+        "title": "无运营商锁",
+        "description": "有锁手机无法安装第三方 eSIM，请先让运营商解锁。"
+      },
+      "wifi": {
+        "title": "安装需要 Wi-Fi",
+        "description": "设置约需 2 分钟，期间需要联网，建议使用 Wi-Fi。"
+      }
+    }
+  },
+  "chat": {
+    "title": "SpeedNetRDC 帮助",
+    "subtitle": "常见问题解答",
+    "greeting": "您好！以下是大家最常问的问题，点击即可查看答案。",
+    "more": "还有其他问题？请再选一个。",
+    "whatsapp": "通过 WhatsApp 与我们联系",
+    "whatsappMessage": "您好 SpeedNetRDC，我有一个问题。",
+    "emailUs": "给我们发邮件",
+    "open": "打开帮助",
+    "close": "关闭帮助"
+  },
+  "consent": {
+    "title": "Cookie",
+    "text": "我们希望使用 Meta（Facebook）Cookie 来衡量广告效果并向您展示相关广告。只有在您接受后，Meta 才会知道您浏览了哪些页面和套餐、购买了什么，以及经过加扰（哈希）处理的邮箱和账单国家。您可随时通过页面底部的“Cookie 设置”更改选择。",
+    "textPartners": "我们希望使用广告和分析 Cookie 来衡量广告效果并向您展示相关广告。只有在您接受后，您浏览的页面和套餐以及购买内容的信息才会发送给 {partners}。",
+    "textMetaHashed": "Meta 还会收到经过加扰（哈希）处理的邮箱和账单国家。",
+    "textChange": "您可随时通过页面底部的“Cookie 设置”更改选择。",
+    "accept": "接受",
+    "reject": "拒绝",
+    "learnMore": "隐私政策"
+  },
+  "topUpPicker": {
+    "title": "要把套餐添加到哪张 SIM 卡？",
+    "simCard": "尾号 {last4} 的 SIM 卡",
+    "esim": "尾号 {last4} 的 eSIM",
+    "orAnother": "或在下方输入另一张 SIM 卡的号码。",
+    "iccidLabel": "SIM 卡号（ICCID）",
+    "check": "检查 SIM 卡",
+    "checking": "正在检查…",
+    "hint": "印在您的 SIM 卡上。如果是在本站购买的 eSIM，请用订单邮箱登录后从您的 SIM 卡中选择。",
+    "errors": {
+      "unavailable": "目前还不能向现有 SIM 卡添加流量。",
+      "tooMany": "尝试次数过多，请稍后再试。",
+      "notFound": "找不到该 SIM 卡。请核对卡上印的号码。"
+    },
+    "willAddCard": "此套餐将添加到尾号 {last4} 的 SIM 卡。",
+    "willAddEsim": "此套餐将添加到尾号 {last4} 的 eSIM。"
+  },
+  "recharge": {
+    "coverage": {
+      "generic": "付款前请注意：套餐只能在其覆盖的国家使用。请确认它覆盖您使用此 SIM 卡的国家。",
+      "warning": "注意：此套餐似乎不覆盖{country}，即此 SIM 卡购买时对应的国家。如果您在{country}，请选择覆盖该国的套餐，否则流量在当地无法使用。"
+    },
+    "how": {
+      "title": "如何给 eSIM 充值",
+      "step1": "用本订单使用的邮箱登录，打开“我的 SIM 卡”。",
+      "step2": "点击 eSIM 旁的“充值”，选择覆盖您所在国家的套餐。",
+      "step3": "付款：新流量会添加到同一张 eSIM。",
+      "note": "也可以在任意套餐页面选择“添加到我的 SIM 卡”。",
+      "signIn": "登录后充值"
+    }
+  },
+  "support": {
+    "title": "SIM 卡需要帮助？",
+    "subtitle": "告诉我们哪里出了问题，团队能看到是哪张 SIM 卡。我们会在此处和通过邮件回复。",
+    "report": "报告问题",
+    "whichOrder": "哪个订单或哪张 SIM 卡？",
+    "whichIssue": "遇到了什么问题？",
+    "categories": {
+      "no_internet": "无法上网 / 没有流量",
+      "cant_install": "无法安装或扫描 eSIM",
+      "wrong_country": "套餐不覆盖我所在的国家",
+      "data_gone": "流量用完或不见了",
+      "billing": "付款或退款",
+      "other": "其他问题"
+    },
+    "messageLabel": "补充说明（选填）",
+    "messagePlaceholder": "例如：您所在的国家、手机上显示的内容…",
+    "send": "发送给团队",
+    "sending": "正在发送…",
+    "cancel": "取消",
+    "sent": "谢谢。我们的团队已收到通知，将在此处和通过邮件回复。",
+    "yourRequests": "您的请求",
+    "status": {
+      "open": "等待我们处理",
+      "answered": "已回复",
+      "resolved": "已解决"
+    },
+    "newReply": "新回复",
+    "you": "您",
+    "team": "SpeedNetRDC 团队",
+    "noMessage": "没有留言。",
+    "replyPlaceholder": "撰写回复…",
+    "reply": "发送",
+    "errors": {
+      "notSignedIn": "请重新登录。",
+      "invalid": "请检查填写内容后重试。",
+      "tooMany": "请求次数过多，请稍后再试。",
+      "noOrder": "找不到该订单。",
+      "failed": "出错了，请重试。",
+      "chooseIssue": "请选择问题类型。"
+    }
+  },
+  "cart": {
+    "title": "购物车",
+    "count": "{count, plural, other {# 张 eSIM}}",
+    "emptyTitle": "购物车是空的",
+    "emptyText": "添加一个或多个 eSIM 套餐，然后一次付清。",
+    "browse": "浏览 eSIM 套餐",
+    "add": "加入购物车",
+    "added": "已加入购物车。",
+    "view": "查看购物车",
+    "full": "购物车已满：每次付款最多 {max} 张 eSIM。",
+    "quantity": "数量",
+    "decrease": "减少一个",
+    "increase": "增加一个",
+    "remove": "移除",
+    "each": "单价 {price}",
+    "ownCode": "每张 eSIM 有独立二维码，只能安装在一部手机上。",
+    "addMore": "再添加一个套餐",
+    "checkout": "去结账"
+  },
+  "reviews": {
+    "title": "客户评价",
+    "subtitle": "购买过我们产品的客户的原话。",
+    "homeTitle": "客户怎么说",
+    "summary": "{average} 分（满分 5 分）· {count, plural, other {# 条评价}}",
+    "stars": "{rating} 星（满分 5 星）",
+    "verified": "已验证购买",
+    "reply": "SpeedNetRDC 的回复",
+    "seeAll": "查看全部评价",
+    "empty": "暂无评价。",
+    "simCard": "SIM 卡",
+    "rulesTitle": "评价规则",
+    "rule1": "只有付款下单的客户才能评价，每个订单限一条，通过我们邮件中或订单页面上的专属链接提交。",
+    "rule2": "我们不会为评价支付任何报酬或奖励。",
+    "rule3": "每条评价在显示前都经过审核。无论评分高低，一律发布，且绝不改动您写的内容。",
+    "rule4": "含有辱骂或仇恨言论、个人信息（如电话号码、地址或 SIM 卡号）、广告或垃圾内容，或与我们服务无关的评价，我们不予发布。",
+    "rule5": "显示的平均分计入所有已发布的评价。",
+    "rule6": "如需删除您的评价，请发送邮件至 {email}。",
+    "form": {
+      "title": "您的体验如何？",
+      "intro": "订单 ORD-{id} · {plan}",
+      "rating": "您的评分",
+      "comment": "您的评价",
+      "commentHint": "至少 {min} 个字符。哪些做得好，哪些不好？请勿填写电话号码、地址和 SIM 卡号。",
+      "name": "显示名称",
+      "nameHint": "例如您的名字。它会显示在评价旁边。",
+      "publish": "您的评分、评价和所选名称经审核后将发布在本站。",
+      "privacy": "隐私政策",
+      "send": "提交评价",
+      "sending": "正在发送…",
+      "thanksTitle": "感谢您的评价",
+      "thanksText": "审核后将显示在本站。",
+      "alreadyTitle": "我们已收到您对此订单的评价",
+      "googleText": "您也可以在 Google 上分享体验。",
+      "googleButton": "在 Google 上评价我们",
+      "errorInvalid": "请选择星级，至少写 10 个字符，并填写 2 到 40 个字符的名称。",
+      "errorFailed": "评价未能保存，请重试。"
+    },
+    "orderCard": {
+      "title": "体验如何？",
+      "text": "向其他旅行者分享您的体验，只需一分钟。",
+      "button": "撰写评价"
+    },
+    "stop": {
+      "title": "评价邀请邮件",
+      "text": "停止向 {email} 发送邀请评价的邮件？",
+      "button": "停止发送",
+      "done": "已完成。我们不会再通过邮件邀请您评价。",
+      "error": "操作未成功，请重试。"
+    }
+  }
+}

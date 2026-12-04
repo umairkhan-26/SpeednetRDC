@@ -209,6 +209,28 @@ const TEXTS: Record<AppLocale, Texts> = {
     tiktokTool: "بكسل TikTok",
     upTo: { twoYears: "حتى سنتين", ninetyDays: "90 يومًا", thirteenMonths: "حتى 13 شهرًا" },
   },
+  zh: {
+    noSale: (p) => `我们不出售您的个人数据。只有在您接受广告和分析 Cookie 时，我们才会与 ${p} 共享有限信息，用于衡量和改进广告（见第 3 条）。`,
+    consentCookie: "记住您接受还是拒绝了广告和分析 Cookie，为期 6 个月。",
+    retention: (c) => `您的 Cookie 选择：6 个月，之后我们会再次询问。广告和分析 Cookie 保存至过期或您拒绝：${c}。`,
+    lasts: (company, d) => `${company}：${d}`,
+    durations: { meta: "最长 90 天", google: "最长 2 年", tiktok: "最长 13 个月" },
+    googleTitle: "Google 广告和分析 Cookie",
+    tiktokTitle: "TikTok 广告 Cookie",
+    onlyIfAccept: "（仅在您接受时）。",
+    nothingLoaded: (c) => `在您点击“接受”之前，不会加载任何来自 ${c} 的内容。`,
+    sets: (tool, cookies) => `如果您接受，${tool} 会设置 ${cookies} 等 Cookie。`,
+    receives: (c) => `之后 ${c} 会收到：`,
+    items: ["您访问的页面以及在页面上的基本操作，例如滚动或点击链接；", "您开始结账的时间；", "当您购买时：订单金额、货币、套餐和订单号。"],
+    technical: (c) => `与您浏览器发出的任何请求一样，${c} 还会收到您的 IP 地址和浏览器信息。我们不会向 ${c} 发送您的姓名或邮箱地址。`,
+    basis: (c, address) => `法律依据：您的同意。${c} 如何处理这些信息适用其自己的隐私政策（${address}）。`,
+    together: "“接受”和“拒绝”同时适用于所有这些工具。之后选择“拒绝”也会从您的浏览器删除它们的 Cookie；已经发送的信息仍保留在这些公司。",
+    shareGoogle: "Google Ireland Limited（广告和分析衡量），仅在您接受这些 Cookie 时；",
+    shareTiktok: "TikTok Technology Limited（广告衡量），仅在您接受这些 Cookie 时；",
+    googleTool: "Google 代码",
+    tiktokTool: "TikTok Pixel",
+    upTo: { twoYears: "最长 2 年", ninetyDays: "90 天", thirteenMonths: "最长 13 个月" },
+  },
 };
 
 const textsFor = (locale: string) => TEXTS[locale as AppLocale] ?? TEXTS.en;

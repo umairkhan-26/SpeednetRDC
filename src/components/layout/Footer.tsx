@@ -15,7 +15,7 @@ const POPULAR = ["congo-democratic-republic", "morocco", "turkey", "spain", "fra
 
 // "Congo Democratic Republic" reads awkwardly in a footer.
 const SHORT_NAMES: Record<string, Record<string, string>> = {
-  "congo-democratic-republic": { en: "DR Congo", fr: "RD Congo", es: "RD del Congo", pt: "RD Congo", nl: "DR Congo", de: "DR Kongo", it: "RD del Congo", ar: "الكونغو الديمقراطية" },
+  "congo-democratic-republic": { en: "DR Congo", fr: "RD Congo", es: "RD del Congo", pt: "RD Congo", nl: "DR Congo", de: "DR Kongo", it: "RD del Congo", ar: "الكونغو الديمقراطية", zh: "刚果（金）" },
 };
 
 const linkClass = "text-sm text-ink/75 transition-colors hover:text-orange";
@@ -82,7 +82,7 @@ export default async function Footer({ locale }: { locale: AppLocale }) {
 
   const showCookieSettings = enabledVendors().length > 0;
   const legalLive = legalPagesLive();
-  const addresses: Record<string, string> = { fr: COMPANY.addressFr, es: COMPANY.addressEs, pt: COMPANY.addressPt, nl: COMPANY.addressNl, de: COMPANY.addressDe, it: COMPANY.addressIt, ar: COMPANY.addressAr };
+  const addresses: Record<string, string> = { fr: COMPANY.addressFr, es: COMPANY.addressEs, pt: COMPANY.addressPt, nl: COMPANY.addressNl, de: COMPANY.addressDe, it: COMPANY.addressIt, ar: COMPANY.addressAr, zh: COMPANY.addressZh };
   const companyAddress = addresses[locale] ?? COMPANY.address;
   const bottomLink = "text-ink/75 underline-offset-4 transition-colors hover:text-orange hover:underline";
 

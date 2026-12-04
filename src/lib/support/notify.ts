@@ -40,6 +40,7 @@ const REPLY_COPY: Record<string, { subject: (id: number) => string; intro: (id: 
   de: { subject: (id) => `SpeedNetRDC hat auf Ihre Anfrage geantwortet (ORD-${id})`, intro: (id) => `Unser Team hat Ihre Anfrage zur Bestellung ORD-${id} beantwortet:`, cta: "Konto öffnen und antworten" },
   it: { subject: (id) => `SpeedNetRDC ha risposto alla tua richiesta (ORD-${id})`, intro: (id) => `Il nostro team ha risposto alla tua richiesta sull'ordine ORD-${id}:`, cta: "Apri il tuo account per rispondere" },
   ar: { subject: (id) => `ردّت SpeedNetRDC على طلبك (ORD-${id})`, intro: (id) => `ردّ فريقنا على استفسارك بشأن الطلب ORD-${id}:`, cta: "افتح حسابك للرد" },
+  zh: { subject: (id) => `SpeedNetRDC 已回复您的请求（ORD-${id}）`, intro: (id) => `我们的团队已回复您关于订单 ORD-${id} 的咨询：`, cta: "打开账户进行回复" },
 };
 
 /** Tells the customer the team replied, with the reply and a link to their account. */
