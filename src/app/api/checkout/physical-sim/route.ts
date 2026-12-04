@@ -5,6 +5,10 @@ import { routing } from "@/i18n/routing";
 import { isValidEmail, isValidFullName } from "@/lib/validation";
 import { getAppUrl, getStripe } from "@/lib/checkout/stripe";
 import { attachStripeCheckoutSession, createPhysicalSimOrder } from "@/lib/checkout/orders-repository";
+import { getCustomerEmail } from "@/lib/customer/session";
+import { COIN_SESSION_MINUTES, isRewardsEnabled, recordCoins, withCoinLock } from "@/lib/rewards/repository";
+import { coinsForCheckout } from "@/lib/rewards/spend";
+import { coinsForPayment } from "@/lib/rewards/rules";
 import { getIncludedPlan, getPhysicalSimTaxMode, includedPlanFacts, isPhysicalSimEnabled, physicalSimPricing, SHIPPING_COUNTRIES } from "@/lib/physical-sim";
 
 /**
@@ -18,7 +22,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "SIM cards aren't on sale yet." }, { status: 404 });
   }
 
-  let body: { fullName?: unknown; email?: unknown; locale?: unknown };
+  let body: { fullName?: unknown; email?: unknown; locale?: unknown; useCoins?: unknown };
   try {
     body = await request.json();
   } catch {
@@ -31,16 +35,33 @@ export async function POST(request: Request) {
   const resolvedLocale = hasLocale(routing.locales, locale) ? locale : routing.defaultLocale;
   const pricing = physicalSimPricing(getPhysicalSimTaxMode());
 
-  const order = await createPhysicalSimOrder({
-    customerName: fullName.trim(),
-    customerEmail: email.trim(),
-    amountEur: pricing.totalEur,
-    shippingEur: pricing.shippingEur,
-    locale: resolvedLocale,
-    includedPlanId: getIncludedPlan().id,
-  });
+  const rewards = isRewardsEnabled();
+  const coinOwner = rewards && body.useCoins === true ? await getCustomerEmail() : null;
+  const totalCents = Math.round(pricing.totalEur * 100);
+  let coinsUsed = 0;
+  const placeOrder = async () => {
+    const order = await createPhysicalSimOrder({
+      customerName: fullName.trim(),
+      customerEmail: email.trim(),
+      amountEur: (totalCents - coinsUsed) / 100,
+      shippingEur: pricing.shippingEur,
+      locale: resolvedLocale,
+      includedPlanId: getIncludedPlan().id,
+    });
+    if (coinOwner) await recordCoins("spend", order.id, coinOwner, coinsUsed);
+    if (rewards) await recordCoins("earn", order.id, email.trim(), coinsForPayment(totalCents - coinsUsed));
+    return order;
+  };
+  const order = coinOwner
+    ? await withCoinLock(coinOwner, async () => {
+        coinsUsed = await coinsForCheckout(coinOwner, totalCents);
+        return placeOrder();
+      })
+    : await placeOrder();
 
   const appUrl = getAppUrl();
+  const coupon = coinsUsed > 0 ? await getStripe().coupons.create({ amount_off: coinsUsed, currency: "eur", duration: "once", max_redemptions: 1, name: "SpeedNet Coins" }) : null;
+
   const session = await getStripe().checkout.sessions.create({
     mode: "payment",
     customer_email: email.trim(),
@@ -62,6 +83,7 @@ export async function POST(request: Request) {
     cancel_url: `${appUrl}/${resolvedLocale}/physical-sim`,
     metadata: { order_id: String(order.id), product: "physical_sim" },
     payment_intent_data: { metadata: { order_id: String(order.id), product: "physical_sim" } },
+    ...(coupon ? { discounts: [{ coupon: coupon.id }], expires_at: Math.floor(Date.now() / 1000) + COIN_SESSION_MINUTES * 60 } : {}),
   });
 
   await attachStripeCheckoutSession(order.id, session.id);

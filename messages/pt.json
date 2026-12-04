@@ -1153,5 +1153,36 @@
       "done": "Feito. Não voltaremos a pedir opiniões por e-mail.",
       "error": "Não funcionou. Tente novamente."
     }
+  },
+  "rewards": {
+    "banner": {
+      "text": "Um amigo convidou você: 10% de desconto no primeiro pedido de plano de dados a partir de 10 €. Não vale para todos os planos.",
+      "close": "Fechar"
+    },
+    "invite": {
+      "copy": "Copiar link",
+      "copied": "Copiado",
+      "whatsapp": "Compartilhar no WhatsApp",
+      "shareText": "Pegue seu eSIM de viagem na SpeedNetRDC com o meu convite:"
+    },
+    "card": {
+      "title": "Moedas SpeedNet",
+      "balance": "{coins} moedas",
+      "pending": "Mais {coins} moedas a caminho.",
+      "nextArrival": "As próximas chegam em {date}.",
+      "expires": "Parte das suas moedas expira em {date}.",
+      "how": "100 moedas = 1 €. Você ganha 5% do que paga, para usar {days} dias após a entrega, durante {months} meses. Pedidos com código promocional ou desconto de convite não geram moedas.",
+      "earned": "Este pedido gerou {coins} moedas ({value}). Você poderá usá-las {days} dias após a entrega.",
+      "inviteTitle": "Convide um amigo",
+      "inviteText": "Seu amigo ganha {percent}% de desconto no primeiro pedido de plano de dados a partir de 10 € (não vale para todos os planos). Você ganha {coins} moedas ({value})."
+    },
+    "checkout": {
+      "useCoins": "Usar {coins} moedas (−{value}). Você tem {balance}.",
+      "coinsLine": "Moedas",
+      "signIn": "Entre com seu e-mail para usar suas moedas",
+      "friendApplied": "O desconto de {percent}% do seu amigo foi aplicado.",
+      "friendCustomer": "O desconto de convite é só para o primeiro pedido, e não com o próprio link.",
+      "friendOrder": "O desconto de convite não se aplica a este pedido. É preciso 10 € ou mais e não vale para todos os planos."
+    }
   }
 }

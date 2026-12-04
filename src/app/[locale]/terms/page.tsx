@@ -12,6 +12,8 @@ import TermsAr from "@/components/legal/content/terms-ar";
 import TermsZh from "@/components/legal/content/terms-zh";
 import TermsJa from "@/components/legal/content/terms-ja";
 import TermsKo from "@/components/legal/content/terms-ko";
+import RewardsTerms from "@/components/legal/content/rewards-terms";
+import { isRewardsEnabled } from "@/lib/rewards/repository";
 
 const TITLES: Record<string, string> = { en: "Terms & Conditions", fr: "Conditions générales", es: "Términos y condiciones", pt: "Termos e Condições", nl: "Algemene voorwaarden", de: "Allgemeine Geschäftsbedingungen", it: "Termini e condizioni", ar: "الشروط والأحكام", zh: "条款和条件", ja: "利用規約", ko: "이용약관" };
 
@@ -24,5 +26,5 @@ export default async function TermsPage({ params }: { params: Promise<{ locale: 
   const { locale } = await params;
   const CONTENT = { en: TermsEn, fr: TermsFr, es: TermsEs, pt: TermsPt, nl: TermsNl, de: TermsDe, it: TermsIt, ar: TermsAr, zh: TermsZh, ja: TermsJa, ko: TermsKo };
   const Content = CONTENT[locale as keyof typeof CONTENT] ?? TermsEn;
-  return <LegalPage title={TITLES[locale] ?? TITLES.en} locale={locale}><Content /></LegalPage>;
+  return <LegalPage title={TITLES[locale] ?? TITLES.en} locale={locale}><Content />{isRewardsEnabled() && <RewardsTerms locale={locale} />}</LegalPage>;
 }

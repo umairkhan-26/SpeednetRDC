@@ -3,7 +3,7 @@ import { hasLocale } from "next-intl";
 import { routing } from "@/i18n/routing";
 import { getPlanById } from "@/data/plans";
 import { countEsims, parseCart } from "@/lib/cart";
-import { calculateOrderTotals } from "@/lib/pricing";
+import { calculateCartTotals, calculateOrderTotals } from "@/lib/pricing";
 import { isValidEmail, isValidFullName } from "@/lib/validation";
 import { resolveDestination } from "@/lib/checkout/destination";
 import { getAppUrl, getStripe } from "@/lib/checkout/stripe";
@@ -17,6 +17,11 @@ import { findTopUpTarget } from "@/lib/sims/eligibility";
 import { getClientIp, isRateLimited, rateLimitBucket, recordAttempt } from "@/lib/auth/rate-limit";
 import { findUsablePromo, LIMITED_CODE_SESSION_MINUTES, recordOrderPromo, withPromoLock } from "@/lib/promo/repository";
 import { MIN_CHARGE_EUR, normalizeCode } from "@/lib/promo/rules";
+import { getCustomerEmail } from "@/lib/customer/session";
+import { COIN_SESSION_MINUTES, isRewardsEnabled, recordCoins, recordReferral, withCoinLock } from "@/lib/rewards/repository";
+import { friendQuote } from "@/lib/rewards/quote";
+import { coinsForPayment, normalizeReferralCode, REFERRER_COINS, splitCents } from "@/lib/rewards/rules";
+import { coinsForCheckout } from "@/lib/rewards/spend";
 
 interface CheckoutRequestBody {
   planId?: unknown;
@@ -30,6 +35,10 @@ interface CheckoutRequestBody {
   /** A cart instead of one plan: [{ planId, quantity }]. */
   items?: unknown;
   promoCode?: unknown;
+  /** The invite code the visitor arrived with. */
+  referralCode?: unknown;
+  /** Pay part of it with the signed-in customer's coins. */
+  useCoins?: unknown;
 }
 
 const PROMO_ERROR = "That promo code can't be used.";
@@ -136,14 +145,28 @@ export async function POST(request: Request) {
   const promoCode = typedCode ? normalizeCode(typedCode) : null;
   if (typedCode && !promoCode) return NextResponse.json({ error: PROMO_ERROR }, { status: 400 });
 
+  // Coins and invites. Everything is decided here, never by the browser.
+  const rewards = isRewardsEnabled();
+  const buyer = email.trim();
+  const coinOwner = rewards && body.useCoins === true ? await getCustomerEmail() : null;
+  const invite = rewards && !promoCode ? normalizeReferralCode(body.referralCode) : null;
+  const quoted = invite ? await friendQuote(invite, buyer, lines) : null;
+  const friend = quoted && typeof quoted === "object" ? quoted : null;
+  let coinsUsed = 0;
+
   // One order per eSIM, so delivery, support and refunds work on each one by
   // itself; a cart's orders share the Stripe payment.
-  const createOrders = async (percentOff: number) => {
+  const createOrders = async (percentOff: number, coins = 0) => {
     const orders = [];
+    const units = lines.flatMap(({ plan, quantity: copies }) => Array<number>(copies).fill(Math.round(calculateOrderTotals(plan.price, percentOff).total * 100)));
+    const shares = splitCents(coins, units);
+    let unit = 0;
     for (const { plan, quantity: copies } of lines) {
       const destination = resolveDestination(plan);
       const totals = calculateOrderTotals(plan.price, percentOff);
       for (let i = 0; i < copies; i++) {
+        const share = shares[unit++];
+        const paidCents = Math.round(totals.total * 100) - share;
         const order = await createPendingOrder({
           planId: plan.id,
           planName: plan.name,
@@ -151,16 +174,27 @@ export async function POST(request: Request) {
           countryCode: destination.code,
           customerName: fullName.trim(),
           customerEmail: email.trim(),
-          amountEur: totals.total,
+          amountEur: paidCents / 100,
           locale: resolvedLocale,
           topUpIccid,
         });
         if (promoCode) await recordOrderPromo(order.id, promoCode, totals.discount);
         if (consentRequired) await recordWithdrawalConsent(order.id);
+        if (coinOwner) await recordCoins("spend", order.id, coinOwner, share);
+        // An order with a promo code or an invite discount earns nothing.
+        if (rewards && !promoCode && !friend) await recordCoins("earn", order.id, buyer, coinsForPayment(paidCents));
         orders.push(order);
       }
     }
     return orders;
+  };
+
+  const withCoins = async (percentOff: number) => {
+    if (!coinOwner) return createOrders(percentOff);
+    return withCoinLock(coinOwner, async () => {
+      coinsUsed = await coinsForCheckout(coinOwner, Math.round(calculateCartTotals(lines, percentOff).total * 100));
+      return createOrders(percentOff, coinsUsed);
+    });
   };
 
   // Checked and recorded together, so a limited code can't be taken twice.
@@ -168,14 +202,18 @@ export async function POST(request: Request) {
     ? await withPromoLock(promoCode, async () => {
         const promo = await findUsablePromo(promoCode);
         if (!promo || lines.some(({ plan }) => calculateOrderTotals(plan.price, promo.percent).total < MIN_CHARGE_EUR)) return null;
-        return { promo, orders: await createOrders(promo.percent) };
+        return { promo, orders: await withCoins(promo.percent) };
       })
-    : { promo: null, orders: await createOrders(0) };
+    : { promo: null, orders: await withCoins(friend?.percent ?? 0) };
   if (!placed) return NextResponse.json({ error: PROMO_ERROR }, { status: 400 });
   const { promo, orders } = placed;
-  const percentOff = promo?.percent ?? 0;
+  const percentOff = promo?.percent ?? friend?.percent ?? 0;
   // The first order stands for the whole payment (Meta's purchase event).
   const lead = orders[0];
+  if (friend) {
+    await recordReferral(lead.id, friend.referrer, buyer, friend.discountCents);
+    await recordCoins("referral", lead.id, friend.referrer, REFERRER_COINS);
+  }
 
   // Only when the buyer accepted Meta cookies: what the server-side Purchase
   // event needs later. A problem here must never stop the checkout.
@@ -198,6 +236,9 @@ export async function POST(request: Request) {
   const stripe = getStripe();
   const orderMetadata = { order_id: String(lead.id), ...(orders.length > 1 ? { order_ids: orders.map((o) => o.id).join(",") } : {}), ...(promo ? { promo_code: promo.code } : {}) };
 
+  // Coins come off the whole payment as a one-time Stripe coupon.
+  const coupon = coinsUsed > 0 ? await stripe.coupons.create({ amount_off: coinsUsed, currency: "eur", duration: "once", max_redemptions: 1, name: "SpeedNet Coins" }) : null;
+
   const session = await stripe.checkout.sessions.create({
     mode: "payment",
     customer_email: email.trim(),
@@ -212,7 +253,8 @@ export async function POST(request: Request) {
             description:
               `${destination.name} — ${plan.validityDays} days` +
               (topUpIccid ? ` · added to SIM ending ${topUpIccid.slice(-4)}` : "") +
-              (promo ? ` · promo ${promo.code} (-${promo.percent}%)` : ""),
+              (promo ? ` · promo ${promo.code} (-${promo.percent}%)` : "") +
+              (friend ? ` · friend's invite (-${friend.percent}%)` : ""),
           },
         },
         quantity: copies,
@@ -223,7 +265,11 @@ export async function POST(request: Request) {
     metadata: orderMetadata,
     payment_intent_data: { metadata: orderMetadata },
     // An unpaid page must not hold a limited code for Stripe's default day.
-    ...(promo?.maxUses != null ? { expires_at: Math.floor(Date.now() / 1000) + LIMITED_CODE_SESSION_MINUTES * 60 } : {}),
+    // Nor held coins.
+    ...(promo?.maxUses != null || coinsUsed > 0
+      ? { expires_at: Math.floor(Date.now() / 1000) + Math.min(LIMITED_CODE_SESSION_MINUTES, COIN_SESSION_MINUTES) * 60 }
+      : {}),
+    ...(coupon ? { discounts: [{ coupon: coupon.id }] } : {}),
   });
 
   for (const order of orders) await attachStripeCheckoutSession(order.id, session.id);

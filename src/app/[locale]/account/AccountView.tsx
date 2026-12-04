@@ -1,5 +1,6 @@
 "use client";
 
+import type { ReactNode } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { formatTag } from "@/i18n/routing";
 import { CheckCircle2, Clock, RotateCcw } from "lucide-react";
@@ -27,7 +28,7 @@ const STATE_STYLE = {
   refunded: { icon: RotateCcw, className: "bg-ink/5 text-muted", key: "statusRefunded" },
 } as const;
 
-export default function AccountView({ email, orders, sims = [], tickets = [] }: { email: string; orders: CustomerOrderSummary[]; sims?: CustomerSimStatus[]; tickets?: CustomerTicket[] }) {
+export default function AccountView({ email, orders, sims = [], tickets = [], rewards }: { email: string; orders: CustomerOrderSummary[]; sims?: CustomerSimStatus[]; tickets?: CustomerTicket[]; rewards?: ReactNode }) {
   const locale = useLocale();
   const t = useTranslations("account");
   const formatDate = (iso: string) => new Date(iso).toLocaleDateString(formatTag(locale), { day: "numeric", month: "long", year: "numeric" });
@@ -46,6 +47,8 @@ export default function AccountView({ email, orders, sims = [], tickets = [] }: 
           </button>
         </form>
       </div>
+
+      {rewards}
 
       <MySims sims={sims} />
 

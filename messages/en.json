@@ -1153,5 +1153,36 @@
       "done": "Done. We won’t ask you for a review by email.",
       "error": "That didn’t work. Please try again."
     }
+  },
+  "rewards": {
+    "banner": {
+      "text": "A friend invited you: 10% off your first data plan order of €10 or more. Not on every plan.",
+      "close": "Close"
+    },
+    "invite": {
+      "copy": "Copy link",
+      "copied": "Copied",
+      "whatsapp": "Share on WhatsApp",
+      "shareText": "Get your travel eSIM on SpeedNetRDC with my invite:"
+    },
+    "card": {
+      "title": "SpeedNet Coins",
+      "balance": "{coins} coins",
+      "pending": "{coins} more coins on the way.",
+      "nextArrival": "The next ones arrive on {date}.",
+      "expires": "Some of your coins run out on {date}.",
+      "how": "100 coins = €1. You earn 5% on what you pay, usable {days} days after delivery, for {months} months. Orders with a promo code or an invite discount earn none.",
+      "earned": "This order earned {coins} coins ({value}). You can use them {days} days after delivery.",
+      "inviteTitle": "Invite a friend",
+      "inviteText": "Your friend gets {percent}% off their first data plan order of €10 or more (not on every plan). You get {coins} coins ({value})."
+    },
+    "checkout": {
+      "useCoins": "Use {coins} coins (−{value}). You have {balance}.",
+      "coinsLine": "Coins",
+      "signIn": "Sign in with your email to use your coins",
+      "friendApplied": "Your friend’s {percent}% discount is applied.",
+      "friendCustomer": "The invite discount is only for a first order, and not for your own link.",
+      "friendOrder": "The invite discount doesn’t apply to this order. It needs €10 or more and isn’t available on every plan."
+    }
   }
 }

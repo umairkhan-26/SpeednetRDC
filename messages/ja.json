@@ -1153,5 +1153,36 @@
       "done": "完了しました。今後、レビュー依頼のメールはお送りしません。",
       "error": "うまくいきませんでした。もう一度お試しください。"
     }
+  },
+  "rewards": {
+    "banner": {
+      "text": "お友達からの招待：€10以上のデータプラン初回注文が10%オフになります。一部のプランは対象外です。",
+      "close": "閉じる"
+    },
+    "invite": {
+      "copy": "リンクをコピー",
+      "copied": "コピーしました",
+      "whatsapp": "WhatsAppで共有",
+      "shareText": "私の招待リンクからSpeedNetRDCで旅行用eSIMを購入："
+    },
+    "card": {
+      "title": "SpeedNetコイン",
+      "balance": "{coins}コイン",
+      "pending": "さらに{coins}コインが付与予定です。",
+      "nextArrival": "次回の付与日は{date}です。",
+      "expires": "一部のコインは{date}に失効します。",
+      "how": "100コイン＝€1。お支払い額の5%が貯まり、お届けの{days}日後から{months}か月間使えます。プロモコードや招待割引を使った注文は対象外です。",
+      "earned": "この注文で{coins}コイン（{value}）を獲得しました。お届けの{days}日後から使えます。",
+      "inviteTitle": "友達を招待",
+      "inviteText": "お友達は€10以上のデータプラン初回注文が{percent}%オフになります（一部のプランは対象外）。あなたは{coins}コイン（{value}）を獲得します。"
+    },
+    "checkout": {
+      "useCoins": "{coins}コインを使う（−{value}）。残高は{balance}コインです。",
+      "coinsLine": "コイン",
+      "signIn": "メールでログインするとコインを使えます",
+      "friendApplied": "お友達からの{percent}%割引が適用されました。",
+      "friendCustomer": "招待割引は初回注文のみで、ご自身のリンクには使えません。",
+      "friendOrder": "この注文には招待割引が適用されません。€10以上の注文が必要で、一部のプランは対象外です。"
+    }
   }
 }

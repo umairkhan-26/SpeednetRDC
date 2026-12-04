@@ -28,7 +28,8 @@
     "shipping": "配送",
     "support": "サポート",
     "reviews": "レビュー",
-    "promoCodes": "プロモーションコード"
+    "promoCodes": "プロモーションコード",
+    "rewards": "特典"
   },
   "clock": {
     "clockedInSince": "{time}から勤務中",
@@ -754,5 +755,25 @@
       "date": "最終日に過去の日付は指定できません。",
       "exists": "そのコードはすでに存在します。"
     }
+  },
+  "rewards": {
+    "title": "SpeedNetコインと招待",
+    "subtitle": "お客様の保有コインと招待の履歴です。返金で特典が取り消されるのは、ここで注文が返金済みになった後のみです。",
+    "off": "サイトの特典機能はオフになっています。",
+    "owedNow": "利用可能なコイン",
+    "owedLater": "まだ使えないコイン",
+    "balances": "残高",
+    "empty": "コインはまだありません。",
+    "customer": "お客様",
+    "available": "利用可能",
+    "pending": "保留中",
+    "invites": "招待",
+    "noInvites": "招待はまだありません。",
+    "order": "注文",
+    "inviter": "招待した人",
+    "friend": "お友達",
+    "discount": "割引",
+    "date": "日付",
+    "refunded": "返金済み"
   }
 }

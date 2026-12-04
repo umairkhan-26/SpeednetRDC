@@ -28,7 +28,7 @@
     "shipping": "Expéditions",
     "support": "Assistance",
     "reviews": "Avis",
-    "promoCodes": "Codes promo"
+    "promoCodes": "Codes promo", "rewards": "Récompenses"
   },
   "clock": {
     "clockedInSince": "En service depuis {time}",
@@ -754,5 +754,25 @@
       "date": "Le dernier jour ne peut pas être dans le passé.",
       "exists": "Ce code existe déjà."
     }
+  },
+  "rewards": {
+    "title": "Coins SpeedNet et invitations",
+    "subtitle": "Ce que détiennent les clients et qui a invité qui. Un remboursement n’annule les récompenses qu’une fois la commande marquée remboursée ici.",
+    "off": "Les récompenses sont désactivées sur le site.",
+    "owedNow": "Coins utilisables maintenant",
+    "owedLater": "Coins pas encore utilisables",
+    "balances": "Soldes",
+    "empty": "Aucun coin pour l’instant.",
+    "customer": "Client",
+    "available": "Utilisables",
+    "pending": "En attente",
+    "invites": "Invitations",
+    "noInvites": "Aucune invitation utilisée.",
+    "order": "Commande",
+    "inviter": "Invité par",
+    "friend": "Ami",
+    "discount": "Remise",
+    "date": "Date",
+    "refunded": "Remboursée"
   }
 }

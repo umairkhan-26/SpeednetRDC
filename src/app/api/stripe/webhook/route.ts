@@ -6,6 +6,7 @@ import { provisionEsimOrder } from "@/lib/transatel/provisioning";
 import { recordStripeFeeForOrder } from "@/lib/checkout/stripe-fees";
 import { sendMetaPurchase } from "@/lib/meta/capi";
 import { fulfilPaidPhysicalSim } from "@/lib/checkout/physical-fulfilment";
+import { sendReferralNotice } from "@/lib/rewards/notify";
 
 /** The orders a payment is for: one, or several for a cart (order_ids), the lead order first. */
 function orderIdsFromMetadata(metadata: Stripe.Metadata | null | undefined): number[] {
@@ -51,6 +52,8 @@ export async function POST(request: Request) {
         // cookies. It runs after Stripe has its response, never throws, and
         // doesn't depend on provisioning succeeding.
         after(() => sendMetaPurchase(orderId));
+        // "Your friend ordered": only for a payment that used an invite. Never throws.
+        after(() => sendReferralNotice(orderId));
         // Always attempt provisioning, even if the success page marked the
         // order paid first — gating this on "we flipped it to paid" used to
         // skip provisioning entirely in that race. provisionEsimOrder claims

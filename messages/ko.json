@@ -1153,5 +1153,36 @@
       "done": "완료되었습니다. 이메일로 후기를 요청하지 않겠습니다.",
       "error": "처리하지 못했습니다. 다시 시도하세요."
     }
+  },
+  "rewards": {
+    "banner": {
+      "text": "친구가 초대했어요: €10 이상의 첫 데이터 요금제 주문 시 10% 할인. 일부 요금제는 제외됩니다.",
+      "close": "닫기"
+    },
+    "invite": {
+      "copy": "링크 복사",
+      "copied": "복사됨",
+      "whatsapp": "WhatsApp으로 공유",
+      "shareText": "내 초대 링크로 SpeedNetRDC에서 여행용 eSIM을 구매하세요:"
+    },
+    "card": {
+      "title": "SpeedNet 코인",
+      "balance": "{coins}코인",
+      "pending": "{coins}코인이 추가로 적립될 예정입니다.",
+      "nextArrival": "다음 코인은 {date}에 적립됩니다.",
+      "expires": "일부 코인은 {date}에 만료됩니다.",
+      "how": "100코인 = €1. 결제 금액의 5%가 적립되며, 배송 {days}일 후부터 {months}개월 동안 사용할 수 있습니다. 프로모션 코드나 초대 할인을 사용한 주문은 적립되지 않습니다.",
+      "earned": "이번 주문으로 {coins}코인({value})이 적립되었습니다. 배송 {days}일 후부터 사용할 수 있습니다.",
+      "inviteTitle": "친구 초대",
+      "inviteText": "친구는 €10 이상의 첫 데이터 요금제 주문에서 {percent}% 할인을 받습니다(일부 요금제 제외). 회원님은 {coins}코인({value})을 받습니다."
+    },
+    "checkout": {
+      "useCoins": "{coins}코인 사용(−{value}). 보유 코인: {balance}.",
+      "coinsLine": "코인",
+      "signIn": "이메일로 로그인하면 코인을 사용할 수 있습니다",
+      "friendApplied": "친구의 {percent}% 할인이 적용되었습니다.",
+      "friendCustomer": "초대 할인은 첫 주문에만 적용되며 본인 링크에는 사용할 수 없습니다.",
+      "friendOrder": "이 주문에는 초대 할인이 적용되지 않습니다. €10 이상이어야 하며 일부 요금제는 제외됩니다."
+    }
   }
 }

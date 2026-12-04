@@ -28,7 +28,7 @@
     "shipping": "Verzending",
     "support": "Support",
     "reviews": "Reviews",
-    "promoCodes": "Kortingscodes"
+    "promoCodes": "Kortingscodes", "rewards": "Beloningen"
   },
   "clock": {
     "clockedInSince": "Ingeklokt sinds {time}",
@@ -754,5 +754,25 @@
       "date": "De laatste dag mag niet in het verleden liggen.",
       "exists": "Die code bestaat al."
     }
+  },
+  "rewards": {
+    "title": "SpeedNet Coins en uitnodigingen",
+    "subtitle": "Wat klanten hebben en wie wie uitnodigde. Een terugbetaling annuleert beloningen pas als de bestelling hier als terugbetaald is gemarkeerd.",
+    "off": "Beloningen staan uit op de site.",
+    "owedNow": "Nu te gebruiken coins",
+    "owedLater": "Nog niet te gebruiken coins",
+    "balances": "Saldi",
+    "empty": "Nog geen coins.",
+    "customer": "Klant",
+    "available": "Te gebruiken",
+    "pending": "In afwachting",
+    "invites": "Uitnodigingen",
+    "noInvites": "Nog geen uitnodiging gebruikt.",
+    "order": "Bestelling",
+    "inviter": "Uitgenodigd door",
+    "friend": "Vriend",
+    "discount": "Korting",
+    "date": "Datum",
+    "refunded": "Terugbetaald"
   }
 }

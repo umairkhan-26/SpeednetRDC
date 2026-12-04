@@ -28,7 +28,8 @@
     "shipping": "发货",
     "support": "客服支持",
     "reviews": "评价",
-    "promoCodes": "优惠码"
+    "promoCodes": "优惠码",
+    "rewards": "奖励"
   },
   "clock": {
     "clockedInSince": "{time} 起已打卡上班",
@@ -754,5 +755,25 @@
       "date": "最后有效日不能是过去的日期。",
       "exists": "该优惠码已存在。"
     }
+  },
+  "rewards": {
+    "title": "SpeedNet 金币与邀请",
+    "subtitle": "客户持有的金币，以及邀请关系。只有在此将订单标记为已退款后，退款才会取消奖励。",
+    "off": "网站上的奖励功能已关闭。",
+    "owedNow": "当前可用金币",
+    "owedLater": "尚不可用金币",
+    "balances": "余额",
+    "empty": "暂无金币。",
+    "customer": "客户",
+    "available": "可用",
+    "pending": "待生效",
+    "invites": "邀请",
+    "noInvites": "尚无邀请记录。",
+    "order": "订单",
+    "inviter": "邀请人",
+    "friend": "被邀请人",
+    "discount": "折扣",
+    "date": "日期",
+    "refunded": "已退款"
   }
 }

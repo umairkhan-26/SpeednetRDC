@@ -314,6 +314,39 @@ const SCHEMA_STATEMENTS = [
     created_by INT NULL,
     created_at DATETIME NOT NULL
   ) DEFAULT CHARSET=utf8mb4`,
+  // SpeedNet Coins (src/lib/rewards): positive rows are earned ('earn',
+  // 'referral'), negative rows spent ('spend'). Whether a row counts, and from
+  // when, follows its order (paid, delivered, refunded), so nothing has to be
+  // updated later.
+  `CREATE TABLE IF NOT EXISTS coin_ledger (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    email VARCHAR(255) NOT NULL,
+    kind ENUM('earn', 'referral', 'spend') NOT NULL,
+    coins INT NOT NULL,
+    order_id INT NOT NULL,
+    created_at DATETIME NOT NULL,
+    UNIQUE KEY order_kind (order_id, kind),
+    INDEX (email),
+    FOREIGN KEY (order_id) REFERENCES orders(id)
+  ) DEFAULT CHARSET=utf8mb4`,
+  // Each customer's "invite a friend" code.
+  `CREATE TABLE IF NOT EXISTS referral_codes (
+    email VARCHAR(255) PRIMARY KEY,
+    code CHAR(6) NOT NULL UNIQUE,
+    created_at DATETIME NOT NULL
+  ) DEFAULT CHARSET=utf8mb4`,
+  // A first order that used a friend's invite (the payment's first order).
+  `CREATE TABLE IF NOT EXISTS referrals (
+    order_id INT PRIMARY KEY,
+    referrer_email VARCHAR(255) NOT NULL,
+    friend_email VARCHAR(255) NOT NULL,
+    discount_eur DECIMAL(10,2) NOT NULL,
+    notified_at DATETIME NULL,
+    created_at DATETIME NOT NULL,
+    INDEX (referrer_email),
+    INDEX (friend_email),
+    FOREIGN KEY (order_id) REFERENCES orders(id)
+  ) DEFAULT CHARSET=utf8mb4`,
 ];
 
 // Columns added after a table already existed in production. Plain ADD

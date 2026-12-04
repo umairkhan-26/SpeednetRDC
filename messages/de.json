@@ -1153,5 +1153,36 @@
       "done": "Erledigt. Wir bitten Sie nicht mehr per E-Mail um eine Bewertung.",
       "error": "Das hat nicht geklappt. Bitte versuchen Sie es erneut."
     }
+  },
+  "rewards": {
+    "banner": {
+      "text": "Eine Einladung von Freunden: 10 % Rabatt auf deine erste Datentarif-Bestellung ab 10 €. Nicht für alle Tarife.",
+      "close": "Schließen"
+    },
+    "invite": {
+      "copy": "Link kopieren",
+      "copied": "Kopiert",
+      "whatsapp": "Per WhatsApp teilen",
+      "shareText": "Hol dir deine Reise-eSIM bei SpeedNetRDC mit meiner Einladung:"
+    },
+    "card": {
+      "title": "SpeedNet Coins",
+      "balance": "{coins} Coins",
+      "pending": "{coins} weitere Coins sind unterwegs.",
+      "nextArrival": "Die nächsten kommen am {date}.",
+      "expires": "Ein Teil deiner Coins verfällt am {date}.",
+      "how": "100 Coins = 1 €. Du erhältst 5 % deiner Zahlung, nutzbar {days} Tage nach der Lieferung, {months} Monate lang. Bestellungen mit Aktionscode oder Einladungsrabatt bringen keine.",
+      "earned": "Diese Bestellung bringt {coins} Coins ({value}). Du kannst sie {days} Tage nach der Lieferung nutzen.",
+      "inviteTitle": "Freunde einladen",
+      "inviteText": "Die eingeladene Person erhält {percent} % Rabatt auf die erste Datentarif-Bestellung ab 10 € (nicht für alle Tarife). Du erhältst {coins} Coins ({value})."
+    },
+    "checkout": {
+      "useCoins": "{coins} Coins einlösen (−{value}). Du hast {balance}.",
+      "coinsLine": "Coins",
+      "signIn": "Melde dich mit deiner E-Mail an, um deine Coins zu nutzen",
+      "friendApplied": "Dein Einladungsrabatt von {percent} % ist angewendet.",
+      "friendCustomer": "Der Einladungsrabatt gilt nur für die erste Bestellung und nicht mit dem eigenen Link.",
+      "friendOrder": "Der Einladungsrabatt gilt für diese Bestellung nicht. Er braucht mindestens 10 € und gilt nicht für alle Tarife."
+    }
   }
 }

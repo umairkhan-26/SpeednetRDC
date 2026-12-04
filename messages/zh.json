@@ -1153,5 +1153,36 @@
       "done": "已完成。我们不会再通过邮件邀请您评价。",
       "error": "操作未成功，请重试。"
     }
+  },
+  "rewards": {
+    "banner": {
+      "text": "朋友邀请了您：首次购买 €10 或以上的流量套餐订单可享 9 折。并非所有套餐适用。",
+      "close": "关闭"
+    },
+    "invite": {
+      "copy": "复制链接",
+      "copied": "已复制",
+      "whatsapp": "分享到 WhatsApp",
+      "shareText": "用我的邀请在 SpeedNetRDC 购买旅行 eSIM："
+    },
+    "card": {
+      "title": "SpeedNet 金币",
+      "balance": "{coins} 金币",
+      "pending": "另有 {coins} 金币即将到账。",
+      "nextArrival": "下一批将于 {date} 到账。",
+      "expires": "您的部分金币将于 {date} 过期。",
+      "how": "100 金币 = €1。您可获得实付金额 5% 的金币，订单交付 {days} 天后可用，有效期 {months} 个月。使用优惠码或邀请折扣的订单不赠送金币。",
+      "earned": "本订单获得 {coins} 金币（{value}）。交付 {days} 天后可使用。",
+      "inviteTitle": "邀请朋友",
+      "inviteText": "您的朋友首次购买 €10 或以上的流量套餐订单可享 {percent}% 优惠（并非所有套餐适用）。您将获得 {coins} 金币（{value}）。"
+    },
+    "checkout": {
+      "useCoins": "使用 {coins} 金币（−{value}）。您有 {balance} 金币。",
+      "coinsLine": "金币",
+      "signIn": "用邮箱登录后即可使用金币",
+      "friendApplied": "已应用朋友的 {percent}% 优惠。",
+      "friendCustomer": "邀请折扣仅适用于首次订单，且不能用于您自己的链接。",
+      "friendOrder": "邀请折扣不适用于此订单。订单需满 €10，且并非所有套餐适用。"
+    }
   }
 }

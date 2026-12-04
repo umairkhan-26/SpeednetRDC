@@ -9,9 +9,10 @@ import { getCountryBySlug } from "@/data/countries";
 import { useCheckoutStore } from "@/lib/store/checkout-store";
 import PlanCoverage from "@/components/plans/PlanCoverage";
 
-export default function OrderSummarySidebar({ plan, percentOff = 0, className = "" }: { plan: Plan; percentOff?: number; className?: string }) {
+export default function OrderSummarySidebar({ plan, percentOff = 0, coins = 0, className = "" }: { plan: Plan; percentOff?: number; coins?: number; className?: string }) {
   const t = useTranslations("checkout.summary");
   const tPromo = useTranslations("checkout.promo");
+  const tRewards = useTranslations("rewards.checkout");
   const names = useNames();
   const country = plan.countrySlug ? getCountryBySlug(plan.countrySlug) : undefined;
   const destination = country ? names.country(country) : names.planArea(plan);
@@ -45,13 +46,21 @@ export default function OrderSummarySidebar({ plan, percentOff = 0, className = 
             </dd>
           </div>
         )}
+        {coins > 0 && (
+          <div className="flex items-center justify-between gap-4 font-medium text-emerald-700">
+            <dt>{tRewards("coinsLine")}</dt>
+            <dd>
+              <bdi dir="ltr">−{names.price(coins / 100)}</bdi>
+            </dd>
+          </div>
+        )}
       </div>
 
       <div className="mt-4 flex items-center justify-between border-t border-line pt-4">
         <span className="font-semibold text-ink">{t("total")}</span>
-        <span className="text-xl font-bold text-orange">{names.price(totals.total)}</span>
+        <span className="text-xl font-bold text-orange">{names.price((Math.round(totals.total * 100) - coins) / 100)}</span>
       </div>
-      {totals.discount === 0 && (
+      {totals.discount === 0 && coins === 0 && (
         <p className="mt-2 text-xs text-muted">
           {t("plainTotal", { total: names.price(totals.total), price: names.price(totals.subtotal), fees: names.price(totals.taxesAndFees) })}
         </p>

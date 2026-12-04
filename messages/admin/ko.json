@@ -28,7 +28,8 @@
     "shipping": "배송",
     "support": "고객 지원",
     "reviews": "후기",
-    "promoCodes": "프로모션 코드"
+    "promoCodes": "프로모션 코드",
+    "rewards": "리워드"
   },
   "clock": {
     "clockedInSince": "{time}부터 근무 중",
@@ -754,5 +755,25 @@
       "date": "마지막 날은 과거일 수 없습니다.",
       "exists": "이미 있는 코드입니다."
     }
+  },
+  "rewards": {
+    "title": "SpeedNet 코인 및 초대",
+    "subtitle": "고객별 보유 코인과 초대 내역입니다. 환불은 여기에서 주문이 환불됨으로 표시되어야 리워드가 취소됩니다.",
+    "off": "사이트에서 리워드가 꺼져 있습니다.",
+    "owedNow": "사용 가능한 코인",
+    "owedLater": "아직 사용할 수 없는 코인",
+    "balances": "잔액",
+    "empty": "아직 코인이 없습니다.",
+    "customer": "고객",
+    "available": "사용 가능",
+    "pending": "대기 중",
+    "invites": "초대",
+    "noInvites": "아직 초대 내역이 없습니다.",
+    "order": "주문",
+    "inviter": "초대한 사람",
+    "friend": "친구",
+    "discount": "할인",
+    "date": "날짜",
+    "refunded": "환불됨"
   }
 }

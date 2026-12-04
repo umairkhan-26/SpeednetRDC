@@ -9,6 +9,9 @@ import { isValidEmail, isValidFullName } from "@/lib/validation";
 import type { PhysicalSimPricing } from "@/lib/physical-sim";
 import HowSteps from "@/components/physical-sim/HowSteps";
 import { trackBeginCheckout } from "@/lib/tracking/events";
+import RewardsBox from "@/components/rewards/RewardsBox";
+import { useCheckoutRewards } from "@/components/rewards/use-checkout-rewards";
+import { spendableCoins } from "@/lib/rewards/rules";
 
 interface Pending {
   inactivityPeriod: string;
@@ -53,6 +56,12 @@ export default function PhysicalSimCheckoutView({
         ? t("taxSurcharge")
         : t("taxFinal", { vat: names.price(pricing.vatEur) });
   const facts = { ...included, total: names.price(pricing.totalEur) };
+  // Coins only: the friend discount is for data plans.
+  const rewards = useCheckoutRewards([], "");
+  const totalCents = Math.round(pricing.totalEur * 100);
+  const spend = rewards.signedIn ? spendableCoins(rewards.coins, totalCents) : 0;
+  const coins = rewards.useCoins ? spend : 0;
+  const toPay = (totalCents - coins) / 100;
 
   async function order(e: React.FormEvent) {
     e.preventDefault();
@@ -63,7 +72,7 @@ export default function PhysicalSimCheckoutView({
       const response = await fetch("/api/checkout/physical-sim", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ fullName, email, locale }),
+        body: JSON.stringify({ fullName, email, locale, useCoins: coins > 0 }),
       });
       const body = await response.json().catch(() => null);
       if (!response.ok || !body?.url) {
@@ -185,9 +194,10 @@ export default function PhysicalSimCheckoutView({
               <Wifi className="mt-0.5 size-3.5 shrink-0 text-orange" />
               {t("addressNote")} {t("oneSim")}
             </p>
+            <RewardsBox rewards={rewards} spend={spend} useCoins={rewards.useCoins} onUseCoins={rewards.setUseCoins} />
             {error && <p className="text-sm text-red-600">{error}</p>}
             <Button type="submit" size="lg" className="w-full" disabled={submitting}>
-              {submitting ? t("submitting") : t("submit", { total: names.price(pricing.totalEur) })}
+              {submitting ? t("submitting") : t("submit", { total: names.price(toPay) })}
             </Button>
             <p className="text-xs text-muted">{pending.returns}</p>
           </form>

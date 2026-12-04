@@ -86,7 +86,35 @@ export function plain(lines: (string | false | null | undefined)[]): string {
   return lines.filter(Boolean).join("\n\n") + "\n\n— SpeedNetRDC\n";
 }
 
+export interface EmailRewards {
+  /** Coins this order earned (0: only the invite is mentioned). */
+  coins: number;
+  days: number;
+  inviteUrl: string;
+}
+
+function rewardsText(r: EmailRewards): string {
+  const earned = r.coins > 0 ? `You earned ${r.coins} SpeedNet Coins (€${(r.coins / 100).toFixed(2)}). They can be used ${r.days} days after delivery. ` : "";
+  return `${earned}Invite a friend: they get a discount on their first order (not on every plan) and you get coins.`;
+}
+
+const rewardsSections = (r?: EmailRewards): EmailSection[] =>
+  r ? [{ title: "SpeedNet Coins", text: rewardsText(r), link: { label: "Invite a friend", url: r.inviteUrl } }] : [];
+
+const rewardsPlain = (r?: EmailRewards) => r && `${rewardsText(r)}\nInvite a friend: ${r.inviteUrl}`;
+
+export function referralOrderedEmail(opts: { coins: number; days: number; accountUrl: string }): EmailContent {
+  const intro = `A friend used your invite. You get ${opts.coins} SpeedNet Coins (€${(opts.coins / 100).toFixed(2)}), usable ${opts.days} days after their order is delivered, unless it is refunded.`;
+  return {
+    subject: "Your friend ordered — coins are on the way",
+    html: layout({ heading: "Coins are on the way", paragraphs: [intro], button: { label: "See my coins", url: opts.accountUrl } }),
+    text: plain([intro, `See your coins: ${opts.accountUrl}`]),
+  };
+}
+
 export function orderReadyEmail(opts: {
+  /** Set only when rewards are on. */
+  rewards?: EmailRewards;
   customerName: string;
   planName: string;
   orderNumber: number;
@@ -128,6 +156,7 @@ export function orderReadyEmail(opts: {
     { title: "No internet?", steps: noInternetSteps },
     { title: "Please keep your eSIM", text: keep },
     ...(opts.reportProblemUrl ? [{ title: "Report a problem", text: reportText, link: { label: "Report a problem", url: opts.reportProblemUrl } }] : []),
+    ...rewardsSections(opts.rewards),
   ];
   return {
     subject: `Your eSIM is ready — order ORD-${opts.orderNumber}`,
@@ -140,6 +169,7 @@ export function orderReadyEmail(opts: {
       `No internet?\n${noInternetSteps.map((x, i) => `${i + 1}. ${x}`).join("\n")}`,
       keep,
       opts.reportProblemUrl && `${reportText}\nReport a problem: ${opts.reportProblemUrl}`,
+      rewardsPlain(opts.rewards),
       warn,
       consent,
     ]),
@@ -212,6 +242,7 @@ export function passwordChangedNoticeEmail(): EmailContent {
 // --- Physical SIM cards and top-ups ------------------------------------------
 
 export function simOnItsWayEmail(opts: {
+  rewards?: EmailRewards;
   customerName: string;
   orderNumber: number;
   orderUrl: string;
@@ -224,8 +255,8 @@ export function simOnItsWayEmail(opts: {
   const next = "It comes with 1 GB of international data. When it arrives: insert it in any unlocked phone and turn on data roaming. Need more data later? Buy a plan on our site and choose “Add to my SIM”.";
   return {
     subject: `Your SIM is on its way — order ORD-${opts.orderNumber}`,
-    html: layout({ heading: "Your SIM is on its way", paragraphs: [intro, when, next], button: { label: "View my order", url: opts.orderUrl }, footnote: opts.returnsText }),
-    text: plain([intro, when, next, `Your order: ${opts.orderUrl}`, opts.returnsText]),
+    html: layout({ heading: "Your SIM is on its way", paragraphs: [intro, when, next], sections: rewardsSections(opts.rewards), button: { label: "View my order", url: opts.orderUrl }, footnote: opts.returnsText }),
+    text: plain([intro, when, next, `Your order: ${opts.orderUrl}`, rewardsPlain(opts.rewards), opts.returnsText]),
   };
 }
 
@@ -247,6 +278,7 @@ export function simShippedEmail(opts: {
 }
 
 export function topUpReadyEmail(opts: {
+  rewards?: EmailRewards;
   customerName: string;
   planName: string;
   orderNumber: number;
@@ -262,7 +294,7 @@ export function topUpReadyEmail(opts: {
     : undefined;
   return {
     subject: `Data added to your SIM — order ORD-${opts.orderNumber}`,
-    html: layout({ heading: "Your data plan is on your SIM", paragraphs: [intro, how], button: { label: "View my order", url: opts.orderUrl }, footnote: consent }),
-    text: plain([intro, how, `Your order: ${opts.orderUrl}`, consent]),
+    html: layout({ heading: "Your data plan is on your SIM", paragraphs: [intro, how], sections: rewardsSections(opts.rewards), button: { label: "View my order", url: opts.orderUrl }, footnote: consent }),
+    text: plain([intro, how, `Your order: ${opts.orderUrl}`, rewardsPlain(opts.rewards), consent]),
   };
 }
