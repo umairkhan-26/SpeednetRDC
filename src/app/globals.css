@@ -59,6 +59,16 @@ html[lang^="zh"] body * {
   letter-spacing: normal !important;
 }
 
+/* Japanese: same approach as Chinese, with Japanese system fonts so the
+   characters get their Japanese shapes. */
+html[lang^="ja"] body {
+  font-family: "manrope", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Meiryo", "Noto Sans CJK JP", "Noto Sans JP", sans-serif;
+}
+
+html[lang^="ja"] body * {
+  letter-spacing: normal !important;
+}
+
 /* Codes, card numbers, addresses and passwords are always read left to right. */
 html[dir="rtl"] :is(.font-mono, input[type="email"], input[type="password"], input[type="tel"], input[type="url"], input[inputmode="numeric"]) {
   direction: ltr;

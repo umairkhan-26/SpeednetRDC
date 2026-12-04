@@ -1,0 +1,1146 @@
+{
+  "nav": {
+    "esimStore": "eSIMストア",
+    "destinations": "渡航先",
+    "regionalPlans": "地域プラン",
+    "globalPlans": "グローバルプラン",
+    "howItWorks": "使い方",
+    "help": "ヘルプ",
+    "myEsims": "マイeSIM",
+    "language": "言語",
+    "physicalSim": "SIMカード",
+    "toggleMenu": "メニューを開閉"
+  },
+  "footer": {
+    "tagline": "どこでも、つながる。180以上の国と地域で使えるeSIMデータを、メールですぐにお届けします。",
+    "shopHeading": "ショップ",
+    "supportHeading": "サポート",
+    "languageHeading": "言語",
+    "globalEsim": "グローバルeSIM",
+    "deviceCompatibility": "対応端末",
+    "helpCenter": "ヘルプセンター",
+    "copyright": "© {year} SpeedNetRDC. All rights reserved.",
+    "designedBy": "デザイン：",
+    "privacy": "プライバシーポリシー",
+    "terms": "利用規約",
+    "refunds": "返金ポリシー",
+    "cookieSettings": "Cookieの設定",
+    "followUs": "フォローする",
+    "followOn": "{network}のSpeedNetRDC",
+    "popularDestinations": "人気の渡航先",
+    "contactUs": "お問い合わせ",
+    "legalNotice": "事業者情報",
+    "securePayments": "Stripeによる安全な決済",
+    "operatedBy": "SpeedNetRDCは、ベルギーに拠点を置く通信会社が運営しています。",
+    "companyDetails": "{address} · 企業番号（BCE/KBO）{registration} · VAT番号 {vat} · {email}",
+    "reviews": "お客様の声"
+  },
+  "home": {
+    "hero": {
+      "titleLine1": "つながり続ける。",
+      "titleLine2": "どこでも。",
+      "subtitle": "180以上の国と地域で、すぐに使えるeSIMデータ。契約不要、着いたらすぐ接続。",
+      "explorePlans": "eSIMプランを見る",
+      "howItWorks": "使い方",
+      "searchPlaceholder": "どこへ行きますか？",
+      "search": "検索"
+    },
+    "valueProps": {
+      "instantDeliveryTitle": "すぐに届く",
+      "instantDeliveryDescription": "お支払いと同時にQRコードと有効化情報が届きます。",
+      "securePaymentsTitle": "安全なお支払い",
+      "securePaymentsDescription": "暗号化されたカード決済。対応端末ではApple PayとGoogle Payも使えます。",
+      "keepNumberTitle": "番号はそのまま",
+      "keepNumberDescription": "通話とSMSは今お使いのSIMで、データ通信はeSIMで。",
+      "supportTitle": "メールとWhatsAppでサポート",
+      "supportDescription": "担当者がお答えします。通常1営業日以内に返信します。"
+    },
+    "steps": {
+      "eyebrow": "使い方",
+      "title": "簡単4ステップで接続",
+      "searchTitle": "渡航先を検索",
+      "searchDescription": "行き先を入力すると、その場所で使えるプランがすべて表示されます。",
+      "pickTitle": "プランを選んで支払う",
+      "pickDescription": "データ量と有効期間を選び、1分足らずで安全に購入できます。",
+      "scanTitle": "QRコードを読み取る",
+      "scanDescription": "QRコードを読み取るか有効化情報を入力すれば、すぐにインストールできます。",
+      "landTitle": "到着して接続",
+      "landDescription": "最初に対応ネットワークに接続した時点でeSIMが自動的に有効になります。"
+    },
+    "popularDestinations": {
+      "eyebrow": "人気の渡航先",
+      "title": "旅行者がよく利用する場所",
+      "allDestinations": "すべての渡航先",
+      "names": {
+        "australia": "オーストラリア",
+        "canada": "カナダ",
+        "europe": "ヨーロッパ",
+        "global": "グローバル",
+        "japan": "日本",
+        "saudi-arabia": "サウジアラビア",
+        "thailand": "タイ",
+        "turkey": "トルコ",
+        "uae": "アラブ首長国連邦",
+        "united-kingdom": "イギリス"
+      },
+      "subtitles": {
+        "australia": "オセアニア",
+        "canada": "北米",
+        "japan": "アジア",
+        "saudi-arabia": "中東",
+        "thailand": "アジア",
+        "turkey": "ヨーロッパ",
+        "uae": "中東",
+        "united-kingdom": "ヨーロッパ"
+      }
+    },
+    "regionalStrip": {
+      "eyebrow": "複数の国に対応",
+      "title": "旅全体をeSIM1枚で",
+      "subtitle": "国境を越える旅も、1つのプランで地域内の各国に対応します。",
+      "seeAllRegions": "すべての地域を見る",
+      "global": "グローバル",
+      "countriesCount": "{count}か国以上",
+      "countriesCountPlain": "最大{count}か国",
+      "fromPrice": "{price}から"
+    }
+  },
+  "auth": {
+    "login": {
+      "title": "ログイン",
+      "subtitle": "ご購入時のメールアドレスを入力してください。ログイン用リンクをお送りします。パスワードは不要です。",
+      "emailLabel": "メールアドレス",
+      "emailPlaceholder": "you@example.com",
+      "emailError": "正しいメールアドレスを入力してください。",
+      "submit": "ログインリンクをメールで受け取る",
+      "sending": "送信中…",
+      "sentTitle": "受信トレイをご確認ください",
+      "sentBody": "{email}でご注文がある場合は、ログイン用リンクをお送りしました。リンクは1回のみ有効で、15分で期限切れになります。",
+      "tooMany": "試行回数が多すぎます。しばらくしてからお試しください。",
+      "useDifferent": "別のメールアドレスを使う",
+      "unavailable": "現在ログインをご利用いただけません。eSIMのリンクは注文確認メールに記載されています。またはサポートへご連絡ください。"
+    },
+    "verify": {
+      "title": "SpeedNetRDCにログイン",
+      "body": "{email}としてログインします。",
+      "submit": "ログイン",
+      "signingIn": "ログイン中…",
+      "invalidTitle": "このリンクは期限切れです",
+      "invalidBody": "ログインリンクは1回のみ有効で、15分で期限切れになります。",
+      "newLink": "新しいログインリンクを取得",
+      "tooMany": "試行回数が多すぎます。しばらくしてからお試しください。",
+      "unavailable": "現在ログインをご利用いただけません。eSIMのリンクは注文確認メールに記載されています。またはサポートへご連絡ください。"
+    },
+    "social": {
+      "or": "または",
+      "continueGoogle": "Googleで続行",
+      "continueApple": "Appleで続行",
+      "failed": "{provider}でログインできませんでした。もう一度お試しいただくか、メールのリンクをご利用ください。",
+      "linkTitle": "あと一歩です",
+      "linkRelayBody": "Appleのメールアドレスは非公開になっており、そのアドレスの注文は見つかりませんでした。以前ご注文されたことがある場合は、そのときのメールアドレスを入力してください。ログインリンクをお送りします。以後、Appleでそのアカウントが開きます。",
+      "linkConfirmBody": "ご注文を保護するため、一度だけメールアドレスを確認してください。ログインリンクをお送りします。以後は{provider}で直接ログインできます。",
+      "linkSubmit": "ログインリンクをメールで受け取る",
+      "linkSentBody": "このアドレスが利用可能な場合は、ログインリンクをお送りしました。15分以内に同じブラウザで開いて完了してください。",
+      "continueWithout": "初めて利用します：このAppleアカウントで続行",
+      "expiredTitle": "最初からやり直してください",
+      "expiredBody": "この手順は期限切れです。",
+      "backToLogin": "ログインに戻る",
+      "failedCheckout": "{provider}でログインできませんでした。もう一度お試しいただくか、下に情報を入力してください。"
+    }
+  },
+  "regions": {
+    "africa": "アフリカ",
+    "americas": "南北アメリカ",
+    "asia": "アジア",
+    "caribbean": "カリブ海",
+    "europe": "ヨーロッパ",
+    "middle-east": "中東",
+    "global": "グローバル",
+    "latin-america": "中南米",
+    "oceania": "オセアニア",
+    "north-america": "北米",
+    "africa-plus": "アフリカプラス",
+    "asia-plus": "アジアプラス",
+    "malaysia-singapore": "マレーシア・シンガポール",
+    "caribbean-plus": "カリブ海プラス",
+    "europe-plus": "ヨーロッパプラス",
+    "europe-mediterranean": "ヨーロッパ・地中海",
+    "scandinavia-baltics": "北欧・バルト三国",
+    "middle-east-plus": "中東プラス",
+    "australia-new-zealand": "オーストラリア・ニュージーランド",
+    "isle-of-man-channel-islands": "マン島・チャンネル諸島",
+    "french-caribbean": "フランス領カリブ・ギアナ"
+  },
+  "account": {
+    "title": "マイeSIM",
+    "subtitle": "{email}でログイン中。このメールアドレスで購入したすべてのeSIMです。",
+    "signOut": "ログアウト",
+    "emptyTitle": "このメールアドレスの注文はまだありません",
+    "emptyBody": "お支払いが完了した注文がここに表示されます。",
+    "emptyCta": "eSIMプランを見る",
+    "orderNumber": "注文 ORD-{id}",
+    "bought": "購入日：{date}",
+    "statusReady": "インストールできます",
+    "statusPreparing": "準備中",
+    "statusRefunded": "返金済み",
+    "viewEsim": "eSIMとQRコードを表示",
+    "preparingNote": "準備ができ次第、メールでお知らせします。",
+    "help": "注文が見当たりませんか？注文はご購入時のメールアドレスに表示されます。お困りですか？",
+    "contactSupport": "サポートに問い合わせる",
+    "mySimsTitle": "マイSIM",
+    "mySimsSubtitle": "お持ちのSIMとそのデータプランです。",
+    "simCard": "SIMカード",
+    "esim": "eSIM",
+    "ending": "末尾{digits}",
+    "noPlan": "このSIMには現在データプランがありません。",
+    "planActive": "利用中",
+    "planWaiting": "対象国で最初に接続した時点で開始します",
+    "dataLeft": "残り{left}／{total}",
+    "expires": "有効期限：{date}",
+    "buyMore": "データを追加購入",
+    "checkedAt": "確認日時：{time}",
+    "viewOrder": "注文を表示",
+    "recharge": "チャージ",
+    "emptyOtherEmail": "別のメールアドレスで注文しましたか？ログアウトして、そのアドレス宛のログインリンクをリクエストしてください。"
+  },
+  "homePhysicalSim": {
+    "eyebrow": "SIMカード · 販売中",
+    "title": "スマホがeSIM非対応？SIMカードをどうぞ",
+    "text": "SIMロックのない端末で使えるSpeedNetRDCのSIMカード。国際データ付きで、ベルギーから世界中へ3～5営業日でお届けします。",
+    "price": "すべて込みで€{total}：SIMカード、{gb}のデータ、世界への送料、VAT",
+    "cta": "詳しく見る"
+  },
+  "physicalSim": {
+    "metaTitle": "SIMカード — SpeedNetRDC",
+    "eyebrow": "SIMカード",
+    "title": "スマホがeSIM非対応？SpeedNetRDCのSIMカードをどうぞ",
+    "subtitle": "SIMロックのない端末で使える実物のSIMカード。{gb}の国際データ付きで、ベルギーから世界中へお届けします。",
+    "priceTitle": "料金",
+    "simLine": "SIMカード＋{gb}のデータ",
+    "shippingLine": "世界への送料",
+    "total": "合計",
+    "taxNote": "VAT込み（{vat}）。",
+    "features": {
+      "shipsFrom": "ベルギーから発送",
+      "delivery": "世界中へ3～5営業日でお届け",
+      "unlocked": "SIMロックのない端末で利用可能",
+      "data": "{gb}の国際データ付き"
+    },
+    "howTitle": "使い方",
+    "steps": {
+      "shipTitle": "発送します",
+      "shipText": "ベルギーからSIMカードを郵送します。どこにいても3～5営業日で届きます。",
+      "insertTitle": "挿入する",
+      "insertText": "SIMロックのない端末にSIMを挿入します。",
+      "dataTitle": "接続する",
+      "dataText": "データはカードに入っています。データローミングをオンにすればすぐ使えます。"
+    },
+    "orderTitle": "販売中",
+    "orderText": "メールでご注文ください。お名前と配送先住所をお送りいただければ、次の手順をご返信します。",
+    "contactButton": "メールで注文",
+    "contactSubject": "SIMカードの注文",
+    "faqTitle": "よくある質問",
+    "faq": {
+      "whatQ": "SpeedNetRDCのSIMカードとは？",
+      "whatA": "eSIMに対応していない端末向けの実物のSIMカードです。{gb}の国際データ（{days}日間有効、{countries}か国）が付いているため、届いたらすぐに使えます。",
+      "phonesQ": "どの端末で使えますか？",
+      "phonesA": "携帯電話会社のSIMロックがかかっておらず、通常のSIMカードを挿せる端末なら使えます。",
+      "priceQ": "料金はいくらですか？",
+      "priceA": "すべて込みで{total}です：SIMカード、{gb}の国際データ、世界中への送料、VAT。",
+      "shippingQ": "配送先と所要日数は？",
+      "shippingA": "ベルギーから世界中へ発送します。お届けまで3～5営業日です。",
+      "whenQ": "今すぐ注文できますか？",
+      "whenA": "はい。お名前と配送先住所を{email}までメールでお送りください。次の手順をご返信します。"
+    }
+  },
+  "physicalSimShop": {
+    "metaTitle": "SIMカード — SpeedNetRDC",
+    "eyebrow": "SIMカード",
+    "title": "スマホがeSIM非対応？SpeedNetRDCのSIMカードをどうぞ",
+    "subtitle": "SIMロックのない端末で使える実物のSIMカード。国際データ付き。手元に置いて、旅行のたびに当サイトでデータを追加できます。",
+    "priceTitle": "料金",
+    "simLine": "SIMカード＋{gb}のデータ",
+    "shippingLine": "世界への送料",
+    "feesLine": "税・手数料",
+    "total": "合計",
+    "taxFinal": "VAT込み（{vat}）。",
+    "taxSurcharge": "5%の税・手数料を含みます。",
+    "taxVat": "{vat}のVAT（21%）を含みます。",
+    "features": {
+      "shipsFrom": "ベルギーから発送",
+      "delivery": "世界中へ3～5営業日でお届け",
+      "unlocked": "SIMロックのない端末で利用可能",
+      "keep": "データ付き。カードはずっと使え、旅行のたびに追加できます"
+    },
+    "howTitle": "使い方",
+    "steps": {
+      "orderTitle": "注文",
+      "orderText": "ここでSIMカードを注文し、安全にお支払いください。",
+      "shipTitle": "発送",
+      "shipText": "ベルギーから郵送します。世界中どこでも3～5営業日で届きます。",
+      "insertTitle": "挿入",
+      "insertText": "SIMロックのない端末に挿入し、データローミングをオンにします。",
+      "buyTitle": "データを使う",
+      "buyText": "データはすでにカードに入っています。足りなくなったら、プランを選んで「自分のSIMに追加」を選択してください。",
+      "connectTitle": "接続",
+      "connectText": "対象国で最初に接続した時点でプランが開始します。"
+    },
+    "orderTitle": "SIMカードを注文",
+    "nameLabel": "氏名",
+    "emailLabel": "メールアドレス",
+    "emailHint": "注文の状況はこちらにお送りします。後でこのアドレスでログインすると、「マイSIM」でSIMを確認できます。",
+    "addressNote": "配送先住所は安全な決済ページで入力します。世界中へ発送します。",
+    "oneSim": "1回の注文につきSIMカード1枚です。",
+    "submit": "お支払いへ進む · {total}",
+    "submitting": "安全な決済ページを開いています…",
+    "invalid": "氏名と正しいメールアドレスを入力してください。",
+    "error": "問題が発生しました。もう一度お試しください。",
+    "faqTitle": "よくある質問",
+    "faq": {
+      "whatQ": "SpeedNetRDCのSIMカードとは？",
+      "whatA": "eSIMに対応していない端末向けの実物のSIMカードです。{gb}の国際データが付いているため届いたらすぐ使え、必要なときにいつでもデータを追加できます。",
+      "includedQ": "料金には何が含まれますか？",
+      "includedA": "すべて込みで{total}です：SIMカード、{countries}か国で{days}日間有効な{gb}の国際データ、世界中への送料、VAT。データは発送前にカードに登録され、{days}日間の有効期間は最初に接続した時点で始まります。",
+      "phonesQ": "どの端末で使えますか？",
+      "phonesA": "携帯電話会社のSIMロックがかかっておらず、通常のSIMカードを挿せる端末なら使えます。",
+      "shippingQ": "配送先と所要日数は？",
+      "shippingA": "ヨーロッパ、南北アメリカ、アフリカを含め、ベルギーから世界中へ発送します。発送後3～5営業日でお届けします。",
+      "customsQ": "EU域外では関税がかかりますか？",
+      "customsA": "表示価格にはVATが含まれています。EU域外では、届け先の国が独自の通関手続きや輸入費用を求める場合があり、その場合は受け取り時にお支払いいただきます。",
+      "keepQ": "SIMはいつまで使えますか？",
+      "keepA": "お客様のものとしてお持ちいただけ、定められた終了日はありません。{period}使われないSIMは利用停止になります。",
+      "dataQ": "データを追加するには？",
+      "dataA": "当サイトで好きなプランを選び、「自分のSIMに追加」を選択して、SIMカードに印字された番号を入力してください。ログインしていれば「マイSIM」から選ぶこともできます。",
+      "startQ": "プランはいつ始まりますか？",
+      "startA": "プランの対象国で端末が最初に接続した時点です{window}。",
+      "twoQ": "同じ国のプランが2つある場合は？",
+      "twoA": "プランは重ねて利用でき、それぞれのデータ量と有効期限が保たれます。{priority}",
+      "returnsQ": "SIMカードは返品できますか？",
+      "returnsA": "{returns}"
+    }
+  },
+  "meta": {
+    "siteTitle": "SpeedNetRDC — どこでもすぐ使えるeSIMデータ",
+    "siteDescription": "すぐに使えるeSIMデータで、180以上の国と地域とつながる。契約不要。",
+    "store": "eSIMストア",
+    "destinations": "渡航先",
+    "destination": "{country}のeSIM",
+    "destinationFallback": "渡航先",
+    "regionalPlans": "地域プラン",
+    "regionPlans": "{region}のプラン",
+    "planFallback": "プラン",
+    "globalPlans": "グローバルプラン",
+    "help": "ヘルプセンター",
+    "howItWorks": "使い方",
+    "deviceCompatibility": "対応端末",
+    "checkout": "購入手続き",
+    "checkoutSuccess": "注文が確定しました",
+    "checkoutCancelled": "購入手続きを中止しました",
+    "order": "あなたのeSIM",
+    "account": "マイeSIM",
+    "physicalSim": "SIMカード",
+    "cart": "カート",
+    "reviews": "お客様の声",
+    "review": "レビューを書く",
+    "unsubscribe": "レビュー依頼メール"
+  },
+  "format": {
+    "unlimited": "無制限",
+    "days": "{count, plural, other {#日間}}",
+    "global": "グローバル",
+    "globalPlus": "グローバルプラス",
+    "planName": "{area} {data} / {validity}"
+  },
+  "planCard": {
+    "bestValue": "お得",
+    "badgePriceDrop": "値下げ",
+    "badgeNew": "新着",
+    "data": "データ",
+    "validity": "有効期間",
+    "from": "最安",
+    "viewPlan": "プランを見る",
+    "countries": "{count, plural, other {#か国}}",
+    "fairUse": "公正利用：{gb} GB"
+  },
+  "store": {
+    "title": "「{destination}」のプラン",
+    "everywhere": "すべての地域",
+    "subtitle": "渡航先、地域、データ量、期間で絞り込んで、ぴったりのeSIMを見つけましょう。",
+    "found": "{count, plural, other {#件のプラン}}",
+    "capped": " — 最初の{cap}件を表示中。条件を絞るとさらに探せます",
+    "noResultsTitle": "条件に合うプランはありません",
+    "noResultsText": "絞り込みを解除するか、別の渡航先で検索してください。"
+  },
+  "sort": {
+    "sortBy": "並び替え",
+    "recommended": "おすすめ順",
+    "price": "価格が安い順",
+    "data": "データ量が多い順",
+    "validity": "有効期間が長い順",
+    "value": "お得な順"
+  },
+  "filters": {
+    "destination": "渡航先",
+    "destinationPlaceholder": "国や地域を検索",
+    "region": "地域",
+    "allRegions": "すべての地域",
+    "dataAmount": "データ量",
+    "anyData": "指定なし",
+    "dataMin": "{amount}GB以上",
+    "duration": "期間",
+    "anyDuration": "指定なし",
+    "days": "{count, plural, other {#日間}}",
+    "maxPrice": "上限価格",
+    "anyPrice": "指定なし",
+    "under": "{price}未満",
+    "network": "ネットワーク",
+    "allNetworks": "すべてのネットワーク",
+    "unlimitedOnly": "データ無制限のみ",
+    "fiveG": "5G対応"
+  },
+  "destinations": {
+    "title": "どの国もワンタップで",
+    "subtitle": "180以上の国と地域のeSIMデータプランを、地域別にご覧いただけます。",
+    "filterPlaceholder": "国を絞り込む…",
+    "noMatch": "「{query}」に一致する国はありません。"
+  },
+  "destinationTile": {
+    "from": "最安"
+  },
+  "installSteps": {
+    "openSettings": "スマホの「設定」を開く",
+    "selectMobile": "「モバイル通信」を選ぶ",
+    "addEsim": "「eSIMを追加」を選ぶ",
+    "scanQr": "SpeedNetRDCのQRコードを読み取る",
+    "enableData": "モバイルデータ通信にSpeedNetRDCを指定する"
+  },
+  "destination": {
+    "title": "{country}のeSIM",
+    "oneCountry": "1か国に対応",
+    "networks": "{count, plural, other {#ネットワーク}}",
+    "plansEyebrow": "プラン",
+    "plansTitle": "プランを選ぶ",
+    "setupEyebrow": "設定",
+    "installTitle": "5ステップでインストール",
+    "deviceEyebrow": "端末の確認",
+    "deviceTitle": "お使いの端末は対応していますか？",
+    "needDifferent": "別の国をお探しですか？",
+    "browseAll": "すべての渡航先を見る",
+    "alsoEyebrow": "その他の選択肢",
+    "alsoTitle": "{country}でも使える地域プランとグローバルプラン",
+    "alsoText": "この国を含む複数の国に対応するプランです。各プランに対象国を記載しています。"
+  },
+  "coverage": {
+    "eyebrow": "対応エリア",
+    "title": "対応エリアとネットワーク",
+    "countriesCovered": "対象国（{count}）",
+    "availableNetworks": "利用できるネットワーク",
+    "speed": "通信速度",
+    "dataOptions": "データ量の選択肢",
+    "worksIn": "{count, plural, other {#か国で利用可能}}",
+    "worksOnly": "{country}でのみ利用可能",
+    "noInternet": "これらの国以外ではインターネットに接続できません。",
+    "noInternetSingle": "{country}以外ではインターネットに接続できません。",
+    "notIncluded": "対象外",
+    "notIncludedHint": "同じ地域でも、このプランが使えない場所：",
+    "showMore": "他{count}件",
+    "showLess": "閉じる"
+  },
+  "taglines": {
+    "default": "{country}ですぐに使えるeSIMデータ。",
+    "custom": {
+      "argentina": "ブエノスアイレスからパタゴニアまで。",
+      "australia": "シドニーからアウトバックまでしっかり対応。",
+      "bahamas": "島巡りでもつながり続ける。",
+      "brazil": "リオからアマゾンまで、頼れるデータ通信。",
+      "canada": "バンクーバーからトロントまで、いつもオンライン。",
+      "colombia": "ボゴタからカルタヘナまで、途切れなく。",
+      "dominican-republic": "リゾートでも街でも、いつもつながる。",
+      "egypt": "カイロから紅海まで、つながり続ける。",
+      "fiji": "島のリゾートでも安定したデータ通信。",
+      "france": "エッフェル塔からリヴィエラまで、どこでもオンライン。",
+      "germany": "全16州で高速かつ安定したデータ通信。",
+      "indonesia": "バリのビーチからジャカルタの渋滞まで。",
+      "israel": "海岸から砂漠まで、連絡を絶やさない。",
+      "italy": "イタリア旅行にしっかり寄り添うデータ通信。",
+      "japan": "東京から京都まで超高速5G。",
+      "kenya": "ナイロビもサファリもカバー。",
+      "mexico": "ビーチの町からメキシコシティまで、常時接続。",
+      "morocco": "マラケシュの市場からサハラ砂漠まで。",
+      "new-zealand": "北島から南島まで、常時接続。",
+      "qatar": "ドーハの街並みも、データ通信と一緒に。",
+      "saudi-arabia": "リヤドからジェッダまで、頼れるカバレッジ。",
+      "singapore": "市内全域で5G、圏外なし。",
+      "south-africa": "ケープタウンからクルーガーまで、いつでも連絡可能。",
+      "south-korea": "世界屈指の高速ネットワーク。",
+      "spain": "海岸から都市まで、スペイン全土で途切れなく。",
+      "thailand": "バンコクの街から島のビーチまで、常時接続。",
+      "turkey": "イスタンブールから海岸まで、電波を逃さない。",
+      "uae": "ドバイもアブダビもしっかり接続。",
+      "united-kingdom": "ロンドンからハイランドまで、いつもオンライン。",
+      "united-states": "東海岸から西海岸まで、ローミング料金の心配なし。",
+      "vietnam": "南北に長い海岸線の端まで安定通信。"
+    }
+  },
+  "faq": {
+    "eyebrow": "FAQ",
+    "title": "よくある質問",
+    "destination": [
+      {
+        "id": "what-is-esim",
+        "question": "eSIMとは何ですか？",
+        "answer": "eSIMはスマホに内蔵されたデジタルSIMです。カードを差し替える代わりに、QRコードを読み取るかリンクをタップしてプランをインストールします。来店も待ち時間も不要です。"
+      },
+      {
+        "id": "when-install",
+        "question": "eSIMはいつインストールすればよいですか？",
+        "answer": "購入後いつでもインストールできますが、Wi-Fiが使える出発前をおすすめします。プランは渡航先で対応ネットワークに接続して初めて有効になります。"
+      },
+      {
+        "id": "keep-number",
+        "question": "今の電話番号はそのまま使えますか？",
+        "answer": "はい。eSIMは今のSIMに加えてデータ専用の回線を追加するため、通話やSMSは引き続き今の番号で受けられます。"
+      },
+      {
+        "id": "hotspot",
+        "question": "テザリングは使えますか？",
+        "answer": "SpeedNetRDCのほとんどのプランは、追加料金なしでテザリングに対応しています。お選びのプランについては、プラン詳細ページの「テザリング」欄でご確認ください。"
+      }
+    ],
+    "help": [
+      {
+        "id": "delivery",
+        "question": "eSIMはどのくらいで届きますか？",
+        "answer": "すぐに届きます。お支払い完了と同時に、QRコードと有効化情報がアカウントと受信トレイに用意されます。"
+      },
+      {
+        "id": "compatible",
+        "question": "端末がeSIMに対応していない場合は？",
+        "answer": "購入前に対応端末ページでご確認ください。eSIMプランはeSIM対応端末でのみ利用できます。"
+      },
+      {
+        "id": "refund",
+        "question": "返金してもらえますか？",
+        "answer": "返金のご依頼は contact@speednetrdc.com までご連絡ください。"
+      },
+      {
+        "id": "payment",
+        "question": "どのお支払い方法が使えますか？",
+        "answer": "Stripeの安全な決済ページでデビットカードとクレジットカードがご利用いただけます。対応端末ではApple PayとGoogle Payも選べます。"
+      },
+      {
+        "id": "recharge",
+        "question": "eSIMをチャージするには？",
+        "answer": "ご購入時のメールアドレスでログインし、「マイSIM」を開いてeSIMの横の「チャージ」を押し、滞在国に対応するプランを選びます。各プランページの「自分のSIMに追加」も使えます。新しいデータは同じeSIMに追加されます。"
+      },
+      {
+        "id": "contact",
+        "question": "担当者に連絡するには？",
+        "answer": "contact@speednetrdc.com までメールをお送りください。通常1営業日以内に返信します。よくある質問への回答は、右下のチャットボタンからご覧いただけます。"
+      }
+    ]
+  },
+  "regionalPlans": {
+    "title": "旅全体をeSIM1枚で",
+    "subtitle": "地域内でいくつも国境を越えますか？1つのプランで各国に対応します。",
+    "countries": "{count, plural, one {#か国} other {最大#か国}}",
+    "from": "{price}から"
+  },
+  "regionPage": {
+    "eyebrow": "{region}のeSIM",
+    "titleStart": "eSIM1枚で。",
+    "titleEnd": "{region}を丸ごと。",
+    "subtitle": "{region}の最大{count}か国に対応するプラン。国境でSIMを差し替える必要はありません。各プランに対象国を明記しています。",
+    "statCountries": "対象国数",
+    "statNetwork": "ネットワーク",
+    "statSpeed": "通信速度",
+    "statValidity": "有効期間",
+    "validityRange": "{min}～{max, plural, other {#日間}}"
+  },
+  "globalPlans": {
+    "budget": {
+      "label": "グローバル",
+      "eyebrow": "グローバルeSIM",
+      "titleStart": "eSIM1枚で。",
+      "titleEnd": "世界はあなたのもの。",
+      "subtitle": "普段使いのグローバルプラン。1GBあたり最安の料金で幅広くカバーします。"
+    },
+    "premium": {
+      "label": "グローバルプラス",
+      "eyebrow": "グローバルプラスeSIM",
+      "titleStart": "グローバルプラス。",
+      "titleEnd": "より広く、より速く。",
+      "subtitle": "上位のグローバルプラン。どこでも通信が必要な旅行者のために、より多くの通信事業者に対応します。"
+    },
+    "statCountries": "対象国数",
+    "statNetwork": "ネットワーク",
+    "statSpeed": "通信速度",
+    "statPlans": "プラン数"
+  },
+  "planDetail": {
+    "title": "{area}のeSIM",
+    "dataAllowance": "データ容量",
+    "validity": "有効期間",
+    "network": "ネットワーク",
+    "speed": "通信速度",
+    "hotspot": "テザリング",
+    "supported": "対応",
+    "notSupported": "非対応",
+    "activationPolicy": "有効化の方式",
+    "activationPolicyValue": "対応ネットワークへの初回接続時に自動で有効化",
+    "supportedDevices": "対応端末",
+    "supportedDevicesValue": "eSIM対応でSIMロックのない端末",
+    "refunds": "返金",
+    "refundsValue": "返金のご依頼は contact@speednetrdc.com まで",
+    "totalPrice": "合計金額",
+    "buy": "このeSIMを購入",
+    "checkDevice": "対応端末を確認",
+    "instantSecure": "すぐに届く · 安全な決済",
+    "whereTitle": "このプランの追加先は？",
+    "newEsim": "新しいeSIM",
+    "newEsimHint": "このプランで新しいeSIMを取得",
+    "addToSim": "自分のSIMに追加",
+    "addToSimHint": "お持ちのSIMに追加します",
+    "buyTopUp": "このプランを自分のSIMに追加",
+    "fairUse": "公正利用",
+    "fairUseValue": "公正利用の上限 {gb} GB",
+    "multiCountryNote": "このプランは1か国でのみ使えます。複数の国を訪れる場合は、地域プランかグローバルプランをお選びください。",
+    "multiCountryRegional": "地域プラン",
+    "multiCountryGlobal": "グローバルプラン"
+  },
+  "salesPaused": {
+    "title": "eSIMの注文は一時的に停止しています",
+    "notice": "現在改善作業中です。まもなく再開します。",
+    "page": "現在、改善作業を行っています。まもなく再開します。その間もプランの閲覧と端末の対応確認はご利用いただけます。",
+    "browsePlans": "プランを見る",
+    "checkPhone": "端末を確認",
+    "questions": "ご質問は？",
+    "getHelp": "ヘルプを見る"
+  },
+  "checkout": {
+    "title": "購入手続き",
+    "noPlanTitle": "プランが選択されていません",
+    "noPlanText": "先にeSIMプランを選んでから、購入手続きに戻ってください。",
+    "browsePlans": "eSIMプランを見る",
+    "trouble": "お困りですか？",
+    "getHelp": "ヘルプを見る",
+    "planStep": {
+      "title": "プランの確認",
+      "subtitle": "先に進む前に内容をご確認ください。",
+      "changePlan": "プランが違いますか？変更する",
+      "subtitleTopUp": "このプランはお持ちのSIMに追加されます。新しいeSIMのインストールは不要です。"
+    },
+    "accountStep": {
+      "title": "お客様情報",
+      "subtitle": "eSIMと領収書をこのメールアドレスにお送りします。",
+      "fullName": "氏名",
+      "namePlaceholder": "山田 太郎",
+      "nameError": "氏名を入力してください。",
+      "email": "メールアドレス",
+      "emailPlaceholder": "you@example.com",
+      "emailError": "正しいメールアドレスを入力してください。",
+      "signedIn": "ログイン中です",
+      "change": "別の情報を使う"
+    },
+    "paymentStep": {
+      "title": "お支払い",
+      "intro": "カード情報はStripeの安全な決済ページで入力します。当社がカード番号を見たり保存したりすることはありません。",
+      "methods": "次の画面で、カード、Apple Pay、Google Payなど当社アカウントで有効な支払い方法が表示されます。決済はStripeが処理し、そこで確定するまで請求されません。",
+      "consent": "支払い後すぐにeSIMを提供してください。提供後は通常の14日間の撤回権が適用されなくなることを理解しました。<refunds>返金ポリシー</refunds>に記載の場合は引き続き返金を受けられます。",
+      "legal": "続行すると、<terms>利用規約</terms>と<refunds>返金ポリシー</refunds>に同意したことになります。データの取り扱いは<privacy>プライバシーポリシー</privacy>をご覧ください。",
+      "pay": "安全な決済へ進む · {total}",
+      "errorPaused": "eSIMの注文は一時的に停止しています。まもなく再開しますので、後ほどお試しください。",
+      "errorDetails": "正しい氏名とメールアドレスを入力してください",
+      "errorPlan": "不明なプランです",
+      "errorConsent": "eSIMの即時提供を確認するチェックボックスにチェックを入れてください。",
+      "errorGeneric": "購入手続きを開始できませんでした。もう一度お試しください。",
+      "consentTopUp": "支払い後すぐにデータプランを提供してください。提供後は通常の14日間の撤回権が適用されなくなることを理解しました。<refunds>返金ポリシー</refunds>に記載の場合は引き続き返金を受けられます。",
+      "errorTopUpUnavailable": "既存のSIMへのプラン追加はまだご利用いただけません。",
+      "errorTooMany": "試行回数が多すぎます。しばらくしてからお試しください。",
+      "errorSimNotFound": "そのSIMが見つかりません。SIMカードに印字された番号をご確認ください。",
+      "errorChooseSim": "お支払いの前に、プランを追加するSIMを選んでください。",
+      "consentCart": "支払い後すぐにeSIMを提供してください。提供後は通常の14日間の撤回権が適用されなくなることを理解しました。<refunds>返金ポリシー</refunds>に記載の場合は引き続き返金を受けられます。",
+      "errorCart": "現在のカートの内容ではお支払いできません。カートをご確認のうえ、もう一度お試しください。",
+      "errorCartPlan": "カート内のプランの1つは販売が終了しています。カートをご確認ください。",
+      "errorStock": "現在、その数のeSIMはご用意できません。数を減らすか、お問い合わせください。"
+    },
+    "summary": {
+      "title": "ご注文内容",
+      "destination": "渡航先",
+      "plan": "プラン",
+      "validity": "有効期間",
+      "data": "データ",
+      "price": "価格",
+      "taxes": "税・手数料",
+      "total": "合計",
+      "footer": "暗号化決済 · すぐに届く · 返金のご依頼：contact@speednetrdc.com",
+      "addedTo": "追加先",
+      "simEnding": "末尾{last4}のSIM",
+      "chooseSim": "お持ちのSIM（選択してください）",
+      "plainTotal": "お支払いは1回で{total}です：プラン（{price}）と税・手数料（{fees}）。",
+      "footerTopUp": "暗号化決済 · 数分でSIMに追加 · 返金のご依頼：contact@speednetrdc.com",
+      "cartTotal": "お支払いは1回で{total}です：プラン（{price}）と税・手数料（{fees}）。"
+    },
+    "cancelled": {
+      "title": "購入手続きを中止しました",
+      "text": "請求は発生していません。カートの内容は残っているので、いつでもやり直せます。",
+      "backToPlans": "プランに戻る",
+      "getHelp": "ヘルプを見る"
+    },
+    "success": {
+      "confirming": "お支払いを確認しています…",
+      "settingUp": "お支払いを受け付けました。eSIMを準備しています…",
+      "fewSeconds": "通常は数秒で完了します。このページを閉じないでください。",
+      "needsMomentTitle": "お支払い完了 — eSIMの準備にもう少しかかります",
+      "stillPreparingTitle": "お支払い完了 — eSIMを準備中です",
+      "needsMomentText": "eSIMの自動設定で問題が発生しました。担当チームに通知済みで、設定を完了させます。",
+      "stillPreparingText": "通常より時間がかかっています。",
+      "orderPageNote": "eSIMとQRコードは専用の注文ページに表示されます。ブックマークしてください。リンクを知っている人は誰でもeSIMを閲覧できます。",
+      "openOrderPage": "注文ページを開く",
+      "getHelp": "ヘルプを見る",
+      "paymentFailedTitle": "お支払いが完了しませんでした",
+      "notConfirmedTitle": "お支払いをまだ確認できません",
+      "paymentFailedText": "カードには請求されていません。もう一度試すか、別の支払い方法をご利用ください。",
+      "notConfirmedText": "確認に時間がかかっている場合に表示されることがあります。請求された場合はサポートにご連絡ください。対応いたします。",
+      "missingSession": "決済セッションが見つかりません。",
+      "somethingWrong": "問題が発生しました。",
+      "backToPlans": "プランに戻る",
+      "cartTitle": "お支払い完了：eSIM {count}件",
+      "cartText": "eSIMごとにQRコード付きの専用ページがあり、それぞれのリンクをメールでお送りします。リンクは、そのeSIMをインストールする人にだけ共有してください。",
+      "esimNumber": "eSIM {number} · 注文 ORD-{id}",
+      "esimReady": "インストールできます",
+      "esimPreparing": "設定中…",
+      "esimDelayed": "もう少しお待ちください。メールでお知らせします",
+      "openEsim": "このeSIMを開く"
+    },
+    "cartStep": {
+      "title": "プランの確認",
+      "subtitle": "お支払いの前に、各プランが使える場所をご確認ください。",
+      "edit": "カートを変更"
+    }
+  },
+  "orderPage": {
+    "orderNumber": "注文 ORD-{id}",
+    "readyTitle": "eSIMをインストールできます",
+    "readyText": "プランは、対象国で端末が最初にネットワークに接続した時点で始まります。それより前には始まりません。",
+    "installOnPhone": "このiPhoneにインストール",
+    "installOnPhoneHint": "ワンタップでこのiPhoneのeSIM設定が開きます（iOS 17.4以降）。別の端末にインストールする場合は、その端末で下のQRコードを読み取ってください。",
+    "qrAlt": "eSIMインストール用QRコード",
+    "scanTitle": "eSIMをインストールする端末でこのQRコードを読み取ってください",
+    "iphoneSteps": "設定 › モバイル通信 › eSIMを追加 › QRコードを使用",
+    "androidSteps": "設定 › ネットワークとインターネット › SIM › eSIMを追加（表記は機種により異なります）",
+    "roaming": "到着したら、このeSIMのデータローミングをオンにしてください。",
+    "wifi": "Wi-Fiがある場所で、できれば出発前にインストールしてください。",
+    "manualTitle": "読み取れない場合は手動で入力",
+    "smdpAddress": "SM-DP+アドレス",
+    "activationCode": "アクティベーションコード",
+    "keepPrivate": "このページは他人に見せないでください。リンクやQRコードを知っている人は誰でもeSIMをインストールでき、インストールは1回限りです。後で戻れるようにブックマークしてください。",
+    "failedTitle": "eSIMの準備にもう少し時間がかかります",
+    "settingUpTitle": "eSIMを設定しています",
+    "failedText": "お支払いは完了しましたが、eSIMの自動設定で問題が発生しました。担当チームに通知済みで、設定を完了させ、必要に応じて{email}にご連絡します。",
+    "settingUpText": "お支払いは完了しました。通常1分以内に準備できます。少ししてからページを更新してください。",
+    "qrWillAppear": "準備ができるとここにQRコードが表示されます。このページをブックマークしてください。",
+    "yourEmail": "ご登録のメールアドレス",
+    "questions": "ご質問は？",
+    "getHelp": "ヘルプを見る",
+    "sim": {
+      "awaitingTitle": "SIMをお届けする準備中です",
+      "shippedTitle": "SIMを発送しました",
+      "deliveredTitle": "SIMが配達されました",
+      "awaitingText": "SIMカードを準備しています。ベルギーから発送し、通常は発送後3～5営業日で届きます。発送時にメールでお知らせします。",
+      "shippedText": "SIMカードを発送しました。通常3～5営業日で届きます。",
+      "deliveredText": "SIMカードが届きました。挿入してから、データプランを追加してください。",
+      "shippingTo": "配送先",
+      "status": "状況",
+      "paid": "支払い済み · {date}",
+      "posted": "発送済み · {date}",
+      "tracking": "追跡番号：",
+      "delivered": "配達済み · {date}",
+      "iccid": "SIM番号（ICCID）：",
+      "whenArrives": "届いたら",
+      "step1": "SIMロックのない端末にSIMを挿入します。",
+      "step2": "国際データはすでにカードに入っています。後で追加したい場合は、当サイトでプランを選び「自分のSIMに追加」を選択してください。",
+      "step3": "このSIMのデータローミングをオンにします。プランは対象国で最初に接続した時点で始まります。",
+      "keep": "カードはお客様のものです。旅行のたびにデータを追加できます。{period}使われないSIMは利用停止になります。",
+      "productName": "SpeedNetRDC SIMカード"
+    },
+    "topup": {
+      "readyTitle": "プランがSIMに追加されました",
+      "readyText": "末尾{ending}のSIMに{plan}を追加しました。インストールは不要です。プランは対象国で端末が最初に接続した時点で始まります{window}。このSIMのデータローミングがオンになっていることを確認してください。",
+      "failedTitle": "プランの追加にもう少し時間がかかります",
+      "addingTitle": "末尾{ending}のSIMにプランを追加しています",
+      "failedText": "お支払いは完了しましたが、プランの自動追加で問題が発生しました。担当チームに通知済みで、対応を完了し、必要に応じて{email}にご連絡します。",
+      "addingText": "お支払いは完了しました。通常1分以内に完了します。少ししてからページを更新してください。"
+    },
+    "coverageTitle": "このプランが使える場所",
+    "coverageText": "データはこれらの国でのみ使えます。それ以外では、端末に電波が表示されてもインターネットに接続できません。",
+    "coverageTextSingle": "データは{country}でのみ使えます。それ以外では、端末に電波が表示されてもインターネットに接続できません。",
+    "noInternetTitle": "インターネットにつながらない場合",
+    "noInternet1": "eSIM回線をオンにする：設定 → モバイル通信 → このeSIMを選択。",
+    "noInternet2": "モバイルデータ通信にこのeSIMを指定し、その回線のデータローミングをオンにしてください。",
+    "noInternet3": "上に記載された国のいずれかにいることを確認してください。",
+    "noInternet4": "端末を再起動して1分待ってください。それでもつながらない場合は、注文番号を添えてご連絡ください。",
+    "keepEsim": "うまく動かなくても、端末からeSIMを削除しないでください。再インストールはできません。まずご連絡ください。",
+    "reportIntro": "まだつながりませんか？",
+    "reportLink": "アカウントから問題を報告"
+  },
+  "help": {
+    "title": "どのようなご用件ですか？",
+    "subtitle": "すぐに回答を探すか、メールやWhatsAppで担当者にご連絡ください。",
+    "categories": {
+      "installation": {
+        "title": "インストール",
+        "description": "QRコードと手動設定の手順。"
+      },
+      "compatibility": {
+        "title": "対応端末",
+        "description": "端末がeSIMに対応しているか確認。"
+      },
+      "payment": {
+        "title": "お支払い",
+        "description": "カード、ウォレット、領収書、返金。"
+      },
+      "activation": {
+        "title": "eSIMの有効化",
+        "description": "到着後にプランを使い始める方法。"
+      }
+    },
+    "whatsappTitle": "WhatsApp",
+    "whatsappText": "WhatsAppでメッセージをお送りください。",
+    "whatsappButton": "WhatsAppで相談する",
+    "emailSupport": "メールサポート",
+    "emailSupportText": "通常1営業日以内に返信します。"
+  },
+  "howItWorks": {
+    "title": "検索から<accent>接続</accent>まで数分",
+    "subtitle": "SIMトレイも来店もローミングの想定外請求もありません。SpeedNetRDCで接続する手順をご紹介します。",
+    "explore": "eSIMプランを見る",
+    "setupEyebrow": "設定",
+    "setupTitle": "eSIMのインストール"
+  },
+  "deviceChecker": {
+    "pickBrand": "1 · メーカーを選ぶ",
+    "otherBrand": "その他",
+    "selectModel": "2 · 機種を選ぶ",
+    "chooseModel": "機種を選択…",
+    "compatible": "eSIM対応",
+    "mayNotSupport": "eSIM非対応の可能性があります",
+    "compatibleText": "{model}はeSIMに対応しています。購入前に、SIMロックがかかっていないこと、最新のソフトウェアであること、インストール用のWi-Fiがあることをご確認ください。",
+    "unconfirmedText": "{model}のeSIM対応は確認できませんでした。端末の設定を確認するか、サポートにお問い合わせください。",
+    "models": [
+      {
+        "model": "iPhone 13 series",
+        "label": "iPhone 13 シリーズ"
+      },
+      {
+        "model": "iPhone 12 series",
+        "label": "iPhone 12 シリーズ"
+      },
+      {
+        "model": "iPhone 11 series",
+        "label": "iPhone 11 シリーズ"
+      },
+      {
+        "model": "iPhone SE (2nd gen or later)",
+        "label": "iPhone SE （第2世代以降）"
+      },
+      {
+        "model": "iPhone SE (1st gen)",
+        "label": "iPhone SE （第1世代）"
+      },
+      {
+        "model": "iPhone X / 8 / 8 Plus or earlier",
+        "label": "iPhone X / 8 / 8 Plus 以前"
+      },
+      {
+        "model": "Galaxy S25 series",
+        "label": "Galaxy S25 シリーズ"
+      },
+      {
+        "model": "Galaxy S24 series",
+        "label": "Galaxy S24 シリーズ"
+      },
+      {
+        "model": "Galaxy S23 series",
+        "label": "Galaxy S23 シリーズ"
+      },
+      {
+        "model": "Galaxy S22 series",
+        "label": "Galaxy S22 シリーズ"
+      },
+      {
+        "model": "Galaxy S21 series",
+        "label": "Galaxy S21 シリーズ"
+      },
+      {
+        "model": "Galaxy S20 series",
+        "label": "Galaxy S20 シリーズ",
+        "notes": "一部の通信事業者向けモデルは、eSIMがその事業者専用にロックされています。"
+      },
+      {
+        "model": "Galaxy Z Fold / Z Flip (all generations)",
+        "label": "Galaxy Z Fold / Z Flip （全世代）"
+      },
+      {
+        "model": "Galaxy Note 20 series",
+        "label": "Galaxy Note 20 シリーズ"
+      },
+      {
+        "model": "Galaxy S10 series or earlier",
+        "label": "Galaxy S10 シリーズ 以前"
+      },
+      {
+        "model": "Galaxy A-series (budget line)",
+        "label": "Galaxy Aシリーズ （廉価モデル）",
+        "notes": "Aシリーズの多くの機種はeSIMチップを搭載していません。"
+      },
+      {
+        "model": "Pixel 9 series",
+        "label": "Pixel 9 シリーズ"
+      },
+      {
+        "model": "Pixel 8 series",
+        "label": "Pixel 8 シリーズ"
+      },
+      {
+        "model": "Pixel 7 series",
+        "label": "Pixel 7 シリーズ"
+      },
+      {
+        "model": "Pixel 6 series",
+        "label": "Pixel 6 シリーズ"
+      },
+      {
+        "model": "Pixel 4 series",
+        "label": "Pixel 4 シリーズ"
+      },
+      {
+        "model": "Pixel 3a / 3a XL",
+        "label": "Pixel 3a / 3a XL",
+        "notes": "3aシリーズはeSIMチップ非搭載で出荷されました。"
+      },
+      {
+        "model": "Xiaomi 14 / 14 Ultra",
+        "label": "Xiaomi 14 / 14 Ultra",
+        "notes": "eSIM対応は地域によって異なります。お使いの端末がeSIM対応地域で販売されたものかご確認ください。"
+      },
+      {
+        "model": "Xiaomi 13 / 13 Pro",
+        "label": "Xiaomi 13 / 13 Pro",
+        "notes": "eSIM対応は地域によって異なります。お使いの端末がeSIM対応地域で販売されたものかご確認ください。"
+      },
+      {
+        "model": "Redmi / Poco series",
+        "label": "Redmi / Poco シリーズ",
+        "notes": "RedmiとPocoの端末は現在eSIMを搭載していません。"
+      },
+      {
+        "model": "Other Xiaomi model",
+        "label": "その他のXiaomi機種"
+      },
+      {
+        "model": "Razr / Razr+ (all generations)",
+        "label": "Razr / Razr+ （全世代）"
+      },
+      {
+        "model": "Edge 40 / 50 series",
+        "label": "Edge 40 / 50 シリーズ"
+      },
+      {
+        "model": "Moto G series",
+        "label": "Moto G シリーズ",
+        "notes": "GシリーズはeSIMチップを搭載していません。"
+      },
+      {
+        "model": "Other Motorola model",
+        "label": "その他のMotorola機種"
+      },
+      {
+        "model": "My device isn't listed",
+        "label": "一覧にない端末",
+        "notes": "eSIM対応を自動で確認できませんでした。端末設定の「モバイル通信」に「eSIMを追加」があるか確認するか、サポートにお問い合わせください。"
+      }
+    ]
+  },
+  "devicePage": {
+    "title": "私のスマホでSpeedNetRDCは使えますか？",
+    "subtitle": "下から端末を選ぶと、eSIMに対応しているかすぐにわかります。",
+    "cards": {
+      "capable": {
+        "title": "eSIM対応端末",
+        "description": "2018年以降に発売された多くの端末がeSIMに対応しています。上で機種をご確認ください。"
+      },
+      "unlocked": {
+        "title": "SIMロックなし",
+        "description": "SIMロックがかかった端末では他社のeSIMを利用できません。先に携帯電話会社でロックを解除してください。"
+      },
+      "wifi": {
+        "title": "インストールにWi-Fi",
+        "description": "約2分の設定にはインターネット接続が必要です。Wi-Fiがおすすめです。"
+      }
+    }
+  },
+  "chat": {
+    "title": "SpeedNetRDC ヘルプ",
+    "subtitle": "よくある質問への回答",
+    "greeting": "こんにちは！よくいただく質問です。タップすると回答が表示されます。",
+    "more": "他にもありますか？別の質問を選んでください。",
+    "whatsapp": "WhatsAppで相談する",
+    "whatsappMessage": "SpeedNetRDCさん、こんにちは。質問があります。",
+    "emailUs": "メールする",
+    "open": "ヘルプを開く",
+    "close": "ヘルプを閉じる"
+  },
+  "consent": {
+    "title": "Cookie",
+    "text": "広告の効果測定と関連性の高い広告の表示のため、Meta（Facebook）のCookieを使用したいと考えています。同意した場合に限り、閲覧したページやプラン、購入内容が、メールアドレスと請求先の国（暗号化されたハッシュ形式）とともにMetaに送られます。ページ下部の「Cookieの設定」でいつでも変更できます。",
+    "textPartners": "広告の効果測定と関連性の高い広告の表示のため、広告・分析Cookieを使用したいと考えています。同意した場合に限り、閲覧したページやプラン、購入内容の情報が{partners}に送られます。",
+    "textMetaHashed": "Metaには、メールアドレスと請求先の国もハッシュ形式で送られます。",
+    "textChange": "ページ下部の「Cookieの設定」でいつでも変更できます。",
+    "accept": "同意する",
+    "reject": "拒否する",
+    "learnMore": "プライバシーポリシー"
+  },
+  "topUpPicker": {
+    "title": "どのSIMにこのプランを追加しますか？",
+    "simCard": "末尾{last4}のSIMカード",
+    "esim": "末尾{last4}のeSIM",
+    "orAnother": "または、別のSIMの番号を下に入力してください。",
+    "iccidLabel": "SIM番号（ICCID）",
+    "check": "SIMを確認",
+    "checking": "確認中…",
+    "hint": "SIMカードに印字されています。当サイトで購入したeSIMは、注文時のメールアドレスでログインしてSIM一覧から選んでください。",
+    "errors": {
+      "unavailable": "既存のSIMへのデータ追加はまだご利用いただけません。",
+      "tooMany": "試行回数が多すぎます。しばらくしてからお試しください。",
+      "notFound": "そのSIMが見つかりません。SIMカードに印字された番号をご確認ください。"
+    },
+    "willAddCard": "このプランは末尾{last4}のSIMカードに追加されます。",
+    "willAddEsim": "このプランは末尾{last4}のeSIMに追加されます。"
+  },
+  "recharge": {
+    "coverage": {
+      "generic": "お支払いの前に：プランは対象国でのみ使えます。このSIMを使う国が含まれていることをご確認ください。",
+      "warning": "ご注意：このプランは、このSIMの購入時の対象国である{country}に対応していないようです。{country}にいる場合は、対応するプランを選んでください。そうしないとデータ通信が使えません。"
+    },
+    "how": {
+      "title": "eSIMのチャージ方法",
+      "step1": "この注文で使ったメールアドレスでログインし、「マイSIM」を開きます。",
+      "step2": "eSIMの横の「チャージ」を押し、滞在国に対応するプランを選びます。",
+      "step3": "お支払いをすると、新しいデータが同じeSIMに追加されます。",
+      "note": "各プランページの「自分のSIMに追加」も使えます。",
+      "signIn": "ログインしてチャージ"
+    }
+  },
+  "support": {
+    "title": "SIMでお困りですか？",
+    "subtitle": "状況をお知らせください。担当チームがどのSIMかを確認します。回答はこちらとメールでお送りします。",
+    "report": "問題を報告",
+    "whichOrder": "どの注文またはSIMですか？",
+    "whichIssue": "どのような問題ですか？",
+    "categories": {
+      "no_internet": "インターネット・データ通信ができない",
+      "cant_install": "eSIMをインストールまたは読み取れない",
+      "wrong_country": "滞在国がプランの対象外",
+      "data_gone": "データがなくなった、または反映されない",
+      "billing": "支払いまたは返金",
+      "other": "その他"
+    },
+    "messageLabel": "詳しい内容（任意）",
+    "messagePlaceholder": "例：滞在している国、端末の表示内容など",
+    "send": "チームに送信",
+    "sending": "送信中…",
+    "cancel": "キャンセル",
+    "sent": "ありがとうございます。担当チームに通知しました。こちらとメールでお答えします。",
+    "yourRequests": "お問い合わせ履歴",
+    "status": {
+      "open": "対応待ち",
+      "answered": "回答済み",
+      "resolved": "解決済み"
+    },
+    "newReply": "新しい返信",
+    "you": "あなた",
+    "team": "SpeedNetRDCチーム",
+    "noMessage": "メッセージはありません。",
+    "replyPlaceholder": "返信を入力…",
+    "reply": "送信",
+    "errors": {
+      "notSignedIn": "もう一度ログインしてください。",
+      "invalid": "入力内容を確認して、もう一度お試しください。",
+      "tooMany": "リクエストが多すぎます。しばらくしてからお試しください。",
+      "noOrder": "その注文が見つかりません。",
+      "failed": "問題が発生しました。もう一度お試しください。",
+      "chooseIssue": "問題の種類を選んでください。"
+    }
+  },
+  "cart": {
+    "title": "カート",
+    "count": "{count, plural, other {eSIM #件}}",
+    "emptyTitle": "カートは空です",
+    "emptyText": "eSIMプランを追加して、まとめてお支払いください。",
+    "browse": "eSIMプランを見る",
+    "add": "カートに追加",
+    "added": "カートに追加しました。",
+    "view": "カートを見る",
+    "full": "カートがいっぱいです。1回のお支払いはeSIM {max}件までです。",
+    "quantity": "数量",
+    "decrease": "1つ減らす",
+    "increase": "1つ増やす",
+    "remove": "削除",
+    "each": "1件 {price}",
+    "ownCode": "eSIMごとに専用のQRコードがあり、1台の端末にインストールします。",
+    "addMore": "別のプランを追加",
+    "checkout": "購入手続きへ"
+  },
+  "reviews": {
+    "title": "お客様の声",
+    "subtitle": "当社で購入されたお客様ご自身の言葉です。",
+    "homeTitle": "お客様の声",
+    "summary": "5点満点中{average} · {count, plural, other {#件のレビュー}}",
+    "stars": "5つ星中{rating}",
+    "verified": "購入確認済み",
+    "reply": "SpeedNetRDCからの返信",
+    "seeAll": "すべてのレビューを見る",
+    "empty": "レビューはまだありません。",
+    "simCard": "SIMカード",
+    "rulesTitle": "レビューの仕組み",
+    "rule1": "レビューを書けるのは注文の支払いを済ませたお客様のみで、1注文につき1件です。当社メールの専用リンクか注文ページから投稿します。",
+    "rule2": "レビューに対して支払いや報酬を提供することはありません。",
+    "rule3": "すべてのレビューは掲載前に確認します。高評価も低評価も同じように掲載し、内容を書き換えることはありません。",
+    "rule4": "侮辱や差別的な言葉、個人情報（電話番号、住所、SIM番号など）、広告やスパム、当社サービスと無関係な内容を含むレビューは掲載しません。",
+    "rule5": "表示される平均には、掲載中のすべてのレビューが含まれます。",
+    "rule6": "レビューの削除をご希望の場合は{email}までメールをお送りください。",
+    "form": {
+      "title": "ご利用はいかがでしたか？",
+      "intro": "注文 ORD-{id} · {plan}",
+      "rating": "評価",
+      "comment": "レビュー",
+      "commentHint": "{min}文字以上で入力してください。良かった点、良くなかった点は？電話番号、住所、SIM番号は書かないでください。",
+      "name": "表示名",
+      "nameHint": "例えば下のお名前。レビューの横に表示されます。",
+      "publish": "評価、レビュー、表示名は、確認後に当サイトで公開されます。",
+      "privacy": "プライバシーポリシー",
+      "send": "レビューを送信",
+      "sending": "送信中…",
+      "thanksTitle": "レビューをありがとうございました",
+      "thanksText": "確認後、当サイトに掲載されます。",
+      "alreadyTitle": "この注文のレビューはすでにいただいています",
+      "googleText": "Googleでも感想を共有できます。",
+      "googleButton": "Googleでレビューする",
+      "errorInvalid": "星の数を選び、10文字以上の本文と2～40文字の名前を入力してください。",
+      "errorFailed": "レビューを保存できませんでした。もう一度お試しください。"
+    },
+    "orderCard": {
+      "title": "いかがでしたか？",
+      "text": "他の旅行者にご体験を教えてください。1分で完了します。",
+      "button": "レビューを書く"
+    },
+    "stop": {
+      "title": "レビュー依頼メール",
+      "text": "{email}へのレビュー依頼メールを停止しますか？",
+      "button": "このメールを停止",
+      "done": "完了しました。今後、レビュー依頼のメールはお送りしません。",
+      "error": "うまくいきませんでした。もう一度お試しください。"
+    }
+  }
+}

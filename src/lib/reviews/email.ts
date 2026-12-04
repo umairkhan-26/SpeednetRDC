@@ -138,6 +138,19 @@ const TEXTS: Record<AppLocale, Texts> = {
     why: "您收到此邮件是因为您在 SpeedNetRDC 购买过产品。我们只询问一次。",
     stop: "不再接收评价邀请",
   },
+  ja: {
+    subject: "SpeedNetRDCのデータプランはいかがでしたか？",
+    heading: "ご利用はいかがでしたか？",
+    hi: (name) => `${name}様`,
+    intro: (plan, order) => `このたびは${plan}（注文 ${order}）をご購入いただき、ありがとうございました。`,
+    ask: "ご利用の感想をお聞かせください。数行で結構です。良い点も悪い点も、率直なご意見が他の旅行者の役に立ちます。",
+    askWithGoogle: "ご利用の感想をお聞かせください。当社サイト、Googleのビジネスページ、または両方にレビューを書けます。数行で結構です。良い点も悪い点も、率直なご意見が他の旅行者の役に立ちます。",
+    website: "当社サイトでレビューする",
+    google: "Googleでレビューする",
+    help: (email) => `うまく使えないことがありましたら、${email}までご連絡ください。サポートいたします。`,
+    why: "SpeedNetRDCでご購入いただいたため、このメールをお送りしています。お願いするのは一度だけです。",
+    stop: "レビュー依頼メールを停止する",
+  },
 };
 
 export function reviewRequestEmail(opts: {

@@ -231,6 +231,28 @@ const TEXTS: Record<AppLocale, Texts> = {
     tiktokTool: "TikTok Pixel",
     upTo: { twoYears: "最长 2 年", ninetyDays: "90 天", thirteenMonths: "最长 13 个月" },
   },
+  ja: {
+    noSale: (p) => `当社は個人データを販売しません。広告・分析Cookieに同意した場合に限り、広告の効果測定と改善のために限定された情報を${p}と共有します（第3条参照）。`,
+    consentCookie: "広告・分析Cookieに同意したか拒否したかを6か月間記憶します。",
+    retention: (c) => `Cookieの選択：6か月（その後あらためてお尋ねします）。広告・分析Cookieは期限切れか拒否まで保持します：${c}。`,
+    lasts: (company, d) => `${company}：${d}`,
+    durations: { meta: "最長90日", google: "最長2年", tiktok: "最長13か月" },
+    googleTitle: "Googleの広告・分析Cookie",
+    tiktokTitle: "TikTokの広告Cookie",
+    onlyIfAccept: "（同意した場合のみ）。",
+    nothingLoaded: (c) => `「同意する」を押すまで、${c}のものは一切読み込まれません。`,
+    sets: (tool, cookies) => `同意すると、${tool}が${cookies}などのCookieを設定します。`,
+    receives: (c) => `その後、${c}は次の情報を受け取ります：`,
+    items: ["訪問したページと、スクロールやリンクのクリックなどの基本的な操作。", "購入手続きを始めた時。", "購入時：注文金額、通貨、プラン、注文番号。"],
+    technical: (c) => `ブラウザからのあらゆるリクエストと同様に、${c}はIPアドレスとブラウザ情報も受け取ります。氏名やメールアドレスを${c}に送ることはありません。`,
+    basis: (c, address) => `法的根拠：お客様の同意。${c}による情報の処理には、同社のプライバシーポリシー（${address}）が適用されます。`,
+    together: "「同意する」と「拒否する」はこれらすべてのツールにまとめて適用されます。後で「拒否する」を選ぶと、それらのCookieもブラウザから削除されます。すでに送られた情報は各社に残ります。",
+    shareGoogle: "Google Ireland Limited（広告・分析の測定）。これらのCookieに同意した場合のみ",
+    shareTiktok: "TikTok Technology Limited（広告の測定）。これらのCookieに同意した場合のみ",
+    googleTool: "Googleタグ",
+    tiktokTool: "TikTok Pixel",
+    upTo: { twoYears: "最長2年", ninetyDays: "90日", thirteenMonths: "最長13か月" },
+  },
 };
 
 const textsFor = (locale: string) => TEXTS[locale as AppLocale] ?? TEXTS.en;
