@@ -662,7 +662,8 @@
       "consentCart": "Consegnate le mie eSIM subito dopo il pagamento. Sono consapevole che, una volta consegnate, il consueto diritto di recesso di 14 giorni non si applica più. Posso comunque ottenere un rimborso nei casi previsti dalla <refunds>Politica di rimborso</refunds>.",
       "errorCart": "Il carrello non può essere pagato così com'è. Controllalo e riprova.",
       "errorCartPlan": "Un piano nel carrello non è più disponibile. Controlla il carrello.",
-      "errorStock": "Al momento non abbiamo così tante eSIM disponibili. Acquistane di meno o contattaci."
+      "errorStock": "Al momento non abbiamo così tante eSIM disponibili. Acquistane di meno o contattaci.",
+      "errorPromo": "Questo codice promozionale non può più essere usato. È stato rimosso: controlla il totale e paga di nuovo."
     },
     "summary": {
       "title": "Riepilogo ordine",
@@ -717,6 +718,16 @@
       "title": "Conferma i tuoi piani",
       "subtitle": "Controlla dove funziona ogni piano prima di pagare.",
       "edit": "Modifica il carrello"
+    },
+    "promo": {
+      "label": "Codice promozionale",
+      "apply": "Applica",
+      "remove": "Rimuovi",
+      "applied": "{code} applicato: sconto del {percent}%",
+      "discount": "Sconto ({percent}%)",
+      "errorInvalid": "Questo codice non è valido, è scaduto o è già stato usato.",
+      "errorTooMany": "Troppi tentativi. Riprova più tardi.",
+      "errorGeneric": "Non è stato possibile verificare il codice. Riprova."
     }
   },
   "orderPage": {

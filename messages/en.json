@@ -662,7 +662,8 @@
       "consentCart": "Deliver my eSIMs right after payment. I understand that once they are delivered, the usual 14-day right to cancel no longer applies. I can still get a refund in the cases listed in the <refunds>Refund Policy</refunds>.",
       "errorCart": "Your cart can't be paid as it is. Please check it and try again.",
       "errorCartPlan": "A plan in your cart is no longer available. Please check your cart.",
-      "errorStock": "We don't have that many eSIMs available right now. Please buy fewer or contact us."
+      "errorStock": "We don't have that many eSIMs available right now. Please buy fewer or contact us.",
+      "errorPromo": "That promo code can’t be used any more. It has been removed; check the total and pay again."
     },
     "summary": {
       "title": "Order summary",
@@ -717,6 +718,16 @@
       "title": "Confirm your plans",
       "subtitle": "Check where each plan works before you pay.",
       "edit": "Change your cart"
+    },
+    "promo": {
+      "label": "Promo code",
+      "apply": "Apply",
+      "remove": "Remove",
+      "applied": "{code} applied: {percent}% off",
+      "discount": "Discount ({percent}%)",
+      "errorInvalid": "This code isn’t valid, has expired or has already been used.",
+      "errorTooMany": "Too many attempts. Please try again later.",
+      "errorGeneric": "We couldn’t check the code. Please try again."
     }
   },
   "orderPage": {

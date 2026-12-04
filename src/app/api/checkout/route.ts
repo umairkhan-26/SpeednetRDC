@@ -15,6 +15,8 @@ import { recordMetaConsent } from "@/lib/meta/consent-repository";
 import { isTopUpEnabled } from "@/lib/topup";
 import { findTopUpTarget } from "@/lib/sims/eligibility";
 import { getClientIp, isRateLimited, rateLimitBucket, recordAttempt } from "@/lib/auth/rate-limit";
+import { findUsablePromo, LIMITED_CODE_SESSION_MINUTES, recordOrderPromo, withPromoLock } from "@/lib/promo/repository";
+import { MIN_CHARGE_EUR, normalizeCode } from "@/lib/promo/rules";
 
 interface CheckoutRequestBody {
   planId?: unknown;
@@ -27,7 +29,10 @@ interface CheckoutRequestBody {
   topUpIccid?: unknown;
   /** A cart instead of one plan: [{ planId, quantity }]. */
   items?: unknown;
+  promoCode?: unknown;
 }
+
+const PROMO_ERROR = "That promo code can't be used.";
 
 /** Meta's _fbp / _fbc cookie values: short, printable, nothing else accepted. */
 function metaId(value: unknown): string | null {
@@ -63,7 +68,7 @@ export async function POST(request: Request) {
   if (!cart) {
     return NextResponse.json({ error: "Your cart can't be paid as it is." }, { status: 400 });
   }
-  const lines = [];
+  const lines: { plan: NonNullable<ReturnType<typeof getPlanById>>; quantity: number }[] = [];
   for (const line of cart) {
     const plan = getPlanById(line.planId);
     if (!plan) {
@@ -126,27 +131,49 @@ export async function POST(request: Request) {
 
   const resolvedLocale = hasLocale(routing.locales, locale) ? locale : routing.defaultLocale;
 
+  // The discount is read from the database here, never from the browser.
+  const typedCode = typeof body.promoCode === "string" ? body.promoCode.trim() : "";
+  const promoCode = typedCode ? normalizeCode(typedCode) : null;
+  if (typedCode && !promoCode) return NextResponse.json({ error: PROMO_ERROR }, { status: 400 });
+
   // One order per eSIM, so delivery, support and refunds work on each one by
   // itself; a cart's orders share the Stripe payment.
-  const orders = [];
-  for (const { plan, quantity: copies } of lines) {
-    const destination = resolveDestination(plan);
-    for (let i = 0; i < copies; i++) {
-      const order = await createPendingOrder({
-        planId: plan.id,
-        planName: plan.name,
-        countryName: destination.name,
-        countryCode: destination.code,
-        customerName: fullName.trim(),
-        customerEmail: email.trim(),
-        amountEur: calculateOrderTotals(plan.price).total,
-        locale: resolvedLocale,
-        topUpIccid,
-      });
-      if (consentRequired) await recordWithdrawalConsent(order.id);
-      orders.push(order);
+  const createOrders = async (percentOff: number) => {
+    const orders = [];
+    for (const { plan, quantity: copies } of lines) {
+      const destination = resolveDestination(plan);
+      const totals = calculateOrderTotals(plan.price, percentOff);
+      for (let i = 0; i < copies; i++) {
+        const order = await createPendingOrder({
+          planId: plan.id,
+          planName: plan.name,
+          countryName: destination.name,
+          countryCode: destination.code,
+          customerName: fullName.trim(),
+          customerEmail: email.trim(),
+          amountEur: totals.total,
+          locale: resolvedLocale,
+          topUpIccid,
+        });
+        if (promoCode) await recordOrderPromo(order.id, promoCode, totals.discount);
+        if (consentRequired) await recordWithdrawalConsent(order.id);
+        orders.push(order);
+      }
     }
-  }
+    return orders;
+  };
+
+  // Checked and recorded together, so a limited code can't be taken twice.
+  const placed = promoCode
+    ? await withPromoLock(promoCode, async () => {
+        const promo = await findUsablePromo(promoCode);
+        if (!promo || lines.some(({ plan }) => calculateOrderTotals(plan.price, promo.percent).total < MIN_CHARGE_EUR)) return null;
+        return { promo, orders: await createOrders(promo.percent) };
+      })
+    : { promo: null, orders: await createOrders(0) };
+  if (!placed) return NextResponse.json({ error: PROMO_ERROR }, { status: 400 });
+  const { promo, orders } = placed;
+  const percentOff = promo?.percent ?? 0;
   // The first order stands for the whole payment (Meta's purchase event).
   const lead = orders[0];
 
@@ -169,7 +196,7 @@ export async function POST(request: Request) {
 
   const appUrl = getAppUrl();
   const stripe = getStripe();
-  const orderMetadata = { order_id: String(lead.id), ...(orders.length > 1 ? { order_ids: orders.map((o) => o.id).join(",") } : {}) };
+  const orderMetadata = { order_id: String(lead.id), ...(orders.length > 1 ? { order_ids: orders.map((o) => o.id).join(",") } : {}), ...(promo ? { promo_code: promo.code } : {}) };
 
   const session = await stripe.checkout.sessions.create({
     mode: "payment",
@@ -179,12 +206,13 @@ export async function POST(request: Request) {
       return {
         price_data: {
           currency: "eur",
-          unit_amount: Math.round(calculateOrderTotals(plan.price).total * 100),
+          unit_amount: Math.round(calculateOrderTotals(plan.price, percentOff).total * 100),
           product_data: {
             name: plan.name,
-            description: topUpIccid
-              ? `${destination.name} — ${plan.validityDays} days · added to SIM ending ${topUpIccid.slice(-4)}`
-              : `${destination.name} — ${plan.validityDays} days`,
+            description:
+              `${destination.name} — ${plan.validityDays} days` +
+              (topUpIccid ? ` · added to SIM ending ${topUpIccid.slice(-4)}` : "") +
+              (promo ? ` · promo ${promo.code} (-${promo.percent}%)` : ""),
           },
         },
         quantity: copies,
@@ -194,6 +222,8 @@ export async function POST(request: Request) {
     cancel_url: `${appUrl}/${resolvedLocale}/checkout/cancel`,
     metadata: orderMetadata,
     payment_intent_data: { metadata: orderMetadata },
+    // An unpaid page must not hold a limited code for Stripe's default day.
+    ...(promo?.maxUses != null ? { expires_at: Math.floor(Date.now() / 1000) + LIMITED_CODE_SESSION_MINUTES * 60 } : {}),
   });
 
   for (const order of orders) await attachStripeCheckoutSession(order.id, session.id);

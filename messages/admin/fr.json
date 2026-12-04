@@ -27,7 +27,8 @@
     "logOut": "Se déconnecter",
     "shipping": "Expéditions",
     "support": "Assistance",
-    "reviews": "Avis"
+    "reviews": "Avis",
+    "promoCodes": "Codes promo"
   },
   "clock": {
     "clockedInSince": "En service depuis {time}",
@@ -716,5 +717,42 @@
     "replyPlaceholder": "Réponse publique (facultative)",
     "saveReply": "Enregistrer la réponse",
     "replyNote": "Affichée sous l’avis une fois publié. Vide = pas de réponse."
+  },
+  "promo": {
+    "title": "Codes promo",
+    "subtitle": "Une remise en pourcentage sur les forfaits eSIM et les recharges. Le client saisit le code au paiement. Les cartes SIM et la livraison ne sont pas remisées.",
+    "new": "Nouveaux codes",
+    "percent": "Remise (%)",
+    "code": "Code",
+    "codeHint": "Laissez vide pour générer un code aléatoire.",
+    "quantity": "Combien",
+    "quantityHint": "Jusqu’à {max} codes aléatoires. Ignoré si vous saisissez un code.",
+    "maxUses": "Utilisations par code",
+    "maxUsesHint": "Vide = illimité. Un panier compte pour une utilisation.",
+    "expiresOn": "Dernier jour",
+    "expiresHint": "Vide = n’expire jamais. Se termine à minuit UTC.",
+    "note": "Note",
+    "noteHint": "Visible par vous seul, p. ex. le nom de la campagne.",
+    "warning": "Une forte remise peut vendre un forfait moins cher qu’il ne vous coûte chez Transatel. Vérifiez d’abord votre marge.",
+    "generate": "Générer",
+    "created": "{count, plural, one {Code créé} other {# codes créés}} — copiez maintenant ou retrouvez dans la liste ci-dessous :",
+    "empty": "Aucun code promo pour l’instant.",
+    "uses": "Utilisé",
+    "status": "Statut",
+    "action": "Action",
+    "turnOn": "Activer",
+    "turnOff": "Désactiver",
+    "statuses": {
+      "active": "Actif",
+      "off": "Désactivé",
+      "expired": "Expiré",
+      "usedUp": "Épuisé"
+    },
+    "errors": {
+      "code": "Un code compte de 3 à 32 lettres, chiffres ou tirets.",
+      "numbers": "Vérifiez les nombres : la remise doit être un entier de 1 à 90.",
+      "date": "Le dernier jour ne peut pas être dans le passé.",
+      "exists": "Ce code existe déjà."
+    }
   }
 }

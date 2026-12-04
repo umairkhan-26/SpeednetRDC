@@ -27,7 +27,8 @@
     "logOut": "Abmelden",
     "shipping": "Versand",
     "support": "Support",
-    "reviews": "Bewertungen"
+    "reviews": "Bewertungen",
+    "promoCodes": "Aktionscodes"
   },
   "clock": {
     "clockedInSince": "Eingestempelt seit {time}",
@@ -716,5 +717,42 @@
     "replyPlaceholder": "Öffentliche Antwort (optional)",
     "saveReply": "Antwort speichern",
     "replyNote": "Erscheint unter der veröffentlichten Bewertung. Leer = keine Antwort."
+  },
+  "promo": {
+    "title": "Aktionscodes",
+    "subtitle": "Prozentualer Rabatt auf eSIM-Tarife und Aufladungen. Kunden geben den Code beim Bezahlen ein. SIM-Karten und Versand sind ausgenommen.",
+    "new": "Neue Codes",
+    "percent": "Rabatt (%)",
+    "code": "Code",
+    "codeHint": "Leer lassen für einen zufälligen Code.",
+    "quantity": "Anzahl",
+    "quantityHint": "Bis zu {max} zufällige Codes. Entfällt, wenn Sie selbst einen Code eingeben.",
+    "maxUses": "Einlösungen je Code",
+    "maxUsesHint": "Leer = unbegrenzt. Ein Warenkorb zählt als eine Einlösung.",
+    "expiresOn": "Letzter Tag",
+    "expiresHint": "Leer = läuft nie ab. Endet um Mitternacht UTC.",
+    "note": "Notiz",
+    "noteHint": "Nur für Sie, z. B. der Name der Kampagne.",
+    "warning": "Bei hohem Rabatt kann ein Tarif unter Ihren Kosten bei Transatel verkauft werden. Prüfen Sie zuerst Ihre Marge.",
+    "generate": "Erzeugen",
+    "created": "{count, plural, one {Code erstellt} other {# Codes erstellt}} – jetzt kopieren oder unten in der Liste finden:",
+    "empty": "Noch keine Aktionscodes.",
+    "uses": "Eingelöst",
+    "status": "Status",
+    "action": "Aktion",
+    "turnOn": "Aktivieren",
+    "turnOff": "Deaktivieren",
+    "statuses": {
+      "active": "Aktiv",
+      "off": "Aus",
+      "expired": "Abgelaufen",
+      "usedUp": "Aufgebraucht"
+    },
+    "errors": {
+      "code": "Ein Code hat 3 bis 32 Buchstaben, Ziffern oder Bindestriche.",
+      "numbers": "Prüfen Sie die Zahlen: Der Rabatt ist eine ganze Zahl von 1 bis 90.",
+      "date": "Der letzte Tag darf nicht in der Vergangenheit liegen.",
+      "exists": "Diesen Code gibt es bereits."
+    }
   }
 }

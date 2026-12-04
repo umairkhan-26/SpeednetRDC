@@ -137,7 +137,14 @@ export default async function AdminOrdersPage({
                             : order.countryName}
                       </p>
                     </td>
-                    <td className="px-4 py-3 whitespace-nowrap text-ink">{formatPrice(order.amountEur)}</td>
+                    <td className="px-4 py-3 whitespace-nowrap text-ink">
+                      {formatPrice(order.amountEur)}
+                      {order.promoCode && (
+                        <bdi dir="ltr" className="block font-mono text-xs text-muted">
+                          {order.promoCode}
+                        </bdi>
+                      )}
+                    </td>
                     <td className="px-4 py-3 text-xs whitespace-nowrap">
                       <ProfitCell order={order} t={t} />
                     </td>

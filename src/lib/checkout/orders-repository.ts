@@ -64,6 +64,8 @@ export interface CheckoutOrder {
   deliveredAt: string | null;
   trackingNumber: string | null;
   createdAt: string;
+  /** The promo code the customer used, if any. */
+  promoCode?: string | null;
 }
 
 interface OrderRow extends RowDataPacket {
@@ -102,6 +104,7 @@ interface OrderRow extends RowDataPacket {
   shipped_at?: string | null;
   delivered_at?: string | null;
   tracking_number?: string | null;
+  promo_code?: string | null;
   created_at: string;
 }
 
@@ -152,6 +155,7 @@ function toCheckoutOrder(row: OrderRow): CheckoutOrder {
     deliveredAt: fromMySQLDateTime(row.delivered_at ?? null),
     trackingNumber: row.tracking_number ?? null,
     createdAt: fromMySQLDateTime(row.created_at),
+    promoCode: row.promo_code ?? null,
   };
 }
 

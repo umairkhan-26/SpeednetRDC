@@ -9,12 +9,13 @@ import { getCountryBySlug } from "@/data/countries";
 import { useCheckoutStore } from "@/lib/store/checkout-store";
 import PlanCoverage from "@/components/plans/PlanCoverage";
 
-export default function OrderSummarySidebar({ plan, className = "" }: { plan: Plan; className?: string }) {
+export default function OrderSummarySidebar({ plan, percentOff = 0, className = "" }: { plan: Plan; percentOff?: number; className?: string }) {
   const t = useTranslations("checkout.summary");
+  const tPromo = useTranslations("checkout.promo");
   const names = useNames();
   const country = plan.countrySlug ? getCountryBySlug(plan.countrySlug) : undefined;
   const destination = country ? names.country(country) : names.planArea(plan);
-  const totals = calculateOrderTotals(plan.price);
+  const totals = calculateOrderTotals(plan.price, percentOff);
   const { mode, topUpIccid } = useCheckoutStore();
 
   return (
@@ -36,15 +37,25 @@ export default function OrderSummarySidebar({ plan, className = "" }: { plan: Pl
       <div className="mt-4 space-y-2 border-t border-line pt-4 text-sm">
         <Row label={t("price")} value={names.price(totals.subtotal)} />
         <Row label={t("taxes")} value={names.price(totals.taxesAndFees)} />
+        {totals.discount > 0 && (
+          <div className="flex items-center justify-between gap-4 font-medium text-emerald-700">
+            <dt>{tPromo("discount", { percent: percentOff })}</dt>
+            <dd>
+              <bdi dir="ltr">−{names.price(totals.discount)}</bdi>
+            </dd>
+          </div>
+        )}
       </div>
 
       <div className="mt-4 flex items-center justify-between border-t border-line pt-4">
         <span className="font-semibold text-ink">{t("total")}</span>
         <span className="text-xl font-bold text-orange">{names.price(totals.total)}</span>
       </div>
-      <p className="mt-2 text-xs text-muted">
-        {t("plainTotal", { total: names.price(totals.total), price: names.price(totals.subtotal), fees: names.price(totals.taxesAndFees) })}
-      </p>
+      {totals.discount === 0 && (
+        <p className="mt-2 text-xs text-muted">
+          {t("plainTotal", { total: names.price(totals.total), price: names.price(totals.subtotal), fees: names.price(totals.taxesAndFees) })}
+        </p>
+      )}
 
       <p className="mt-4 flex items-start gap-1.5 text-xs text-muted">
         <ShieldCheck className="mt-0.5 size-3.5 shrink-0 text-emerald-600" />

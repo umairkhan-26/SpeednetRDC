@@ -1,5 +1,6 @@
 "use client";
 
+import type { ReactNode } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Lock, Loader2, ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/Button";
@@ -16,6 +17,7 @@ export default function PaymentSection({
   onConsentChange,
   submitting,
   error,
+  promoField,
 }: {
   total: number;
   isTopUp: boolean;
@@ -25,6 +27,7 @@ export default function PaymentSection({
   onConsentChange: (checked: boolean) => void;
   submitting: boolean;
   error: string | null;
+  promoField: ReactNode;
 }) {
   const locale = useLocale();
   const t = useTranslations("checkout.paymentStep");
@@ -41,6 +44,8 @@ export default function PaymentSection({
         <ShieldCheck className="mt-0.5 size-4 shrink-0 text-emerald-600" />
         <p>{t("methods")}</p>
       </div>
+
+      {promoField}
 
       {showLegal && (
         <div className="space-y-3 rounded-2xl border border-line bg-white p-4 text-sm">

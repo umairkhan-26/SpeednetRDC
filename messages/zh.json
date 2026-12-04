@@ -662,7 +662,8 @@
       "consentCart": "付款后立即交付我的 eSIM。我了解，一旦交付，通常的 14 天撤销权将不再适用。在<refunds>退款政策</refunds>所列情形下，我仍可获得退款。",
       "errorCart": "购物车目前无法付款，请检查后重试。",
       "errorCartPlan": "购物车中的某个套餐已下架，请检查购物车。",
-      "errorStock": "目前没有这么多 eSIM 库存。请减少数量或联系我们。"
+      "errorStock": "目前没有这么多 eSIM 库存。请减少数量或联系我们。",
+      "errorPromo": "此优惠码已无法使用，现已移除；请核对总额后重新付款。"
     },
     "summary": {
       "title": "订单摘要",
@@ -717,6 +718,16 @@
       "title": "确认套餐",
       "subtitle": "付款前请查看每个套餐的适用地区。",
       "edit": "修改购物车"
+    },
+    "promo": {
+      "label": "优惠码",
+      "apply": "使用",
+      "remove": "移除",
+      "applied": "已使用 {code}：优惠 {percent}%",
+      "discount": "折扣（{percent}%）",
+      "errorInvalid": "此优惠码无效、已过期或已被使用。",
+      "errorTooMany": "尝试次数过多，请稍后再试。",
+      "errorGeneric": "无法验证优惠码，请重试。"
     }
   },
   "orderPage": {

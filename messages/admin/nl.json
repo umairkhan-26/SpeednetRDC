@@ -27,7 +27,8 @@
     "logOut": "Uitloggen",
     "shipping": "Verzending",
     "support": "Support",
-    "reviews": "Reviews"
+    "reviews": "Reviews",
+    "promoCodes": "Kortingscodes"
   },
   "clock": {
     "clockedInSince": "Ingeklokt sinds {time}",
@@ -716,5 +717,42 @@
     "replyPlaceholder": "Openbare reactie (optioneel)",
     "saveReply": "Reactie opslaan",
     "replyNote": "Verschijnt onder de gepubliceerde review. Leeg = geen reactie."
+  },
+  "promo": {
+    "title": "Kortingscodes",
+    "subtitle": "Procentuele korting op eSIM-bundels en opwaarderingen. De klant vult de code in bij het afrekenen. Geen korting op simkaarten of verzending.",
+    "new": "Nieuwe codes",
+    "percent": "Korting (%)",
+    "code": "Code",
+    "codeHint": "Leeg laten voor een willekeurige code.",
+    "quantity": "Hoeveel",
+    "quantityHint": "Maximaal {max} willekeurige codes. Genegeerd als u zelf een code invult.",
+    "maxUses": "Gebruik per code",
+    "maxUsesHint": "Leeg = onbeperkt. Een winkelmandje telt als één keer.",
+    "expiresOn": "Laatste dag",
+    "expiresHint": "Leeg = verloopt nooit. Eindigt om middernacht UTC.",
+    "note": "Notitie",
+    "noteHint": "Alleen voor u, bijv. de naam van de campagne.",
+    "warning": "Met een hoge korting kunt u een bundel onder uw kostprijs bij Transatel verkopen. Controleer eerst uw marge.",
+    "generate": "Genereren",
+    "created": "{count, plural, one {Code aangemaakt} other {# codes aangemaakt}} — kopieer nu of zoek ze in de lijst hieronder:",
+    "empty": "Nog geen kortingscodes.",
+    "uses": "Gebruikt",
+    "status": "Status",
+    "action": "Actie",
+    "turnOn": "Aanzetten",
+    "turnOff": "Uitzetten",
+    "statuses": {
+      "active": "Actief",
+      "off": "Uit",
+      "expired": "Verlopen",
+      "usedUp": "Opgebruikt"
+    },
+    "errors": {
+      "code": "Een code heeft 3 tot 32 letters, cijfers of streepjes.",
+      "numbers": "Controleer de getallen: de korting is een geheel getal van 1 tot 90.",
+      "date": "De laatste dag mag niet in het verleden liggen.",
+      "exists": "Die code bestaat al."
+    }
   }
 }

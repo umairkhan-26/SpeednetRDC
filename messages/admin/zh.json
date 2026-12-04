@@ -27,7 +27,8 @@
     "logOut": "退出登录",
     "shipping": "发货",
     "support": "客服支持",
-    "reviews": "评价"
+    "reviews": "评价",
+    "promoCodes": "优惠码"
   },
   "clock": {
     "clockedInSince": "{time} 起已打卡上班",
@@ -716,5 +717,42 @@
     "replyPlaceholder": "公开回复（选填）",
     "saveReply": "保存回复",
     "replyNote": "评价发布后显示在其下方。留空则不回复。"
+  },
+  "promo": {
+    "title": "优惠码",
+    "subtitle": "eSIM 套餐和充值按百分比优惠。顾客在结账时输入优惠码。SIM 卡和运费不打折。",
+    "new": "新建优惠码",
+    "percent": "折扣（%）",
+    "code": "优惠码",
+    "codeHint": "留空则随机生成。",
+    "quantity": "数量",
+    "quantityHint": "最多 {max} 个随机码。自行输入优惠码时忽略此项。",
+    "maxUses": "每码可用次数",
+    "maxUsesHint": "留空 = 不限。一个购物车算一次。",
+    "expiresOn": "最后有效日",
+    "expiresHint": "留空 = 永不过期。于 UTC 午夜结束。",
+    "note": "备注",
+    "noteHint": "仅自己可见，例如活动名称。",
+    "warning": "折扣过大可能使套餐售价低于您在 Transatel 的成本。请先核对利润。",
+    "generate": "生成",
+    "created": "已创建 {count} 个优惠码——请现在复制，或在下方列表中查看：",
+    "empty": "暂无优惠码。",
+    "uses": "已使用",
+    "status": "状态",
+    "action": "操作",
+    "turnOn": "启用",
+    "turnOff": "停用",
+    "statuses": {
+      "active": "有效",
+      "off": "已停用",
+      "expired": "已过期",
+      "usedUp": "已用完"
+    },
+    "errors": {
+      "code": "优惠码须为 3 至 32 个字母、数字或连字符。",
+      "numbers": "请检查数字：折扣须为 1 到 90 的整数。",
+      "date": "最后有效日不能是过去的日期。",
+      "exists": "该优惠码已存在。"
+    }
   }
 }

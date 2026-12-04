@@ -27,7 +27,8 @@
     "logOut": "Esci",
     "shipping": "Spedizioni",
     "support": "Assistenza",
-    "reviews": "Recensioni"
+    "reviews": "Recensioni",
+    "promoCodes": "Codici promozionali"
   },
   "clock": {
     "clockedInSince": "Entrata alle {time}",
@@ -716,5 +717,42 @@
     "replyPlaceholder": "Risposta pubblica (facoltativa)",
     "saveReply": "Salva risposta",
     "replyNote": "Appare sotto la recensione pubblicata. Vuoto = nessuna risposta."
+  },
+  "promo": {
+    "title": "Codici promozionali",
+    "subtitle": "Uno sconto percentuale su piani eSIM e ricariche. Il cliente inserisce il codice al pagamento. SIM fisiche e spedizione non sono scontate.",
+    "new": "Nuovi codici",
+    "percent": "Sconto (%)",
+    "code": "Codice",
+    "codeHint": "Lascia vuoto per generare un codice casuale.",
+    "quantity": "Quanti",
+    "quantityHint": "Fino a {max} codici casuali. Ignorato se scrivi un codice.",
+    "maxUses": "Utilizzi per codice",
+    "maxUsesHint": "Vuoto = illimitato. Un carrello conta come un utilizzo.",
+    "expiresOn": "Ultimo giorno",
+    "expiresHint": "Vuoto = non scade. Termina a mezzanotte UTC.",
+    "note": "Nota",
+    "noteHint": "La vedi solo tu, ad es. il nome della campagna.",
+    "warning": "Uno sconto alto può far vendere un piano a meno di quanto ti costa da Transatel. Controlla prima il margine.",
+    "generate": "Genera",
+    "created": "{count, plural, one {Codice creato} other {# codici creati}}: copia ora o cerca nell’elenco qui sotto:",
+    "empty": "Ancora nessun codice.",
+    "uses": "Usato",
+    "status": "Stato",
+    "action": "Azione",
+    "turnOn": "Attiva",
+    "turnOff": "Disattiva",
+    "statuses": {
+      "active": "Attivo",
+      "off": "Disattivato",
+      "expired": "Scaduto",
+      "usedUp": "Esaurito"
+    },
+    "errors": {
+      "code": "Un codice ha da 3 a 32 lettere, numeri o trattini.",
+      "numbers": "Controlla i numeri: lo sconto deve essere un intero da 1 a 90.",
+      "date": "L’ultimo giorno non può essere nel passato.",
+      "exists": "Quel codice esiste già."
+    }
   }
 }

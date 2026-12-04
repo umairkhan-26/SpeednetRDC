@@ -662,7 +662,8 @@
       "consentCart": "Livrez mes eSIM dès le paiement. Je comprends qu'une fois livrées, le droit de rétractation habituel de 14 jours ne s'applique plus. Je peux toujours être remboursé dans les cas prévus par la <refunds>politique de remboursement</refunds>.",
       "errorCart": "Votre panier ne peut pas être payé tel quel. Vérifiez-le et réessayez.",
       "errorCartPlan": "Un forfait de votre panier n'est plus disponible. Vérifiez votre panier.",
-      "errorStock": "Nous n'avons pas autant d'eSIM disponibles pour le moment. Réduisez la quantité ou contactez-nous."
+      "errorStock": "Nous n'avons pas autant d'eSIM disponibles pour le moment. Réduisez la quantité ou contactez-nous.",
+      "errorPromo": "Ce code promo ne peut plus être utilisé. Il a été retiré ; vérifiez le total et payez à nouveau."
     },
     "summary": {
       "title": "Récapitulatif de la commande",
@@ -717,6 +718,16 @@
       "title": "Confirmez vos forfaits",
       "subtitle": "Vérifiez où fonctionne chaque forfait avant de payer.",
       "edit": "Modifier le panier"
+    },
+    "promo": {
+      "label": "Code promo",
+      "apply": "Appliquer",
+      "remove": "Retirer",
+      "applied": "{code} appliqué : -{percent} %",
+      "discount": "Remise ({percent} %)",
+      "errorInvalid": "Ce code n’est pas valide, a expiré ou a déjà été utilisé.",
+      "errorTooMany": "Trop de tentatives. Veuillez réessayer plus tard.",
+      "errorGeneric": "Impossible de vérifier le code. Veuillez réessayer."
     }
   },
   "orderPage": {

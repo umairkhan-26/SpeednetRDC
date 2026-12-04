@@ -10,6 +10,7 @@ import DetailsSection from "@/components/checkout/DetailsSection";
 import PaymentSection from "@/components/checkout/PaymentSection";
 import CartSection from "@/components/checkout/CartSection";
 import CartSummarySidebar from "@/components/checkout/CartSummarySidebar";
+import PromoCodeField, { type AppliedPromo } from "@/components/checkout/PromoCodeField";
 import { calculateCartTotals } from "@/lib/pricing";
 import { useCartReady, useCartStore } from "@/lib/store/cart-store";
 import { useFreshCart } from "@/lib/store/use-fresh-cart";
@@ -40,6 +41,7 @@ const API_ERRORS: Record<string, string> = {
   "Your cart can't be paid as it is.": "errorCart",
   "A plan in your cart is no longer available.": "errorCartPlan",
   "Not enough eSIMs in stock for this quantity.": "errorStock",
+  "That promo code can't be used.": "errorPromo",
 };
 
 const CARD = "rounded-2xl border border-line bg-white p-5 sm:p-7 lg:col-start-1";
@@ -68,6 +70,7 @@ export default function CheckoutClient({
   const [showErrors, setShowErrors] = useState(false);
   const [withdrawalConsent, setWithdrawalConsent] = useState(false);
   const [submitting, setSubmitting] = useState(false);
+  const [promo, setPromo] = useState<AppliedPromo | null>(null);
   const [error, setError] = useState<string | null>(null);
   const startCheckout = useCheckoutStore((s) => s.startCheckout);
   const cartItems = useCartStore((s) => s.items);
@@ -94,7 +97,7 @@ export default function CheckoutClient({
     );
   }
 
-  const totals = calculateCartTotals(items);
+  const totals = calculateCartTotals(items, promo?.percent);
   const count = countEsims(items);
   const isTopUp = !fromCart && mode === "topup";
   const account = editingAccount ? null : customer;
@@ -130,7 +133,7 @@ export default function CheckoutClient({
       trackBeginCheckout({ contentId: first.plan.id, contentName: count > 1 ? `${count} eSIMs` : first.plan.name, value: totals.total, currency: "EUR" });
       const meta = hasConsent("meta") ? { consent: true as const, ...readMetaBrowserIds() } : undefined;
       const what = fromCart ? { items: items.map((i) => ({ planId: i.plan.id, quantity: i.quantity })) } : { plan: first.plan, topUpIccid: isTopUp ? topUpIccid : null };
-      const session = await submitOrder({ ...what, fullName, email, locale, withdrawalConsent, meta });
+      const session = await submitOrder({ ...what, fullName, email, locale, withdrawalConsent, meta, promoCode: promo?.code });
       // So the payment-success page knows to empty the cart.
       try {
         if (fromCart) sessionStorage.setItem(CART_CHECKOUT_KEY, "1");
@@ -141,6 +144,7 @@ export default function CheckoutClient({
       window.location.href = session.url;
     } catch (err) {
       setSubmitting(false);
+      if (err instanceof Error && API_ERRORS[err.message] === "errorPromo") setPromo(null);
       setError(t(`paymentStep.${API_ERRORS[err instanceof Error ? err.message : ""] ?? "errorGeneric"}`));
     }
   }
@@ -172,13 +176,14 @@ export default function CheckoutClient({
         </section>
 
         {fromCart ? (
-          <CartSummarySidebar items={items} className="lg:col-start-2 lg:row-span-3 lg:row-start-1 lg:self-start" />
+          <CartSummarySidebar items={items} percentOff={promo?.percent} className="lg:col-start-2 lg:row-span-3 lg:row-start-1 lg:self-start" />
         ) : (
-          <OrderSummarySidebar plan={items[0].plan} className="lg:col-start-2 lg:row-span-3 lg:row-start-1 lg:self-start" />
+          <OrderSummarySidebar plan={items[0].plan} percentOff={promo?.percent} className="lg:col-start-2 lg:row-span-3 lg:row-start-1 lg:self-start" />
         )}
 
         <section className={`${CARD} lg:row-start-3 lg:self-start`}>
           <PaymentSection
+            promoField={<PromoCodeField promo={promo} onChange={setPromo} />}
             total={totals.total}
             isTopUp={isTopUp}
             several={count > 1}

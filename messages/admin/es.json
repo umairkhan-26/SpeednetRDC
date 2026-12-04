@@ -27,7 +27,8 @@
     "logOut": "Cerrar sesión",
     "shipping": "Envíos",
     "support": "Soporte",
-    "reviews": "Opiniones"
+    "reviews": "Opiniones",
+    "promoCodes": "Códigos promocionales"
   },
   "clock": {
     "clockedInSince": "En turno desde las {time}",
@@ -716,5 +717,42 @@
     "replyPlaceholder": "Respuesta pública (opcional)",
     "saveReply": "Guardar respuesta",
     "replyNote": "Se muestra bajo la opinión publicada. Vacío = sin respuesta."
+  },
+  "promo": {
+    "title": "Códigos promocionales",
+    "subtitle": "Un descuento porcentual en planes eSIM y recargas. El cliente escribe el código al pagar. Las tarjetas SIM y el envío no tienen descuento.",
+    "new": "Nuevos códigos",
+    "percent": "Descuento (%)",
+    "code": "Código",
+    "codeHint": "Déjalo vacío para generar un código aleatorio.",
+    "quantity": "Cantidad",
+    "quantityHint": "Hasta {max} códigos aleatorios. Se ignora si escribes un código.",
+    "maxUses": "Usos por código",
+    "maxUsesHint": "Vacío = sin límite. Un carrito cuenta como un uso.",
+    "expiresOn": "Último día",
+    "expiresHint": "Vacío = no caduca. Termina a medianoche UTC.",
+    "note": "Nota",
+    "noteHint": "Solo la ves tú, p. ej. el nombre de la campaña.",
+    "warning": "Un descuento grande puede vender un plan por menos de lo que te cuesta en Transatel. Revisa antes tu margen.",
+    "generate": "Generar",
+    "created": "{count, plural, one {Código creado} other {# códigos creados}}: cópialo ahora o búscalo en la lista de abajo:",
+    "empty": "Todavía no hay códigos.",
+    "uses": "Usado",
+    "status": "Estado",
+    "action": "Acción",
+    "turnOn": "Activar",
+    "turnOff": "Desactivar",
+    "statuses": {
+      "active": "Activo",
+      "off": "Desactivado",
+      "expired": "Caducado",
+      "usedUp": "Agotado"
+    },
+    "errors": {
+      "code": "Un código tiene de 3 a 32 letras, números o guiones.",
+      "numbers": "Revisa los números: el descuento debe ser un entero de 1 a 90.",
+      "date": "El último día no puede estar en el pasado.",
+      "exists": "Ese código ya existe."
+    }
   }
 }

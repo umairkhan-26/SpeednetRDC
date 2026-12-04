@@ -302,6 +302,18 @@ const SCHEMA_STATEMENTS = [
     sent_at DATETIME NULL,
     opted_out_at DATETIME NULL
   ) DEFAULT CHARSET=utf8mb4`,
+  // Percentage discounts on eSIM plans, made in the admin panel (src/lib/promo).
+  `CREATE TABLE IF NOT EXISTS promo_codes (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    code VARCHAR(32) NOT NULL UNIQUE,
+    percent TINYINT UNSIGNED NOT NULL,
+    max_uses INT NULL,
+    expires_on DATE NULL,
+    note VARCHAR(120) NULL,
+    active TINYINT(1) NOT NULL DEFAULT 1,
+    created_by INT NULL,
+    created_at DATETIME NOT NULL
+  ) DEFAULT CHARSET=utf8mb4`,
 ];
 
 // Columns added after a table already existed in production. Plain ADD
@@ -404,6 +416,9 @@ const ORDERS_NEW_COLUMNS: NewColumn[] = [
   // Set when the delivery name and street address were deleted for privacy
   // (see src/lib/checkout/shipping-retention.ts).
   { name: "shipping_address_deleted_at", ddl: "DATETIME NULL" },
+  // The promo code used and what it took off; amount_eur is what was paid.
+  { name: "promo_code", ddl: "VARCHAR(32) NULL" },
+  { name: "discount_eur", ddl: "DECIMAL(10,2) NULL" },
 ];
 
 // A connection-level failure (database down, wrong credentials) is not a
