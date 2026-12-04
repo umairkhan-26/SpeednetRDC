@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { ArrowRight, Circle } from "lucide-react";
 import { LinkButton } from "@/components/ui/Button";
@@ -9,13 +10,29 @@ export default function Hero() {
   const t = useTranslations("home.hero");
 
   return (
-    <section className="relative overflow-hidden bg-ink">
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(240,97,4,0.25),_transparent_60%)]" />
-      <div className="container-page relative flex flex-col items-center gap-8 py-20 text-center sm:py-28">
-        <h1 className="max-w-3xl text-4xl font-extrabold leading-tight tracking-tight text-white sm:text-6xl">
+    <section className="relative isolate z-10 bg-ink">
+      {/* The photo, drifting slowly. Phones are framed on the wingtip. */}
+      <div className="absolute inset-0 -z-10 overflow-hidden">
+        <Image
+          src="/home/hero-wing.jpg"
+          alt=""
+          fill
+          loading="eager"
+          fetchPriority="high"
+          quality={85}
+          // The section is taller than the photo on phones, so it is drawn wider than the screen.
+          sizes="(max-width: 640px) 320vw, 100vw"
+          className="object-cover object-[58%_center] motion-safe:animate-hero-drift sm:object-center"
+        />
+        {/* Shading so the white text stays readable over the bright sunset. */}
+        <div className="absolute inset-0 bg-gradient-to-b from-ink/50 via-ink/10 to-ink/65" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_rgba(10,10,10,0.38),_transparent_68%)]" />
+      </div>
+      <div className="container-page relative flex min-h-[36rem] flex-col items-center justify-center gap-8 py-20 text-center motion-safe:animate-fade-up sm:min-h-[44rem] sm:py-28">
+        <h1 className="max-w-3xl text-4xl font-extrabold leading-tight tracking-tight text-white drop-shadow-lg sm:text-6xl">
           {t("titleLine1")} <span className="text-orange rtl:block [:lang(zh)_&]:block [:lang(ja)_&]:block [:lang(ko)_&]:block">{t("titleLine2")}</span>
         </h1>
-        <p className="max-w-xl text-base text-white/70 sm:text-lg">{t("subtitle")}</p>
+        <p className="max-w-xl text-base text-white/90 drop-shadow sm:text-lg">{t("subtitle")}</p>
 
         <div className="flex flex-col gap-3 sm:flex-row">
           <LinkButton href="/esim-store" size="lg">

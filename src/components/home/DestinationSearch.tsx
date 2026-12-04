@@ -84,7 +84,7 @@ export default function DestinationSearch() {
             key={s.name}
             type="button"
             onClick={() => goToStore(label)}
-            className="inline-flex items-center gap-1.5 rounded-full border border-white/25 px-3.5 py-1.5 text-xs font-medium text-white/85 transition-colors hover:border-white/50 hover:text-white"
+            className="inline-flex items-center gap-1.5 rounded-full border border-white/35 bg-ink/35 backdrop-blur-sm px-3.5 py-1.5 text-xs font-medium text-white/85 transition-colors hover:border-white/50 hover:text-white"
           >
             {s.code === "GLOBAL" ? (
               <Globe className="size-3" />
