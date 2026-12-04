@@ -3,6 +3,7 @@ import type { AppLocale } from "@/i18n/routing";
 import { Link } from "@/i18n/navigation";
 import { languageTag } from "@/i18n/routing";
 import { getCountryBySlug } from "@/data/countries";
+import { bestSellingCountries } from "@/lib/popular-destinations";
 import { COMPANY, legalPagesLive } from "@/lib/legal";
 import { SOCIAL_LINKS, SUPPORT_EMAIL } from "@/lib/contact";
 import CookieSettingsButton from "@/components/consent/CookieSettingsButton";
@@ -10,8 +11,10 @@ import { enabledVendors } from "@/lib/tracking/vendors";
 import LanguageSwitcher from "./LanguageSwitcher";
 import SocialIcon from "./SocialIcon";
 
-// Our most-visited places (all have country pages and plans).
+// The footer list: Caribbean first, then countries by eSIMs sold, then these
+// (all have country pages and plans) until the list is full.
 const POPULAR = ["congo-democratic-republic", "morocco", "turkey", "spain", "france", "united-states", "thailand", "japan", "dominican-republic"] as const;
+const POPULAR_COUNT = 9;
 
 // "Congo Democratic Republic" reads awkwardly in a footer.
 const SHORT_NAMES: Record<string, Record<string, string>> = {
@@ -58,11 +61,12 @@ export default async function Footer({ locale }: { locale: AppLocale }) {
   }
   const countryName = (iso: string, fallback: string) => display?.of(iso.toUpperCase()) || fallback;
 
-  const popular = POPULAR.flatMap((slug) => {
+  const slugs = [...new Set<string>([...bestSellingCountries(), ...POPULAR])];
+  const popular = slugs.flatMap((slug) => {
     const country = getCountryBySlug(slug);
     if (!country) return [];
     return [{ slug, label: SHORT_NAMES[slug]?.[locale] ?? countryName(country.iso, country.name) }];
-  });
+  }).slice(0, POPULAR_COUNT);
 
   const company = [
     { label: tNav("physicalSim"), href: "/physical-sim" },
@@ -93,6 +97,11 @@ export default async function Footer({ locale }: { locale: AppLocale }) {
         <div>
           <h3 className={headingClass}>{t("popularDestinations")}</h3>
           <ul className="mt-5 space-y-3">
+            <li>
+              <Link locale={locale} href="/regional-plans/caribbean" className={linkClass}>
+                {tRegions("caribbean")}
+              </Link>
+            </li>
             {popular.map(({ slug, label }) => (
               <li key={slug}>
                 <Link locale={locale} href={`/destinations/${slug}`} className={linkClass}>
@@ -100,11 +109,6 @@ export default async function Footer({ locale }: { locale: AppLocale }) {
                 </Link>
               </li>
             ))}
-            <li>
-              <Link locale={locale} href="/regional-plans/caribbean" className={linkClass}>
-                {tRegions("caribbean")}
-              </Link>
-            </li>
           </ul>
         </div>
 
