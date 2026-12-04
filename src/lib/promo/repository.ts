@@ -8,8 +8,9 @@ export const LIMITED_CODE_SESSION_MINUTES = 31;
 
 // A use is one payment (a cart counts once): paid, refunded since, or still on
 // its way to being paid. Abandoned payments stop counting once they expire.
+// BINARY: on the live database the older orders table has another collation.
 const USES_SQL = `(SELECT COUNT(DISTINCT COALESCE(o.stripe_checkout_session_id, CONCAT('order-', o.id))) FROM orders o
-  WHERE o.promo_code = p.code AND (o.status IN ('completed', 'refunded') OR (o.status = 'pending' AND o.created_at > ?)))`;
+  WHERE BINARY o.promo_code = BINARY p.code AND (o.status IN ('completed', 'refunded') OR (o.status = 'pending' AND o.created_at > ?)))`;
 
 const pendingSince = () => toMySQLDateTime(new Date(Date.now() - (LIMITED_CODE_SESSION_MINUTES + 1) * 60_000));
 
