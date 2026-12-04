@@ -662,7 +662,8 @@
       "consentCart": "Lever mijn eSIM’s direct na betaling. Ik begrijp dat het gebruikelijke herroepingsrecht van 14 dagen na levering niet meer geldt. In de gevallen uit het <refunds>Terugbetalingsbeleid</refunds> kan ik nog steeds mijn geld terugkrijgen.",
       "errorCart": "Je winkelmandje kan zo niet worden betaald. Controleer het en probeer het opnieuw.",
       "errorCartPlan": "Een abonnement in je winkelmandje is niet meer beschikbaar. Controleer je winkelmandje.",
-      "errorStock": "We hebben nu niet zoveel eSIM’s beschikbaar. Koop er minder of neem contact op."
+      "errorStock": "We hebben nu niet zoveel eSIM’s beschikbaar. Koop er minder of neem contact op.",
+      "errorPromo": "Deze kortingscode kan niet meer worden gebruikt. Ze is verwijderd; controleer het totaal en betaal opnieuw."
     },
     "summary": {
       "title": "Besteloverzicht",
@@ -717,6 +718,16 @@
       "title": "Controleer je abonnementen",
       "subtitle": "Controleer waar elk abonnement werkt voordat je betaalt.",
       "edit": "Winkelmandje wijzigen"
+    },
+    "promo": {
+      "label": "Kortingscode",
+      "apply": "Toepassen",
+      "remove": "Verwijderen",
+      "applied": "{code} toegepast: {percent}% korting",
+      "discount": "Korting ({percent}%)",
+      "errorInvalid": "Deze code is niet geldig, verlopen of al gebruikt.",
+      "errorTooMany": "Te veel pogingen. Probeer het later opnieuw.",
+      "errorGeneric": "We konden de code niet controleren. Probeer het opnieuw."
     }
   },
   "orderPage": {

@@ -27,7 +27,8 @@
     "logOut": "Log out",
     "shipping": "Shipping",
     "support": "Support",
-    "reviews": "Reviews"
+    "reviews": "Reviews",
+    "promoCodes": "Promo codes"
   },
   "clock": {
     "clockedInSince": "Clocked in since {time}",
@@ -716,5 +717,42 @@
     "replyPlaceholder": "Public reply (optional)",
     "saveReply": "Save reply",
     "replyNote": "Shown under the review once it is published. Empty = no reply."
+  },
+  "promo": {
+    "title": "Promo codes",
+    "subtitle": "A percentage off eSIM plans and top-ups. Customers type the code at checkout. SIM cards and shipping are not discounted.",
+    "new": "New codes",
+    "percent": "Discount (%)",
+    "code": "Code",
+    "codeHint": "Leave empty to generate a random code.",
+    "quantity": "How many",
+    "quantityHint": "Up to {max} random codes. Ignored if you type a code.",
+    "maxUses": "Uses per code",
+    "maxUsesHint": "Empty = no limit. A cart counts as one use.",
+    "expiresOn": "Last day",
+    "expiresHint": "Empty = never expires. Ends at midnight UTC.",
+    "note": "Note",
+    "noteHint": "Only you see it, e.g. the campaign name.",
+    "warning": "A large discount can sell a plan for less than it costs you at Transatel. Check your margin first.",
+    "generate": "Generate",
+    "created": "{count, plural, one {Code created} other {# codes created}} — copy it now or find it in the list below:",
+    "empty": "No promo codes yet.",
+    "uses": "Used",
+    "status": "Status",
+    "action": "Action",
+    "turnOn": "Turn on",
+    "turnOff": "Turn off",
+    "statuses": {
+      "active": "Active",
+      "off": "Off",
+      "expired": "Expired",
+      "usedUp": "Used up"
+    },
+    "errors": {
+      "code": "A code needs 3 to 32 letters, numbers or hyphens.",
+      "numbers": "Check the numbers: the discount must be a whole number from 1 to 90.",
+      "date": "The last day can’t be in the past.",
+      "exists": "That code already exists."
+    }
   }
 }

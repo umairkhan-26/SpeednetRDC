@@ -662,7 +662,8 @@
       "consentCart": "Entregad mis eSIM justo después del pago. Entiendo que, una vez entregadas, deja de aplicarse el derecho de desistimiento habitual de 14 días. Aun así puedo obtener un reembolso en los casos de la <refunds>Política de reembolso</refunds>.",
       "errorCart": "Tu carrito no se puede pagar así. Revísalo e inténtalo de nuevo.",
       "errorCartPlan": "Un plan de tu carrito ya no está disponible. Revisa tu carrito.",
-      "errorStock": "Ahora mismo no tenemos tantas eSIM disponibles. Compra menos o contáctanos."
+      "errorStock": "Ahora mismo no tenemos tantas eSIM disponibles. Compra menos o contáctanos.",
+      "errorPromo": "Este código promocional ya no se puede usar. Lo hemos quitado; revisa el total y vuelve a pagar."
     },
     "summary": {
       "title": "Resumen del pedido",
@@ -717,6 +718,16 @@
       "title": "Confirma tus planes",
       "subtitle": "Comprueba dónde funciona cada plan antes de pagar.",
       "edit": "Modificar el carrito"
+    },
+    "promo": {
+      "label": "Código promocional",
+      "apply": "Aplicar",
+      "remove": "Quitar",
+      "applied": "{code} aplicado: {percent} % de descuento",
+      "discount": "Descuento ({percent} %)",
+      "errorInvalid": "Este código no es válido, ha caducado o ya se ha usado.",
+      "errorTooMany": "Demasiados intentos. Inténtalo más tarde.",
+      "errorGeneric": "No hemos podido comprobar el código. Inténtalo de nuevo."
     }
   },
   "orderPage": {

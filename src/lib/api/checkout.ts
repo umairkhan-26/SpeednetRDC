@@ -15,6 +15,8 @@ export interface CheckoutPayload {
   meta?: { consent: true; fbp?: string; fbc?: string };
   /** "Add to my SIM": the ICCID of the customer's SIM (already checked). */
   topUpIccid?: string | null;
+  /** An applied promo code (the server works out the discount itself). */
+  promoCode?: string | null;
 }
 
 export interface CheckoutSession {
@@ -56,6 +58,7 @@ export async function submitOrder(payload: CheckoutPayload): Promise<CheckoutSes
       withdrawalConsent: payload.withdrawalConsent === true,
       ...(payload.meta ? { meta: payload.meta } : {}),
       ...(payload.topUpIccid ? { topUpIccid: payload.topUpIccid } : {}),
+      ...(payload.promoCode ? { promoCode: payload.promoCode } : {}),
     }),
   });
 

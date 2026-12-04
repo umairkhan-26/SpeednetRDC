@@ -662,7 +662,8 @@
       "consentCart": "Liefern Sie meine eSIMs direkt nach der Zahlung. Mir ist bekannt, dass nach der Lieferung das übliche 14-tägige Widerrufsrecht erlischt. In den in der <refunds>Erstattungsrichtlinie</refunds> genannten Fällen kann ich dennoch eine Erstattung erhalten.",
       "errorCart": "Der Warenkorb kann so nicht bezahlt werden. Bitte prüfen Sie ihn und versuchen Sie es erneut.",
       "errorCartPlan": "Ein Tarif in Ihrem Warenkorb ist nicht mehr verfügbar. Bitte prüfen Sie den Warenkorb.",
-      "errorStock": "So viele eSIMs sind derzeit nicht verfügbar. Bitte bestellen Sie weniger oder kontaktieren Sie uns."
+      "errorStock": "So viele eSIMs sind derzeit nicht verfügbar. Bitte bestellen Sie weniger oder kontaktieren Sie uns.",
+      "errorPromo": "Dieser Aktionscode kann nicht mehr verwendet werden. Er wurde entfernt; prüfen Sie den Gesamtbetrag und bezahlen Sie erneut."
     },
     "summary": {
       "title": "Bestellübersicht",
@@ -717,6 +718,16 @@
       "title": "Tarife prüfen",
       "subtitle": "Prüfen Sie vor dem Bezahlen, wo jeder Tarif funktioniert.",
       "edit": "Warenkorb ändern"
+    },
+    "promo": {
+      "label": "Aktionscode",
+      "apply": "Einlösen",
+      "remove": "Entfernen",
+      "applied": "{code} eingelöst: {percent} % Rabatt",
+      "discount": "Rabatt ({percent} %)",
+      "errorInvalid": "Dieser Code ist ungültig, abgelaufen oder bereits eingelöst.",
+      "errorTooMany": "Zu viele Versuche. Bitte versuchen Sie es später erneut.",
+      "errorGeneric": "Der Code konnte nicht geprüft werden. Bitte versuchen Sie es erneut."
     }
   },
   "orderPage": {

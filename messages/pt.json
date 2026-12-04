@@ -662,7 +662,8 @@
       "consentCart": "Entreguem as minhas eSIM logo após o pagamento. Compreendo que, depois de entregues, deixa de se aplicar o habitual direito de livre resolução de 14 dias. Continuo a poder ser reembolsado nos casos indicados na <refunds>Política de Reembolso</refunds>.",
       "errorCart": "Não é possível pagar o carrinho tal como está. Verifique-o e tente novamente.",
       "errorCartPlan": "Um plano do carrinho já não está disponível. Verifique o carrinho.",
-      "errorStock": "De momento não temos tantas eSIM disponíveis. Compre menos ou contacte-nos."
+      "errorStock": "De momento não temos tantas eSIM disponíveis. Compre menos ou contacte-nos.",
+      "errorPromo": "Este código promocional já não pode ser usado. Foi removido; verifique o total e pague novamente."
     },
     "summary": {
       "title": "Resumo da encomenda",
@@ -717,6 +718,16 @@
       "title": "Confirme os seus planos",
       "subtitle": "Verifique onde funciona cada plano antes de pagar.",
       "edit": "Alterar o carrinho"
+    },
+    "promo": {
+      "label": "Código promocional",
+      "apply": "Aplicar",
+      "remove": "Remover",
+      "applied": "{code} aplicado: {percent}% de desconto",
+      "discount": "Desconto ({percent}%)",
+      "errorInvalid": "Este código não é válido, expirou ou já foi usado.",
+      "errorTooMany": "Demasiadas tentativas. Tente novamente mais tarde.",
+      "errorGeneric": "Não foi possível verificar o código. Tente novamente."
     }
   },
   "orderPage": {
