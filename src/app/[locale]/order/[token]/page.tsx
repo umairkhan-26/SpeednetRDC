@@ -16,6 +16,8 @@ import { getNames } from "@/i18n/get-names";
 import { canReview } from "@/lib/reviews/eligibility";
 import { getReviewForOrder } from "@/lib/reviews/repository";
 import { reviewToken } from "@/lib/reviews/tokens";
+import RewardsCard from "@/components/rewards/RewardsCard";
+import { isRewardsEnabled } from "@/lib/rewards/repository";
 
 // The URL token is the only thing protecting the activation code shown
 // here: keep the page out of search engines, and never send it as a
@@ -59,6 +61,7 @@ export default async function PrivateOrderPage({ params }: { params: Promise<{ t
         <NotReadyYet order={order} t={t} />
       )}
       <LeaveReview order={order} locale={locale} />
+      {isRewardsEnabled() && <RewardsCard email={order.customerEmail} locale={locale} orderId={order.id} />}
     </div>
   );
 }

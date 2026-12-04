@@ -28,7 +28,7 @@
     "shipping": "Envios",
     "support": "Apoio",
     "reviews": "Opiniões",
-    "promoCodes": "Códigos promocionais"
+    "promoCodes": "Códigos promocionais", "rewards": "Recompensas"
   },
   "clock": {
     "clockedInSince": "Em serviço desde as {time}",
@@ -754,5 +754,25 @@
       "date": "O último dia não pode estar no passado.",
       "exists": "Esse código já existe."
     }
+  },
+  "rewards": {
+    "title": "Moedas SpeedNet e convites",
+    "subtitle": "O que os clientes têm e quem convidou quem. Um reembolso só cancela as recompensas quando o pedido é marcado como reembolsado aqui.",
+    "off": "As recompensas estão desligadas no site.",
+    "owedNow": "Moedas utilizáveis agora",
+    "owedLater": "Moedas ainda não utilizáveis",
+    "balances": "Saldos",
+    "empty": "Ainda não há moedas.",
+    "customer": "Cliente",
+    "available": "Utilizáveis",
+    "pending": "Em espera",
+    "invites": "Convites",
+    "noInvites": "Nenhum convite usado ainda.",
+    "order": "Pedido",
+    "inviter": "Convidado por",
+    "friend": "Amigo",
+    "discount": "Desconto",
+    "date": "Data",
+    "refunded": "Reembolsado"
   }
 }

@@ -3,6 +3,7 @@ import { getStripe } from "@/lib/checkout/stripe";
 import { getPlanForOrder } from "@/data/plans";
 import { listOrdersByStripeCheckoutSessionId, markOrderPaid, recordBillingCountry, type CheckoutOrder } from "@/lib/checkout/orders-repository";
 import { getMetaConsent } from "@/lib/meta/consent-repository";
+import { coinsEarnedByOrders, isRewardsEnabled } from "@/lib/rewards/repository";
 
 /** Where a payment's eSIMs stand, taken together: done only when every one is. */
 function overallProvisioning(orders: CheckoutOrder[]): CheckoutOrder["provisioningStatus"] {
@@ -60,6 +61,7 @@ export async function GET(request: Request) {
     status: order.status,
     provisioningStatus: overallProvisioning(orders),
     productType: order.productType,
+    coinsEarned: completed && isRewardsEnabled() ? await coinsEarnedByOrders(orders.map((o) => o.id)).catch(() => 0) : 0,
     accessToken: completed ? order.accessToken : null,
     // A cart: each eSIM with its own private page.
     esims:

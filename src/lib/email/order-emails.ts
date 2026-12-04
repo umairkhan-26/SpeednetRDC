@@ -6,6 +6,8 @@ import { pendingAnswer, SHIPS_FROM } from "@/lib/physical-sim";
 import { getPlanForOrder } from "@/data/plans";
 import { coveredPlaces } from "@/lib/plan-coverage";
 import { sendEmail } from "./send";
+import { coinsEarnedByOrders, getReferralCode, isRewardsEnabled } from "@/lib/rewards/repository";
+import { MATURE_DAYS } from "@/lib/rewards/rules";
 import { orderReadyEmail, simOnItsWayEmail, simShippedEmail, topUpReadyEmail } from "./templates";
 
 const DELIVERY_ESTIMATE = "3–5 working days";
@@ -41,6 +43,18 @@ export interface OrderEmailResult {
   error?: string;
 }
 
+/** What an order email says about coins; nothing when rewards are off or the lookup fails. */
+async function emailRewards(order: CheckoutOrder) {
+  if (!isRewardsEnabled()) return undefined;
+  try {
+    const code = await getReferralCode(order.customerEmail);
+    return { coins: await coinsEarnedByOrders([order.id]), days: MATURE_DAYS, inviteUrl: `${getAppUrl()}/${orderLocale(order)}/?ref=${code}` };
+  } catch (error) {
+    console.error(`[rewards] Order ${order.id}: left coins out of the email:`, error);
+    return undefined;
+  }
+}
+
 /**
  * Emails the customer the link to their private order page once their
  * eSIM is provisioned — never the activation code itself. Sent once per
@@ -59,6 +73,7 @@ export async function sendOrderReadyEmail(orderId: number, opts: { resend?: bool
     if (!url) return { ok: false, code: "noLink", message: "Order has no private link." };
 
     const email = orderReadyEmail({
+      rewards: await emailRewards(order),
       customerName: order.customerName,
       planName: order.planName,
       orderNumber: order.id,
@@ -89,7 +104,7 @@ export async function sendSimOnItsWayEmail(orderId: number): Promise<EmailResult
     if (order.confirmationEmailSentAt) return { ok: true, message: "Already sent." };
     const url = orderPageUrl(order);
     if (!url) return { ok: false, message: "Order has no private link." };
-    const email = simOnItsWayEmail({
+    const email = simOnItsWayEmail({ rewards: await emailRewards(order),
       customerName: order.customerName,
       orderNumber: order.id,
       orderUrl: url,
@@ -138,7 +153,7 @@ export async function sendTopUpReadyEmail(orderId: number, opts: { resend?: bool
     if (order.confirmationEmailSentAt && !opts.resend) return { ok: true, code: "alreadySent", message: "Already sent." };
     const url = orderPageUrl(order);
     if (!url || !order.iccid) return { ok: false, code: "noLink", message: "Order has no private link." };
-    const email = topUpReadyEmail({
+    const email = topUpReadyEmail({ rewards: await emailRewards(order),
       customerName: order.customerName,
       planName: order.planName,
       orderNumber: order.id,

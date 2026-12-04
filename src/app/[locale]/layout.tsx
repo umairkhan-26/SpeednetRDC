@@ -10,6 +10,8 @@ import { SOCIAL_LINKS, SUPPORT_EMAIL } from "@/lib/contact";
 import { languageTag, routing, textDirection } from "@/i18n/routing";
 import { getTranslations } from "next-intl/server";
 import { loadMessages } from "@/i18n/messages";
+import InviteBanner from "@/components/rewards/InviteBanner";
+import { isRewardsEnabled } from "@/lib/rewards/repository";
 
 
 
@@ -84,6 +86,7 @@ export default async function LocaleRootLayout({
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organization) }} />
         <NextIntlClientProvider locale={locale} messages={messages}>
           <Providers>
+            {isRewardsEnabled() && <InviteBanner />}
             <SiteChrome locale={locale}>{children}</SiteChrome>
           </Providers>
         </NextIntlClientProvider>

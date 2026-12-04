@@ -17,6 +17,10 @@ export interface CheckoutPayload {
   topUpIccid?: string | null;
   /** An applied promo code (the server works out the discount itself). */
   promoCode?: string | null;
+  /** The invite code the visitor arrived with. */
+  referralCode?: string | null;
+  /** Use the signed-in customer's coins. */
+  useCoins?: boolean;
 }
 
 export interface CheckoutSession {
@@ -40,6 +44,8 @@ export interface OrderStatusResult {
   purchase?: TrackedPurchase | null;
   /** esim | physical_sim | topup (older servers don't send it: treat as esim). */
   productType?: "esim" | "physical_sim" | "topup";
+  /** Coins this payment earned (only when rewards are on). */
+  coinsEarned?: number;
 }
 
 // Starts a real Stripe Checkout Session server-side (src/app/api/checkout/route.ts
@@ -59,6 +65,8 @@ export async function submitOrder(payload: CheckoutPayload): Promise<CheckoutSes
       ...(payload.meta ? { meta: payload.meta } : {}),
       ...(payload.topUpIccid ? { topUpIccid: payload.topUpIccid } : {}),
       ...(payload.promoCode ? { promoCode: payload.promoCode } : {}),
+      ...(payload.referralCode ? { referralCode: payload.referralCode } : {}),
+      ...(payload.useCoins ? { useCoins: true } : {}),
     }),
   });
 

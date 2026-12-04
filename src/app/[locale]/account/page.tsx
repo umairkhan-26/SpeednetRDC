@@ -8,6 +8,8 @@ import { isTopUpEnabled } from "@/lib/topup";
 import { getCustomerSimStatuses } from "@/lib/sims/customer-sims";
 import { listTicketsForCustomer } from "@/lib/support/repository";
 import type { CustomerTicket } from "./SupportPanel";
+import RewardsCard from "@/components/rewards/RewardsCard";
+import { isRewardsEnabled } from "@/lib/rewards/repository";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
@@ -54,5 +56,7 @@ export default async function AccountPage({ params }: { params: Promise<{ locale
     messages: ticket.messages.map((m) => ({ id: m.id, sender: m.sender, body: m.body, createdAt: m.createdAt })),
   }));
 
-  return <AccountView email={email} orders={orders} sims={sims} tickets={tickets} />;
+  return (
+    <AccountView email={email} orders={orders} sims={sims} tickets={tickets} rewards={isRewardsEnabled() ? <RewardsCard email={email} locale={locale} /> : null} />
+  );
 }

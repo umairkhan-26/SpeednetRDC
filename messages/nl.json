@@ -1153,5 +1153,36 @@
       "done": "Gebeurd. We vragen je niet meer per e-mail om een review.",
       "error": "Dat lukte niet. Probeer het opnieuw."
     }
+  },
+  "rewards": {
+    "banner": {
+      "text": "Een vriend heeft je uitgenodigd: 10% korting op je eerste databundel vanaf € 10. Niet op elke bundel.",
+      "close": "Sluiten"
+    },
+    "invite": {
+      "copy": "Link kopiëren",
+      "copied": "Gekopieerd",
+      "whatsapp": "Delen via WhatsApp",
+      "shareText": "Haal je reis-eSIM bij SpeedNetRDC met mijn uitnodiging:"
+    },
+    "card": {
+      "title": "SpeedNet Coins",
+      "balance": "{coins} coins",
+      "pending": "Nog {coins} coins onderweg.",
+      "nextArrival": "De volgende komen op {date}.",
+      "expires": "Een deel van je coins vervalt op {date}.",
+      "how": "100 coins = € 1. Je verdient 5% van wat je betaalt, te gebruiken {days} dagen na levering, {months} maanden lang. Bestellingen met een kortingscode of uitnodigingskorting leveren niets op.",
+      "earned": "Deze bestelling levert {coins} coins op ({value}). Je kunt ze {days} dagen na levering gebruiken.",
+      "inviteTitle": "Nodig een vriend uit",
+      "inviteText": "Je vriend krijgt {percent}% korting op de eerste databundel vanaf € 10 (niet op elke bundel). Jij krijgt {coins} coins ({value})."
+    },
+    "checkout": {
+      "useCoins": "{coins} coins gebruiken (−{value}). Je hebt er {balance}.",
+      "coinsLine": "Coins",
+      "signIn": "Log in met je e-mailadres om je coins te gebruiken",
+      "friendApplied": "De {percent}% korting van je vriend is toegepast.",
+      "friendCustomer": "De uitnodigingskorting is alleen voor een eerste bestelling, en niet met je eigen link.",
+      "friendOrder": "De uitnodigingskorting geldt niet voor deze bestelling. Er is minstens € 10 nodig en ze geldt niet op elke bundel."
+    }
   }
 }

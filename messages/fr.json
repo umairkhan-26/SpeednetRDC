@@ -1153,5 +1153,36 @@
       "done": "C’est fait. Nous ne vous demanderons plus d’avis par e-mail.",
       "error": "Cela n’a pas fonctionné. Veuillez réessayer."
     }
+  },
+  "rewards": {
+    "banner": {
+      "text": "Un ami vous a invité : −10 % sur votre première commande de forfait data dès 10 €. Pas sur tous les forfaits.",
+      "close": "Fermer"
+    },
+    "invite": {
+      "copy": "Copier le lien",
+      "copied": "Copié",
+      "whatsapp": "Partager sur WhatsApp",
+      "shareText": "Prenez votre eSIM de voyage sur SpeedNetRDC avec mon invitation :"
+    },
+    "card": {
+      "title": "Coins SpeedNet",
+      "balance": "{coins} coins",
+      "pending": "{coins} coins supplémentaires en attente.",
+      "nextArrival": "Les prochains arrivent le {date}.",
+      "expires": "Une partie de vos coins expire le {date}.",
+      "how": "100 coins = 1 €. Vous gagnez 5 % de ce que vous payez, utilisables {days} jours après la livraison, pendant {months} mois. Les commandes avec un code promo ou une remise d’invitation n’en rapportent pas.",
+      "earned": "Cette commande rapporte {coins} coins ({value}). Vous pourrez les utiliser {days} jours après la livraison.",
+      "inviteTitle": "Invitez un ami",
+      "inviteText": "Votre ami obtient −{percent} % sur sa première commande de forfait data dès 10 € (pas sur tous les forfaits). Vous gagnez {coins} coins ({value})."
+    },
+    "checkout": {
+      "useCoins": "Utiliser {coins} coins (−{value}). Vous en avez {balance}.",
+      "coinsLine": "Coins",
+      "signIn": "Connectez-vous avec votre e-mail pour utiliser vos coins",
+      "friendApplied": "La remise de {percent} % de votre ami est appliquée.",
+      "friendCustomer": "La remise d’invitation est réservée à une première commande, et pas avec votre propre lien.",
+      "friendOrder": "La remise d’invitation ne s’applique pas à cette commande. Il faut au moins 10 €, et elle n’existe pas sur tous les forfaits."
+    }
   }
 }

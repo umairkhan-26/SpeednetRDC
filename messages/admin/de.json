@@ -28,7 +28,7 @@
     "shipping": "Versand",
     "support": "Support",
     "reviews": "Bewertungen",
-    "promoCodes": "Aktionscodes"
+    "promoCodes": "Aktionscodes", "rewards": "Prämien"
   },
   "clock": {
     "clockedInSince": "Eingestempelt seit {time}",
@@ -754,5 +754,25 @@
       "date": "Der letzte Tag darf nicht in der Vergangenheit liegen.",
       "exists": "Diesen Code gibt es bereits."
     }
+  },
+  "rewards": {
+    "title": "SpeedNet Coins und Einladungen",
+    "subtitle": "Guthaben der Kunden und wer wen eingeladen hat. Eine Erstattung storniert Prämien erst, wenn die Bestellung hier als erstattet markiert ist.",
+    "off": "Prämien sind auf der Website ausgeschaltet.",
+    "owedNow": "Jetzt einlösbare Coins",
+    "owedLater": "Noch nicht einlösbare Coins",
+    "balances": "Guthaben",
+    "empty": "Noch keine Coins.",
+    "customer": "Kunde",
+    "available": "Einlösbar",
+    "pending": "Wartend",
+    "invites": "Einladungen",
+    "noInvites": "Noch keine Einladung genutzt.",
+    "order": "Bestellung",
+    "inviter": "Eingeladen von",
+    "friend": "Eingeladen",
+    "discount": "Rabatt",
+    "date": "Datum",
+    "refunded": "Erstattet"
   }
 }

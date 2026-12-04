@@ -4,10 +4,11 @@ import { redirect } from "next/navigation";
 import { getStaffSession } from "@/lib/staff/auth";
 import { logoutAction } from "@/lib/staff/actions";
 import { getOpenShift } from "@/lib/staff/repository";
-import { CreditCard, LayoutDashboard, LifeBuoy, Receipt, ShieldCheck, Star, Tag, Truck, Users } from "lucide-react";
+import { Coins, CreditCard, LayoutDashboard, LifeBuoy, Receipt, ShieldCheck, Star, Tag, Truck, Users } from "lucide-react";
 import { countUnreadTicketsForAdmin } from "@/lib/support/repository";
 import { countReviewsByStatus } from "@/lib/reviews/repository";
 import { isPhysicalSimEnabled } from "@/lib/physical-sim";
+import { isRewardsEnabled } from "@/lib/rewards/repository";
 import Logo from "@/components/layout/Logo";
 import AdminClockControl from "./AdminClockControl";
 import AdminLanguageSwitcher from "@/components/staff/AdminLanguageSwitcher";
@@ -50,7 +51,7 @@ export default async function AdminLayout({ children }: { children: ReactNode })
           <p className="mt-2 text-sm font-semibold text-white/70">{t("nav.panelTitle")}</p>
         </div>
         <nav className="flex-1 space-y-1 px-3">
-          {[...NAV_ITEMS, ...(isPhysicalSimEnabled() ? [{ href: "/admin/shipping", label: "shipping", icon: Truck }] : [])].map(({ href, label, icon: Icon }) => (
+          {[...NAV_ITEMS, ...(isRewardsEnabled() ? [{ href: "/admin/rewards", label: "rewards", icon: Coins }] : []), ...(isPhysicalSimEnabled() ? [{ href: "/admin/shipping", label: "shipping", icon: Truck }] : [])].map(({ href, label, icon: Icon }) => (
             <Link
               key={href}
               href={href}

@@ -28,7 +28,7 @@
     "shipping": "Shipping",
     "support": "Support",
     "reviews": "Reviews",
-    "promoCodes": "Promo codes"
+    "promoCodes": "Promo codes", "rewards": "Rewards"
   },
   "clock": {
     "clockedInSince": "Clocked in since {time}",
@@ -754,5 +754,25 @@
       "date": "The last day can’t be in the past.",
       "exists": "That code already exists."
     }
+  },
+  "rewards": {
+    "title": "SpeedNet Coins and invites",
+    "subtitle": "What customers hold, and who invited whom. A refund only cancels rewards once the order is marked refunded here.",
+    "off": "Rewards are switched off on the site.",
+    "owedNow": "Coins usable now",
+    "owedLater": "Coins not usable yet",
+    "balances": "Balances",
+    "empty": "No coins yet.",
+    "customer": "Customer",
+    "available": "Usable",
+    "pending": "Waiting",
+    "invites": "Invites",
+    "noInvites": "No invites used yet.",
+    "order": "Order",
+    "inviter": "Invited by",
+    "friend": "Friend",
+    "discount": "Discount",
+    "date": "Date",
+    "refunded": "Refunded"
   }
 }

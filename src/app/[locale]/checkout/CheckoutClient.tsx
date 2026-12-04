@@ -12,6 +12,9 @@ import CartSection from "@/components/checkout/CartSection";
 import CartSummarySidebar from "@/components/checkout/CartSummarySidebar";
 import PromoCodeField, { type AppliedPromo } from "@/components/checkout/PromoCodeField";
 import { calculateCartTotals } from "@/lib/pricing";
+import RewardsBox from "@/components/rewards/RewardsBox";
+import { useCheckoutRewards } from "@/components/rewards/use-checkout-rewards";
+import { spendableCoins } from "@/lib/rewards/rules";
 import { useCartReady, useCartStore } from "@/lib/store/cart-store";
 import { useFreshCart } from "@/lib/store/use-fresh-cart";
 import { countEsims } from "@/lib/cart";
@@ -81,6 +84,12 @@ export default function CheckoutClient({
     if (!useCheckoutStore.getState().plan && resume) startCheckout(resume.plan, resume.topUp ? "topup" : "new");
   }, [resume, startCheckout]);
 
+  // Coins and the friend discount (the server decides again when paying).
+  const rewards = useCheckoutRewards(
+    (fromCart ? cartItems : plan ? [{ plan, quantity: 1 }] : []).map((i) => ({ planId: i.plan.id, quantity: i.quantity })),
+    (editingAccount ? null : customer?.email) ?? typedEmail
+  );
+
   // The cart, or the plan on its way into the store: don't flash "nothing chosen".
   if (fromCart ? !cartReady : !plan && resume) return <div className="container-page py-24" aria-busy="true" />;
 
@@ -97,7 +106,11 @@ export default function CheckoutClient({
     );
   }
 
-  const totals = calculateCartTotals(items, promo?.percent);
+  const percentOff = promo?.percent ?? (rewards.friend?.status === "ok" ? rewards.friend.percent : undefined);
+  const totals = calculateCartTotals(items, percentOff);
+  const spend = rewards.signedIn ? spendableCoins(rewards.coins, Math.round(totals.total * 100)) : 0;
+  const coins = rewards.useCoins ? spend : 0;
+  const toPay = (Math.round(totals.total * 100) - coins) / 100;
   const count = countEsims(items);
   const isTopUp = !fromCart && mode === "topup";
   const account = editingAccount ? null : customer;
@@ -133,7 +146,7 @@ export default function CheckoutClient({
       trackBeginCheckout({ contentId: first.plan.id, contentName: count > 1 ? `${count} eSIMs` : first.plan.name, value: totals.total, currency: "EUR" });
       const meta = hasConsent("meta") ? { consent: true as const, ...readMetaBrowserIds() } : undefined;
       const what = fromCart ? { items: items.map((i) => ({ planId: i.plan.id, quantity: i.quantity })) } : { plan: first.plan, topUpIccid: isTopUp ? topUpIccid : null };
-      const session = await submitOrder({ ...what, fullName, email, locale, withdrawalConsent, meta, promoCode: promo?.code });
+      const session = await submitOrder({ ...what, fullName, email, locale, withdrawalConsent, meta, promoCode: promo?.code, referralCode: rewards.referralCode, useCoins: coins > 0 });
       // So the payment-success page knows to empty the cart.
       try {
         if (fromCart) sessionStorage.setItem(CART_CHECKOUT_KEY, "1");
@@ -176,15 +189,20 @@ export default function CheckoutClient({
         </section>
 
         {fromCart ? (
-          <CartSummarySidebar items={items} percentOff={promo?.percent} className="lg:col-start-2 lg:row-span-3 lg:row-start-1 lg:self-start" />
+          <CartSummarySidebar items={items} percentOff={percentOff} coins={coins} className="lg:col-start-2 lg:row-span-3 lg:row-start-1 lg:self-start" />
         ) : (
-          <OrderSummarySidebar plan={items[0].plan} percentOff={promo?.percent} className="lg:col-start-2 lg:row-span-3 lg:row-start-1 lg:self-start" />
+          <OrderSummarySidebar plan={items[0].plan} percentOff={percentOff} coins={coins} className="lg:col-start-2 lg:row-span-3 lg:row-start-1 lg:self-start" />
         )}
 
         <section className={`${CARD} lg:row-start-3 lg:self-start`}>
           <PaymentSection
-            promoField={<PromoCodeField promo={promo} onChange={setPromo} />}
-            total={totals.total}
+            promoField={
+              <>
+                <PromoCodeField promo={promo} onChange={setPromo} />
+                <RewardsBox rewards={rewards} spend={spend} useCoins={rewards.useCoins} onUseCoins={rewards.setUseCoins} hasPromo={promo !== null} />
+              </>
+            }
+            total={toPay}
             isTopUp={isTopUp}
             several={count > 1}
             withdrawalConsent={withdrawalConsent}

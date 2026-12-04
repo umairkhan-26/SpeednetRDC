@@ -7,9 +7,10 @@ import { calculateCartTotals } from "@/lib/pricing";
 import type { CartItem } from "@/lib/store/cart-store";
 
 /** The order summary of a cart checkout. */
-export default function CartSummarySidebar({ items, percentOff = 0, className = "" }: { items: CartItem[]; percentOff?: number; className?: string }) {
+export default function CartSummarySidebar({ items, percentOff = 0, coins = 0, className = "" }: { items: CartItem[]; percentOff?: number; coins?: number; className?: string }) {
   const t = useTranslations("checkout.summary");
   const tPromo = useTranslations("checkout.promo");
+  const tRewards = useTranslations("rewards.checkout");
   const names = useNames();
   const totals = calculateCartTotals(items, percentOff);
 
@@ -43,13 +44,19 @@ export default function CartSummarySidebar({ items, percentOff = 0, className = 
             <bdi dir="ltr">−{names.price(totals.discount)}</bdi>
           </p>
         )}
+        {coins > 0 && (
+          <p className="flex justify-between gap-4 font-medium text-emerald-700">
+            <span>{tRewards("coinsLine")}</span>
+            <bdi dir="ltr">−{names.price(coins / 100)}</bdi>
+          </p>
+        )}
       </div>
 
       <div className="mt-4 flex items-center justify-between border-t border-line pt-4">
         <span className="font-semibold text-ink">{t("total")}</span>
-        <span className="text-xl font-bold text-orange">{names.price(totals.total)}</span>
+        <span className="text-xl font-bold text-orange">{names.price((Math.round(totals.total * 100) - coins) / 100)}</span>
       </div>
-      {totals.discount === 0 && (
+      {totals.discount === 0 && coins === 0 && (
         <p className="mt-2 text-xs text-muted">
           {t("cartTotal", { total: names.price(totals.total), price: names.price(totals.subtotal), fees: names.price(totals.taxesAndFees) })}
         </p>
