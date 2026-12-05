@@ -395,6 +395,9 @@ const STAFF_MEMBERS_NEW_COLUMNS: NewColumn[] = [
   { name: "removed_at", ddl: "DATETIME NULL" },
 ];
 
+// The visitor's country, from their device's time zone (src/lib/offers).
+const CART_ADDS_NEW_COLUMNS: NewColumn[] = [{ name: "country", ddl: "CHAR(2) NULL" }];
+
 const ORDERS_NEW_COLUMNS: NewColumn[] = [
   { name: "plan_id", ddl: "VARCHAR(255) NULL" },
   { name: "stripe_checkout_session_id", ddl: "VARCHAR(255) NULL" },
@@ -524,6 +527,7 @@ async function ensureSchema(pool: mysql.Pool): Promise<number> {
   }
   await ensureColumns(pool, "staff_members", STAFF_MEMBERS_NEW_COLUMNS, step);
   await ensureColumns(pool, "orders", ORDERS_NEW_COLUMNS, step);
+  await ensureColumns(pool, "cart_adds", CART_ADDS_NEW_COLUMNS, step);
   await ensureColumns(pool, "sim_inventory", SIM_INVENTORY_NEW_COLUMNS, step);
   return failures;
 }

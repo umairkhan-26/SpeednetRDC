@@ -805,11 +805,17 @@
       "empty": "Introduza um assunto e uma mensagem.",
       "confirm": "Assinale a caixa antes de enviar."
     },
-    "figures": "Adicionados ao carrinho, últimos 30 dias",
+    "figures": "Adicionados ao carrinho",
     "figuresHint": "Contados sem nomes nem e-mails. As vendas são encomendas pagas do mesmo plano.",
     "plan": "Plano",
     "adds": "Adicionados ao carrinho",
     "sales": "Vendidos",
-    "noFigures": "Ainda não há contagens."
+    "noFigures": "Ainda não há contagens.",
+    "country": "País",
+    "unknownCountry": "Desconhecido",
+    "range1": "24 horas",
+    "range7": "7 dias",
+    "range30": "30 dias",
+    "mapLabel": "Mapa-múndi de adições ao carrinho por país do visitante"
   }
 }

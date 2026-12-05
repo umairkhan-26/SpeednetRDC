@@ -805,11 +805,17 @@
       "empty": "Inserisci oggetto e messaggio.",
       "confirm": "Spunta la casella prima di inviare."
     },
-    "figures": "Aggiunti al carrello, ultimi 30 giorni",
+    "figures": "Aggiunti al carrello",
     "figuresHint": "Conteggiati senza nomi né e-mail. Le vendite sono ordini pagati dello stesso piano.",
     "plan": "Piano",
     "adds": "Aggiunti al carrello",
     "sales": "Venduti",
-    "noFigures": "Ancora nessun conteggio."
+    "noFigures": "Ancora nessun conteggio.",
+    "country": "Paese",
+    "unknownCountry": "Sconosciuto",
+    "range1": "24 ore",
+    "range7": "7 giorni",
+    "range30": "30 giorni",
+    "mapLabel": "Mappa mondiale delle aggiunte al carrello per Paese del visitatore"
   }
 }

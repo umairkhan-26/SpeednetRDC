@@ -805,11 +805,17 @@
       "empty": "Escribe un asunto y un mensaje.",
       "confirm": "Marca la casilla antes de enviar."
     },
-    "figures": "Añadidos al carrito, últimos 30 días",
+    "figures": "Añadidos al carrito",
     "figuresHint": "Se cuentan sin nombres ni correos. Las ventas son pedidos pagados del mismo plan.",
     "plan": "Plan",
     "adds": "Añadidos al carrito",
     "sales": "Vendidos",
-    "noFigures": "Aún no se ha contado nada."
+    "noFigures": "Aún no se ha contado nada.",
+    "country": "País",
+    "unknownCountry": "Desconocido",
+    "range1": "24 horas",
+    "range7": "7 días",
+    "range30": "30 días",
+    "mapLabel": "Mapa mundial de añadidos al carrito por país del visitante"
   }
 }

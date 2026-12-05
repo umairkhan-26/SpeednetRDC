@@ -130,9 +130,19 @@ export async function releaseOffer(id: number): Promise<void> {
   await pool.query("UPDATE offer_subscribers SET last_offer_at = NULL WHERE id = ?", [id]);
 }
 
-export async function recordCartAdd(planId: string): Promise<void> {
+export async function recordCartAdd(planId: string, country: string | null): Promise<void> {
   const pool = await getPool();
-  await pool.query("INSERT INTO cart_adds (plan_id, created_at) VALUES (?, ?)", [planId, now()]);
+  await pool.query("INSERT INTO cart_adds (plan_id, country, created_at) VALUES (?, ?, ?)", [planId, country, now()]);
+}
+
+/** Cart additions per visitor country, most first. A null country is unknown. */
+export async function getCartCountries(days = 30): Promise<{ country: string | null; adds: number }[]> {
+  const pool = await getPool();
+  const [rows] = await pool.query<(RowDataPacket & { country: string | null; n: number })[]>(
+    "SELECT country, COUNT(*) AS n FROM cart_adds WHERE created_at > ? GROUP BY country ORDER BY n DESC",
+    [ago(days * 86_400_000)]
+  );
+  return rows.map((r) => ({ country: r.country, adds: Number(r.n) }));
 }
 
 export interface CartFigure {

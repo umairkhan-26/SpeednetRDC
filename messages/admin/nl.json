@@ -805,11 +805,17 @@
       "empty": "Vul een onderwerp en bericht in.",
       "confirm": "Vink het vakje aan voor het verzenden."
     },
-    "figures": "In winkelwagen, laatste 30 dagen",
+    "figures": "In winkelwagen",
     "figuresHint": "Geteld zonder namen of e-mailadressen. Verkocht zijn betaalde bestellingen van dezelfde bundel.",
     "plan": "Bundel",
     "adds": "In winkelwagen",
     "sales": "Verkocht",
-    "noFigures": "Nog niets geteld."
+    "noFigures": "Nog niets geteld.",
+    "country": "Land",
+    "unknownCountry": "Onbekend",
+    "range1": "24 uur",
+    "range7": "7 dagen",
+    "range30": "30 dagen",
+    "mapLabel": "Wereldkaart van winkelwagentoevoegingen per land van de bezoeker"
   }
 }

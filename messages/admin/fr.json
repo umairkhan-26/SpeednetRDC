@@ -805,11 +805,17 @@
       "empty": "Saisissez un objet et un message.",
       "confirm": "Cochez la case avant d'envoyer."
     },
-    "figures": "Ajouts au panier, 30 derniers jours",
+    "figures": "Ajouts au panier",
     "figuresHint": "Comptés sans nom ni e-mail. Les ventes sont les commandes payées du même forfait.",
     "plan": "Forfait",
     "adds": "Ajouts au panier",
     "sales": "Vendus",
-    "noFigures": "Aucun ajout au panier compté pour l'instant."
+    "noFigures": "Aucun ajout au panier compté pour l'instant.",
+    "country": "Pays",
+    "unknownCountry": "Inconnu",
+    "range1": "24 heures",
+    "range7": "7 jours",
+    "range30": "30 jours",
+    "mapLabel": "Carte du monde des ajouts au panier par pays du visiteur"
   }
 }

@@ -805,11 +805,17 @@
       "empty": "请填写主题和正文。",
       "confirm": "发送前请勾选确认框。"
     },
-    "figures": "加入购物车（最近 30 天）",
+    "figures": "加入购物车",
     "figuresHint": "统计时不记录姓名或邮箱。销量为同一套餐的已付款订单。",
     "plan": "套餐",
     "adds": "加入购物车",
     "sales": "已售",
-    "noFigures": "暂无统计数据。"
+    "noFigures": "暂无统计数据。",
+    "country": "国家/地区",
+    "unknownCountry": "未知",
+    "range1": "24 小时",
+    "range7": "7 天",
+    "range30": "30 天",
+    "mapLabel": "按访客所在国家/地区显示的加购世界地图"
   }
 }

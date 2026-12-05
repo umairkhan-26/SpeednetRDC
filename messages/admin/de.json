@@ -805,11 +805,17 @@
       "empty": "Bitte Betreff und Nachricht eingeben.",
       "confirm": "Vor dem Senden das Kästchen ankreuzen."
     },
-    "figures": "In den Warenkorb, letzte 30 Tage",
+    "figures": "In den Warenkorb",
     "figuresHint": "Ohne Namen oder E-Mail-Adressen gezählt. Verkäufe sind bezahlte Bestellungen desselben Tarifs.",
     "plan": "Tarif",
     "adds": "In den Warenkorb",
     "sales": "Verkauft",
-    "noFigures": "Noch nichts gezählt."
+    "noFigures": "Noch nichts gezählt.",
+    "country": "Land",
+    "unknownCountry": "Unbekannt",
+    "range1": "24 Stunden",
+    "range7": "7 Tage",
+    "range30": "30 Tage",
+    "mapLabel": "Weltkarte der Warenkorb-Zugänge nach Land der Besucher"
   }
 }

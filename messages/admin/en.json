@@ -805,11 +805,17 @@
       "empty": "Enter a subject and a message.",
       "confirm": "Tick the box before sending."
     },
-    "figures": "Added to cart, last 30 days",
+    "figures": "Added to cart",
     "figuresHint": "Counted without names or emails. Sales are paid orders for the same plan.",
     "plan": "Plan",
     "adds": "Added to cart",
     "sales": "Sold",
-    "noFigures": "No cart additions counted yet."
+    "noFigures": "No cart additions counted yet.",
+    "country": "Country",
+    "unknownCountry": "Unknown",
+    "range1": "24 hours",
+    "range7": "7 days",
+    "range30": "30 days",
+    "mapLabel": "World map of cart additions by visitor country"
   }
 }
