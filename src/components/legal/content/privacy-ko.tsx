@@ -4,6 +4,7 @@ import { H2, P, UL, V } from "@/components/legal/LegalPage";
 import { AdSentence, ExtraAdCookies, ExtraAdSharing } from "./ad-partners";
 import { SocialSignInCookies, SocialSignInData, SocialSignInRetention } from "./social-sign-in";
 import { ReviewsData, ReviewsRetention } from "./reviews";
+import { OffersRewardsData, OffersRewardsRetention, RewardsStorage } from "./offers-and-rewards";
 
 export default function PrivacyKo() {
   return (
@@ -40,6 +41,7 @@ export default function PrivacyKo() {
         </li>
         <SocialSignInData locale="ko" />
         <ReviewsData locale="ko" />
+        <OffersRewardsData locale="ko" />
         <li>
           <strong>보안:</strong> 로그인 링크와 비밀번호 추측을 막기 위해 IP 주소를 변환(해시)한 형태로 실패 횟수를 세며 24시간 후 삭제합니다. 주문 정보에 IP 주소를 함께 저장하지 않습니다. 법적 근거: 정당한 이익(계정과 서비스의 안전).
         </li>
@@ -73,6 +75,7 @@ export default function PrivacyKo() {
           <strong>snrdc_cart</strong>: 장바구니의 요금제를 구매하거나 삭제할 때까지 브라우저에 기억합니다.
         </li>
         <SocialSignInCookies locale="ko" />
+        <RewardsStorage locale="ko" />
       </UL>
       <P>
         <strong>Meta(Facebook) 광고 쿠키</strong>(동의한 경우에만): 첫 방문 때 동의 여부를 묻습니다. ‘동의’를 누르기 전에는 Meta의 어떤 것도 불러오지 않으며, ‘거부’를 누르면 Meta에 아무것도 보내지 않습니다. 동의하면 Meta Pixel이 <strong>_fbp</strong> 쿠키(Meta 광고를 통해 방문한 경우 <strong>_fbc</strong>도)를 최대 90일간 설정하며, 당사는 Meta에 다음을 알립니다.
@@ -117,6 +120,7 @@ export default function PrivacyKo() {
         <li>로그인 링크: 만료 하루 뒤 삭제합니다(링크 유효 시간은 15분).</li>
         <SocialSignInRetention locale="ko" />
         <ReviewsRetention locale="ko" />
+        <OffersRewardsRetention locale="ko" />
         <li>보안 목적의 해시 처리된 IP 주소: 24시간.</li>
         <li>
           <AdSentence locale="ko" name="retention">

@@ -28,7 +28,9 @@
     "shipping": "Verzending",
     "support": "Support",
     "reviews": "Reviews",
-    "promoCodes": "Kortingscodes", "rewards": "Beloningen"
+    "promoCodes": "Kortingscodes",
+    "rewards": "Beloningen",
+    "offers": "Aanbiedingen"
   },
   "clock": {
     "clockedInSince": "Ingeklokt sinds {time}",
@@ -774,5 +776,40 @@
     "discount": "Korting",
     "date": "Datum",
     "refunded": "Terugbetaald"
+  },
+  "offers": {
+    "title": "Geïnteresseerde klanten",
+    "subtitle": "Mensen die om aanbiedingen vroegen en dit per e-mail bevestigden. Niemand anders staat erin.",
+    "email": "E-mail",
+    "language": "Taal",
+    "lookedAt": "Bekeken bundels",
+    "since": "Aangemeld",
+    "bought": "Daarna gekocht",
+    "yes": "Ja",
+    "no": "Nee",
+    "lastOffer": "Laatste aanbieding",
+    "empty": "Er heeft zich nog niemand aangemeld.",
+    "write": "Aanbieding versturen",
+    "who": "Gaat naar wie sinds de aanmelding niets kocht en de laatste {days} dagen geen aanbieding kreeg: nu {due}, maximaal {max} per keer.",
+    "allLanguages": "Alle talen",
+    "subject": "Onderwerp",
+    "message": "Bericht (in de taal van de ontvangers)",
+    "code": "Kortingscode (optioneel, maak die eerst aan op de pagina met codes)",
+    "confirm": "Ik heb de tekst en de code gecontroleerd en wil dit nu versturen.",
+    "test": "Test naar mezelf sturen",
+    "send": "Aanbieding versturen",
+    "sent": "Verzonden: {sent}. Mislukt: {failed}.",
+    "testOk": "Testmail naar je adres gestuurd.",
+    "testFailed": "De testmail kon niet worden verzonden.",
+    "errors": {
+      "empty": "Vul een onderwerp en bericht in.",
+      "confirm": "Vink het vakje aan voor het verzenden."
+    },
+    "figures": "In winkelwagen, laatste 30 dagen",
+    "figuresHint": "Geteld zonder namen of e-mailadressen. Verkocht zijn betaalde bestellingen van dezelfde bundel.",
+    "plan": "Bundel",
+    "adds": "In winkelwagen",
+    "sales": "Verkocht",
+    "noFigures": "Nog niets geteld."
   }
 }

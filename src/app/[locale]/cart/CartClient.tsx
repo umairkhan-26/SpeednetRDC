@@ -9,6 +9,7 @@ import CoverageDetails from "@/components/cart/CoverageDetails";
 import { useNames } from "@/i18n/use-names";
 import { countEsims, MAX_CART_ESIMS } from "@/lib/cart";
 import { calculateCartTotals } from "@/lib/pricing";
+import OffersSignup from "@/components/offers/OffersSignup";
 import { useCartReady, useCartStore } from "@/lib/store/cart-store";
 import { useFreshCart } from "@/lib/store/use-fresh-cart";
 
@@ -84,6 +85,7 @@ export default function CartClient() {
             })}
           </ul>
           {full && <p className="mt-3 text-sm text-muted">{t("full", { max: MAX_CART_ESIMS })}</p>}
+          <OffersSignup planIds={items.map((i) => i.plan.id)} className="mt-4" />
           <p className="mt-4 text-sm text-muted">{t("ownCode")}</p>
           <Link href="/esim-store" className="mt-3 inline-block text-sm font-semibold text-orange hover:underline">
             {t("addMore")}

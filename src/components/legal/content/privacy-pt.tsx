@@ -4,6 +4,7 @@ import { H2, P, UL, V } from "@/components/legal/LegalPage";
 import { AdSentence, ExtraAdCookies, ExtraAdSharing } from "./ad-partners";
 import { SocialSignInCookies, SocialSignInData, SocialSignInRetention } from "./social-sign-in";
 import { ReviewsData, ReviewsRetention } from "./reviews";
+import { OffersRewardsData, OffersRewardsRetention, RewardsStorage } from "./offers-and-rewards";
 
 const linkClass = "font-semibold text-orange hover:underline";
 
@@ -55,6 +56,7 @@ export default function PrivacyPt() {
         </li>
         <SocialSignInData locale="pt" />
         <ReviewsData locale="pt" />
+        <OffersRewardsData locale="pt" />
         <li>
           <strong>Segurança:</strong> para impedir que sejam adivinhadas ligações de acesso e palavras-passe, contamos as tentativas
           falhadas usando uma forma codificada (hash) do seu endereço IP, que eliminamos após 24 horas. Não conservamos o seu endereço IP
@@ -95,6 +97,7 @@ export default function PrivacyPt() {
           <strong>snrdc_cart</strong> — memoriza no seu navegador os planos do carrinho até os comprar ou remover.
         </li>
         <SocialSignInCookies locale="pt" />
+        <RewardsStorage locale="pt" />
       </UL>
       <P>
         <strong>Cookies publicitários da Meta (Facebook)</strong> (apenas se os aceitar): na sua primeira visita perguntamos-lhe se os
@@ -155,6 +158,7 @@ export default function PrivacyPt() {
         <li>Ligações de acesso: eliminadas um dia depois de expirarem (expiram ao fim de 15 minutos).</li>
         <SocialSignInRetention locale="pt" />
         <ReviewsRetention locale="pt" />
+        <OffersRewardsRetention locale="pt" />
         <li>Endereços IP codificados usados para a segurança: 24 horas.</li>
         <li>
           <AdSentence locale="pt" name="retention">

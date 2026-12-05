@@ -4,6 +4,7 @@ import { H2, P, UL, V } from "@/components/legal/LegalPage";
 import { AdSentence, ExtraAdCookies, ExtraAdSharing } from "./ad-partners";
 import { SocialSignInCookies, SocialSignInData, SocialSignInRetention } from "./social-sign-in";
 import { ReviewsData, ReviewsRetention } from "./reviews";
+import { OffersRewardsData, OffersRewardsRetention, RewardsStorage } from "./offers-and-rewards";
 
 export default function PrivacyAr() {
   return (
@@ -49,6 +50,7 @@ export default function PrivacyAr() {
         </li>
         <SocialSignInData locale="ar" />
         <ReviewsData locale="ar" />
+        <OffersRewardsData locale="ar" />
         <li>
           <strong>الأمان:</strong> لمنع تخمين روابط الدخول وكلمات المرور نعدّ المحاولات الفاشلة باستخدام صيغة مشفّرة (مُجزّأة) من عنوان IP
           نحذفها بعد 24 ساعة. لا نحفظ عنوان IP مع طلبك. الأساس: مصلحة مشروعة (أمن الحسابات والخدمة).
@@ -85,6 +87,7 @@ export default function PrivacyAr() {
           <strong>snrdc_cart</strong> — يتذكر في متصفحك الباقات الموجودة في سلتك إلى أن تشتريها أو تزيلها.
         </li>
         <SocialSignInCookies locale="ar" />
+        <RewardsStorage locale="ar" />
       </UL>
       <P>
         <strong>ملفات Meta (فيسبوك) الإعلانية</strong> (بقبولك فقط): عند زيارتك الأولى نسألك إن كنت تقبلها. لا يُحمَّل شيء من Meta قبل الضغط
@@ -139,6 +142,7 @@ export default function PrivacyAr() {
         <li>روابط الدخول: تُحذف بعد يوم من انتهائها (تنتهي بعد 15 دقيقة).</li>
         <SocialSignInRetention locale="ar" />
         <ReviewsRetention locale="ar" />
+        <OffersRewardsRetention locale="ar" />
         <li>عناوين IP المشفّرة للأمان: 24 ساعة.</li>
         <li>
           <AdSentence locale="ar" name="retention">

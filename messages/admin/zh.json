@@ -29,7 +29,8 @@
     "support": "客服支持",
     "reviews": "评价",
     "promoCodes": "优惠码",
-    "rewards": "奖励"
+    "rewards": "奖励",
+    "offers": "优惠"
   },
   "clock": {
     "clockedInSince": "{time} 起已打卡上班",
@@ -775,5 +776,40 @@
     "discount": "折扣",
     "date": "日期",
     "refunded": "已退款"
+  },
+  "offers": {
+    "title": "意向客户",
+    "subtitle": "仅列出申请接收优惠并已通过邮件确认的人。",
+    "email": "邮箱",
+    "language": "语言",
+    "lookedAt": "关注的套餐",
+    "since": "订阅时间",
+    "bought": "之后是否购买",
+    "yes": "是",
+    "no": "否",
+    "lastOffer": "上次优惠",
+    "empty": "还没有人订阅。",
+    "write": "发送优惠",
+    "who": "发送给订阅后尚未购买、且最近 {days} 天内未收到优惠的人：目前 {due} 人，每次最多 {max} 人。",
+    "allLanguages": "所有语言",
+    "subject": "主题",
+    "message": "正文（请使用收件人的语言）",
+    "code": "优惠码（可选，请先在优惠码页面创建）",
+    "confirm": "我已核对内容和优惠码，现在发送。",
+    "test": "给自己发送测试邮件",
+    "send": "发送优惠",
+    "sent": "已发送：{sent}。失败：{failed}。",
+    "testOk": "测试邮件已发送到您的邮箱。",
+    "testFailed": "测试邮件发送失败。",
+    "errors": {
+      "empty": "请填写主题和正文。",
+      "confirm": "发送前请勾选确认框。"
+    },
+    "figures": "加入购物车（最近 30 天）",
+    "figuresHint": "统计时不记录姓名或邮箱。销量为同一套餐的已付款订单。",
+    "plan": "套餐",
+    "adds": "加入购物车",
+    "sales": "已售",
+    "noFigures": "暂无统计数据。"
   }
 }

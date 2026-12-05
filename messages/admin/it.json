@@ -28,7 +28,9 @@
     "shipping": "Spedizioni",
     "support": "Assistenza",
     "reviews": "Recensioni",
-    "promoCodes": "Codici promozionali", "rewards": "Premi"
+    "promoCodes": "Codici promozionali",
+    "rewards": "Premi",
+    "offers": "Offerte"
   },
   "clock": {
     "clockedInSince": "Entrata alle {time}",
@@ -774,5 +776,40 @@
     "discount": "Sconto",
     "date": "Data",
     "refunded": "Rimborsato"
+  },
+  "offers": {
+    "title": "Clienti interessati",
+    "subtitle": "Persone che hanno chiesto offerte e confermato via e-mail. Non compare nessun altro.",
+    "email": "E-mail",
+    "language": "Lingua",
+    "lookedAt": "Piani visti",
+    "since": "Iscrizione",
+    "bought": "Ha acquistato dopo",
+    "yes": "Sì",
+    "no": "No",
+    "lastOffer": "Ultima offerta",
+    "empty": "Nessuno si è ancora iscritto.",
+    "write": "Invia un'offerta",
+    "who": "Va a chi non ha acquistato dall'iscrizione e non ha ricevuto offerte negli ultimi {days} giorni: ora {due}, al massimo {max} per invio.",
+    "allLanguages": "Tutte le lingue",
+    "subject": "Oggetto",
+    "message": "Messaggio (nella lingua dei destinatari)",
+    "code": "Codice promozionale (facoltativo, crealo prima nella pagina dei codici)",
+    "confirm": "Ho controllato testo e codice e voglio inviare ora.",
+    "test": "Inviami una prova",
+    "send": "Invia offerta",
+    "sent": "Inviate: {sent}. Non riuscite: {failed}.",
+    "testOk": "E-mail di prova inviata al tuo indirizzo.",
+    "testFailed": "Non è stato possibile inviare l'e-mail di prova.",
+    "errors": {
+      "empty": "Inserisci oggetto e messaggio.",
+      "confirm": "Spunta la casella prima di inviare."
+    },
+    "figures": "Aggiunti al carrello, ultimi 30 giorni",
+    "figuresHint": "Conteggiati senza nomi né e-mail. Le vendite sono ordini pagati dello stesso piano.",
+    "plan": "Piano",
+    "adds": "Aggiunti al carrello",
+    "sales": "Venduti",
+    "noFigures": "Ancora nessun conteggio."
   }
 }

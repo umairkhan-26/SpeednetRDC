@@ -4,7 +4,7 @@ import { redirect } from "next/navigation";
 import { getStaffSession } from "@/lib/staff/auth";
 import { logoutAction } from "@/lib/staff/actions";
 import { getOpenShift } from "@/lib/staff/repository";
-import { Coins, CreditCard, LayoutDashboard, LifeBuoy, Receipt, ShieldCheck, Star, Tag, Truck, Users } from "lucide-react";
+import { Coins, CreditCard, Mail, LayoutDashboard, LifeBuoy, Receipt, ShieldCheck, Star, Tag, Truck, Users } from "lucide-react";
 import { countUnreadTicketsForAdmin } from "@/lib/support/repository";
 import { countReviewsByStatus } from "@/lib/reviews/repository";
 import { isPhysicalSimEnabled } from "@/lib/physical-sim";
@@ -22,6 +22,7 @@ const NAV_ITEMS = [
   { href: "/admin/support", label: "support", icon: LifeBuoy },
   { href: "/admin/reviews", label: "reviews", icon: Star },
   { href: "/admin/promo-codes", label: "promoCodes", icon: Tag },
+  { href: "/admin/offers", label: "offers", icon: Mail },
   { href: "/admin/staff", label: "staffDirectory", icon: Users },
   { href: "/admin/admins", label: "admins", icon: ShieldCheck },
 ];

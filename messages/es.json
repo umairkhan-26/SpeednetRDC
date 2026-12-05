@@ -342,7 +342,8 @@
     "cart": "Tu carrito",
     "reviews": "Opiniones de clientes",
     "review": "Escribir una opinión",
-    "unsubscribe": "Correos de opinión"
+    "unsubscribe": "Correos de opinión",
+    "offers": "Ofertas por correo"
   },
   "format": {
     "unlimited": "Ilimitado",
@@ -1183,6 +1184,42 @@
       "friendApplied": "Se ha aplicado el {percent} % de descuento de tu amigo.",
       "friendCustomer": "El descuento de invitación es solo para un primer pedido, y no con tu propio enlace.",
       "friendOrder": "El descuento de invitación no se aplica a este pedido. Requiere 10 € o más y no está en todos los planes."
+    }
+  },
+  "offers": {
+    "signup": {
+      "label": "Enviadme ofertas y descuentos por correo.",
+      "email": "Tu correo electrónico",
+      "button": "Apuntarme",
+      "done": "Revisa tu correo: si esta dirección aún no está apuntada, hemos enviado un enlace para confirmar.",
+      "invalid": "Escribe un correo válido.",
+      "error": "No ha funcionado. Inténtalo más tarde.",
+      "note": "Te enviaremos un enlace para confirmar. Puedes darte de baja cuando quieras.",
+      "privacy": "Política de privacidad"
+    },
+    "confirm": {
+      "title": "Confirma los correos de ofertas",
+      "text": "¿Enviar ofertas y descuentos a {email}?",
+      "button": "Sí, enviadme ofertas",
+      "done": "Listo. Te escribiremos cuando tengamos una oferta.",
+      "error": "Este enlace ya no funciona. Vuelve a apuntarte en nuestra web."
+    },
+    "stop": {
+      "title": "Dejar de recibir ofertas",
+      "text": "¿Dejar de enviar ofertas a {email}?",
+      "button": "No recibir más",
+      "done": "Listo. No recibirás más ofertas nuestras.",
+      "error": "No ha funcionado. Inténtalo más tarde."
+    },
+    "email": {
+      "subject": "Confirma: ofertas de SpeedNetRDC",
+      "body": "Alguien, esperamos que tú, nos pidió enviar ofertas y descuentos a esta dirección. Confírmalo con el botón de abajo.",
+      "button": "Confirmar",
+      "ignore": "Si no fuiste tú, ignora este correo y no enviaremos nada más.",
+      "code": "Tu código: {code} (introdúcelo al pagar).",
+      "shop": "Ver los planes",
+      "why": "Recibes esto porque pediste ofertas a SpeedNetRDC.",
+      "stop": "Darse de baja"
     }
   }
 }

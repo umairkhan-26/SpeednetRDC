@@ -4,6 +4,7 @@ import { H2, P, UL, V } from "@/components/legal/LegalPage";
 import { AdSentence, ExtraAdCookies, ExtraAdSharing } from "./ad-partners";
 import { SocialSignInCookies, SocialSignInData, SocialSignInRetention } from "./social-sign-in";
 import { ReviewsData, ReviewsRetention } from "./reviews";
+import { OffersRewardsData, OffersRewardsRetention, RewardsStorage } from "./offers-and-rewards";
 
 export default function PrivacyJa() {
   return (
@@ -41,6 +42,7 @@ export default function PrivacyJa() {
         </li>
         <SocialSignInData locale="ja" />
         <ReviewsData locale="ja" />
+        <OffersRewardsData locale="ja" />
         <li>
           <strong>セキュリティ：</strong>ログインリンクやパスワードの推測を防ぐため、IPアドレスを変換（ハッシュ化）した形で失敗回数を数え、24時間後に削除します。注文とともにIPアドレスを保存することはありません。法的根拠：正当な利益（アカウントとサービスの安全確保）。
         </li>
@@ -74,6 +76,7 @@ export default function PrivacyJa() {
           <strong>snrdc_cart</strong>：カート内のプランを、購入または削除するまでブラウザに記憶します。
         </li>
         <SocialSignInCookies locale="ja" />
+        <RewardsStorage locale="ja" />
       </UL>
       <P>
         <strong>Meta（Facebook）の広告Cookie</strong>（同意した場合のみ）：初回訪問時に同意するかをお尋ねします。「同意する」を押すまでMetaのものは一切読み込まれず、「拒否する」を押した場合はMetaに何も送りません。同意すると、Meta Pixelが
@@ -120,6 +123,7 @@ export default function PrivacyJa() {
         <li>ログインリンク：期限切れの翌日に削除します（リンクの有効時間は15分）。</li>
         <SocialSignInRetention locale="ja" />
         <ReviewsRetention locale="ja" />
+        <OffersRewardsRetention locale="ja" />
         <li>セキュリティ目的のハッシュ化IPアドレス：24時間。</li>
         <li>
           <AdSentence locale="ja" name="retention">

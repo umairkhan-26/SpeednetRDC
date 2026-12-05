@@ -28,7 +28,9 @@
     "shipping": "Expéditions",
     "support": "Assistance",
     "reviews": "Avis",
-    "promoCodes": "Codes promo", "rewards": "Récompenses"
+    "promoCodes": "Codes promo",
+    "rewards": "Récompenses",
+    "offers": "Offres"
   },
   "clock": {
     "clockedInSince": "En service depuis {time}",
@@ -774,5 +776,40 @@
     "discount": "Remise",
     "date": "Date",
     "refunded": "Remboursée"
+  },
+  "offers": {
+    "title": "Clients intéressés",
+    "subtitle": "Les personnes qui ont demandé des offres et confirmé par e-mail. Personne d'autre n'est listé.",
+    "email": "E-mail",
+    "language": "Langue",
+    "lookedAt": "Forfaits consultés",
+    "since": "Inscription",
+    "bought": "A acheté depuis",
+    "yes": "Oui",
+    "no": "Non",
+    "lastOffer": "Dernière offre",
+    "empty": "Personne ne s'est encore inscrit.",
+    "write": "Envoyer une offre",
+    "who": "Envoyée à ceux qui n'ont rien acheté depuis leur inscription et sans offre depuis {days} jours : {due} actuellement, {max} au maximum par envoi.",
+    "allLanguages": "Toutes les langues",
+    "subject": "Objet",
+    "message": "Message (rédigé dans la langue des destinataires)",
+    "code": "Code promo (facultatif, à créer d'abord sur la page des codes promo)",
+    "confirm": "J'ai vérifié le texte et le code et je veux envoyer maintenant.",
+    "test": "M'envoyer un test",
+    "send": "Envoyer l'offre",
+    "sent": "Envoyés : {sent}. Échecs : {failed}.",
+    "testOk": "E-mail de test envoyé à votre adresse.",
+    "testFailed": "L'e-mail de test n'a pas pu être envoyé.",
+    "errors": {
+      "empty": "Saisissez un objet et un message.",
+      "confirm": "Cochez la case avant d'envoyer."
+    },
+    "figures": "Ajouts au panier, 30 derniers jours",
+    "figuresHint": "Comptés sans nom ni e-mail. Les ventes sont les commandes payées du même forfait.",
+    "plan": "Forfait",
+    "adds": "Ajouts au panier",
+    "sales": "Vendus",
+    "noFigures": "Aucun ajout au panier compté pour l'instant."
   }
 }

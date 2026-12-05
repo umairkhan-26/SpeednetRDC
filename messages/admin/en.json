@@ -28,7 +28,9 @@
     "shipping": "Shipping",
     "support": "Support",
     "reviews": "Reviews",
-    "promoCodes": "Promo codes", "rewards": "Rewards"
+    "promoCodes": "Promo codes",
+    "rewards": "Rewards",
+    "offers": "Offers"
   },
   "clock": {
     "clockedInSince": "Clocked in since {time}",
@@ -774,5 +776,40 @@
     "discount": "Discount",
     "date": "Date",
     "refunded": "Refunded"
+  },
+  "offers": {
+    "title": "Interested customers",
+    "subtitle": "People who asked for offers and confirmed by email. Nobody else is listed.",
+    "email": "Email",
+    "language": "Language",
+    "lookedAt": "Plans looked at",
+    "since": "Signed up",
+    "bought": "Bought since",
+    "yes": "Yes",
+    "no": "No",
+    "lastOffer": "Last offer",
+    "empty": "Nobody has signed up yet.",
+    "write": "Send an offer",
+    "who": "Goes to people who haven't bought since signing up and had no offer in the last {days} days: {due} now, at most {max} per send.",
+    "allLanguages": "All languages",
+    "subject": "Subject",
+    "message": "Message (write it in the language of the people you send it to)",
+    "code": "Promo code (optional, create it first on the Promo codes page)",
+    "confirm": "I have checked the text and the code and want to send this now.",
+    "test": "Send a test to myself",
+    "send": "Send offer",
+    "sent": "Sent: {sent}. Failed: {failed}.",
+    "testOk": "Test email sent to your address.",
+    "testFailed": "The test email could not be sent.",
+    "errors": {
+      "empty": "Enter a subject and a message.",
+      "confirm": "Tick the box before sending."
+    },
+    "figures": "Added to cart, last 30 days",
+    "figuresHint": "Counted without names or emails. Sales are paid orders for the same plan.",
+    "plan": "Plan",
+    "adds": "Added to cart",
+    "sales": "Sold",
+    "noFigures": "No cart additions counted yet."
   }
 }

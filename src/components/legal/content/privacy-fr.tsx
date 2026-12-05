@@ -4,6 +4,7 @@ import { H2, P, UL, V } from "@/components/legal/LegalPage";
 import { AdSentence, ExtraAdCookies, ExtraAdSharing } from "./ad-partners";
 import { SocialSignInCookies, SocialSignInData, SocialSignInRetention } from "./social-sign-in";
 import { ReviewsData, ReviewsRetention } from "./reviews";
+import { OffersRewardsData, OffersRewardsRetention, RewardsStorage } from "./offers-and-rewards";
 
 const linkClass = "font-semibold text-orange hover:underline";
 
@@ -54,6 +55,7 @@ export default function PrivacyFr() {
         </li>
         <SocialSignInData locale="fr" />
         <ReviewsData locale="fr" />
+        <OffersRewardsData locale="fr" />
         <li>
           <strong>Sécurité :</strong> pour empêcher que l’on devine des liens de connexion et des mots de passe, nous comptons les
           tentatives échouées à l’aide d’une forme brouillée (hachée) de votre adresse IP, que nous supprimons après 24 heures. Nous ne
@@ -94,6 +96,7 @@ export default function PrivacyFr() {
           <strong>snrdc_cart</strong> — mémorise dans votre navigateur les forfaits de votre panier, jusqu&apos;à leur achat ou leur retrait.
         </li>
         <SocialSignInCookies locale="fr" />
+        <RewardsStorage locale="fr" />
       </UL>
       <P>
         <strong>Cookies publicitaires Meta (Facebook)</strong> (uniquement si vous les acceptez) : lors de votre première visite, nous vous
@@ -155,6 +158,7 @@ export default function PrivacyFr() {
         <li>Liens de connexion : supprimés un jour après leur expiration (ils expirent après 15 minutes).</li>
         <SocialSignInRetention locale="fr" />
         <ReviewsRetention locale="fr" />
+        <OffersRewardsRetention locale="fr" />
         <li>Adresses IP hachées utilisées pour la sécurité : 24 heures.</li>
         <li>
           <AdSentence locale="fr" name="retention">

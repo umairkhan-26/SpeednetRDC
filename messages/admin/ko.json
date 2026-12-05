@@ -29,7 +29,8 @@
     "support": "고객 지원",
     "reviews": "후기",
     "promoCodes": "프로모션 코드",
-    "rewards": "리워드"
+    "rewards": "리워드",
+    "offers": "혜택"
   },
   "clock": {
     "clockedInSince": "{time}부터 근무 중",
@@ -775,5 +776,40 @@
     "discount": "할인",
     "date": "날짜",
     "refunded": "환불됨"
+  },
+  "offers": {
+    "title": "관심 고객",
+    "subtitle": "혜택을 신청하고 이메일로 확인한 사람만 표시됩니다.",
+    "email": "이메일",
+    "language": "언어",
+    "lookedAt": "살펴본 요금제",
+    "since": "신청일",
+    "bought": "이후 구매",
+    "yes": "예",
+    "no": "아니요",
+    "lastOffer": "마지막 혜택",
+    "empty": "아직 신청한 사람이 없습니다.",
+    "write": "혜택 보내기",
+    "who": "신청 후 구매하지 않았고 최근 {days}일 동안 혜택을 받지 않은 사람에게 발송합니다. 현재 {due}명, 한 번에 최대 {max}명.",
+    "allLanguages": "모든 언어",
+    "subject": "제목",
+    "message": "내용 (받는 사람의 언어로 작성)",
+    "code": "프로모션 코드 (선택, 프로모션 코드 페이지에서 먼저 생성)",
+    "confirm": "내용과 코드를 확인했으며 지금 보냅니다.",
+    "test": "나에게 테스트 보내기",
+    "send": "혜택 보내기",
+    "sent": "발송: {sent}. 실패: {failed}.",
+    "testOk": "테스트 메일을 내 주소로 보냈습니다.",
+    "testFailed": "테스트 메일을 보내지 못했습니다.",
+    "errors": {
+      "empty": "제목과 내용을 입력하세요.",
+      "confirm": "보내기 전에 확인란을 선택하세요."
+    },
+    "figures": "장바구니 담기 (최근 30일)",
+    "figuresHint": "이름이나 이메일 없이 집계합니다. 판매는 같은 요금제의 결제 완료 주문입니다.",
+    "plan": "요금제",
+    "adds": "장바구니 담기",
+    "sales": "판매",
+    "noFigures": "아직 집계가 없습니다."
   }
 }

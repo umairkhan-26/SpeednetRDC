@@ -28,7 +28,9 @@
     "shipping": "Envios",
     "support": "Apoio",
     "reviews": "Opiniões",
-    "promoCodes": "Códigos promocionais", "rewards": "Recompensas"
+    "promoCodes": "Códigos promocionais",
+    "rewards": "Recompensas",
+    "offers": "Ofertas"
   },
   "clock": {
     "clockedInSince": "Em serviço desde as {time}",
@@ -774,5 +776,40 @@
     "discount": "Desconto",
     "date": "Data",
     "refunded": "Reembolsado"
+  },
+  "offers": {
+    "title": "Clientes interessados",
+    "subtitle": "Pessoas que pediram ofertas e confirmaram por e-mail. Mais ninguém aparece.",
+    "email": "E-mail",
+    "language": "Idioma",
+    "lookedAt": "Planos vistos",
+    "since": "Inscrição",
+    "bought": "Comprou depois",
+    "yes": "Sim",
+    "no": "Não",
+    "lastOffer": "Última oferta",
+    "empty": "Ainda ninguém se inscreveu.",
+    "write": "Enviar uma oferta",
+    "who": "Vai para quem não comprou desde a inscrição e não recebeu oferta nos últimos {days} dias: {due} agora, no máximo {max} por envio.",
+    "allLanguages": "Todos os idiomas",
+    "subject": "Assunto",
+    "message": "Mensagem (no idioma dos destinatários)",
+    "code": "Código promocional (opcional, crie-o antes na página de códigos)",
+    "confirm": "Verifiquei o texto e o código e quero enviar agora.",
+    "test": "Enviar um teste para mim",
+    "send": "Enviar oferta",
+    "sent": "Enviados: {sent}. Falhados: {failed}.",
+    "testOk": "E-mail de teste enviado para o seu endereço.",
+    "testFailed": "Não foi possível enviar o e-mail de teste.",
+    "errors": {
+      "empty": "Introduza um assunto e uma mensagem.",
+      "confirm": "Assinale a caixa antes de enviar."
+    },
+    "figures": "Adicionados ao carrinho, últimos 30 dias",
+    "figuresHint": "Contados sem nomes nem e-mails. As vendas são encomendas pagas do mesmo plano.",
+    "plan": "Plano",
+    "adds": "Adicionados ao carrinho",
+    "sales": "Vendidos",
+    "noFigures": "Ainda não há contagens."
   }
 }

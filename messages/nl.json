@@ -342,7 +342,8 @@
     "cart": "Je winkelmandje",
     "reviews": "Klantreviews",
     "review": "Schrijf een review",
-    "unsubscribe": "Reviewmails"
+    "unsubscribe": "Reviewmails",
+    "offers": "Aanbiedingen per e-mail"
   },
   "format": {
     "unlimited": "Onbeperkt",
@@ -1183,6 +1184,42 @@
       "friendApplied": "De {percent}% korting van je vriend is toegepast.",
       "friendCustomer": "De uitnodigingskorting is alleen voor een eerste bestelling, en niet met je eigen link.",
       "friendOrder": "De uitnodigingskorting geldt niet voor deze bestelling. Er is minstens € 10 nodig en ze geldt niet op elke bundel."
+    }
+  },
+  "offers": {
+    "signup": {
+      "label": "Mail mij aanbiedingen en kortingen.",
+      "email": "Je e-mailadres",
+      "button": "Aanmelden",
+      "done": "Kijk in je inbox: als dit adres nog niet is aangemeld, hebben we een bevestigingslink gestuurd.",
+      "invalid": "Vul een geldig e-mailadres in.",
+      "error": "Dat is niet gelukt. Probeer het later opnieuw.",
+      "note": "We mailen je een link om te bevestigen. Je kunt altijd stoppen.",
+      "privacy": "Privacybeleid"
+    },
+    "confirm": {
+      "title": "Bevestig je aanbiedingsmails",
+      "text": "Aanbiedingen en kortingen sturen naar {email}?",
+      "button": "Ja, stuur mij aanbiedingen",
+      "done": "Klaar. We mailen je als we een aanbieding hebben.",
+      "error": "Deze link werkt niet meer. Meld je opnieuw aan op onze website."
+    },
+    "stop": {
+      "title": "Aanbiedingsmails stoppen",
+      "text": "Geen aanbiedingen meer sturen naar {email}?",
+      "button": "Deze e-mails stoppen",
+      "done": "Klaar. Je krijgt geen aanbiedingen meer van ons.",
+      "error": "Dat is niet gelukt. Probeer het later opnieuw."
+    },
+    "email": {
+      "subject": "Bevestig: aanbiedingen van SpeedNetRDC",
+      "body": "Iemand, hopelijk jij, vroeg ons om aanbiedingen en kortingen naar dit adres te sturen. Bevestig met de knop hieronder.",
+      "button": "Bevestigen",
+      "ignore": "Was jij dit niet, negeer deze e-mail dan. Er wordt niets meer gestuurd.",
+      "code": "Je code: {code} (invullen bij het afrekenen).",
+      "shop": "Bekijk de bundels",
+      "why": "Je krijgt deze e-mail omdat je SpeedNetRDC om aanbiedingen hebt gevraagd.",
+      "stop": "Uitschrijven"
     }
   }
 }

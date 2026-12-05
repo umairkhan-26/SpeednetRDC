@@ -347,6 +347,26 @@ const SCHEMA_STATEMENTS = [
     INDEX (friend_email),
     FOREIGN KEY (order_id) REFERENCES orders(id)
   ) DEFAULT CHARSET=utf8mb4`,
+  // Offer emails (src/lib/offers): people who ticked the box.
+  `CREATE TABLE IF NOT EXISTS offer_subscribers (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    email VARCHAR(255) NOT NULL UNIQUE,
+    locale VARCHAR(8) NOT NULL,
+    plan_ids VARCHAR(2600) NOT NULL,
+    status ENUM('pending', 'confirmed', 'stopped') NOT NULL,
+    created_at DATETIME NOT NULL,
+    confirm_sent_at DATETIME NULL,
+    confirmed_at DATETIME NULL,
+    stopped_at DATETIME NULL,
+    last_offer_at DATETIME NULL
+  ) DEFAULT CHARSET=utf8mb4`,
+  // Anonymous: only which plan was added to a cart, and when.
+  `CREATE TABLE IF NOT EXISTS cart_adds (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    plan_id VARCHAR(255) NOT NULL,
+    created_at DATETIME NOT NULL,
+    INDEX (created_at)
+  ) DEFAULT CHARSET=utf8mb4`,
 ];
 
 // Columns added after a table already existed in production. Plain ADD

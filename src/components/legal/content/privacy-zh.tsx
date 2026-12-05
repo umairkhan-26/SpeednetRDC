@@ -4,6 +4,7 @@ import { H2, P, UL, V } from "@/components/legal/LegalPage";
 import { AdSentence, ExtraAdCookies, ExtraAdSharing } from "./ad-partners";
 import { SocialSignInCookies, SocialSignInData, SocialSignInRetention } from "./social-sign-in";
 import { ReviewsData, ReviewsRetention } from "./reviews";
+import { OffersRewardsData, OffersRewardsRetention, RewardsStorage } from "./offers-and-rewards";
 
 export default function PrivacyZh() {
   return (
@@ -43,6 +44,7 @@ export default function PrivacyZh() {
         </li>
         <SocialSignInData locale="zh" />
         <ReviewsData locale="zh" />
+        <OffersRewardsData locale="zh" />
         <li>
           <strong>安全：</strong>为防止他人猜测登录链接和密码，我们使用您 IP 地址的加扰（哈希）形式统计失败次数，并在 24 小时后删除。我们不将您的 IP 地址与订单一起保存。法律依据：正当利益（保障账户和服务安全）。
         </li>
@@ -77,6 +79,7 @@ export default function PrivacyZh() {
           <strong>snrdc_cart</strong>：在您的浏览器中记住购物车里的套餐，直到您购买或移除为止。
         </li>
         <SocialSignInCookies locale="zh" />
+        <RewardsStorage locale="zh" />
       </UL>
       <P>
         <strong>Meta（Facebook）广告 Cookie</strong>（仅在您接受时）：您首次访问时，我们会询问您是否接受。在您点击“接受”之前，不会加载任何来自 Meta 的内容；如果您点击“拒绝”，不会向 Meta 发送任何信息。如果您接受，Meta
@@ -125,6 +128,7 @@ export default function PrivacyZh() {
         <li>登录链接：过期一天后删除（链接 15 分钟后过期）。</li>
         <SocialSignInRetention locale="zh" />
         <ReviewsRetention locale="zh" />
+        <OffersRewardsRetention locale="zh" />
         <li>用于安全目的的哈希 IP 地址：24 小时。</li>
         <li>
           <AdSentence locale="zh" name="retention">

@@ -28,7 +28,9 @@
     "shipping": "Versand",
     "support": "Support",
     "reviews": "Bewertungen",
-    "promoCodes": "Aktionscodes", "rewards": "Prämien"
+    "promoCodes": "Aktionscodes",
+    "rewards": "Prämien",
+    "offers": "Angebote"
   },
   "clock": {
     "clockedInSince": "Eingestempelt seit {time}",
@@ -774,5 +776,40 @@
     "discount": "Rabatt",
     "date": "Datum",
     "refunded": "Erstattet"
+  },
+  "offers": {
+    "title": "Interessierte Kunden",
+    "subtitle": "Personen, die Angebote angefordert und per E-Mail bestätigt haben. Sonst wird niemand aufgeführt.",
+    "email": "E-Mail",
+    "language": "Sprache",
+    "lookedAt": "Angesehene Tarife",
+    "since": "Angemeldet",
+    "bought": "Seitdem gekauft",
+    "yes": "Ja",
+    "no": "Nein",
+    "lastOffer": "Letztes Angebot",
+    "empty": "Noch niemand angemeldet.",
+    "write": "Angebot senden",
+    "who": "Geht an alle, die seit der Anmeldung nichts gekauft und in den letzten {days} Tagen kein Angebot erhalten haben: derzeit {due}, höchstens {max} pro Versand.",
+    "allLanguages": "Alle Sprachen",
+    "subject": "Betreff",
+    "message": "Nachricht (in der Sprache der Empfänger)",
+    "code": "Aktionscode (optional, zuerst auf der Seite Aktionscodes anlegen)",
+    "confirm": "Ich habe Text und Code geprüft und möchte jetzt senden.",
+    "test": "Test an mich senden",
+    "send": "Angebot senden",
+    "sent": "Gesendet: {sent}. Fehlgeschlagen: {failed}.",
+    "testOk": "Test-E-Mail an Ihre Adresse gesendet.",
+    "testFailed": "Die Test-E-Mail konnte nicht gesendet werden.",
+    "errors": {
+      "empty": "Bitte Betreff und Nachricht eingeben.",
+      "confirm": "Vor dem Senden das Kästchen ankreuzen."
+    },
+    "figures": "In den Warenkorb, letzte 30 Tage",
+    "figuresHint": "Ohne Namen oder E-Mail-Adressen gezählt. Verkäufe sind bezahlte Bestellungen desselben Tarifs.",
+    "plan": "Tarif",
+    "adds": "In den Warenkorb",
+    "sales": "Verkauft",
+    "noFigures": "Noch nichts gezählt."
   }
 }

@@ -342,7 +342,8 @@
     "cart": "Votre panier",
     "reviews": "Avis clients",
     "review": "Donner un avis",
-    "unsubscribe": "E-mails de demande d’avis"
+    "unsubscribe": "E-mails de demande d’avis",
+    "offers": "Offres par e-mail"
   },
   "format": {
     "unlimited": "Illimité",
@@ -1183,6 +1184,42 @@
       "friendApplied": "La remise de {percent} % de votre ami est appliquée.",
       "friendCustomer": "La remise d’invitation est réservée à une première commande, et pas avec votre propre lien.",
       "friendOrder": "La remise d’invitation ne s’applique pas à cette commande. Il faut au moins 10 €, et elle n’existe pas sur tous les forfaits."
+    }
+  },
+  "offers": {
+    "signup": {
+      "label": "Envoyez-moi des offres et des réductions par e-mail.",
+      "email": "Votre adresse e-mail",
+      "button": "M'inscrire",
+      "done": "Vérifiez votre boîte mail : si cette adresse n'est pas encore inscrite, nous avons envoyé un lien de confirmation.",
+      "invalid": "Saisissez une adresse e-mail valide.",
+      "error": "Cela n'a pas fonctionné. Réessayez plus tard.",
+      "note": "Nous vous enverrons un lien de confirmation. Vous pouvez arrêter à tout moment.",
+      "privacy": "Politique de confidentialité"
+    },
+    "confirm": {
+      "title": "Confirmez vos e-mails d'offres",
+      "text": "Envoyer des offres et des réductions à {email} ?",
+      "button": "Oui, envoyez-moi les offres",
+      "done": "C'est fait. Nous vous écrirons quand nous aurons une offre.",
+      "error": "Ce lien ne fonctionne plus. Réinscrivez-vous sur notre site."
+    },
+    "stop": {
+      "title": "Arrêter les e-mails d'offres",
+      "text": "Ne plus envoyer d'offres à {email} ?",
+      "button": "Arrêter ces e-mails",
+      "done": "C'est fait. Vous ne recevrez plus d'offres de notre part.",
+      "error": "Cela n'a pas fonctionné. Réessayez plus tard."
+    },
+    "email": {
+      "subject": "Veuillez confirmer : offres SpeedNetRDC",
+      "body": "Quelqu'un, vous nous l'espérons, nous a demandé d'envoyer des offres et des réductions à cette adresse. Confirmez avec le bouton ci-dessous.",
+      "button": "Confirmer",
+      "ignore": "Si ce n'était pas vous, ignorez cet e-mail : rien d'autre ne sera envoyé.",
+      "code": "Votre code : {code} (à saisir au paiement).",
+      "shop": "Voir les forfaits",
+      "why": "Vous recevez cet e-mail parce que vous avez demandé des offres à SpeedNetRDC.",
+      "stop": "Se désabonner"
     }
   }
 }

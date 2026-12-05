@@ -4,6 +4,7 @@ import { H2, P, UL, V } from "@/components/legal/LegalPage";
 import { AdSentence, ExtraAdCookies, ExtraAdSharing } from "./ad-partners";
 import { SocialSignInCookies, SocialSignInData, SocialSignInRetention } from "./social-sign-in";
 import { ReviewsData, ReviewsRetention } from "./reviews";
+import { OffersRewardsData, OffersRewardsRetention, RewardsStorage } from "./offers-and-rewards";
 
 export default function PrivacyNl() {
   return (
@@ -56,6 +57,7 @@ export default function PrivacyNl() {
         </li>
         <SocialSignInData locale="nl" />
         <ReviewsData locale="nl" />
+        <OffersRewardsData locale="nl" />
         <li>
           <strong>Beveiliging:</strong> om te voorkomen dat iemand inloglinks en wachtwoorden raadt, tellen we mislukte pogingen met een
           versleutelde (gehashte) vorm van je IP-adres, die we na 24 uur wissen. We bewaren je IP-adres niet bij je bestelling. Rechtsgrond:
@@ -96,6 +98,7 @@ export default function PrivacyNl() {
           <strong>snrdc_cart</strong> — onthoudt in je browser de abonnementen in je winkelmandje totdat je ze koopt of verwijdert.
         </li>
         <SocialSignInCookies locale="nl" />
+        <RewardsStorage locale="nl" />
       </UL>
       <P>
         <strong>Advertentiecookies van Meta (Facebook)</strong> (alleen als je aanvaardt): bij je eerste bezoek vragen we of je ze aanvaardt.
@@ -155,6 +158,7 @@ export default function PrivacyNl() {
         <li>Inloglinks: gewist een dag nadat ze verlopen (ze verlopen na 15 minuten).</li>
         <SocialSignInRetention locale="nl" />
         <ReviewsRetention locale="nl" />
+        <OffersRewardsRetention locale="nl" />
         <li>Gehashte IP-adressen voor beveiliging: 24 uur.</li>
         <li>
           <AdSentence locale="nl" name="retention">

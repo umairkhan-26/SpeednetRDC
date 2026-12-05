@@ -11,6 +11,7 @@ import PaymentSection from "@/components/checkout/PaymentSection";
 import CartSection from "@/components/checkout/CartSection";
 import CartSummarySidebar from "@/components/checkout/CartSummarySidebar";
 import PromoCodeField, { type AppliedPromo } from "@/components/checkout/PromoCodeField";
+import OffersSignup from "@/components/offers/OffersSignup";
 import { calculateCartTotals } from "@/lib/pricing";
 import RewardsBox from "@/components/rewards/RewardsBox";
 import { useCheckoutRewards } from "@/components/rewards/use-checkout-rewards";
@@ -186,6 +187,7 @@ export default function CheckoutClient({
             showErrors={showErrors}
             signIn={customer ? null : { providers, checkout: { planId: fromCart ? "" : items[0].plan.id, topUp: isTopUp, cart: fromCart }, failedProvider }}
           />
+          <OffersSignup planIds={items.map((i) => i.plan.id)} defaultEmail={email} className="mt-4" />
         </section>
 
         {fromCart ? (

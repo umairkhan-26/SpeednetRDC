@@ -342,7 +342,8 @@
     "cart": "Your cart",
     "reviews": "Customer reviews",
     "review": "Write a review",
-    "unsubscribe": "Review emails"
+    "unsubscribe": "Review emails",
+    "offers": "Offers by email"
   },
   "format": {
     "unlimited": "Unlimited",
@@ -1183,6 +1184,42 @@
       "friendApplied": "Your friend’s {percent}% discount is applied.",
       "friendCustomer": "The invite discount is only for a first order, and not for your own link.",
       "friendOrder": "The invite discount doesn’t apply to this order. It needs €10 or more and isn’t available on every plan."
+    }
+  },
+  "offers": {
+    "signup": {
+      "label": "Email me offers and discounts.",
+      "email": "Your email address",
+      "button": "Sign me up",
+      "done": "Check your inbox: if this address isn't signed up yet, we've sent a link to confirm.",
+      "invalid": "Enter a valid email address.",
+      "error": "That didn't work. Please try again later.",
+      "note": "We'll email you a link to confirm. You can stop at any time.",
+      "privacy": "Privacy Policy"
+    },
+    "confirm": {
+      "title": "Confirm your offer emails",
+      "text": "Send offers and discounts to {email}?",
+      "button": "Yes, send me offers",
+      "done": "Done. We'll email you when we have an offer.",
+      "error": "This link no longer works. Please sign up again on our website."
+    },
+    "stop": {
+      "title": "Stop offer emails",
+      "text": "Stop sending offers to {email}?",
+      "button": "Stop these emails",
+      "done": "Done. You won't get any more offers from us.",
+      "error": "That didn't work. Please try again later."
+    },
+    "email": {
+      "subject": "Please confirm: offers from SpeedNetRDC",
+      "body": "Someone, hopefully you, asked us to email offers and discounts to this address. Confirm with the button below.",
+      "button": "Confirm",
+      "ignore": "If this wasn't you, ignore this email and nothing more will be sent.",
+      "code": "Your code: {code} (enter it at checkout).",
+      "shop": "See the plans",
+      "why": "You get this because you asked SpeedNetRDC for offers.",
+      "stop": "Unsubscribe"
     }
   }
 }

@@ -126,20 +126,20 @@ export const POLICY = {
   shippingAddressMonths: "6",
 };
 
-export const LEGAL_LAST_UPDATED = "1 December 2026";
+export const LEGAL_LAST_UPDATED = "5 December 2026";
 /** The same date written out per language (keep in step with LEGAL_LAST_UPDATED). */
 export const LEGAL_LAST_UPDATED_BY_LOCALE: Record<string, string> = {
-  en: "1 December 2026",
-  fr: "1er décembre 2026",
-  es: "1 de diciembre de 2026",
-  pt: "1 de dezembro de 2026",
-  nl: "1 december 2026",
-  de: "1. Dezember 2026",
-  it: "1° dicembre 2026",
-  ar: "1 ديسمبر 2026",
-  zh: "2026年12月1日",
-  ja: "2026年12月1日",
-  ko: "2026년 12월 1일",
+  en: "5 December 2026",
+  fr: "5 décembre 2026",
+  es: "5 de diciembre de 2026",
+  pt: "5 de dezembro de 2026",
+  nl: "5 december 2026",
+  de: "5. Dezember 2026",
+  it: "5 dicembre 2026",
+  ar: "5 ديسمبر 2026",
+  zh: "2026年12月5日",
+  ja: "2026年12月5日",
+  ko: "2026년 12월 5일",
 };
 
 export const isPlaceholder = (value: string) => value.startsWith("[") && value.endsWith("]");

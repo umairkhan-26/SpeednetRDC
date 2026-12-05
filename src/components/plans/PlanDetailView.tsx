@@ -7,6 +7,7 @@ import { Check, Clock, Database, Network, ShieldCheck, ShoppingCart, Signal, Sma
 import type { Plan } from "@/lib/types";
 import { useCheckoutStore } from "@/lib/store/checkout-store";
 import { useCartStore } from "@/lib/store/cart-store";
+import { countCartAdd } from "@/components/offers/count-cart-add";
 import { MAX_CART_ESIMS } from "@/lib/cart";
 import { LinkButton, Button } from "@/components/ui/Button";
 import { EsimSalesPausedNotice } from "@/components/checkout/EsimSalesPaused";
@@ -51,13 +52,17 @@ export default function PlanDetailView({
 
   function handleBuy() {
     trackMeta("AddToCart", metaParams);
+    countCartAdd(plan.id);
     startCheckout(plan, mode);
     router.push("/checkout");
   }
 
   function handleAddToCart() {
     const ok = addToCart(plan);
-    if (ok) trackMeta("AddToCart", metaParams);
+    if (ok) {
+      trackMeta("AddToCart", metaParams);
+      countCartAdd(plan.id);
+    }
     setAdded(ok ? "yes" : "full");
   }
 

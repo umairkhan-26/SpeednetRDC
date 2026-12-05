@@ -28,7 +28,9 @@
     "shipping": "Envíos",
     "support": "Soporte",
     "reviews": "Opiniones",
-    "promoCodes": "Códigos promocionales", "rewards": "Recompensas"
+    "promoCodes": "Códigos promocionales",
+    "rewards": "Recompensas",
+    "offers": "Ofertas"
   },
   "clock": {
     "clockedInSince": "En turno desde las {time}",
@@ -774,5 +776,40 @@
     "discount": "Descuento",
     "date": "Fecha",
     "refunded": "Reembolsado"
+  },
+  "offers": {
+    "title": "Clientes interesados",
+    "subtitle": "Personas que pidieron ofertas y lo confirmaron por correo. No aparece nadie más.",
+    "email": "Correo",
+    "language": "Idioma",
+    "lookedAt": "Planes vistos",
+    "since": "Alta",
+    "bought": "Ha comprado después",
+    "yes": "Sí",
+    "no": "No",
+    "lastOffer": "Última oferta",
+    "empty": "Nadie se ha apuntado todavía.",
+    "write": "Enviar una oferta",
+    "who": "Se envía a quienes no han comprado desde el alta y no recibieron oferta en los últimos {days} días: {due} ahora, máximo {max} por envío.",
+    "allLanguages": "Todos los idiomas",
+    "subject": "Asunto",
+    "message": "Mensaje (en el idioma de los destinatarios)",
+    "code": "Código promocional (opcional, créalo antes en la página de códigos)",
+    "confirm": "He revisado el texto y el código y quiero enviarlo ahora.",
+    "test": "Enviarme una prueba",
+    "send": "Enviar oferta",
+    "sent": "Enviados: {sent}. Fallidos: {failed}.",
+    "testOk": "Correo de prueba enviado a tu dirección.",
+    "testFailed": "No se pudo enviar el correo de prueba.",
+    "errors": {
+      "empty": "Escribe un asunto y un mensaje.",
+      "confirm": "Marca la casilla antes de enviar."
+    },
+    "figures": "Añadidos al carrito, últimos 30 días",
+    "figuresHint": "Se cuentan sin nombres ni correos. Las ventas son pedidos pagados del mismo plan.",
+    "plan": "Plan",
+    "adds": "Añadidos al carrito",
+    "sales": "Vendidos",
+    "noFigures": "Aún no se ha contado nada."
   }
 }

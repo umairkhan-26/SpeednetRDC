@@ -4,6 +4,7 @@ import { H2, P, UL, V } from "@/components/legal/LegalPage";
 import { AdSentence, ExtraAdCookies, ExtraAdSharing } from "./ad-partners";
 import { SocialSignInCookies, SocialSignInData, SocialSignInRetention } from "./social-sign-in";
 import { ReviewsData, ReviewsRetention } from "./reviews";
+import { OffersRewardsData, OffersRewardsRetention, RewardsStorage } from "./offers-and-rewards";
 
 export default function PrivacyEn() {
   return (
@@ -49,6 +50,7 @@ export default function PrivacyEn() {
         </li>
         <SocialSignInData locale="en" />
         <ReviewsData locale="en" />
+        <OffersRewardsData locale="en" />
         <li>
           <strong>Security:</strong> to stop people guessing sign-in links and passwords, we count failed attempts using a scrambled
           (hashed) form of your IP address, which we delete after 24 hours. We do not store your IP address with your order. Legal basis:
@@ -88,6 +90,7 @@ export default function PrivacyEn() {
           <strong>snrdc_cart</strong> — remembers the plans in your cart, in your browser, until you buy or remove them.
         </li>
         <SocialSignInCookies locale="en" />
+        <RewardsStorage locale="en" />
       </UL>
       <P>
         <strong>Meta (Facebook) advertising cookies</strong> (only if you accept): when you first visit, we ask whether you accept them. Nothing
@@ -145,6 +148,7 @@ export default function PrivacyEn() {
         <li>Sign-in links: deleted one day after they expire (they expire after 15 minutes).</li>
         <SocialSignInRetention locale="en" />
         <ReviewsRetention locale="en" />
+        <OffersRewardsRetention locale="en" />
         <li>Hashed IP addresses used for security: 24 hours.</li>
         <li>
           <AdSentence locale="en" name="retention">

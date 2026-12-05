@@ -342,7 +342,8 @@
     "cart": "Ihr Warenkorb",
     "reviews": "Kundenbewertungen",
     "review": "Bewertung schreiben",
-    "unsubscribe": "Bewertungs-E-Mails"
+    "unsubscribe": "Bewertungs-E-Mails",
+    "offers": "Angebote per E-Mail"
   },
   "format": {
     "unlimited": "Unbegrenzt",
@@ -1183,6 +1184,42 @@
       "friendApplied": "Dein Einladungsrabatt von {percent} % ist angewendet.",
       "friendCustomer": "Der Einladungsrabatt gilt nur für die erste Bestellung und nicht mit dem eigenen Link.",
       "friendOrder": "Der Einladungsrabatt gilt für diese Bestellung nicht. Er braucht mindestens 10 € und gilt nicht für alle Tarife."
+    }
+  },
+  "offers": {
+    "signup": {
+      "label": "Schickt mir Angebote und Rabatte per E-Mail.",
+      "email": "Ihre E-Mail-Adresse",
+      "button": "Anmelden",
+      "done": "Bitte prüfen Sie Ihr Postfach: Falls diese Adresse noch nicht angemeldet ist, haben wir einen Bestätigungslink geschickt.",
+      "invalid": "Geben Sie eine gültige E-Mail-Adresse ein.",
+      "error": "Das hat nicht geklappt. Bitte versuchen Sie es später erneut.",
+      "note": "Wir schicken Ihnen einen Link zur Bestätigung. Sie können jederzeit abbestellen.",
+      "privacy": "Datenschutzerklärung"
+    },
+    "confirm": {
+      "title": "Angebots-E-Mails bestätigen",
+      "text": "Angebote und Rabatte an {email} senden?",
+      "button": "Ja, Angebote senden",
+      "done": "Erledigt. Wir schreiben Ihnen, wenn wir ein Angebot haben.",
+      "error": "Dieser Link funktioniert nicht mehr. Bitte melden Sie sich auf unserer Website erneut an."
+    },
+    "stop": {
+      "title": "Angebots-E-Mails abbestellen",
+      "text": "Keine Angebote mehr an {email} senden?",
+      "button": "Abbestellen",
+      "done": "Erledigt. Sie erhalten keine Angebote mehr von uns.",
+      "error": "Das hat nicht geklappt. Bitte versuchen Sie es später erneut."
+    },
+    "email": {
+      "subject": "Bitte bestätigen: Angebote von SpeedNetRDC",
+      "body": "Jemand, hoffentlich Sie, hat uns gebeten, Angebote und Rabatte an diese Adresse zu senden. Bestätigen Sie mit der Schaltfläche unten.",
+      "button": "Bestätigen",
+      "ignore": "Falls Sie das nicht waren, ignorieren Sie diese E-Mail. Es wird nichts weiter gesendet.",
+      "code": "Ihr Code: {code} (beim Bezahlen eingeben).",
+      "shop": "Tarife ansehen",
+      "why": "Sie erhalten diese E-Mail, weil Sie bei SpeedNetRDC Angebote angefordert haben.",
+      "stop": "Abbestellen"
     }
   }
 }

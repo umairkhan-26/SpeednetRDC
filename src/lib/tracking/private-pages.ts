@@ -4,7 +4,7 @@
 // them, whatever the visitor accepted. The Google / Apple confirmation page is
 // kept out too, as it shows the visitor's email address. Browser-only.
 
-const PRIVATE_PATH = /^\/[a-z]{2}\/(order|login\/verify|login\/link|review|unsubscribe)(\/|$)/;
+const PRIVATE_PATH = /^\/[a-z]{2}\/(order|login\/verify|login\/link|review|unsubscribe|offers)(\/|$)/;
 const PRIVATE_QUERY = /[?&](session_id|token)=/;
 
 // A page first opened on a private address stays untracked until the next full

@@ -4,6 +4,7 @@ import { H2, P, UL, V } from "@/components/legal/LegalPage";
 import { AdSentence, ExtraAdCookies, ExtraAdSharing } from "./ad-partners";
 import { SocialSignInCookies, SocialSignInData, SocialSignInRetention } from "./social-sign-in";
 import { ReviewsData, ReviewsRetention } from "./reviews";
+import { OffersRewardsData, OffersRewardsRetention, RewardsStorage } from "./offers-and-rewards";
 
 export default function PrivacyDe() {
   return (
@@ -56,6 +57,7 @@ export default function PrivacyDe() {
         </li>
         <SocialSignInData locale="de" />
         <ReviewsData locale="de" />
+        <OffersRewardsData locale="de" />
         <li>
           <strong>Sicherheit:</strong> Damit niemand Anmeldelinks und Passwörter erraten kann, zählen wir Fehlversuche anhand einer
           verschlüsselten (gehashten) Form Ihrer IP-Adresse, die wir nach 24 Stunden löschen. Ihre IP-Adresse speichern wir nicht mit Ihrer
@@ -96,6 +98,7 @@ export default function PrivacyDe() {
           <strong>snrdc_cart</strong> — merkt sich in Ihrem Browser die Tarife in Ihrem Warenkorb, bis Sie sie kaufen oder entfernen.
         </li>
         <SocialSignInCookies locale="de" />
+        <RewardsStorage locale="de" />
       </UL>
       <P>
         <strong>Werbe-Cookies von Meta (Facebook)</strong> (nur mit Ihrer Zustimmung): Beim ersten Besuch fragen wir, ob Sie sie akzeptieren.
@@ -155,6 +158,7 @@ export default function PrivacyDe() {
         <li>Anmeldelinks: gelöscht einen Tag nach Ablauf (sie laufen nach 15 Minuten ab).</li>
         <SocialSignInRetention locale="de" />
         <ReviewsRetention locale="de" />
+        <OffersRewardsRetention locale="de" />
         <li>Gehashte IP-Adressen für die Sicherheit: 24 Stunden.</li>
         <li>
           <AdSentence locale="de" name="retention">
