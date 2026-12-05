@@ -124,7 +124,34 @@
       "open": "未解決",
       "resolved": "解決済み"
     },
-    "revenueNoteSim": "お客様の支払額（5%の税・手数料を含む）。うちSIMカード販売は{amount}（カード代・プラン・送料控除後の利益は{profit}）。"
+    "revenueNoteSim": "お客様の支払額（5%の税・手数料を含む）。うちSIMカード販売は{amount}（カード代・プラン・送料控除後の利益は{profit}）。",
+    "activityTitle": "ショップの動き",
+    "cartAdds": "カート追加（30日）",
+    "cartNote": "直近24時間：{today}件",
+    "checkouts": "決済開始（30日）",
+    "checkoutsNote": "支払い済み{paid}件、未払い{unpaid}件",
+    "subscribers": "お得な情報の登録",
+    "subscribersNote": "メールで確認済み",
+    "coins": "お客様の保有SpeedNetコイン",
+    "coinsNote": "コイン保有者：{holders}人",
+    "invites": "利用された招待",
+    "invitesNote": "友達の招待による支払い済み初回注文",
+    "support": "未対応の問い合わせ",
+    "supportNote": "未読：{unread}件",
+    "unpaidTitle": "未払いの決済（過去30日）",
+    "unpaidIntro": "支払いまで進み、支払わなかった方です。配信登録がない限り、お得な情報を送らないでください。",
+    "noUnpaid": "未払いの決済はありません。",
+    "recentSupport": "最近の問い合わせ",
+    "noSupport": "問い合わせはありません。",
+    "supportStatus": {
+      "open": "未対応",
+      "answered": "回答済み",
+      "resolved": "解決済み"
+    },
+    "recentCarts": "最近のカート追加",
+    "recentCartsNote": "ベルギー時間。氏名やメールアドレスは記録しません。",
+    "noCarts": "カートへの追加はまだありません。",
+    "unknownCountry": "国不明"
   },
   "badges": {
     "payment": {

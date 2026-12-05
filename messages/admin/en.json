@@ -124,7 +124,34 @@
       "open": "Open",
       "resolved": "Resolved"
     },
-    "revenueNoteSim": "What customers paid, incl. the 5% taxes & fees line. Includes {amount} from SIM card sales ({profit} profit on those, after card, plan and postage costs)."
+    "revenueNoteSim": "What customers paid, incl. the 5% taxes & fees line. Includes {amount} from SIM card sales ({profit} profit on those, after card, plan and postage costs).",
+    "activityTitle": "Shop activity",
+    "cartAdds": "Added to cart (30 days)",
+    "cartNote": "{today} in the last 24 hours",
+    "checkouts": "Checkouts (30 days)",
+    "checkoutsNote": "{paid} paid, {unpaid} not paid",
+    "subscribers": "Offer sign-ups",
+    "subscribersNote": "Confirmed by email",
+    "coins": "SpeedNet Coins held",
+    "coinsNote": "Customers with coins: {holders}",
+    "invites": "Invitations used",
+    "invitesNote": "Paid first orders through a friend",
+    "support": "Open support requests",
+    "supportNote": "Unread: {unread}",
+    "unpaidTitle": "Unpaid checkouts (last 30 days)",
+    "unpaidIntro": "Reached payment but didn’t pay. Don’t send them offers unless they are on the Offers list.",
+    "noUnpaid": "No unpaid checkouts.",
+    "recentSupport": "Recent support requests",
+    "noSupport": "No support requests.",
+    "supportStatus": {
+      "open": "Open",
+      "answered": "Answered",
+      "resolved": "Resolved"
+    },
+    "recentCarts": "Latest additions to cart",
+    "recentCartsNote": "Belgian time. No names or emails are recorded.",
+    "noCarts": "Nothing added to a cart yet.",
+    "unknownCountry": "Unknown country"
   },
   "badges": {
     "payment": {

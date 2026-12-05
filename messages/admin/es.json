@@ -124,7 +124,34 @@
       "open": "Abierta",
       "resolved": "Resuelta"
     },
-    "revenueNoteSim": "Lo que pagaron los clientes, incl. la línea de impuestos y tasas del 5 %. Incluye {amount} de ventas de tarjetas SIM ({profit} de beneficio, tras costes de tarjeta, plan y envío)."
+    "revenueNoteSim": "Lo que pagaron los clientes, incl. la línea de impuestos y tasas del 5 %. Incluye {amount} de ventas de tarjetas SIM ({profit} de beneficio, tras costes de tarjeta, plan y envío).",
+    "activityTitle": "Actividad de la tienda",
+    "cartAdds": "Añadidos al carrito (30 días)",
+    "cartNote": "{today} en las últimas 24 horas",
+    "checkouts": "Pagos iniciados (30 días)",
+    "checkoutsNote": "{paid} pagados, {unpaid} sin pagar",
+    "subscribers": "Suscripciones a ofertas",
+    "subscribersNote": "Confirmadas por correo",
+    "coins": "SpeedNet Coins acumuladas",
+    "coinsNote": "Clientes con monedas: {holders}",
+    "invites": "Invitaciones usadas",
+    "invitesNote": "Primeros pedidos pagados a través de un amigo",
+    "support": "Solicitudes de ayuda abiertas",
+    "supportNote": "Sin leer: {unread}",
+    "unpaidTitle": "Pagos sin completar (últimos 30 días)",
+    "unpaidIntro": "Llegaron al pago y no pagaron. No les envíes ofertas si no están en la lista de ofertas.",
+    "noUnpaid": "No hay pagos sin completar.",
+    "recentSupport": "Solicitudes de ayuda recientes",
+    "noSupport": "No hay solicitudes.",
+    "supportStatus": {
+      "open": "Abierta",
+      "answered": "Respondida",
+      "resolved": "Resuelta"
+    },
+    "recentCarts": "Últimos añadidos al carrito",
+    "recentCartsNote": "Hora de Bélgica. No se registran nombres ni correos.",
+    "noCarts": "Todavía no se ha añadido nada.",
+    "unknownCountry": "País desconocido"
   },
   "badges": {
     "payment": {

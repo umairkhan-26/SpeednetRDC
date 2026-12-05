@@ -124,7 +124,34 @@
       "open": "Open",
       "resolved": "Opgelost"
     },
-    "revenueNoteSim": "Wat klanten betaalden, incl. de regel van 5% belastingen en kosten. Inclusief {amount} uit simkaartverkoop ({profit} winst daarop, na kaart-, pakket- en portokosten)."
+    "revenueNoteSim": "Wat klanten betaalden, incl. de regel van 5% belastingen en kosten. Inclusief {amount} uit simkaartverkoop ({profit} winst daarop, na kaart-, pakket- en portokosten).",
+    "activityTitle": "Winkelactiviteit",
+    "cartAdds": "In winkelwagen (30 dagen)",
+    "cartNote": "{today} in de laatste 24 uur",
+    "checkouts": "Afrekenpogingen (30 dagen)",
+    "checkoutsNote": "{paid} betaald, {unpaid} niet betaald",
+    "subscribers": "Aanmeldingen voor aanbiedingen",
+    "subscribersNote": "Per e-mail bevestigd",
+    "coins": "SpeedNet Coins in bezit",
+    "coinsNote": "Klanten met coins: {holders}",
+    "invites": "Gebruikte uitnodigingen",
+    "invitesNote": "Betaalde eerste bestellingen via een vriend",
+    "support": "Openstaande hulpvragen",
+    "supportNote": "Ongelezen: {unread}",
+    "unpaidTitle": "Niet-betaalde afrekeningen (laatste 30 dagen)",
+    "unpaidIntro": "Kwamen bij de betaling maar betaalden niet. Stuur ze geen aanbiedingen als ze niet op de aanbiedingenlijst staan.",
+    "noUnpaid": "Geen niet-betaalde afrekeningen.",
+    "recentSupport": "Recente hulpvragen",
+    "noSupport": "Geen hulpvragen.",
+    "supportStatus": {
+      "open": "Open",
+      "answered": "Beantwoord",
+      "resolved": "Opgelost"
+    },
+    "recentCarts": "Laatste toevoegingen aan de winkelwagen",
+    "recentCartsNote": "Belgische tijd. Er worden geen namen of e-mailadressen vastgelegd.",
+    "noCarts": "Nog niets in een winkelwagen gelegd.",
+    "unknownCountry": "Onbekend land"
   },
   "badges": {
     "payment": {

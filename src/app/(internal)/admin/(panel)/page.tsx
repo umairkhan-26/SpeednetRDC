@@ -1,16 +1,16 @@
 import {
   countActiveStaffNow,
-  countOpenComplaints,
   getOrderStats,
   getOrdersByDay,
   getRevenueByDay,
   getTopCountries,
-  listRecentComplaints,
   listRecentOrders,
 } from "@/lib/staff/repository";
+import { getShopActivity } from "@/lib/staff/activity";
 import { listOrdersNeedingProvisioning } from "@/lib/checkout/orders-repository";
 import { countAvailableEsims } from "@/lib/transatel/inventory";
 import { formatPrice } from "@/lib/format";
+import { getPlanById } from "@/data/plans";
 import Flag from "@/components/ui/Flag";
 import StatCard from "./StatCard";
 import { OrdersChart, RevenueChart, TopCountriesDonut } from "./DashboardCharts";
@@ -35,28 +35,47 @@ function formatDateTime(iso: string, locale: string): string {
   });
 }
 
-const COMPLAINT_STATUS_STYLES: Record<string, string> = {
+const TICKET_STYLES: Record<string, string> = {
   open: "bg-orange/10 text-orange",
+  answered: "bg-ink/5 text-ink",
   resolved: "bg-green-100 text-green-700",
 };
 
 export default async function AdminDashboardPage() {
   const t = await getAdminT();
   const d = (key: string, values?: Record<string, string | number>) => t(`dashboard.${key}`, values);
-  const [orderStats, activeStaff, openComplaints, revenueByDay, ordersByDay, topCountries, recentOrders, recentComplaints, needsProvisioning] =
+  const [orderStats, activeStaff, revenueByDay, ordersByDay, topCountries, recentOrders, needsProvisioning, activity] =
     await Promise.all([
       getOrderStats(),
       countActiveStaffNow(),
-      countOpenComplaints(),
       getRevenueByDay(14),
       getOrdersByDay(14),
       getTopCountries(6),
       listRecentOrders(8),
-      listRecentComplaints(5),
       listOrdersNeedingProvisioning(),
+      getShopActivity(),
     ]);
   // A stock-count failure must never break the dashboard.
   const esimStock = await countAvailableEsims().catch(() => null);
+
+  const { carts, recentCarts, checkouts, unpaid, subscribers, rewards, support } = activity;
+  const regions = new Intl.DisplayNames([adminDateLocale(t.locale)], { type: "region" });
+  // The business is in Belgium; the server's own clock may be on another time.
+  const cartTime = (iso: string) =>
+    new Date(iso).toLocaleString(adminDateLocale(t.locale), { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "Europe/Brussels" });
+  const planName = (id: string) => {
+    const plan = getPlanById(id);
+    return plan ? `${plan.name} · ${plan.dataAmountGb === "unlimited" ? "∞" : `${plan.dataAmountGb} GB`} · ${plan.validityDays} d` : id;
+  };
+  const figure = (n: number | undefined) => (n === undefined ? "—" : String(n));
+  const shop = [
+    { href: "/admin/offers?days=30", label: d("cartAdds"), value: figure(carts?.month), note: carts && d("cartNote", { today: carts.day }) },
+    { href: "#unpaid", label: d("checkouts"), value: figure(checkouts?.started), note: checkouts && d("checkoutsNote", { paid: checkouts.paid, unpaid: checkouts.started - checkouts.paid }) },
+    { href: "/admin/offers", label: d("subscribers"), value: figure(subscribers?.total), note: d("subscribersNote") },
+    { href: "/admin/rewards", label: d("coins"), value: figure(rewards?.coins), note: rewards && d("coinsNote", { holders: rewards.holders }) },
+    { href: "/admin/rewards", label: d("invites"), value: figure(rewards?.invites), note: d("invitesNote") },
+    { href: "/admin/support", label: d("support"), value: figure(support?.open), note: support && d("supportNote", { unread: support.unread }), warn: Boolean(support?.unread) },
+  ];
 
   return (
     <div className="space-y-8">
@@ -136,7 +155,7 @@ export default async function AdminDashboardPage() {
         />
       </div>
 
-      <div className="grid grid-cols-2 gap-4 lg:grid-cols-5">
+      <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
         <StatCard
           label={d("esimStock")}
           value={esimStock === null ? "—" : String(esimStock)}
@@ -145,8 +164,18 @@ export default async function AdminDashboardPage() {
         />
         <StatCard label={d("totalOrders")} value={String(orderStats.totalOrders)} />
         <StatCard label={d("activeStaff")} value={String(activeStaff)} />
-        <StatCard label={d("totalComplaints")} value={String(openComplaints)} />
         <StatCard label={d("conversionRate")} value={`${orderStats.conversionRate.toFixed(1)}%`} />
+      </div>
+
+      <div>
+        <h2 className="mb-3 text-lg font-bold text-ink">{d("activityTitle")}</h2>
+        <div className="grid grid-cols-2 gap-4 lg:grid-cols-3">
+          {shop.map((card) => (
+            <Link key={card.label} href={card.href} className="rounded-2xl *:h-full hover:opacity-80">
+              <StatCard label={card.label} value={card.value} note={card.note} warn={card.warn} />
+            </Link>
+          ))}
+        </div>
       </div>
 
       <div className="grid gap-5 lg:grid-cols-2">
@@ -164,6 +193,55 @@ export default async function AdminDashboardPage() {
         <p className="text-sm font-semibold text-ink">{d("topCountries")}</p>
         <div className="mt-2">
           <TopCountriesDonut data={topCountries} />
+        </div>
+      </div>
+
+      <div className="rounded-2xl border border-line bg-white">
+        <div className="border-b border-line px-5 py-4">
+          <p className="text-sm font-semibold text-ink">{d("recentCarts")}</p>
+          <p className="mt-0.5 text-xs text-muted">{d("recentCartsNote")}</p>
+        </div>
+        <div className="divide-y divide-line">
+          {!recentCarts?.length ? (
+            <p className="px-5 py-4 text-sm text-muted">{recentCarts ? d("noCarts") : "—"}</p>
+          ) : (
+            recentCarts.map((c) => (
+              <div key={c.id} className="flex flex-wrap items-center justify-between gap-3 px-5 py-3 text-sm">
+                <div className="min-w-0">
+                  <p className="font-medium text-ink">{planName(c.planId)}</p>
+                  <p className="text-xs text-muted">{c.country ? (regions.of(c.country) ?? c.country) : d("unknownCountry")}</p>
+                </div>
+                <p className="text-xs text-muted">{cartTime(c.createdAt)}</p>
+              </div>
+            ))
+          )}
+        </div>
+      </div>
+
+      <div id="unpaid" className="scroll-mt-24 rounded-2xl border border-line bg-white">
+        <div className="border-b border-line px-5 py-4">
+          <p className="text-sm font-semibold text-ink">{d("unpaidTitle")}</p>
+          <p className="mt-0.5 text-xs text-muted">{d("unpaidIntro")}</p>
+        </div>
+        <div className="divide-y divide-line">
+          {!unpaid?.length ? (
+            <p className="px-5 py-4 text-sm text-muted">{unpaid ? d("noUnpaid") : "—"}</p>
+          ) : (
+            unpaid.map((c) => (
+              <div key={c.id} className="flex flex-wrap items-center justify-between gap-3 px-5 py-3 text-sm">
+                <div className="min-w-0">
+                  <p className="font-medium text-ink">
+                    {c.name} <span className="font-normal text-muted">({c.email})</span>
+                  </p>
+                  <p className="text-xs text-muted">
+                    ORD-{c.id} &middot; {c.plan}
+                    {c.items > 1 ? ` +${c.items - 1}` : ""} &middot; {formatDateTime(c.createdAt, t.locale)}
+                  </p>
+                </div>
+                <p className="font-semibold text-ink">{formatPrice(c.amountEur)}</p>
+              </div>
+            ))
+          )}
         </div>
       </div>
 
@@ -208,21 +286,21 @@ export default async function AdminDashboardPage() {
         </div>
 
         <div className="rounded-2xl border border-line bg-white">
-          <p className="border-b border-line px-5 py-4 text-sm font-semibold text-ink">{d("recentComplaints")}</p>
+          <p className="border-b border-line px-5 py-4 text-sm font-semibold text-ink">{d("recentSupport")}</p>
           <div className="divide-y divide-line">
-            {recentComplaints.length === 0 ? (
-              <p className="px-5 py-4 text-sm text-muted">{d("noComplaints")}</p>
+            {!support?.recent.length ? (
+              <p className="px-5 py-4 text-sm text-muted">{support ? d("noSupport") : "—"}</p>
             ) : (
-              recentComplaints.map((complaint) => (
-                <div key={complaint.id} className="flex items-center justify-between gap-3 px-5 py-3 text-sm">
-                  <div>
-                    <p className="font-medium text-ink">{complaint.customerName}</p>
-                    <p className="text-xs text-muted">{complaint.subject}</p>
+              support.recent.map((ticket) => (
+                <Link key={ticket.id} href={`/admin/support/${ticket.id}`} className="flex items-center justify-between gap-3 px-5 py-3 text-sm hover:bg-ink/5">
+                  <div className="min-w-0">
+                    <p className="font-medium text-ink">{ticket.customerName}</p>
+                    <p className="truncate text-xs text-muted" dir="auto">
+                      {ticket.lastMessage}
+                    </p>
                   </div>
-                  <span className={`shrink-0 rounded-full px-2 py-0.5 text-xs font-medium ${COMPLAINT_STATUS_STYLES[complaint.status]}`}>
-                    {complaint.status in COMPLAINT_STATUS_STYLES ? d(`complaintStatus.${complaint.status}`) : complaint.status}
-                  </span>
-                </div>
+                  <span className={`shrink-0 rounded-full px-2 py-0.5 text-xs font-medium ${TICKET_STYLES[ticket.status]}`}>{d(`supportStatus.${ticket.status}`)}</span>
+                </Link>
               ))
             )}
           </div>

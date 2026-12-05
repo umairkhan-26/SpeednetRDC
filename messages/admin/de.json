@@ -124,7 +124,34 @@
       "open": "Offen",
       "resolved": "Gelöst"
     },
-    "revenueNoteSim": "Zahlungen inkl. 5 % Steuern & Gebühren. Darin {amount} aus SIM-Verkäufen ({profit} Gewinn nach Karten-, Tarif- und Portokosten)."
+    "revenueNoteSim": "Zahlungen inkl. 5 % Steuern & Gebühren. Darin {amount} aus SIM-Verkäufen ({profit} Gewinn nach Karten-, Tarif- und Portokosten).",
+    "activityTitle": "Shop-Aktivität",
+    "cartAdds": "In den Warenkorb (30 Tage)",
+    "cartNote": "{today} in den letzten 24 Stunden",
+    "checkouts": "Bezahlvorgänge (30 Tage)",
+    "checkoutsNote": "{paid} bezahlt, {unpaid} nicht bezahlt",
+    "subscribers": "Angebots-Anmeldungen",
+    "subscribersNote": "Per E-Mail bestätigt",
+    "coins": "SpeedNet Coins im Umlauf",
+    "coinsNote": "Kunden mit Coins: {holders}",
+    "invites": "Genutzte Einladungen",
+    "invitesNote": "Bezahlte Erstbestellungen über Freunde",
+    "support": "Offene Support-Anfragen",
+    "supportNote": "Ungelesen: {unread}",
+    "unpaidTitle": "Nicht bezahlte Bezahlvorgänge (letzte 30 Tage)",
+    "unpaidIntro": "Bis zur Zahlung gekommen, aber nicht bezahlt. Keine Angebote senden, wenn sie nicht auf der Angebotsliste stehen.",
+    "noUnpaid": "Keine unbezahlten Vorgänge.",
+    "recentSupport": "Neueste Support-Anfragen",
+    "noSupport": "Keine Support-Anfragen.",
+    "supportStatus": {
+      "open": "Offen",
+      "answered": "Beantwortet",
+      "resolved": "Gelöst"
+    },
+    "recentCarts": "Neueste Warenkorb-Zugänge",
+    "recentCartsNote": "Belgische Zeit. Es werden keine Namen oder E-Mail-Adressen erfasst.",
+    "noCarts": "Noch nichts in den Warenkorb gelegt.",
+    "unknownCountry": "Unbekanntes Land"
   },
   "badges": {
     "payment": {

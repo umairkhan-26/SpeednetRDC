@@ -124,7 +124,34 @@
       "open": "未解决",
       "resolved": "已解决"
     },
-    "revenueNoteSim": "客户实付金额，含 5% 税费和手续费。其中 SIM 卡销售 {amount}（扣除卡、套餐和邮费后利润 {profit}）。"
+    "revenueNoteSim": "客户实付金额，含 5% 税费和手续费。其中 SIM 卡销售 {amount}（扣除卡、套餐和邮费后利润 {profit}）。",
+    "activityTitle": "商店动态",
+    "cartAdds": "加入购物车（30 天）",
+    "cartNote": "最近 24 小时：{today}",
+    "checkouts": "发起结账（30 天）",
+    "checkoutsNote": "已付款 {paid}，未付款 {unpaid}",
+    "subscribers": "优惠订阅人数",
+    "subscribersNote": "已通过邮件确认",
+    "coins": "客户持有的 SpeedNet 金币",
+    "coinsNote": "持有金币的客户：{holders}",
+    "invites": "已使用的邀请",
+    "invitesNote": "经朋友邀请完成付款的首单",
+    "support": "待处理的支持请求",
+    "supportNote": "未读：{unread}",
+    "unpaidTitle": "未付款的结账（最近 30 天）",
+    "unpaidIntro": "到达付款页但未付款。除非他们在优惠名单中，否则不要向其发送优惠。",
+    "noUnpaid": "没有未付款的结账。",
+    "recentSupport": "最近的支持请求",
+    "noSupport": "暂无支持请求。",
+    "supportStatus": {
+      "open": "待处理",
+      "answered": "已回复",
+      "resolved": "已解决"
+    },
+    "recentCarts": "最近的加购记录",
+    "recentCartsNote": "比利时时间。不记录姓名或邮箱。",
+    "noCarts": "暂无加购记录。",
+    "unknownCountry": "未知国家/地区"
   },
   "badges": {
     "payment": {
