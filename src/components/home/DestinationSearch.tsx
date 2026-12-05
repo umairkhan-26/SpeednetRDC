@@ -76,7 +76,7 @@ export default function DestinationSearch() {
         </div>
       )}
 
-      <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
+      <div className="mt-4 short:mt-3 flex flex-wrap items-center justify-center gap-2">
         {searchSuggestions.map((s) => {
           const label = s.code === "GLOBAL" ? tFormat("global") : names.country({ name: s.name, iso: s.code });
           return (
