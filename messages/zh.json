@@ -322,6 +322,20 @@
   "meta": {
     "siteTitle": "SpeedNetRDC — 随处可用的即时 eSIM 流量",
     "siteDescription": "用即时 eSIM 流量在 180 多个国家和地区保持在线。选好套餐，付款后立即收到二维码，马上上网。无需合约。",
+    "login": "登录",
+    "desc": {
+      "store": "按国家、地区或全球浏览 SpeedNetRDC 的全部 eSIM 流量套餐。二维码即时送达，无需合约。",
+      "destinations": "从 180 多个国家和地区中选择目的地，付款后立即收到 eSIM 流量套餐及二维码。",
+      "destination": "获取{country} eSIM：选好流量套餐，付款后立即收到二维码，抵达即可上网。无需合约。",
+      "regionalPlans": "对比覆盖多个国家的区域 eSIM 流量套餐，一个二维码即可使用。即时送达，无需合约。",
+      "regionPlans": "{region} eSIM 流量套餐：一个套餐覆盖该地区所有国家。二维码即时送达，无需合约。",
+      "globalPlans": "一个套餐即可在众多国家使用的全球 eSIM 套餐。选好流量，付款后立即收到二维码。",
+      "help": "解答 eSIM 安装、激活、付款与退款问题，SpeedNetRDC 团队可通过电子邮件和 WhatsApp 提供支持。",
+      "howItWorks": "SpeedNetRDC eSIM 四步上手：搜索目的地、选择套餐、扫描二维码，抵达后即可连接。",
+      "deviceCompatibility": "购买 SpeedNetRDC 流量套餐前，先确认你的手机或平板是否支持 eSIM。",
+      "physicalSim": "如果你的设备不支持 eSIM，可订购 SpeedNetRDC 实体 SIM 卡。了解使用方式和价格。",
+      "reviews": "看看 SpeedNetRDC 的客户如何评价我们的 eSIM 套餐、设置过程和客户支持。"
+    },
     "store": "eSIM 商店",
     "destinations": "目的地",
     "destination": "{country} eSIM",

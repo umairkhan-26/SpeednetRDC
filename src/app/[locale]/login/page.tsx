@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import LoginClient from "./LoginClient";
-import { pageUrls } from "@/i18n/metadata";
+import { pageMetadata } from "@/i18n/metadata";
 import { enabledProviders, isSocialProvider, PROVIDER_NAMES } from "@/lib/customer/social/providers";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
-  return pageUrls(locale, "/login");
+  // A sign-in form is no search result: titled for the tab, kept out of the index.
+  return { ...(await pageMetadata(locale, "login")), robots: { index: false, follow: true } };
 }
 
 export default async function LoginPage({ searchParams }: { searchParams: Promise<{ social?: string | string[]; provider?: string | string[] }> }) {

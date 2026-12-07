@@ -322,6 +322,20 @@
   "meta": {
     "siteTitle": "SpeedNetRDC — 어디서나 바로 쓰는 eSIM 데이터",
     "siteDescription": "바로 쓰는 eSIM 데이터로 180개 이상의 국가와 지역에서 연결하세요. 요금제를 고르고 결제 즉시 QR 코드를 받아 바로 사용하세요. 약정 없음.",
+    "login": "로그인",
+    "desc": {
+      "store": "SpeedNetRDC의 모든 eSIM 데이터 요금제를 국가별, 지역별, 전 세계 기준으로 살펴보세요. QR 코드 즉시 발급, 약정 없음.",
+      "destinations": "180개 이상의 국가와 지역 중에서 여행지를 고르고, 결제 즉시 eSIM 데이터 요금제와 QR 코드를 받아보세요.",
+      "destination": "{country} eSIM: 데이터 요금제를 고르고 결제 즉시 QR 코드를 받아 도착하자마자 바로 사용하세요. 약정 없음.",
+      "regionalPlans": "QR 코드 하나로 여러 나라를 커버하는 지역별 eSIM 데이터 요금제를 비교해 보세요. 즉시 발급, 약정 없음.",
+      "regionPlans": "{region} eSIM 데이터 요금제: 요금제 하나로 지역 내 모든 국가를 커버합니다. QR 코드 즉시 발급, 약정 없음.",
+      "globalPlans": "요금제 하나로 많은 나라에서 쓰는 글로벌 eSIM 요금제. 데이터를 고르고 결제하면 QR 코드를 바로 받습니다.",
+      "help": "eSIM 설치, 활성화, 결제, 환불에 관한 답변과 SpeedNetRDC 팀의 이메일·WhatsApp 지원을 확인하세요.",
+      "howItWorks": "SpeedNetRDC eSIM은 4단계로 시작합니다. 여행지 검색, 요금제 선택, QR 코드 스캔, 도착 후 연결.",
+      "deviceCompatibility": "SpeedNetRDC 데이터 요금제를 구매하기 전에 내 휴대폰이나 태블릿이 eSIM을 지원하는지 확인하세요.",
+      "physicalSim": "기기가 eSIM을 지원하지 않는다면 SpeedNetRDC 물리 SIM 카드를 주문하세요. 사용 방법과 가격을 확인해 보세요.",
+      "reviews": "SpeedNetRDC 고객이 eSIM 요금제, 설정, 고객 지원에 대해 남긴 후기를 읽어 보세요."
+    },
     "store": "eSIM 스토어",
     "destinations": "여행지",
     "destination": "{country} eSIM",

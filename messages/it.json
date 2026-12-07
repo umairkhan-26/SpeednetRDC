@@ -322,6 +322,20 @@
   "meta": {
     "siteTitle": "SpeedNetRDC — Dati eSIM immediati, ovunque",
     "siteDescription": "Resta connesso in oltre 180 paesi con dati eSIM immediati. Scegli un piano, ricevi il codice QR appena paghi e vai online. Senza contratto.",
+    "login": "Accedi",
+    "desc": {
+      "store": "Sfoglia tutti i piani dati eSIM SpeedNetRDC per paese, per regione o in tutto il mondo. Codice QR immediato e senza contratti.",
+      "destinations": "Scegli la tua destinazione tra oltre 180 paesi e territori e ricevi il piano dati eSIM con il codice QR appena paghi.",
+      "destination": "Ottieni una eSIM per {country}: scegli un piano dati, ricevi il codice QR appena paghi e vai online all'arrivo. Senza contratti.",
+      "regionalPlans": "Confronta i piani dati eSIM regionali che coprono più paesi con un solo codice QR. Consegna immediata e senza contratti.",
+      "regionPlans": "Piani dati eSIM per {region}: un solo piano copre tutti i paesi della regione. Codice QR immediato e senza contratti.",
+      "globalPlans": "Piani eSIM mondiali che funzionano in molti paesi con un unico piano. Scegli i dati, paga e ricevi subito il codice QR.",
+      "help": "Risposte su installazione, attivazione, pagamenti e rimborsi della eSIM, con l'assistenza del team SpeedNetRDC via e-mail e WhatsApp.",
+      "howItWorks": "Come funziona una eSIM SpeedNetRDC in quattro passaggi: cerca la destinazione, scegli un piano, scansiona il codice QR e connettiti all'arrivo.",
+      "deviceCompatibility": "Verifica se il tuo telefono o tablet supporta la eSIM prima di acquistare un piano dati SpeedNetRDC.",
+      "physicalSim": "Ordina la SIM fisica SpeedNetRDC se il tuo dispositivo non supporta la eSIM. Scopri come funziona e quanto costa.",
+      "reviews": "Leggi cosa dicono i clienti di SpeedNetRDC sui nostri piani eSIM, sull'installazione e sull'assistenza."
+    },
     "store": "Negozio eSIM",
     "destinations": "Destinazioni",
     "destination": "eSIM {country}",

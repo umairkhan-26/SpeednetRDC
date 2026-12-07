@@ -322,6 +322,20 @@
   "meta": {
     "siteTitle": "SpeedNetRDC — Sofortige eSIM-Daten, überall",
     "siteDescription": "Bleiben Sie in 180+ Ländern mit sofortigen eSIM-Daten verbunden. Tarif wählen, QR-Code direkt nach der Zahlung erhalten und online gehen. Ohne Vertrag.",
+    "login": "Anmelden",
+    "desc": {
+      "store": "Alle eSIM-Datentarife von SpeedNetRDC nach Land, Region oder weltweit. QR-Code sofort und ohne Vertrag.",
+      "destinations": "Wählen Sie Ihr Reiseziel aus über 180 Ländern und Gebieten und erhalten Sie Ihren eSIM-Datentarif samt QR-Code direkt nach der Zahlung.",
+      "destination": "eSIM für {country}: Datentarif wählen, QR-Code direkt nach der Zahlung erhalten und bei der Ankunft online gehen. Ohne Vertrag.",
+      "regionalPlans": "Vergleichen Sie regionale eSIM-Datentarife, die mehrere Länder mit einem einzigen QR-Code abdecken. Sofort geliefert, ohne Vertrag.",
+      "regionPlans": "eSIM-Datentarife für {region}: Ein Tarif deckt alle Länder der Region ab. QR-Code sofort und ohne Vertrag.",
+      "globalPlans": "Weltweite eSIM-Tarife, die in vielen Ländern mit einem Tarif funktionieren. Datenvolumen wählen, bezahlen und den QR-Code sofort erhalten.",
+      "help": "Antworten zu eSIM-Installation, Aktivierung, Zahlung und Erstattung, dazu Hilfe vom SpeedNetRDC-Team per E-Mail und WhatsApp.",
+      "howItWorks": "So funktioniert eine SpeedNetRDC eSIM in vier Schritten: Reiseziel suchen, Tarif wählen, QR-Code scannen und bei der Ankunft verbinden.",
+      "deviceCompatibility": "Prüfen Sie vor dem Kauf eines SpeedNetRDC-Datentarifs, ob Ihr Smartphone oder Tablet eSIM unterstützt.",
+      "physicalSim": "Bestellen Sie die physische SIM-Karte von SpeedNetRDC, wenn Ihr Gerät keine eSIM unterstützt. So funktioniert sie und das kostet sie.",
+      "reviews": "Lesen Sie, was Kunden von SpeedNetRDC über unsere eSIM-Tarife, die Einrichtung und den Support sagen."
+    },
     "store": "eSIM-Shop",
     "destinations": "Reiseziele",
     "destination": "eSIM {country}",

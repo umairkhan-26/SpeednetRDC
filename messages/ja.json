@@ -322,6 +322,20 @@
   "meta": {
     "siteTitle": "SpeedNetRDC — どこでもすぐ使えるeSIMデータ",
     "siteDescription": "すぐに使えるeSIMデータで、180以上の国と地域とつながる。プランを選んで、支払い後すぐにQRコードを受け取り、そのままオンラインへ。契約不要。",
+    "login": "ログイン",
+    "desc": {
+      "store": "SpeedNetRDCのeSIMデータプランを、国別・地域別・全世界から一覧で探せます。QRコードは即時発行、契約不要。",
+      "destinations": "180以上の国と地域から行き先を選び、支払い後すぐにeSIMデータプランとQRコードを受け取れます。",
+      "destination": "{country}向けeSIM：データプランを選び、支払い後すぐにQRコードを受け取って、到着したらすぐにオンラインへ。契約不要。",
+      "regionalPlans": "複数の国をQRコード1つでカバーする地域別eSIMデータプランを比較。即時お届け、契約不要。",
+      "regionPlans": "{region}向けeSIMデータプラン：1つのプランで地域内のすべての国をカバー。QRコードは即時発行、契約不要。",
+      "globalPlans": "1つのプランで多くの国で使える世界対応eSIMプラン。データ容量を選んで支払えば、すぐにQRコードが届きます。",
+      "help": "eSIMの設定、有効化、支払い、返金に関する回答と、SpeedNetRDCチームによるメール・WhatsAppサポート。",
+      "howItWorks": "SpeedNetRDCのeSIMは4ステップ：行き先を検索、プランを選択、QRコードを読み取り、到着後に接続。",
+      "deviceCompatibility": "SpeedNetRDCのデータプランを購入する前に、お使いのスマートフォンやタブレットがeSIMに対応しているか確認できます。",
+      "physicalSim": "eSIMに対応していない端末向けに、SpeedNetRDCの物理SIMカードを注文できます。仕組みと料金をご確認ください。",
+      "reviews": "SpeedNetRDCのeSIMプラン、設定、サポートについてお客様の声をご覧ください。"
+    },
     "store": "eSIMストア",
     "destinations": "渡航先",
     "destination": "{country}のeSIM",

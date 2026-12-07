@@ -322,6 +322,20 @@
   "meta": {
     "siteTitle": "SpeedNetRDC — Instant eSIM Data, Anywhere",
     "siteDescription": "Stay connected in 180+ countries with instant eSIM data. Pick a plan, get your QR code the moment you pay and go online. No contracts.",
+    "login": "Sign in",
+    "desc": {
+      "store": "Browse every SpeedNetRDC eSIM data plan by country, region or worldwide. Instant QR code delivery and no contracts.",
+      "destinations": "Choose your destination from 180+ countries and territories and get an eSIM data plan with your QR code the moment you pay.",
+      "destination": "Get an eSIM for {country}: pick a data plan, receive your QR code the moment you pay and go online on arrival. No contracts.",
+      "regionalPlans": "Compare regional eSIM data plans that cover several countries with a single QR code. Instant delivery, no contracts.",
+      "regionPlans": "eSIM data plans for {region}: one plan covers every country in the region. Instant QR code delivery and no contracts.",
+      "globalPlans": "Worldwide eSIM data plans that work across many countries on a single plan. Pick your data, pay and get your QR code instantly.",
+      "help": "Answers about eSIM installation, activation, payments and refunds, plus email and WhatsApp support from the SpeedNetRDC team.",
+      "howItWorks": "How a SpeedNetRDC eSIM works in four steps: search your destination, pick a plan, scan the QR code and connect on arrival.",
+      "deviceCompatibility": "Check whether your phone or tablet supports eSIM before you buy a SpeedNetRDC data plan.",
+      "physicalSim": "Order the SpeedNetRDC physical SIM card if your device does not support eSIM. See how it works and what it costs.",
+      "reviews": "Read what SpeedNetRDC customers say about our eSIM data plans, setup and support."
+    },
     "store": "eSIM Store",
     "destinations": "Destinations",
     "destination": "{country} eSIM",

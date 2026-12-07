@@ -9,7 +9,7 @@ import { pageMetadata, pageUrls } from "@/i18n/metadata";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
-  return { ...(await pageMetadata(locale, "regionalPlans")), ...(await pageUrls(locale, "/regional-plans")) };
+  return { ...(await pageMetadata(locale, "regionalPlans")), ...(await pageUrls(locale, "/regional-plans", { key: "regionalPlans" })) };
 }
 
 const regionIcons: Record<string, string> = {

@@ -322,6 +322,20 @@
   "meta": {
     "siteTitle": "SpeedNetRDC — Données eSIM instantanées, partout",
     "siteDescription": "Restez connecté dans plus de 180 pays avec des données eSIM instantanées. Choisissez un forfait, recevez votre QR code dès le paiement et connectez-vous. Sans contrat.",
+    "login": "Connexion",
+    "desc": {
+      "store": "Parcourez tous les forfaits data eSIM SpeedNetRDC par pays, par région ou dans le monde entier. QR code instantané, sans contrat.",
+      "destinations": "Choisissez votre destination parmi plus de 180 pays et territoires et recevez votre forfait eSIM avec son QR code dès le paiement.",
+      "destination": "Obtenez une eSIM pour {country} : choisissez un forfait, recevez votre QR code dès le paiement et connectez-vous à l'arrivée. Sans contrat.",
+      "regionalPlans": "Comparez les forfaits eSIM régionaux qui couvrent plusieurs pays avec un seul QR code. Livraison instantanée, sans contrat.",
+      "regionPlans": "Forfaits data eSIM pour {region} : un seul forfait couvre tous les pays de la région. QR code instantané, sans contrat.",
+      "globalPlans": "Forfaits eSIM mondiaux valables dans de nombreux pays avec un seul forfait. Choisissez vos données, payez et recevez votre QR code aussitôt.",
+      "help": "Réponses sur l'installation, l'activation, les paiements et les remboursements de l'eSIM, avec l'aide de l'équipe SpeedNetRDC par e-mail et WhatsApp.",
+      "howItWorks": "Comment fonctionne une eSIM SpeedNetRDC en quatre étapes : cherchez votre destination, choisissez un forfait, scannez le QR code et connectez-vous.",
+      "deviceCompatibility": "Vérifiez si votre téléphone ou votre tablette est compatible eSIM avant d'acheter un forfait SpeedNetRDC.",
+      "physicalSim": "Commandez la carte SIM physique SpeedNetRDC si votre appareil ne prend pas en charge l'eSIM. Découvrez son fonctionnement et son prix.",
+      "reviews": "Découvrez ce que les clients de SpeedNetRDC disent de nos forfaits eSIM, de l'installation et de l'assistance."
+    },
     "store": "Boutique eSIM",
     "destinations": "Destinations",
     "destination": "eSIM {country}",

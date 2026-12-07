@@ -322,6 +322,20 @@
   "meta": {
     "siteTitle": "SpeedNetRDC — Datos eSIM al instante, en cualquier lugar",
     "siteDescription": "Mantente conectado en más de 180 países con datos eSIM al instante. Elige un plan, recibe tu código QR en cuanto pagas y conéctate. Sin contratos.",
+    "login": "Iniciar sesión",
+    "desc": {
+      "store": "Explora todos los planes de datos eSIM de SpeedNetRDC por país, por región o en todo el mundo. Código QR al instante y sin contratos.",
+      "destinations": "Elige tu destino entre más de 180 países y territorios y recibe tu plan de datos eSIM con su código QR en cuanto pagas.",
+      "destination": "Consigue una eSIM para {country}: elige un plan de datos, recibe tu código QR en cuanto pagas y conéctate al llegar. Sin contratos.",
+      "regionalPlans": "Compara planes de datos eSIM regionales que cubren varios países con un único código QR. Entrega inmediata y sin contratos.",
+      "regionPlans": "Planes de datos eSIM para {region}: un solo plan cubre todos los países de la región. Código QR al instante y sin contratos.",
+      "globalPlans": "Planes eSIM mundiales que funcionan en muchos países con un solo plan. Elige tus datos, paga y recibe tu código QR al instante.",
+      "help": "Respuestas sobre la instalación, la activación, los pagos y los reembolsos de la eSIM, con ayuda del equipo de SpeedNetRDC por correo y WhatsApp.",
+      "howItWorks": "Cómo funciona una eSIM de SpeedNetRDC en cuatro pasos: busca tu destino, elige un plan, escanea el código QR y conéctate al llegar.",
+      "deviceCompatibility": "Comprueba si tu teléfono o tablet admite eSIM antes de comprar un plan de datos de SpeedNetRDC.",
+      "physicalSim": "Pide la tarjeta SIM física de SpeedNetRDC si tu dispositivo no admite eSIM. Descubre cómo funciona y cuánto cuesta.",
+      "reviews": "Lee lo que dicen los clientes de SpeedNetRDC sobre nuestros planes eSIM, la configuración y la atención."
+    },
     "store": "Tienda eSIM",
     "destinations": "Destinos",
     "destination": "eSIM {country}",

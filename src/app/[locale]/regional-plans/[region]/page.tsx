@@ -7,6 +7,8 @@ import MultiPlansHero from "@/components/plans/MultiPlansHero";
 import type { RegionSlug } from "@/lib/types";
 import { getNames } from "@/i18n/get-names";
 import { pageMetadata, pageUrls } from "@/i18n/metadata";
+import { breadcrumbs, esimProduct, JsonLd } from "@/lib/jsonld";
+import { SITE_URL } from "@/lib/site";
 
 export function generateStaticParams() {
   return regions.map((r) => ({ region: r.slug }));
@@ -23,7 +25,7 @@ export async function generateMetadata({
   const names = await getNames(locale);
   return {
     ...(await pageMetadata(locale, "regionPlans", { region: names.region(region.slug, region.name) })),
-    ...(await pageUrls(locale, `/regional-plans/${region.slug}`)),
+    ...(await pageUrls(locale, `/regional-plans/${region.slug}`, { key: "regionPlans", values: { region: names.region(region.slug, region.name) } })),
   };
 }
 
@@ -48,7 +50,19 @@ export default async function RegionPlansPage({ params }: { params: Promise<{ re
   const validityStat =
     shortest === longest ? tFilters("days", { count: longest }) : t("validityRange", { min: shortest, max: longest });
 
+  const tNav = await getTranslations({ locale, namespace: "nav" });
+  const tMeta = await getTranslations({ locale, namespace: "meta" });
+  const product = esimProduct({
+    name: tMeta("regionPlans", { region: regionName }),
+    description: tMeta("desc.regionPlans", { region: regionName }),
+    url: `${SITE_URL}/${locale}/regional-plans/${region.slug}`,
+    prices: plans.map((p) => p.price),
+  });
+
   return (
+    <>
+      <JsonLd data={breadcrumbs(locale, [{ name: tNav("regionalPlans"), path: "/regional-plans" }, { name: regionName, path: `/regional-plans/${region.slug}` }])} />
+      {product && <JsonLd data={product} />}
     <MultiPlansHero
       eyebrow={t("eyebrow", { region: regionName })}
       title={
@@ -66,5 +80,6 @@ export default async function RegionPlansPage({ params }: { params: Promise<{ re
       countriesIncluded={countriesIncluded}
       networks={["SpeedNetRDC"]}
     />
+    </>
   );
 }

@@ -322,6 +322,20 @@
   "meta": {
     "siteTitle": "SpeedNetRDC — Direct eSIM-data, overal",
     "siteDescription": "Blijf verbonden in 180+ landen met directe eSIM-data. Kies een pakket, ontvang je QR-code zodra je betaalt en ga online. Zonder contract.",
+    "login": "Inloggen",
+    "desc": {
+      "store": "Bekijk alle eSIM-databundels van SpeedNetRDC per land, per regio of wereldwijd. QR-code direct en zonder contract.",
+      "destinations": "Kies je bestemming uit meer dan 180 landen en gebieden en ontvang je eSIM-databundel met QR-code zodra je betaalt.",
+      "destination": "Haal een eSIM voor {country}: kies een databundel, ontvang je QR-code zodra je betaalt en ga online bij aankomst. Zonder contract.",
+      "regionalPlans": "Vergelijk regionale eSIM-databundels die meerdere landen dekken met één QR-code. Direct geleverd en zonder contract.",
+      "regionPlans": "eSIM-databundels voor {region}: één bundel dekt alle landen in de regio. QR-code direct en zonder contract.",
+      "globalPlans": "Wereldwijde eSIM-bundels die in veel landen werken met één bundel. Kies je data, betaal en ontvang direct je QR-code.",
+      "help": "Antwoorden over eSIM-installatie, activering, betalingen en terugbetalingen, met hulp van het SpeedNetRDC-team via e-mail en WhatsApp.",
+      "howItWorks": "Zo werkt een SpeedNetRDC eSIM in vier stappen: zoek je bestemming, kies een bundel, scan de QR-code en maak verbinding bij aankomst.",
+      "deviceCompatibility": "Controleer of je telefoon of tablet eSIM ondersteunt voordat je een SpeedNetRDC-databundel koopt.",
+      "physicalSim": "Bestel de fysieke simkaart van SpeedNetRDC als je toestel geen eSIM ondersteunt. Lees hoe het werkt en wat het kost.",
+      "reviews": "Lees wat klanten van SpeedNetRDC vinden van onze eSIM-bundels, de installatie en de klantenservice."
+    },
     "store": "eSIM-winkel",
     "destinations": "Bestemmingen",
     "destination": "eSIM {country}",

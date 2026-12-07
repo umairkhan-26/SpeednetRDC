@@ -14,7 +14,6 @@ const STATIC_PATHS = [
   "/how-it-works",
   "/device-compatibility",
   "/help",
-  "/login",
   "/physical-sim",
   "/reviews",
 ];

@@ -9,7 +9,7 @@ import { listPublishedReviews } from "@/lib/reviews/repository";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
-  return { ...(await pageMetadata(locale, "reviews")), ...(await pageUrls(locale, "/reviews")) };
+  return { ...(await pageMetadata(locale, "reviews")), ...(await pageUrls(locale, "/reviews", { key: "reviews" })) };
 }
 
 export default async function ReviewsPage({ params }: { params: Promise<{ locale: string }> }) {

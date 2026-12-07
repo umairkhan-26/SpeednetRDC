@@ -13,6 +13,8 @@ import Accordion from "@/components/ui/Accordion";
 import SectionHeading from "@/components/ui/SectionHeading";
 import DeviceCompatibilityChecker from "@/components/device-compat/DeviceCompatibilityChecker";
 import { getNames } from "@/i18n/get-names";
+import { breadcrumbs, esimProduct, JsonLd } from "@/lib/jsonld";
+import { SITE_URL } from "@/lib/site";
 import { pageMetadata, pageUrls } from "@/i18n/metadata";
 import type { FaqItem } from "@/lib/types";
 
@@ -27,7 +29,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const names = await getNames(locale);
   return {
     ...(await pageMetadata(locale, "destination", { country: names.country(country) })),
-    ...(await pageUrls(locale, `/destinations/${country.slug}`)),
+    ...(await pageUrls(locale, `/destinations/${country.slug}`, { key: "destination", values: { country: names.country(country) } })),
   };
 }
 
@@ -54,8 +56,19 @@ export default async function DestinationPage({ params }: { params: Promise<{ sl
   const otherPlans = getMultiCountryPlansCovering(country.name);
   const photoIsOurs = country.heroImage.startsWith("/");
 
+  const tNav = await getTranslations({ locale, namespace: "nav" });
+  const tMeta = await getTranslations({ locale, namespace: "meta" });
+  const product = esimProduct({
+    name: tMeta("destination", { country: countryName }),
+    description: tMeta("desc.destination", { country: countryName }),
+    url: `${SITE_URL}/${locale}/destinations/${country.slug}`,
+    prices: plans.map((p) => p.price),
+  });
+
   return (
     <div>
+      <JsonLd data={breadcrumbs(locale, [{ name: tNav("destinations"), path: "/destinations" }, { name: countryName, path: `/destinations/${country.slug}` }])} />
+      {product && <JsonLd data={product} />}
       <section className={`relative overflow-hidden bg-ink ${photoIsOurs ? "flex min-h-[340px] flex-col justify-center sm:min-h-[420px]" : ""}`}>
         <Image
           src={country.heroImage}

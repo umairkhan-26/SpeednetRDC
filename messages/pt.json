@@ -322,6 +322,20 @@
   "meta": {
     "siteTitle": "SpeedNetRDC — Dados eSIM instantâneos, em qualquer lugar",
     "siteDescription": "Fique ligado em mais de 180 países com dados eSIM instantâneos. Escolha um plano, receba o seu código QR logo após o pagamento e comece a navegar. Sem contratos.",
+    "login": "Entrar",
+    "desc": {
+      "store": "Veja todos os planos de dados eSIM da SpeedNetRDC por país, por região ou em todo o mundo. Código QR imediato e sem contratos.",
+      "destinations": "Escolha o seu destino entre mais de 180 países e territórios e receba o plano de dados eSIM com o código QR logo após o pagamento.",
+      "destination": "Obtenha uma eSIM para {country}: escolha um plano de dados, receba o código QR logo após o pagamento e ligue-se à chegada. Sem contratos.",
+      "regionalPlans": "Compare planos de dados eSIM regionais que cobrem vários países com um único código QR. Entrega imediata e sem contratos.",
+      "regionPlans": "Planos de dados eSIM para {region}: um só plano cobre todos os países da região. Código QR imediato e sem contratos.",
+      "globalPlans": "Planos eSIM mundiais que funcionam em muitos países com um só plano. Escolha os dados, pague e receba o código QR de imediato.",
+      "help": "Respostas sobre a instalação, a ativação, os pagamentos e os reembolsos da eSIM, com apoio da equipa SpeedNetRDC por e-mail e WhatsApp.",
+      "howItWorks": "Como funciona uma eSIM SpeedNetRDC em quatro passos: procure o destino, escolha um plano, leia o código QR e ligue-se à chegada.",
+      "deviceCompatibility": "Verifique se o seu telemóvel ou tablet suporta eSIM antes de comprar um plano de dados SpeedNetRDC.",
+      "physicalSim": "Encomende o cartão SIM físico da SpeedNetRDC se o seu dispositivo não suportar eSIM. Veja como funciona e quanto custa.",
+      "reviews": "Leia o que os clientes da SpeedNetRDC dizem sobre os nossos planos eSIM, a configuração e o apoio."
+    },
     "store": "Loja eSIM",
     "destinations": "Destinos",
     "destination": "eSIM {country}",

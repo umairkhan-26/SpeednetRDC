@@ -11,7 +11,7 @@ import { isTopUpEnabled } from "@/lib/topup";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
-  return { ...(await pageMetadata(locale, "help")), ...(await pageUrls(locale, "/help")) };
+  return { ...(await pageMetadata(locale, "help")), ...(await pageUrls(locale, "/help", { key: "help" })) };
 }
 
 const categories = [

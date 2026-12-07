@@ -9,14 +9,21 @@ export async function pageMetadata(locale: string, key: string, values?: Record<
   return { title: `${t(key, values)} — SpeedNetRDC` };
 }
 
+/** Which page this is, so its own description and link-preview text are used. */
+export type PageCopy = { key: string; values?: Record<string, string | number> };
+
 /**
  * A page's own address for search engines and link previews: its canonical URL,
  * the same page in every other language (hreflang) and the Open Graph URL.
  * `path` is the part after the language ("" for the home page, "/help").
  * Every indexable page spreads this into its metadata; the layout sets none,
  * so a page that forgets it claims no other page's address.
+ *
+ * `copy` names the page's entry in the "meta" namespace (title at `meta.<key>`,
+ * description at `meta.desc.<key>`). With it the page gets its own description
+ * and its own link-preview title and text; without it the site's are used.
  */
-export async function pageUrls(locale: string, path: string): Promise<Pick<Metadata, "alternates" | "openGraph">> {
+export async function pageUrls(locale: string, path: string, copy?: PageCopy): Promise<Pick<Metadata, "alternates" | "openGraph" | "description">> {
   const t = await getTranslations({ locale, namespace: "meta" });
   // hreflang: one entry per site language, keyed by its language tag
   // (European Portuguese is "pt-PT").
@@ -25,9 +32,12 @@ export async function pageUrls(locale: string, path: string): Promise<Pick<Metad
   languages["x-default"] = `${SITE_URL}/${routing.defaultLocale}${path}`;
 
   const url = `${SITE_URL}/${locale}${path}`;
+  const title = copy ? `${t(copy.key, copy.values)} — SpeedNetRDC` : t("siteTitle");
+  const description = copy ? t(`desc.${copy.key}`, copy.values) : t("siteDescription");
   return {
     alternates: { canonical: url, languages },
-    // Next replaces openGraph as a whole, so the site's title and description come along.
-    openGraph: { title: t("siteTitle"), description: t("siteDescription"), url, siteName: "SpeedNetRDC", type: "website", images: [SHARE_IMAGE] },
+    description,
+    // Next replaces openGraph as a whole, so every field comes along.
+    openGraph: { title, description, url, siteName: "SpeedNetRDC", type: "website", images: [SHARE_IMAGE] },
   };
 }

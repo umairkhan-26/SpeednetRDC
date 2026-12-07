@@ -7,7 +7,7 @@ import { pageMetadata, pageUrls } from "@/i18n/metadata";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
-  return { ...(await pageMetadata(locale, "deviceCompatibility")), ...(await pageUrls(locale, "/device-compatibility")) };
+  return { ...(await pageMetadata(locale, "deviceCompatibility")), ...(await pageUrls(locale, "/device-compatibility", { key: "deviceCompatibility" })) };
 }
 
 const infoCards = [
