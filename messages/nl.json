@@ -208,7 +208,7 @@
     "title": "Geen eSIM op je telefoon? Neem een fysieke simkaart",
     "text": "Een SpeedNetRDC-simkaart voor elke simlockvrije telefoon, met internationale data inbegrepen, vanuit België overal ter wereld verzonden in 3–5 werkdagen.",
     "price": "€{total} alles inbegrepen: simkaart, {gb} data, wereldwijde verzending en btw",
-    "cta": "Meer informatie"
+    "cta": "Bekijk de simkaart"
   },
   "physicalSim": {
     "metaTitle": "Fysieke simkaart — SpeedNetRDC",
@@ -321,7 +321,7 @@
   },
   "meta": {
     "siteTitle": "SpeedNetRDC — Direct eSIM-data, overal",
-    "siteDescription": "Blijf verbonden in 180+ landen met directe eSIM-data. Zonder contract.",
+    "siteDescription": "Blijf verbonden in 180+ landen met directe eSIM-data. Kies een pakket, ontvang je QR-code zodra je betaalt en ga online. Zonder contract.",
     "store": "eSIM-winkel",
     "destinations": "Bestemmingen",
     "destination": "eSIM {country}",

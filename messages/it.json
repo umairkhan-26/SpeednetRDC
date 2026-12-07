@@ -208,7 +208,7 @@
     "title": "Il tuo telefono non ha l’eSIM? Scegli una SIM fisica",
     "text": "Una SIM SpeedNetRDC per qualsiasi telefono sbloccato, con dati internazionali inclusi, spedita dal Belgio in tutto il mondo in 3–5 giorni lavorativi.",
     "price": "€{total} tutto incluso: SIM, {gb} di dati, spedizione in tutto il mondo e IVA",
-    "cta": "Scopri di più"
+    "cta": "Scopri la SIM fisica"
   },
   "physicalSim": {
     "metaTitle": "SIM fisica — SpeedNetRDC",
@@ -321,7 +321,7 @@
   },
   "meta": {
     "siteTitle": "SpeedNetRDC — Dati eSIM immediati, ovunque",
-    "siteDescription": "Resta connesso in oltre 180 paesi con dati eSIM immediati. Senza contratto.",
+    "siteDescription": "Resta connesso in oltre 180 paesi con dati eSIM immediati. Scegli un piano, ricevi il codice QR appena paghi e vai online. Senza contratto.",
     "store": "Negozio eSIM",
     "destinations": "Destinazioni",
     "destination": "eSIM {country}",

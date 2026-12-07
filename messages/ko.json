@@ -208,7 +208,7 @@
     "title": "휴대폰이 eSIM을 지원하지 않나요? 실물 SIM을 받으세요",
     "text": "통신사 잠금이 없는 모든 휴대폰에서 쓰는 SpeedNetRDC SIM 카드. 국제 데이터가 포함되며, 벨기에에서 전 세계로 영업일 3~5일 안에 배송합니다.",
     "price": "모두 포함 €{total}: SIM 카드, 데이터 {gb}, 전 세계 배송, VAT",
-    "cta": "자세히 보기"
+    "cta": "물리 SIM 보기"
   },
   "physicalSim": {
     "metaTitle": "실물 SIM 카드 — SpeedNetRDC",
@@ -321,7 +321,7 @@
   },
   "meta": {
     "siteTitle": "SpeedNetRDC — 어디서나 바로 쓰는 eSIM 데이터",
-    "siteDescription": "바로 쓰는 eSIM 데이터로 180개 이상의 국가와 지역에서 연결하세요. 약정 없음.",
+    "siteDescription": "바로 쓰는 eSIM 데이터로 180개 이상의 국가와 지역에서 연결하세요. 요금제를 고르고 결제 즉시 QR 코드를 받아 바로 사용하세요. 약정 없음.",
     "store": "eSIM 스토어",
     "destinations": "여행지",
     "destination": "{country} eSIM",

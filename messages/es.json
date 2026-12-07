@@ -208,7 +208,7 @@
     "title": "¿Tu móvil no tiene eSIM? Consigue una tarjeta SIM",
     "text": "Una tarjeta SIM SpeedNetRDC para cualquier teléfono libre, con datos internacionales incluidos, enviada desde Bélgica a cualquier parte del mundo en 3 a 5 días hábiles.",
     "price": "{total} € todo incluido: tarjeta SIM, {gb} de datos, envío a todo el mundo e IVA",
-    "cta": "Más información"
+    "cta": "Ver la tarjeta SIM"
   },
   "physicalSim": {
     "metaTitle": "Tarjeta SIM física — SpeedNetRDC",
@@ -321,7 +321,7 @@
   },
   "meta": {
     "siteTitle": "SpeedNetRDC — Datos eSIM al instante, en cualquier lugar",
-    "siteDescription": "Mantente conectado en más de 180 países con datos eSIM al instante. Sin contratos.",
+    "siteDescription": "Mantente conectado en más de 180 países con datos eSIM al instante. Elige un plan, recibe tu código QR en cuanto pagas y conéctate. Sin contratos.",
     "store": "Tienda eSIM",
     "destinations": "Destinos",
     "destination": "eSIM {country}",

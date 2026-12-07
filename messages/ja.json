@@ -208,7 +208,7 @@
     "title": "スマホがeSIM非対応？SIMカードをどうぞ",
     "text": "SIMロックのない端末で使えるSpeedNetRDCのSIMカード。国際データ付きで、ベルギーから世界中へ3～5営業日でお届けします。",
     "price": "すべて込みで€{total}：SIMカード、{gb}のデータ、世界への送料、VAT",
-    "cta": "詳しく見る"
+    "cta": "物理SIMを見る"
   },
   "physicalSim": {
     "metaTitle": "SIMカード — SpeedNetRDC",
@@ -321,7 +321,7 @@
   },
   "meta": {
     "siteTitle": "SpeedNetRDC — どこでもすぐ使えるeSIMデータ",
-    "siteDescription": "すぐに使えるeSIMデータで、180以上の国と地域とつながる。契約不要。",
+    "siteDescription": "すぐに使えるeSIMデータで、180以上の国と地域とつながる。プランを選んで、支払い後すぐにQRコードを受け取り、そのままオンラインへ。契約不要。",
     "store": "eSIMストア",
     "destinations": "渡航先",
     "destination": "{country}のeSIM",

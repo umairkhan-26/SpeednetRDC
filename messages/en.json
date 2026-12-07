@@ -208,7 +208,7 @@
     "title": "No eSIM on your phone? Get a physical SIM",
     "text": "A SpeedNetRDC SIM card for any unlocked phone, with international data included, shipped from Belgium to anywhere in the world in 3–5 working days.",
     "price": "€{total} all-in: SIM card, {gb} of data, worldwide shipping and VAT",
-    "cta": "Learn more"
+    "cta": "See the physical SIM"
   },
   "physicalSim": {
     "metaTitle": "Physical SIM card — SpeedNetRDC",
@@ -321,7 +321,7 @@
   },
   "meta": {
     "siteTitle": "SpeedNetRDC — Instant eSIM Data, Anywhere",
-    "siteDescription": "Stay connected in 180+ countries with instant eSIM data. No contracts.",
+    "siteDescription": "Stay connected in 180+ countries with instant eSIM data. Pick a plan, get your QR code the moment you pay and go online. No contracts.",
     "store": "eSIM Store",
     "destinations": "Destinations",
     "destination": "{country} eSIM",

@@ -208,7 +208,7 @@
     "title": "Kein eSIM-fähiges Handy? Holen Sie sich eine physische SIM-Karte",
     "text": "Eine SpeedNetRDC-SIM-Karte für jedes Handy ohne SIM-Lock, inklusive internationaler Daten, aus Belgien weltweit in 3–5 Werktagen versendet.",
     "price": "€{total} alles inklusive: SIM-Karte, {gb} Daten, weltweiter Versand und MwSt.",
-    "cta": "Mehr erfahren"
+    "cta": "SIM-Karte ansehen"
   },
   "physicalSim": {
     "metaTitle": "Physische SIM-Karte — SpeedNetRDC",
@@ -321,7 +321,7 @@
   },
   "meta": {
     "siteTitle": "SpeedNetRDC — Sofortige eSIM-Daten, überall",
-    "siteDescription": "Bleiben Sie in 180+ Ländern mit sofortigen eSIM-Daten verbunden. Ohne Vertrag.",
+    "siteDescription": "Bleiben Sie in 180+ Ländern mit sofortigen eSIM-Daten verbunden. Tarif wählen, QR-Code direkt nach der Zahlung erhalten und online gehen. Ohne Vertrag.",
     "store": "eSIM-Shop",
     "destinations": "Reiseziele",
     "destination": "eSIM {country}",

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { languageTag, routing } from "@/i18n/routing";
-import { SITE_URL } from "@/lib/site";
+import { SHARE_IMAGE, SITE_URL } from "@/lib/site";
 
 /** A translated page title ("<title> — SpeedNetRDC") from the "meta" namespace. */
 export async function pageMetadata(locale: string, key: string, values?: Record<string, string | number>): Promise<Metadata> {
@@ -28,6 +28,6 @@ export async function pageUrls(locale: string, path: string): Promise<Pick<Metad
   return {
     alternates: { canonical: url, languages },
     // Next replaces openGraph as a whole, so the site's title and description come along.
-    openGraph: { title: t("siteTitle"), description: t("siteDescription"), url, siteName: "SpeedNetRDC", type: "website" },
+    openGraph: { title: t("siteTitle"), description: t("siteDescription"), url, siteName: "SpeedNetRDC", type: "website", images: [SHARE_IMAGE] },
   };
 }

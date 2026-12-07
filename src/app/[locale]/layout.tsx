@@ -5,7 +5,7 @@ import { hasLocale, NextIntlClientProvider } from "next-intl";
 import "../globals.css";
 import SiteChrome from "@/components/layout/SiteChrome";
 import Providers from "../providers";
-import { SITE_URL } from "@/lib/site";
+import { LOGO_URL, SHARE_IMAGE, SITE_URL } from "@/lib/site";
 import { SOCIAL_LINKS, SUPPORT_EMAIL } from "@/lib/contact";
 import { languageTag, routing, textDirection } from "@/i18n/routing";
 import { getTranslations } from "next-intl/server";
@@ -39,11 +39,13 @@ export async function generateMetadata({
       description: DESCRIPTION,
       siteName: "SpeedNetRDC",
       type: "website",
+      images: [SHARE_IMAGE],
     },
     twitter: {
-      card: "summary",
+      card: "summary_large_image",
       title: TITLE,
       description: DESCRIPTION,
+      images: [SHARE_IMAGE.url],
     },
     // Meta Business domain verification (a public value, not a secret).
     verification: {
@@ -70,20 +72,35 @@ export default async function LocaleRootLayout({
   // reliable via the <html lang> attribute.
   const messages = await loadMessages(locale);
 
-  // Tells search engines which social accounts are ours.
+  // Tells search engines who we are (name, logo, how to reach us, which social
+  // accounts are ours) and what the site is. No legal name or address on
+  // purpose: which entity sells is a decision for the owner.
   const organization = {
     "@context": "https://schema.org",
     "@type": "Organization",
+    "@id": `${SITE_URL}/#organization`,
     name: "SpeedNetRDC",
     url: SITE_URL,
+    logo: LOGO_URL,
     email: SUPPORT_EMAIL,
+    contactPoint: { "@type": "ContactPoint", contactType: "customer support", email: SUPPORT_EMAIL },
     sameAs: SOCIAL_LINKS.map((s) => s.href),
+  };
+  const website = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": `${SITE_URL}/#website`,
+    name: "SpeedNetRDC",
+    url: SITE_URL,
+    inLanguage: languageTag(locale),
+    publisher: { "@id": `${SITE_URL}/#organization` },
   };
 
   return (
     <html lang={languageTag(locale)} dir={textDirection(locale)} className={`${manrope.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col bg-cream text-ink">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organization) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(website) }} />
         <NextIntlClientProvider locale={locale} messages={messages}>
           <Providers>
             {isRewardsEnabled() && <InviteBanner />}

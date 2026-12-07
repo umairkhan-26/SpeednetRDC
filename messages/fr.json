@@ -208,7 +208,7 @@
     "title": "Pas d'eSIM sur votre téléphone ? Prenez une carte SIM",
     "text": "Une carte SIM SpeedNetRDC pour tout téléphone désimlocké, avec des données internationales incluses, expédiée depuis la Belgique partout dans le monde en 3 à 5 jours ouvrés.",
     "price": "{total} € tout compris : carte SIM, {gb} de données, livraison dans le monde entier et TVA",
-    "cta": "En savoir plus"
+    "cta": "Voir la carte SIM"
   },
   "physicalSim": {
     "metaTitle": "Carte SIM physique — SpeedNetRDC",
@@ -321,7 +321,7 @@
   },
   "meta": {
     "siteTitle": "SpeedNetRDC — Données eSIM instantanées, partout",
-    "siteDescription": "Restez connecté dans plus de 180 pays avec des données eSIM instantanées. Sans contrat.",
+    "siteDescription": "Restez connecté dans plus de 180 pays avec des données eSIM instantanées. Choisissez un forfait, recevez votre QR code dès le paiement et connectez-vous. Sans contrat.",
     "store": "Boutique eSIM",
     "destinations": "Destinations",
     "destination": "eSIM {country}",

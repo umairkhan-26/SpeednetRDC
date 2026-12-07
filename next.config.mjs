@@ -16,6 +16,14 @@ const nextConfig = {
     // (verified: every other path reaches it, "/" does not). This routing-layer
     // redirect is independent of the layout/middleware tree entirely.
     return [
+      // One address per page: www.speednetrdc.com goes to speednetrdc.com
+      // (the canonical address everywhere), keeping the path and the query.
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "www.speednetrdc.com" }],
+        destination: "https://speednetrdc.com/:path*",
+        permanent: true,
+      },
       { source: "/", destination: "/en", permanent: false },
       // Transatel's catalogue spelled Namibia "Nambia"; keep the old address working.
       { source: "/:locale/destinations/nambia", destination: "/:locale/destinations/namibia", permanent: true },

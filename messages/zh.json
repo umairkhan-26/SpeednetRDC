@@ -208,7 +208,7 @@
     "title": "手机不支持 eSIM？试试实体 SIM 卡",
     "text": "适用于任何无锁手机的 SpeedNetRDC SIM 卡，内含国际流量，从比利时发往全球各地，3–5 个工作日送达。",
     "price": "全包价 €{total}：含 SIM 卡、{gb} 流量、全球配送和增值税",
-    "cta": "了解详情"
+    "cta": "查看实体 SIM 卡"
   },
   "physicalSim": {
     "metaTitle": "实体 SIM 卡 — SpeedNetRDC",
@@ -321,7 +321,7 @@
   },
   "meta": {
     "siteTitle": "SpeedNetRDC — 随处可用的即时 eSIM 流量",
-    "siteDescription": "用即时 eSIM 流量在 180 多个国家和地区保持在线。无需合约。",
+    "siteDescription": "用即时 eSIM 流量在 180 多个国家和地区保持在线。选好套餐，付款后立即收到二维码，马上上网。无需合约。",
     "store": "eSIM 商店",
     "destinations": "目的地",
     "destination": "{country} eSIM",
