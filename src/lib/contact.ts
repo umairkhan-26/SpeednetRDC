@@ -13,8 +13,8 @@ export function whatsappUrl(message: string): string | null {
 
 /** Our official social accounts (footer icons and the Organization structured data). */
 export const SOCIAL_LINKS = [
-  { network: "Instagram", href: "https://www.instagram.com/speednetrdc" },
-  { network: "Facebook", href: "https://www.facebook.com/share/1FZdeUcVCz/" },
+  { network: "Instagram", href: "https://www.instagram.com/speednet.be/" },
+  { network: "Facebook", href: "https://www.facebook.com/profile.php?id=61597439006174" },
   { network: "TikTok", href: "https://www.tiktok.com/@speednetrdc" },
 ] as const;
 
