@@ -2,6 +2,7 @@ import { createHash } from "node:crypto";
 import { getOrderById, listOrdersByStripeCheckoutSessionId } from "@/lib/checkout/orders-repository";
 import { orderKind } from "@/lib/checkout/order-kind";
 import { getAppUrl } from "@/lib/checkout/stripe";
+import { META_PIXEL_ID } from "@/lib/tracking/vendors";
 import { claimCapiSend, getMetaConsent, releaseCapiSend } from "./consent-repository";
 
 // Meta Conversions API: the Purchase event, sent from our server once Stripe
@@ -20,9 +21,10 @@ const sha256 = (value: string) => createHash("sha256").update(value.trim().toLow
 /** Never throws: a Meta problem must never affect an order. */
 export async function sendMetaPurchase(orderId: number): Promise<void> {
   try {
-    const pixelId = process.env.NEXT_PUBLIC_META_PIXEL_ID ?? "";
+    // With several pixels in the setting, the server-side events go to the first one.
+    const pixelId = META_PIXEL_ID;
     const token = process.env.META_CAPI_TOKEN ?? "";
-    if (!/^\d{5,20}$/.test(pixelId) || !token) return;
+    if (!pixelId || !token) return;
 
     const consent = await getMetaConsent(orderId);
     if (!consent || consent.capiSentAt) return;

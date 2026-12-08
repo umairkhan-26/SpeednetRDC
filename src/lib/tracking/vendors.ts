@@ -10,7 +10,21 @@ const valid = (value: string | undefined, pattern: RegExp): string => {
   return pattern.test(trimmed) ? trimmed : "";
 };
 
-export const META_PIXEL_ID = valid(process.env.NEXT_PUBLIC_META_PIXEL_ID, /^\d{5,20}$/);
+/**
+ * Meta Pixel IDs, from NEXT_PUBLIC_META_PIXEL_ID: one ID, or several separated by
+ * commas ("1085755017807299,2196170881306605") to send every event to each pixel.
+ * Anything that is not a plain number is dropped, and repeats are ignored.
+ */
+export const META_PIXEL_IDS: readonly string[] = [
+  ...new Set(
+    (process.env.NEXT_PUBLIC_META_PIXEL_ID ?? "")
+      .split(",")
+      .map((id) => valid(id, /^\d{5,20}$/))
+      .filter(Boolean),
+  ),
+];
+/** The first pixel: the one the server-side events (Conversions API) use. */
+export const META_PIXEL_ID = META_PIXEL_IDS[0] ?? "";
 /** Google Analytics 4 measurement ID, "G-XXXXXXXXXX". */
 export const GA_ID = valid(process.env.NEXT_PUBLIC_GA_ID, /^G-[A-Z0-9]{4,20}$/);
 /** Google Ads tag ID, "AW-123456789". */
