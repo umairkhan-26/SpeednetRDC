@@ -43,7 +43,7 @@ export default function PricingBand() {
 
   return (
     <section className="px-3 sm:px-6">
-      <div className="mx-auto max-w-[84rem] rounded-[2.5rem] bg-white py-16 sm:py-24">
+      <div className="mx-auto max-w-[84rem] rounded-[2.5rem] bg-panel py-16 sm:py-24">
         <div className="container-page grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
           <Reveal>
             <Eyebrow>{t("pricingEyebrow")}</Eyebrow>
@@ -61,7 +61,7 @@ export default function PricingBand() {
                   onClick={() => setArea(a)}
                   className={clsx(
                     "rounded-full px-4 py-2 text-sm font-medium transition-colors",
-                    area === a ? "bg-ink text-white" : "bg-cream text-ink/70 hover:text-ink",
+                    area === a ? "bg-ink text-white" : "bg-page text-ink/70 hover:text-ink",
                   )}
                 >
                   {label(a)}
@@ -71,7 +71,7 @@ export default function PricingBand() {
           </Reveal>
 
           <Reveal delay={120}>
-            <div id="pricing-panel" role="tabpanel" className="rounded-[2rem] bg-cream p-3 sm:p-4">
+            <div id="pricing-panel" role="tabpanel" className="rounded-[2rem] bg-page p-3 sm:p-4">
               <div className="flex items-baseline justify-between px-4 pb-3 pt-2">
                 <p className="text-lg font-medium text-ink">{label(area)}</p>
                 {countries ? <p className="text-sm text-ink/55">{tStrip("countriesCountPlain", { count: countries })}</p> : null}
@@ -87,7 +87,7 @@ export default function PricingBand() {
                   <li key={p.id}>
                     <Link
                       href={planHref(p)}
-                      className="group grid grid-cols-[1fr_1fr_auto_1.5rem] items-center gap-x-4 rounded-2xl bg-white px-4 py-4 transition-shadow hover:shadow-[0_12px_32px_-18px_rgba(240,97,4,0.5)]"
+                      className="group grid grid-cols-[1fr_1fr_auto_1.5rem] items-center gap-x-4 rounded-2xl bg-panel px-4 py-4 transition-shadow hover:shadow-[0_12px_32px_-18px_rgba(240,97,4,0.5)]"
                     >
                       <span className="font-medium text-ink">{names.data(p.dataAmountGb)}</span>
                       <span className="text-ink/65">{names.validity(p.validityDays)}</span>

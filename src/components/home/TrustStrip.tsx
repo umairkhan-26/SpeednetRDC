@@ -3,7 +3,8 @@ import { connection } from "next/server";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { formatTag } from "@/i18n/routing";
-import { Lock, MapPin, MessageCircle, QrCode } from "lucide-react";
+import { Lock, MapPin, QrCode } from "lucide-react";
+import WhatsAppIcon from "@/components/ui/WhatsAppIcon";
 import { listPublishedReviews, summarize } from "@/lib/reviews/repository";
 import Stars from "@/components/reviews/Stars";
 
@@ -34,17 +35,17 @@ export default async function TrustStrip({ locale }: { locale: string }) {
   const items = [
     { Icon: Lock, label: t("trustStripe") },
     { Icon: QrCode, label: t("trustInstant") },
-    { Icon: MessageCircle, label: t("trustSupport") },
+    { Icon: WhatsAppIcon, label: t("trustSupport"), tone: "bg-[#25D366] text-white" },
     { Icon: MapPin, label: t("trustBelgium") },
   ];
   return (
     <section aria-label={t("realEyebrow")} className="container-page pb-6">
-      <div className="flex flex-col gap-5 border-y border-ink/10 py-6 lg:flex-row lg:items-center lg:justify-between">
-        <ul className="grid grid-cols-2 gap-x-4 gap-y-4 sm:flex sm:flex-wrap sm:gap-x-8">
-          {items.map(({ Icon, label }) => (
-            <li key={label} className="flex items-center gap-2.5 text-sm text-ink/75">
-              <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-white text-orange">
-                <Icon className="size-4" />
+      <div className="flex flex-col gap-6 border-y border-ink/10 py-8">
+        <ul className="grid w-full grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
+          {items.map(({ Icon, label, tone }: { Icon: React.ComponentType<{ className?: string }>; label: string; tone?: string }) => (
+            <li key={label} className="flex items-center gap-3.5 text-base font-medium leading-snug text-ink">
+              <span className={`flex size-12 shrink-0 items-center justify-center rounded-full ${tone ?? "bg-panel text-orange"}`}>
+                <Icon className="size-6" />
               </span>
               {label}
             </li>

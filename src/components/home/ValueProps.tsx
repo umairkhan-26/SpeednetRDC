@@ -2,6 +2,7 @@
 
 import { useTranslations } from "next-intl";
 import { MessageCircle, QrCode } from "lucide-react";
+import WhatsAppIcon from "@/components/ui/WhatsAppIcon";
 import { clsx } from "clsx";
 import { plans, getPlansForRegion } from "@/data/plans";
 import { useNames } from "@/i18n/use-names";
@@ -14,7 +15,7 @@ import SimChip from "@/components/ui/SimChip";
 function Tile({ title, text, children, className, delay = 0 }: { title: string; text?: string; children?: React.ReactNode; className?: string; delay?: number }) {
   return (
     <Reveal delay={delay} className={className}>
-      <div className="flex h-full flex-col rounded-[2rem] bg-white p-7 sm:p-8">
+      <div className="flex h-full flex-col rounded-[2rem] bg-panel p-7 sm:p-8">
         <div className="flex-1">{children}</div>
         <p className="mt-8 text-xl font-medium text-ink">{title}</p>
         {text && <p className="mt-2 max-w-sm text-ink/65">{text}</p>}
@@ -51,7 +52,7 @@ export default function ValueProps() {
               { label: tr("simYours"), sub: tr("simYoursText"), on: false },
               { label: tr("simData"), sub: tr("simDataText"), on: true },
             ].map((sim) => (
-              <div key={sim.label} className={clsx("flex items-center gap-4 rounded-2xl px-4 py-3.5", sim.on ? "bg-cream" : "bg-cream/50")}>
+              <div key={sim.label} className={clsx("flex items-center gap-4 rounded-2xl px-4 py-3.5", sim.on ? "bg-page" : "bg-page/60")}>
                 {sim.on ? <SimChip className="size-9" /> : <span className="size-9 rounded-[22%] bg-ink/10" />}
                 <span className="flex-1">
                   <span className="block font-medium text-ink">{sim.label}</span>
@@ -66,7 +67,7 @@ export default function ValueProps() {
         <Tile title={tr("flexTitle")} text={tr("flexText")} className="lg:col-span-3" delay={100}>
           <div className="flex flex-wrap gap-2">
             {sizes.map((gb) => (
-              <span key={String(gb)} className={clsx("rounded-full px-4 py-2 text-sm font-medium", gb === 3 ? "bg-orange text-white" : "bg-cream text-ink")}>
+              <span key={String(gb)} className={clsx("rounded-full px-4 py-2 text-sm font-medium", gb === 3 ? "bg-orange text-white" : "bg-page text-ink")}>
                 {names.data(gb)}
               </span>
             ))}
@@ -77,7 +78,7 @@ export default function ValueProps() {
         </Tile>
 
         <Tile title={tr("installTitle")} text={tr("installText")} className="lg:col-span-2">
-          <span className="inline-flex rounded-2xl bg-cream p-3">
+          <span className="inline-flex rounded-2xl bg-page p-3">
             <QrCode className="size-14 text-ink" strokeWidth={1.25} />
           </span>
         </Tile>
@@ -89,10 +90,10 @@ export default function ValueProps() {
         <Tile title={t("supportTitle")} text={t("supportDescription")} className="lg:col-span-2" delay={200}>
           {whatsapp ? (
             <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full bg-ink px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-orange">
-              <MessageCircle className="size-4" /> {tr("supportWhatsapp")}
+              <WhatsAppIcon className="size-5 text-[#25D366]" /> {tr("supportWhatsapp")}
             </a>
           ) : (
-            <span className="inline-flex rounded-2xl bg-cream p-3">
+            <span className="inline-flex rounded-2xl bg-page p-3">
               <MessageCircle className="size-8 text-ink" strokeWidth={1.5} />
             </span>
           )}

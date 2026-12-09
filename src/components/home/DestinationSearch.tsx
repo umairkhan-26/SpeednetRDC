@@ -83,7 +83,7 @@ export default function DestinationSearch({ align = "center" }: { align?: "cente
             key={s.name}
             type="button"
             onClick={() => goToStore(label)}
-            className="inline-flex items-center gap-2 rounded-full border border-ink/10 bg-white px-3.5 py-1.5 text-xs font-medium text-ink/80 transition-colors hover:border-orange/50 hover:text-ink"
+            className="inline-flex items-center gap-1.5 rounded-full border border-ink/10 bg-white px-3 py-1.5 text-xs font-medium text-ink/80 transition-colors hover:border-orange/50 hover:text-ink"
           >
             {s.code === "GLOBAL" ? (
               <Globe className="size-3.5 text-orange" />

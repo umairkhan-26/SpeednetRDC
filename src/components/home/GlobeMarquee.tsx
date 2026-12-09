@@ -51,7 +51,7 @@ export default function GlobeMarquee({ bestSellers = [] }: { bestSellers?: strin
               <Link
                 key={`${c.slug}-${i}`}
                 href={`/destinations/${c.slug}`}
-                className="flex shrink-0 items-center gap-2.5 rounded-full border border-white bg-white/80 px-4 py-2.5 text-sm font-medium text-ink shadow-[0_6px_20px_-14px_rgba(10,10,10,0.4)] transition-colors hover:border-orange/50 hover:text-orange"
+                className="flex shrink-0 items-center gap-2.5 rounded-full border border-transparent bg-panel px-4 py-2.5 text-sm font-medium text-ink shadow-[0_6px_20px_-14px_rgba(10,10,10,0.4)] transition-colors hover:border-orange/50 hover:text-orange"
               >
                 <Flag iso={c.iso} className="h-4 w-6 rounded-[3px]" />
                 {names.country(c)}

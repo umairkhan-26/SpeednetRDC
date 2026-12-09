@@ -31,7 +31,7 @@ const COUNTRIES = [
 ];
 
 const cardClass =
-  "group flex items-center gap-4 rounded-2xl border border-line bg-white p-4 transition-all hover:-translate-y-0.5 hover:border-orange/40 hover:shadow-[0_16px_40px_-20px_rgba(240,97,4,0.45)]";
+  "group flex items-center gap-4 rounded-2xl border border-transparent bg-panel p-4 transition-all hover:-translate-y-0.5 hover:border-orange/40 hover:shadow-[0_16px_40px_-20px_rgba(240,97,4,0.45)]";
 
 function Card({
   href,
@@ -107,7 +107,7 @@ export default function DestinationExplorer({ bestSellers = [] }: { bestSellers?
         </Link>
       </Reveal>
 
-      <div role="tablist" className="mt-10 inline-flex max-w-full overflow-x-auto rounded-full border border-line bg-white p-1">
+      <div role="tablist" className="mt-10 inline-flex max-w-full overflow-x-auto rounded-full bg-panel p-1">
         {TABS.map((id) => (
           <button
             key={id}

@@ -1,12 +1,13 @@
 import { getTranslations } from "next-intl/server";
-import { Lock, Mail, MessageCircle } from "lucide-react";
+import { Lock, Mail } from "lucide-react";
+import WhatsAppIcon from "@/components/ui/WhatsAppIcon";
 import { SOCIAL_LINKS, SUPPORT_EMAIL, SUPPORT_PHONE, supportWhatsappUrl } from "@/lib/contact";
 import SocialIcon from "@/components/layout/SocialIcon";
 import Eyebrow from "@/components/ui/Eyebrow";
 import PaymentBadges from "@/components/ui/PaymentBadges";
 import Reveal from "@/components/ui/Reveal";
 
-const card = "rounded-[2rem] bg-white p-7";
+const card = "rounded-[2rem] bg-panel p-7";
 
 /** "A real team, easy to reach": who runs the shop, how to reach a person, how payment is protected. */
 export default async function RealTeam({ locale }: { locale: string }) {
@@ -30,7 +31,7 @@ export default async function RealTeam({ locale }: { locale: string }) {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={network}
-                className="flex size-11 items-center justify-center rounded-full bg-white text-ink transition-colors hover:bg-ink hover:text-white"
+                className="flex size-11 items-center justify-center rounded-full bg-panel text-ink transition-colors hover:bg-ink hover:text-white"
               >
                 <SocialIcon network={network} className="size-5" />
               </a>
@@ -41,8 +42,8 @@ export default async function RealTeam({ locale }: { locale: string }) {
         <div className="grid gap-4 sm:grid-cols-2">
           <Reveal>
             <a href={supportWhatsappUrl("Hello SpeedNetRDC")} target="_blank" rel="noopener noreferrer" className={`group block h-full ${card} transition-colors hover:bg-ink`}>
-              <span className="flex size-11 items-center justify-center rounded-2xl bg-orange text-white">
-                <MessageCircle className="size-5" />
+              <span className="flex size-11 items-center justify-center rounded-2xl bg-[#25D366] text-white">
+                <WhatsAppIcon className="size-6" />
               </span>
               <p className="mt-8 text-sm text-ink/55 group-hover:text-white/60">{t("contactWhatsapp")}</p>
               <p dir="ltr" className="mt-1 text-xl font-medium text-ink group-hover:text-white">{SUPPORT_PHONE}</p>
@@ -50,7 +51,7 @@ export default async function RealTeam({ locale }: { locale: string }) {
           </Reveal>
           <Reveal delay={100}>
             <a href={`mailto:${SUPPORT_EMAIL}`} className={`group block h-full ${card} transition-colors hover:bg-ink`}>
-              <span className="flex size-11 items-center justify-center rounded-2xl bg-cream text-ink">
+              <span className="flex size-11 items-center justify-center rounded-2xl bg-page text-ink">
                 <Mail className="size-5" />
               </span>
               <p className="mt-8 text-sm text-ink/55 group-hover:text-white/60">{t("contactEmail")}</p>
@@ -60,7 +61,7 @@ export default async function RealTeam({ locale }: { locale: string }) {
           <Reveal delay={200} className="sm:col-span-2">
             <div className={`${card} flex flex-col gap-6`}>
               <div className="flex items-start gap-4">
-                <span className="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-cream text-ink">
+                <span className="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-page text-ink">
                   <Lock className="size-5" />
                 </span>
                 <div>

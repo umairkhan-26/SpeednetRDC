@@ -38,7 +38,7 @@ export default async function HomeFaq({ locale }: { locale: string }) {
             {tNav("help")} →
           </Link>
         </div>
-        <div className="rounded-[2rem] bg-white px-6 py-2 sm:px-8">
+        <div className="rounded-[2rem] bg-panel px-6 py-2 sm:px-8">
           <Accordion items={items} />
         </div>
       </div>

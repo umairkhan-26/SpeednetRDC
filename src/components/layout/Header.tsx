@@ -33,7 +33,7 @@ export default function Header() {
   ];
 
   return (
-    <header className="sticky top-0 z-40 bg-cream/70 backdrop-blur-md">
+    <header className="sticky top-0 z-40 bg-page/80 backdrop-blur-md">
       <div className="container-page flex h-16 items-center justify-between gap-4">
         <div className="shrink-0">
           <Logo href={`/${locale}`} />
@@ -84,7 +84,7 @@ export default function Header() {
       </div>
 
       {open && (
-        <div className="border-t border-line bg-cream xl:hidden">
+        <div className="border-t border-line bg-page xl:hidden">
           <nav className="container-page flex flex-col gap-1 py-3">
             {navLinks.map((link) => (
               <Link

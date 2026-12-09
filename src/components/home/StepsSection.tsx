@@ -31,7 +31,7 @@ function ChooseArt() {
     .slice(0, 3);
   return (
     <Phone>
-      <div className="flex items-center gap-1.5 rounded-lg bg-cream px-2 py-1.5 text-[10px] font-medium text-ink">
+      <div className="flex items-center gap-1.5 rounded-lg bg-panel px-2 py-1.5 text-[10px] font-medium text-ink">
         <Flag iso="EU" className="h-2.5 w-4" /> {tRegions("europe")}
       </div>
       <div className="mt-2 space-y-1.5">
@@ -89,7 +89,7 @@ export default function StepsSection() {
 
   return (
     <section className="px-3 sm:px-6">
-      <div className="mx-auto max-w-[84rem] rounded-[2.5rem] bg-white py-16 sm:py-24">
+      <div className="mx-auto max-w-[84rem] rounded-[2.5rem] bg-panel py-16 sm:py-24">
         <div className="container-page">
           <Reveal className="max-w-2xl">
             <Eyebrow>{tr("stepsEyebrow")}</Eyebrow>
@@ -101,7 +101,7 @@ export default function StepsSection() {
             {steps.map(({ titleKey, descriptionKey, Art }, i) => (
               <Reveal key={titleKey} delay={i * 120}>
                 <li className="group">
-                  <div className="flex h-72 items-center justify-center rounded-[2rem] bg-cream transition-colors duration-500 group-hover:bg-cream-soft">
+                  <div className="flex h-72 items-center justify-center rounded-[2rem] bg-page transition-colors duration-500">
                     <div className="transition-transform duration-500 group-hover:-translate-y-1">
                       <Art />
                     </div>
