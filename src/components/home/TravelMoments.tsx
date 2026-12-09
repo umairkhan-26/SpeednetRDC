@@ -2,44 +2,40 @@
 
 import Image from "next/image";
 import { useTranslations } from "next-intl";
+import { clsx } from "clsx";
+import Eyebrow from "@/components/ui/Eyebrow";
 import Reveal from "@/components/ui/Reveal";
 
-/** Photo card with a caption on a soft dark fade, for the travel-moments grid. */
-function Moment({ src, alt, caption, className, sizes, imgClass = "" }: { src: string; alt: string; caption: string; className: string; sizes: string; imgClass?: string }) {
+/** One editorial photo with a small label, no heavy overlay. */
+function Moment({ src, label, className, imgClass, sizes, delay = 0 }: { src: string; label: string; className: string; imgClass?: string; sizes: string; delay?: number }) {
   return (
-    <figure className={`group relative overflow-hidden rounded-3xl shadow-lg shadow-ink/10 ${className}`}>
-      <Image src={src} alt={alt} fill sizes={sizes} className={`object-cover ${imgClass} transition-transform duration-700 group-hover:scale-105`} />
-      <div className="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-ink/70 to-transparent" />
-      <figcaption className="absolute inset-x-0 bottom-0 p-5 text-base font-medium leading-snug text-white sm:p-6 sm:text-lg">{caption}</figcaption>
-    </figure>
+    <Reveal delay={delay} className={className}>
+      <figure className="group relative h-full overflow-hidden rounded-[2rem] bg-cream-soft">
+        <Image src={src} alt="" fill sizes={sizes} className={clsx("object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-[1.04]", imgClass)} />
+        <figcaption className="absolute bottom-4 start-4 rounded-full bg-white/95 px-3.5 py-1.5 text-sm font-medium text-ink">{label}</figcaption>
+      </figure>
+    </Reveal>
   );
 }
 
-/** Photos of people travelling, Saily-style, so the page feels lived-in. */
+/** "Made for every kind of trip": an asymmetric photo layout, different sizes and offsets per image. */
 export default function TravelMoments() {
   const t = useTranslations("homeRedesign");
-  const hl = (c: React.ReactNode) => <span className="font-medium text-orange">{c}</span>;
+  const hl = (c: React.ReactNode) => <span className="text-orange">{c}</span>;
 
   return (
-    <section className="container-page py-12 sm:py-16">
-      <Reveal>
-        <h2 className="mx-auto max-w-xl text-center text-3xl font-light tracking-tight text-ink sm:text-5xl">{t.rich("momentsTitle", { hl })}</h2>
-        <p className="mx-auto mt-4 max-w-md text-center text-sm text-muted">{t("momentsSubtitle")}</p>
-      </Reveal>
+    <section className="container-page py-16 sm:py-24">
+      <div className="grid gap-5 md:grid-cols-12 md:gap-6">
+        <Reveal className="md:col-span-5 md:self-end md:pb-10">
+          <Eyebrow>{t("tripsEyebrow")}</Eyebrow>
+          <h2 className="mt-4 text-4xl font-light tracking-tight text-ink sm:text-5xl">{t.rich("momentsTitle", { hl })}</h2>
+          <p className="mt-4 max-w-sm text-ink/65">{t("momentsSubtitle")}</p>
+        </Reveal>
+        <Moment src="/home/group-selfie.webp" label={t("tripFriends")} className="aspect-[4/3] md:col-span-7" sizes="(min-width: 768px) 58vw, 100vw" />
 
-      <div className="mt-12 grid auto-rows-[15rem] gap-4 sm:auto-rows-[17rem] md:grid-cols-4">
-        <Reveal className="md:col-span-2 md:row-span-2">
-          <Moment src="/home/group-selfie.webp" alt="" caption={t("momentFriends")} className="h-full" sizes="(min-width: 768px) 50vw, 100vw" />
-        </Reveal>
-        <Reveal delay={120} className="md:row-span-2">
-          <Moment src="/home/plane-scarf.webp" alt="" imgClass="object-[53%_center]" caption={t("momentFlight")} className="h-full" sizes="(min-width: 768px) 25vw, 100vw" />
-        </Reveal>
-        <Reveal delay={240}>
-          <Moment src="/home/hiker-lake.webp" alt="" imgClass="object-[30%_center]" caption={t("momentStreet")} className="h-full" sizes="(min-width: 768px) 25vw, 100vw" />
-        </Reveal>
-        <Reveal delay={360}>
-          <Moment src="/home/aquarium-group.webp" alt="" imgClass="object-[70%_center]" caption={t("momentExplore")} className="h-full" sizes="(min-width: 768px) 25vw, 100vw" />
-        </Reveal>
+        <Moment src="/home/hiker-lake.webp" label={t("tripSolo")} className="aspect-[4/3] md:col-span-4 md:aspect-[3/4]" imgClass="object-[28%_center]" sizes="(min-width: 768px) 33vw, 100vw" />
+        <Moment src="/home/plane-scarf.webp" label={t("tripOnTheWay")} delay={120} className="aspect-[4/3] md:col-span-5 md:mt-20 md:aspect-[4/5]" imgClass="object-[45%_center]" sizes="(min-width: 768px) 42vw, 100vw" />
+        <Moment src="/home/aquarium-group.webp" label={t("tripCultures")} delay={240} className="aspect-[4/3] md:col-span-3 md:mt-40 md:aspect-[3/4]" imgClass="object-[72%_center]" sizes="(min-width: 768px) 25vw, 100vw" />
       </div>
     </section>
   );

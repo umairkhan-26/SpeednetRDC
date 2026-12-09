@@ -1,90 +1,82 @@
 "use client";
 
-import { useTranslations } from "next-intl";
 import Image from "next/image";
-import { ArrowRight, Check, Wifi } from "lucide-react";
+import { useTranslations } from "next-intl";
+import { ArrowRight, QrCode } from "lucide-react";
 import { LinkButton } from "@/components/ui/Button";
-import { getRegionBySlug } from "@/data/regions";
-import { getGlobalCountryCount, getGlobalPlans } from "@/data/plans";
+import Eyebrow from "@/components/ui/Eyebrow";
+import SignalBars from "@/components/ui/SignalBars";
+import SimChip from "@/components/ui/SimChip";
+import { getPlansForRegion } from "@/data/plans";
 import { useNames } from "@/i18n/use-names";
 import DestinationSearch from "./DestinationSearch";
 
-/** A traveller photo floating beside the headline on wide screens, with a small fact chip. */
-function SidePhoto({ src, chip, className, imgClass = "" }: { src: string; chip: string; className: string; imgClass?: string }) {
-  return (
-    <div className={`absolute hidden w-52 xl:block 2xl:w-60 ${className}`} aria-hidden>
-      <div className="relative aspect-[3/4] overflow-hidden rounded-[2rem] border-4 border-white shadow-2xl shadow-orange/30">
-        <Image src={src} alt="" fill sizes="240px" className={`object-cover ${imgClass}`} priority />
-      </div>
-      <span className="absolute -bottom-4 start-1/2 flex -translate-x-1/2 items-center gap-1.5 whitespace-nowrap rounded-full bg-white px-3.5 py-2 text-xs font-semibold text-ink shadow-lg rtl:translate-x-1/2">
-        <span className="flex size-4 items-center justify-center rounded-full bg-orange text-white"><Check className="size-3" /></span>
-        {chip}
-      </span>
-    </div>
-  );
-}
-
-/** One small plan card of the fan under the headline. */
-function FanCard({ name, meta, price, className }: { name: string; meta: string; price: string; className: string }) {
-  return (
-    <div className={`absolute w-44 rounded-3xl border border-white bg-white/85 p-4 text-start shadow-2xl shadow-orange/25 backdrop-blur sm:w-60 sm:p-5 ${className}`}>
-      <span className="flex size-8 items-center justify-center rounded-lg bg-orange/10 text-orange">
-        <Wifi className="size-4" />
-      </span>
-      <p className="mt-3 text-sm font-semibold text-ink">{name}</p>
-      <p className="text-xs text-muted">{meta}</p>
-      <p className="mt-2 text-2xl font-bold tracking-tight text-ink">{price}</p>
-      <div className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-orange/10"><div className="h-full w-2/3 rounded-full bg-gradient-to-r from-orange-soft to-orange" /></div>
-    </div>
-  );
+/** A real Europe plan for the floating card: 3GB for 30 days if sold, else the cheapest. */
+function heroPlan() {
+  const europe = getPlansForRegion("europe").sort((a, b) => a.price - b.price);
+  return europe.find((p) => p.dataAmountGb === 3 && p.validityDays === 30) ?? europe[0];
 }
 
 export default function Hero() {
   const t = useTranslations("home.hero");
-  const tStrip = useTranslations("home.regionalStrip");
+  const tr = useTranslations("homeRedesign");
+  const tSteps = useTranslations("home.steps");
   const tRegions = useTranslations("regions");
-  const tValue = useTranslations("home.valueProps");
   const names = useNames();
-  const europe = getRegionBySlug("europe");
-  const asia = getRegionBySlug("asia");
-  const globalFrom = Math.min(...getGlobalPlans("budget").map((p) => p.price));
-  const from = (price: number) => tStrip("fromPrice", { price: names.price(price) });
+  const plan = heroPlan();
 
   return (
-    <section className="relative isolate overflow-hidden">
-      {/* Warm sky: our orange where the reference design is blue, with soft clouds. */}
-      <div className="absolute inset-0 -z-10 bg-gradient-to-b from-orange-soft/70 via-orange/25 to-cream" />
-      <div className="absolute -start-40 top-24 -z-10 h-72 w-[40rem] rounded-full bg-white/45 blur-3xl" />
-      <div className="absolute -end-40 top-64 -z-10 h-80 w-[44rem] rounded-full bg-white/40 blur-3xl" />
-      <div className="absolute inset-x-0 bottom-0 -z-10 h-40 bg-gradient-to-t from-cream to-transparent" />
+    <section className="relative overflow-hidden">
+      <div className="container-page grid items-center gap-12 pb-8 pt-10 sm:pt-14 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16 lg:pb-24">
+        <div className="motion-safe:animate-fade-up">
+          <Eyebrow>{tr("eyebrowHero")}</Eyebrow>
+          <h1 className="mt-5 text-5xl font-light leading-[1.02] tracking-tight text-ink sm:text-6xl xl:text-7xl">
+            {t("titleLine1")} <span className="block font-normal text-orange">{t("titleLine2")}</span>
+          </h1>
+          <p className="mt-6 max-w-lg text-base leading-relaxed text-ink/70 sm:text-lg">{t("subtitle")}</p>
 
-      <SidePhoto src="/home/airport-phone.webp" imgClass="object-[55%_center]" chip={tValue("instantDeliveryTitle")} className="start-[3%] top-28 -rotate-6 2xl:start-[7%]" />
-      <SidePhoto src="/home/aquarium-couple.webp" chip={tValue("keepNumberTitle")} className="end-[3%] top-44 rotate-6 2xl:end-[7%]" imgClass="object-[30%_center]" />
+          <div className="mt-8 max-w-xl">
+            <DestinationSearch align="start" />
+          </div>
 
-      <div className="container-page flex flex-col items-center pb-10 pt-12 text-center motion-safe:animate-fade-up sm:pt-16">
-        <h1 className="max-w-3xl text-5xl font-extralight leading-[1.05] tracking-tight text-ink sm:text-7xl">
-          {t("titleLine1")} <span className="font-medium text-white drop-shadow-[0_2px_12px_rgba(240,97,4,0.55)] rtl:block [:lang(zh)_&]:block [:lang(ja)_&]:block [:lang(ko)_&]:block">{t("titleLine2")}</span>
-        </h1>
-        <p className="mt-5 max-w-xl text-base text-ink/75 sm:text-lg">{t("subtitle")}</p>
-
-        <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-          <LinkButton href="/esim-store" size="lg">
-            {t("explorePlans")} <ArrowRight className="size-4 rtl:-scale-x-100" />
-          </LinkButton>
-          <LinkButton href="/how-it-works" variant="outline" size="lg" className="border-white bg-white/70 backdrop-blur">
-            {t("howItWorks")}
-          </LinkButton>
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <LinkButton href="/esim-store" size="lg">
+              {t("explorePlans")} <ArrowRight className="size-4 rtl:-scale-x-100" />
+            </LinkButton>
+            <LinkButton href="/how-it-works" variant="outline" size="lg">
+              {t("howItWorks")}
+            </LinkButton>
+          </div>
         </div>
 
-        <div className="mt-6 w-full max-w-2xl">
-          <DestinationSearch />
-        </div>
+        {/* Brand composition: a traveller photo on an orange block, with real product facts floating on top. */}
+        <div className="relative mx-auto h-[26rem] w-full max-w-xl sm:h-[34rem]" aria-hidden>
+          <div className="absolute bottom-0 start-[8%] top-12 w-[64%] rounded-[2.5rem] bg-orange" />
+          <div className="absolute bottom-8 end-0 top-0 w-[80%] overflow-hidden rounded-[2.5rem] bg-cream-soft">
+            <Image src="/home/airport-phone.webp" alt="" fill priority sizes="(min-width: 1024px) 36vw, 90vw" className="object-cover object-[58%_center]" />
+          </div>
 
-        {/* Fan of plan cards, prices read from the live plan data. */}
-        <div className="relative mt-10 h-60 w-full max-w-2xl sm:h-64" aria-hidden>
-          {asia && <FanCard name={tRegions("asia")} meta={tStrip("countriesCountPlain", { count: asia.countryCount })} price={from(asia.fromPrice)} className="start-0 top-10 -rotate-6 sm:top-12 sm:-rotate-[8deg]" />}
-          <FanCard name={tStrip("global")} meta={tStrip("countriesCount", { count: getGlobalCountryCount() })} price={from(globalFrom)} className="end-0 top-10 rotate-6 sm:top-12 sm:rotate-[8deg]" />
-          {europe && <FanCard name={tRegions("europe")} meta={tStrip("countriesCountPlain", { count: europe.countryCount })} price={from(europe.fromPrice)} className="start-1/2 top-0 z-10 -translate-x-1/2 motion-safe:animate-float rtl:translate-x-1/2" />}
+          <div className="absolute start-0 top-[12%] flex items-center gap-2.5 rounded-full bg-white py-2 pe-4 ps-2 text-sm font-medium text-ink shadow-[0_12px_32px_-12px_rgba(10,10,10,0.3)] motion-safe:animate-float">
+            <span className="flex size-8 items-center justify-center rounded-full bg-ink text-white"><QrCode className="size-4" /></span>
+            {tSteps("scanTitle")}
+          </div>
+
+          {plan && (
+            <div className="absolute bottom-0 start-0 w-60 rounded-3xl bg-white p-5 shadow-[0_24px_60px_-20px_rgba(10,10,10,0.35)] sm:w-64">
+              <div className="flex items-center justify-between">
+                <SimChip className="size-9" />
+                <SignalBars animate className="h-4 w-5 text-ink" />
+              </div>
+              <p className="mt-4 text-sm text-muted">{tRegions("europe")}</p>
+              <p className="text-lg font-medium text-ink">
+                {names.data(plan.dataAmountGb)} · {names.validity(plan.validityDays)}
+              </p>
+              <div className="mt-3 flex items-end justify-between border-t border-line pt-3">
+                <span className="text-2xl font-semibold tracking-tight text-ink">{names.price(plan.price)}</span>
+                <span className="text-xs font-medium text-orange">eSIM</span>
+              </div>
+            </div>
+          )}
         </div>
       </div>
     </section>

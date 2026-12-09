@@ -1,73 +1,123 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { QrCode, Wifi } from "lucide-react";
-import { getRegionBySlug } from "@/data/regions";
+import { QrCode } from "lucide-react";
+import { clsx } from "clsx";
+import { getPlansForRegion } from "@/data/plans";
 import { useNames } from "@/i18n/use-names";
+import Eyebrow from "@/components/ui/Eyebrow";
+import Flag from "@/components/ui/Flag";
 import Reveal from "@/components/ui/Reveal";
-import Sphere from "@/components/ui/Sphere";
+import SignalBars from "@/components/ui/SignalBars";
 
-function PlanArt() {
-  const tRegions = useTranslations("regions");
-  const tStrip = useTranslations("home.regionalStrip");
-  const names = useNames();
-  const europe = getRegionBySlug("europe");
+/** A phone outline drawn in CSS, for the step illustrations. */
+function Phone({ children, className }: { children: React.ReactNode; className?: string }) {
   return (
-    <div className="relative h-full w-full">
-      <div className="absolute start-1/2 top-1/2 w-40 -translate-x-[65%] -translate-y-[45%] -rotate-12 rounded-2xl bg-white/70 p-3 shadow-md rtl:translate-x-[65%]" />
-      <div className="absolute start-1/2 top-1/2 w-44 -translate-x-1/2 -translate-y-1/2 rotate-3 rounded-2xl bg-white p-4 text-start shadow-xl shadow-orange/15 rtl:translate-x-1/2">
-        <span className="flex size-7 items-center justify-center rounded-lg bg-orange/10 text-orange">
-          <Wifi className="size-3.5" />
-        </span>
-        <p className="mt-2 text-xs font-semibold text-ink">{tRegions("europe")}</p>
-        {europe && <p className="text-lg font-bold text-ink">{tStrip("fromPrice", { price: names.price(europe.fromPrice) })}</p>}
-      </div>
+    <div className={clsx("relative h-56 w-36 rounded-[1.9rem] border-[5px] border-ink bg-white p-2.5 shadow-[0_24px_48px_-24px_rgba(10,10,10,0.45)]", className)}>
+      <span className="absolute start-1/2 top-1.5 h-1.5 w-10 -translate-x-1/2 rounded-full bg-ink rtl:translate-x-1/2" />
+      <div className="mt-3 h-[calc(100%-0.75rem)]">{children}</div>
     </div>
   );
 }
 
-const art = [
-  <PlanArt key="plan" />,
-  <span key="qr" className="flex size-28 items-center justify-center rounded-[2rem] bg-gradient-to-br from-orange-soft to-orange shadow-[0_20px_50px_-12px_rgba(240,97,4,0.6)] ring-8 ring-white/60">
-    <QrCode className="size-14 text-white" strokeWidth={1.5} />
-  </span>,
-  <Sphere key="globe" className="relative size-32" />,
-];
+/** Step 1: choosing a destination and a plan, with real Europe plans. */
+function ChooseArt() {
+  const tRegions = useTranslations("regions");
+  const names = useNames();
+  const options = getPlansForRegion("europe")
+    .filter((p) => p.validityDays === 30 && typeof p.dataAmountGb === "number")
+    .sort((a, b) => a.price - b.price)
+    .filter((p, i, all) => all.findIndex((q) => q.dataAmountGb === p.dataAmountGb) === i)
+    .slice(0, 3);
+  return (
+    <Phone>
+      <div className="flex items-center gap-1.5 rounded-lg bg-cream px-2 py-1.5 text-[10px] font-medium text-ink">
+        <Flag iso="EU" className="h-2.5 w-4" /> {tRegions("europe")}
+      </div>
+      <div className="mt-2 space-y-1.5">
+        {options.map((p, i) => (
+          <div key={p.id} className={clsx("flex items-center justify-between rounded-lg border px-2 py-1.5 text-[10px]", i === 1 ? "border-orange bg-orange/5" : "border-line")}>
+            <span className="font-medium text-ink">{names.data(p.dataAmountGb)}</span>
+            <span className="text-ink/70">{names.price(p.price)}</span>
+          </div>
+        ))}
+      </div>
+      <div className="mt-2 rounded-full bg-orange py-1.5 text-center text-[10px] font-semibold text-white">→</div>
+    </Phone>
+  );
+}
+
+/** Step 2: the QR code that installs the eSIM. */
+function InstallArt() {
+  return (
+    <Phone>
+      <div className="flex h-full flex-col items-center justify-center gap-3">
+        <div className="relative rounded-2xl border border-line p-2.5">
+          <QrCode className="size-16 text-ink" strokeWidth={1.25} />
+          <span className="absolute inset-x-1 top-1/2 h-0.5 rounded-full bg-orange/80 motion-safe:animate-float" />
+        </div>
+        <span className="h-1.5 w-16 rounded-full bg-ink/10" />
+        <span className="h-1.5 w-10 rounded-full bg-ink/10" />
+      </div>
+    </Phone>
+  );
+}
+
+/** Step 3: landing and connecting, the signal bars light up on arrival. */
+function ConnectArt() {
+  return (
+    <Phone>
+      <div className="flex h-full flex-col items-center justify-center gap-4">
+        <SignalBars animate className="h-14 w-16 text-ink" />
+        <span className="rounded-full bg-ink px-3 py-1 text-[10px] font-semibold text-white">eSIM · 4G/5G</span>
+        <span className="h-1.5 w-14 rounded-full bg-ink/10" />
+      </div>
+    </Phone>
+  );
+}
 
 const steps = [
-  { titleKey: "pickTitle", descriptionKey: "pickDescription" },
-  { titleKey: "scanTitle", descriptionKey: "scanDescription" },
-  { titleKey: "landTitle", descriptionKey: "landDescription" },
+  { titleKey: "pickTitle", descriptionKey: "pickDescription", Art: ChooseArt },
+  { titleKey: "scanTitle", descriptionKey: "scanDescription", Art: InstallArt },
+  { titleKey: "landTitle", descriptionKey: "landDescription", Art: ConnectArt },
 ] as const;
 
 export default function StepsSection() {
   const t = useTranslations("home.steps");
   const tr = useTranslations("homeRedesign");
-  const hl = (c: React.ReactNode) => <span className="font-medium text-orange">{c}</span>;
+  const hl = (c: React.ReactNode) => <span className="text-orange">{c}</span>;
 
   return (
-    <section className="container-page py-12 sm:py-16">
-      <Reveal className="text-center">
-        <h2 className="text-3xl font-light tracking-tight text-ink sm:text-5xl">{tr.rich("stepsTitle", { hl })}</h2>
-        <p className="mx-auto mt-4 max-w-md text-sm text-muted">{tr("stepsSubtitle")}</p>
-      </Reveal>
-
-      <div className="mt-12 grid gap-5 sm:grid-cols-3">
-        {steps.map((step, i) => (
-          <Reveal key={step.titleKey} delay={i * 120}>
-            <div className="group flex h-full flex-col overflow-hidden rounded-3xl border border-white bg-white/60 p-2 shadow-sm transition-shadow hover:shadow-xl hover:shadow-orange/10">
-              <div className="relative flex h-52 items-center justify-center overflow-hidden rounded-[1.25rem] bg-gradient-to-br from-orange/25 via-orange-soft/10 to-cream-soft">
-                <div className="absolute -end-10 -top-10 size-40 rounded-full bg-white/60 blur-2xl" />
-                <span className="absolute start-3 top-3 z-10 flex size-7 items-center justify-center rounded-full bg-ink text-xs font-bold text-white">{i + 1}</span>
-                <div className="relative flex h-full w-full items-center justify-center transition-transform duration-500 group-hover:scale-105">{art[i]}</div>
-              </div>
-              <div className="px-4 pb-4 pt-5 text-center">
-                <p className="font-semibold text-ink">{t(step.titleKey)}</p>
-                <p className="mt-1.5 text-sm text-muted">{t(step.descriptionKey)}</p>
-              </div>
-            </div>
+    <section className="px-3 sm:px-6">
+      <div className="mx-auto max-w-[84rem] rounded-[2.5rem] bg-white py-16 sm:py-24">
+        <div className="container-page">
+          <Reveal className="max-w-2xl">
+            <Eyebrow>{tr("stepsEyebrow")}</Eyebrow>
+            <h2 className="mt-4 text-4xl font-light tracking-tight text-ink sm:text-5xl">{tr.rich("stepsTitle", { hl })}</h2>
+            <p className="mt-4 max-w-md text-ink/65">{tr("stepsSubtitle")}</p>
           </Reveal>
-        ))}
+
+          <ol className="mt-14 grid gap-10 md:grid-cols-3 md:gap-6">
+            {steps.map(({ titleKey, descriptionKey, Art }, i) => (
+              <Reveal key={titleKey} delay={i * 120}>
+                <li className="group">
+                  <div className="flex h-72 items-center justify-center rounded-[2rem] bg-cream transition-colors duration-500 group-hover:bg-cream-soft">
+                    <div className="transition-transform duration-500 group-hover:-translate-y-1">
+                      <Art />
+                    </div>
+                  </div>
+                  <div className="mt-6 flex items-center gap-3">
+                    {/* The signal grows with each step: two bars, three, then full. */}
+                    <SignalBars level={i + 2} className="h-4 w-5 text-ink" />
+                    <span className="text-sm text-ink/50">0{i + 1}</span>
+                  </div>
+                  <p className="mt-3 text-xl font-medium text-ink">{t(titleKey)}</p>
+                  <p className="mt-2 max-w-xs text-ink/65">{t(descriptionKey)}</p>
+                </li>
+              </Reveal>
+            ))}
+          </ol>
+        </div>
       </div>
     </section>
   );

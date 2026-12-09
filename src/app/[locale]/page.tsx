@@ -10,6 +10,7 @@ import StepsSection from "@/components/home/StepsSection";
 import ValueProps from "@/components/home/ValueProps";
 import HomeFaq from "@/components/home/HomeFaq";
 import Testimonials from "@/components/reviews/Testimonials";
+import DestinationExplorer from "@/components/home/DestinationExplorer";
 import PhysicalSimPromo from "@/components/home/PhysicalSimPromo";
 import { includedPlanFacts } from "@/lib/physical-sim";
 
@@ -24,13 +25,15 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
     <>
       <Hero />
       <IntroStatement />
+      <DestinationExplorer />
       <TravelMoments />
       <StepsSection />
       <GlobeMarquee />
       <ValueProps />
       <PricingBand />
-      <Testimonials locale={locale} />
+      <div className="h-6 sm:h-10" />
       <PhysicalSimPromo gb={includedPlanFacts().gb} />
+      <Testimonials locale={locale} />
       <HomeFaq locale={locale} />
       <CtaBand />
     </>

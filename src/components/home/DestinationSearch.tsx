@@ -8,7 +8,7 @@ import { countries, searchCountries } from "@/data/countries";
 import { searchSuggestions } from "@/data/popular-destinations";
 import { useNames } from "@/i18n/use-names";
 
-export default function DestinationSearch() {
+export default function DestinationSearch({ align = "center" }: { align?: "center" | "start" }) {
   const [query, setQuery] = useState("");
   const [focused, setFocused] = useState(false);
   const router = useRouter();
@@ -32,13 +32,13 @@ export default function DestinationSearch() {
   }
 
   return (
-    <div className="relative mx-auto w-full max-w-2xl">
+    <div className={`relative w-full max-w-2xl ${align === "center" ? "mx-auto" : ""}`}>
       <form
         onSubmit={(e) => {
           e.preventDefault();
           goToStore(query || tFormat("global"));
         }}
-        className="relative flex items-center rounded-full bg-white p-1.5 shadow-xl"
+        className="relative flex items-center rounded-full border border-ink/10 bg-white p-1.5 shadow-[0_12px_40px_-16px_rgba(10,10,10,0.25)] transition-shadow focus-within:border-orange/50 focus-within:shadow-[0_12px_40px_-12px_rgba(240,97,4,0.35)]"
       >
         <Search className="ms-4 size-5 shrink-0 text-muted" />
         <input
@@ -76,7 +76,7 @@ export default function DestinationSearch() {
         </div>
       )}
 
-      <div className="mt-4 short:mt-3 flex flex-wrap items-center justify-center gap-2">
+      <div className={`mt-4 short:mt-3 flex flex-wrap items-center gap-2 ${align === "center" ? "justify-center" : "justify-start"}`}>
         {searchSuggestions.map((s) => {
           const label = s.code === "GLOBAL" ? tFormat("global") : names.country({ name: s.name, iso: s.code });
           return (
