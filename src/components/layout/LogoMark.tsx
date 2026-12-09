@@ -5,7 +5,14 @@ import { clsx } from "clsx";
  * ascending orange signal/growth bars. Sizeable via className (e.g. "size-9"
  * in the header, "size-24" for a large standalone lockup).
  */
-export default function LogoMark({ className }: { className?: string }) {
+const BARS = [
+  { x: 2, y: 22, h: 10 },
+  { x: 11, y: 15, h: 17 },
+  { x: 20, y: 9, h: 23 },
+  { x: 29, y: 4, h: 28 },
+];
+
+export default function LogoMark({ className, animate = false }: { className?: string; animate?: boolean }) {
   return (
     <span
       className={clsx(
@@ -14,10 +21,20 @@ export default function LogoMark({ className }: { className?: string }) {
       )}
     >
       <svg viewBox="0 0 36 36" className="h-[64%] w-[64%]" xmlns="http://www.w3.org/2000/svg">
-        <rect x="2" y="22" width="6" height="10" rx="1.6" fill="#F06104" />
-        <rect x="11" y="15" width="6" height="17" rx="1.6" fill="#F06104" />
-        <rect x="20" y="9" width="6" height="23" rx="1.6" fill="#F06104" />
-        <rect x="29" y="4" width="6" height="28" rx="1.6" fill="#F06104" />
+        {BARS.map((b, i) => (
+          <rect
+            key={b.x}
+            x={b.x}
+            y={b.y}
+            width="6"
+            height={b.h}
+            rx="1.6"
+            fill="#F06104"
+            // Same signal pulse as the bars across the site, one bar after another.
+            className={animate ? "motion-safe:animate-signal" : undefined}
+            style={animate ? { animationDelay: `${i * 160}ms` } : undefined}
+          />
+        ))}
       </svg>
     </span>
   );

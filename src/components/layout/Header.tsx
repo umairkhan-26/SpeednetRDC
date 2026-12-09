@@ -136,7 +136,7 @@ export default function Header() {
       <div className={clsx("border-b transition-colors duration-300", scrolled ? "border-ink/10 bg-page/90 backdrop-blur-md" : "border-transparent bg-page")}>
         <div className="container-page flex h-[4.25rem] items-center justify-between gap-4">
           <div className="shrink-0">
-            <Logo href={`/${locale}`} />
+            <Logo href={`/${locale}`} animate />
           </div>
 
           <nav className="hidden min-w-0 items-center gap-0.5 xl:flex">
