@@ -1,12 +1,28 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { ArrowRight, Wifi } from "lucide-react";
+import Image from "next/image";
+import { ArrowRight, Check, Wifi } from "lucide-react";
 import { LinkButton } from "@/components/ui/Button";
 import { getRegionBySlug } from "@/data/regions";
 import { getGlobalCountryCount, getGlobalPlans } from "@/data/plans";
 import { useNames } from "@/i18n/use-names";
 import DestinationSearch from "./DestinationSearch";
+
+/** A traveller photo floating beside the headline on wide screens, with a small fact chip. */
+function SidePhoto({ src, chip, className, imgClass = "" }: { src: string; chip: string; className: string; imgClass?: string }) {
+  return (
+    <div className={`absolute hidden w-52 xl:block 2xl:w-60 ${className}`} aria-hidden>
+      <div className="relative aspect-[3/4] overflow-hidden rounded-[2rem] border-4 border-white shadow-2xl shadow-orange/30">
+        <Image src={src} alt="" fill sizes="240px" className={`object-cover ${imgClass}`} priority />
+      </div>
+      <span className="absolute -bottom-4 start-1/2 flex -translate-x-1/2 items-center gap-1.5 whitespace-nowrap rounded-full bg-white px-3.5 py-2 text-xs font-semibold text-ink shadow-lg rtl:translate-x-1/2">
+        <span className="flex size-4 items-center justify-center rounded-full bg-orange text-white"><Check className="size-3" /></span>
+        {chip}
+      </span>
+    </div>
+  );
+}
 
 /** One small plan card of the fan under the headline. */
 function FanCard({ name, meta, price, className }: { name: string; meta: string; price: string; className: string }) {
@@ -27,6 +43,7 @@ export default function Hero() {
   const t = useTranslations("home.hero");
   const tStrip = useTranslations("home.regionalStrip");
   const tRegions = useTranslations("regions");
+  const tValue = useTranslations("home.valueProps");
   const names = useNames();
   const europe = getRegionBySlug("europe");
   const asia = getRegionBySlug("asia");
@@ -40,6 +57,9 @@ export default function Hero() {
       <div className="absolute -start-40 top-24 -z-10 h-72 w-[40rem] rounded-full bg-white/45 blur-3xl" />
       <div className="absolute -end-40 top-64 -z-10 h-80 w-[44rem] rounded-full bg-white/40 blur-3xl" />
       <div className="absolute inset-x-0 bottom-0 -z-10 h-40 bg-gradient-to-t from-cream to-transparent" />
+
+      <SidePhoto src="/home/airport-smile.jpg" chip={tValue("instantDeliveryTitle")} className="start-[3%] top-28 -rotate-6 2xl:start-[7%]" />
+      <SidePhoto src="/home/departures-call.jpg" chip={tValue("keepNumberTitle")} className="end-[3%] top-44 rotate-6 2xl:end-[7%]" imgClass="object-[72%_center]" />
 
       <div className="container-page flex flex-col items-center pb-10 pt-12 text-center motion-safe:animate-fade-up sm:pt-16">
         <h1 className="max-w-3xl text-5xl font-extralight leading-[1.05] tracking-tight text-ink sm:text-7xl">

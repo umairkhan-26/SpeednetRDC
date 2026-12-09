@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Hero from "@/components/home/Hero";
 import { pageUrls } from "@/i18n/metadata";
 import IntroStatement from "@/components/home/IntroStatement";
+import TravelMoments from "@/components/home/TravelMoments";
 import GlobeMarquee from "@/components/home/GlobeMarquee";
 import PricingBand from "@/components/home/PricingBand";
 import CtaBand from "@/components/home/CtaBand";
@@ -23,6 +24,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
     <>
       <Hero />
       <IntroStatement />
+      <TravelMoments />
       <StepsSection />
       <GlobeMarquee />
       <ValueProps />
