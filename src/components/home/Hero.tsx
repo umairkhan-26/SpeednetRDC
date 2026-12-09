@@ -58,8 +58,8 @@ export default function Hero() {
       <div className="absolute -end-40 top-64 -z-10 h-80 w-[44rem] rounded-full bg-white/40 blur-3xl" />
       <div className="absolute inset-x-0 bottom-0 -z-10 h-40 bg-gradient-to-t from-cream to-transparent" />
 
-      <SidePhoto src="/home/airport-smile.jpg" chip={tValue("instantDeliveryTitle")} className="start-[3%] top-28 -rotate-6 2xl:start-[7%]" />
-      <SidePhoto src="/home/departures-call.jpg" chip={tValue("keepNumberTitle")} className="end-[3%] top-44 rotate-6 2xl:end-[7%]" imgClass="object-[72%_center]" />
+      <SidePhoto src="/home/airport-phone.webp" imgClass="object-[55%_center]" chip={tValue("instantDeliveryTitle")} className="start-[3%] top-28 -rotate-6 2xl:start-[7%]" />
+      <SidePhoto src="/home/aquarium-couple.webp" chip={tValue("keepNumberTitle")} className="end-[3%] top-44 rotate-6 2xl:end-[7%]" imgClass="object-[30%_center]" />
 
       <div className="container-page flex flex-col items-center pb-10 pt-12 text-center motion-safe:animate-fade-up sm:pt-16">
         <h1 className="max-w-3xl text-5xl font-extralight leading-[1.05] tracking-tight text-ink sm:text-7xl">
