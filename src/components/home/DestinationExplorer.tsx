@@ -3,10 +3,11 @@
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
-import { ArrowRight, ChevronRight, Globe } from "lucide-react";
+import { ArrowRight, ChevronRight, Globe, TrendingUp } from "lucide-react";
 import { clsx } from "clsx";
 import { popularDestinations } from "@/data/popular-destinations";
-import { getCountryBySlug } from "@/data/countries";
+import { countries, getCountryBySlug } from "@/data/countries";
+import { POPULAR_COUNTRIES } from "@/data/popular-countries";
 import { getRegionBySlug } from "@/data/regions";
 import { getGlobalCountryCount, getGlobalPlans } from "@/data/plans";
 import { useNames } from "@/i18n/use-names";
@@ -14,7 +15,7 @@ import Eyebrow from "@/components/ui/Eyebrow";
 import Reveal from "@/components/ui/Reveal";
 import Flag from "@/components/ui/Flag";
 
-const TABS = ["countries", "regions", "global"] as const;
+const TABS = ["popular", "countries", "regions", "global"] as const;
 type Tab = (typeof TABS)[number];
 
 const REGIONS = ["europe", "asia", "americas", "africa", "middle-east", "caribbean"];
@@ -38,7 +39,9 @@ function Card({
   title,
   meta,
   price,
+  rank,
 }: {
+  rank?: number;
   href: string;
   lead: React.ReactNode;
   title: string;
@@ -47,6 +50,7 @@ function Card({
 }) {
   return (
     <Link href={href} className={cardClass}>
+      {rank !== undefined && <span className="w-5 shrink-0 text-center text-sm font-semibold text-orange">{rank}</span>}
       <span className="flex h-10 w-14 shrink-0 items-center justify-center">{lead}</span>
       <span className="min-w-0 flex-1">
         <span className="block truncate font-semibold text-ink">{title}</span>
@@ -57,7 +61,7 @@ function Card({
   );
 }
 
-export default function DestinationExplorer() {
+export default function DestinationExplorer({ bestSellers = [] }: { bestSellers?: string[] }) {
   const t = useTranslations("home.popularDestinations");
   const tr = useTranslations("homeRedesign");
   const hl = (c: React.ReactNode) => <span className="text-orange">{c}</span>;
@@ -65,19 +69,29 @@ export default function DestinationExplorer() {
   const tNav = useTranslations("nav");
   const tRegions = useTranslations("regions");
   const names = useNames();
-  const [tab, setTab] = useState<Tab>("countries");
+  const [tab, setTab] = useState<Tab>("popular");
 
   const tabLabel: Record<Tab, string> = {
+    popular: tr("popularTab"),
     countries: tNav("destinations"),
     regions: tNav("regionalPlans"),
     global: tNav("globalPlans"),
   };
   const seeAll: Record<Tab, { href: string; label: string }> = {
+    popular: { href: "/destinations", label: t("allDestinations") },
     countries: { href: "/destinations", label: t("allDestinations") },
     regions: { href: "/regional-plans", label: tStrip("seeAllRegions") },
     global: { href: "/global-plans", label: tNav("globalPlans") },
   };
   const from = (price: number) => tStrip("fromPrice", { price: names.price(price) });
+  // Best sellers (from real orders) first, then the curated popular countries.
+  const sold = new Set(bestSellers);
+  const popular = [...new Set([...bestSellers, ...POPULAR_COUNTRIES, ...countries.filter((c) => c.popular).map((c) => c.slug)])]
+    .flatMap((slug) => {
+      const c = getCountryBySlug(slug);
+      return c ? [c] : [];
+    })
+    .slice(0, 9);
   const globalFrom = Math.min(...getGlobalPlans("budget").map((p) => p.price));
 
   return (
@@ -113,12 +127,30 @@ export default function DestinationExplorer() {
         ))}
       </div>
 
+      {tab === "popular" && bestSellers.length > 0 && (
+        <p className="mt-4 flex items-center gap-2 text-sm text-ink/55">
+          <TrendingUp className="size-4 text-orange" /> {tr("popularNoteSales")}
+        </p>
+      )}
+
       <div
         id="dest-panel"
         role="tabpanel"
         aria-labelledby={`dest-tab-${tab}`}
         className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3"
       >
+        {tab === "popular" &&
+          popular.map((c, i) => (
+            <Card
+              key={c.slug}
+              href={`/destinations/${c.slug}`}
+              rank={sold.has(c.slug) ? i + 1 : undefined}
+              lead={<Flag iso={c.iso} className="h-10 w-14" />}
+              title={names.country(c)}
+              price={from(c.fromPrice)}
+            />
+          ))}
+
         {tab === "countries" &&
           COUNTRIES.map((d) => (
             <Card

@@ -3,6 +3,7 @@ import type { AppLocale } from "@/i18n/routing";
 import { Link } from "@/i18n/navigation";
 import { languageTag } from "@/i18n/routing";
 import { getCountryBySlug } from "@/data/countries";
+import { POPULAR_COUNTRIES } from "@/data/popular-countries";
 import { bestSellingCountries } from "@/lib/popular-destinations";
 import { COMPANY, legalPagesLive } from "@/lib/legal";
 import { SOCIAL_LINKS, SUPPORT_EMAIL } from "@/lib/contact";
@@ -10,6 +11,7 @@ import CookieSettingsButton from "@/components/consent/CookieSettingsButton";
 import { enabledVendors } from "@/lib/tracking/vendors";
 import LanguageSwitcher from "./LanguageSwitcher";
 import SocialIcon from "./SocialIcon";
+import { MastercardBadge, VisaBadge } from "@/components/ui/PaymentBadges";
 
 // The footer list: Caribbean first, then countries by eSIMs sold, then these
 // (all have country pages and plans) until the list is full.
@@ -23,29 +25,6 @@ const SHORT_NAMES: Record<string, Record<string, string>> = {
 
 const linkClass = "text-sm text-ink/75 transition-colors hover:text-orange";
 const headingClass = "text-sm font-bold text-ink";
-
-function VisaBadge() {
-  return (
-    <span className="inline-flex h-7 w-11 items-center justify-center rounded-md border border-line bg-white" role="img" aria-label="Visa">
-      <svg viewBox="0 0 44 16" className="h-3 w-8" aria-hidden>
-        <text x="22" y="13" textAnchor="middle" fontFamily="Arial, Helvetica, sans-serif" fontWeight="900" fontStyle="italic" fontSize="15" fill="#1A1F71">
-          VISA
-        </text>
-      </svg>
-    </span>
-  );
-}
-
-function MastercardBadge() {
-  return (
-    <span className="inline-flex h-7 w-11 items-center justify-center rounded-md border border-line bg-white" role="img" aria-label="Mastercard">
-      <svg viewBox="0 0 32 20" className="h-4 w-7" aria-hidden>
-        <circle cx="11" cy="10" r="8" fill="#EB001B" />
-        <circle cx="21" cy="10" r="8" fill="#F79E1B" fillOpacity="0.92" />
-      </svg>
-    </span>
-  );
-}
 
 export default async function Footer({ locale }: { locale: AppLocale }) {
   const t = await getTranslations({ locale, namespace: "footer" });

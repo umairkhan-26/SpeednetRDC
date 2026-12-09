@@ -7,6 +7,7 @@ import { Globe, Search } from "lucide-react";
 import { countries, searchCountries } from "@/data/countries";
 import { searchSuggestions } from "@/data/popular-destinations";
 import { useNames } from "@/i18n/use-names";
+import Flag from "@/components/ui/Flag";
 
 export default function DestinationSearch({ align = "center" }: { align?: "center" | "start" }) {
   const [query, setQuery] = useState("");
@@ -67,9 +68,7 @@ export default function DestinationSearch({ align = "center" }: { align?: "cente
               onClick={() => goToStore(c.label)}
               className="flex w-full items-center gap-3 px-5 py-3 text-start text-sm hover:bg-cream"
             >
-              <span className="flex size-5 items-center justify-center rounded bg-cream text-[9px] font-bold text-ink">
-                {c.iso}
-              </span>
+              <Flag iso={c.iso} className="h-4 w-6 rounded-[3px]" />
               <span className="font-medium text-ink">{c.label}</span>
             </button>
           ))}
@@ -84,12 +83,12 @@ export default function DestinationSearch({ align = "center" }: { align?: "cente
             key={s.name}
             type="button"
             onClick={() => goToStore(label)}
-            className="inline-flex items-center gap-1.5 rounded-full border border-ink/15 bg-white/70 px-3.5 py-1.5 text-xs font-medium text-ink/80 transition-colors hover:border-orange/50 hover:text-ink"
+            className="inline-flex items-center gap-2 rounded-full border border-ink/10 bg-white px-3.5 py-1.5 text-xs font-medium text-ink/80 transition-colors hover:border-orange/50 hover:text-ink"
           >
             {s.code === "GLOBAL" ? (
-              <Globe className="size-3" />
+              <Globe className="size-3.5 text-orange" />
             ) : (
-              <span className="text-[10px] font-bold text-orange-soft">{s.code}</span>
+              <Flag iso={s.code} className="h-3 w-[18px] rounded-[2px]" />
             )}
             {label}
           </button>

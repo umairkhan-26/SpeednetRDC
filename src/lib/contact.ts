@@ -19,3 +19,11 @@ export const SOCIAL_LINKS = [
 ] as const;
 
 export type SocialNetwork = (typeof SOCIAL_LINKS)[number]["network"];
+
+/** The support phone shown on the site (WhatsApp). */
+export const SUPPORT_PHONE = "+32 483 17 32 16";
+
+/** A wa.me link for the support phone, with the configured number when there is one. */
+export function supportWhatsappUrl(message: string): string {
+  return whatsappUrl(message) ?? `https://wa.me/${SUPPORT_PHONE.replace(/\D/g, "")}?text=${encodeURIComponent(message)}`;
+}
