@@ -2,11 +2,13 @@
 
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
-import { Check } from "lucide-react";
+import { Check, Wifi } from "lucide-react";
 import { clsx } from "clsx";
 import { getRegionBySlug } from "@/data/regions";
 import { getGlobalCountryCount, getGlobalPlans } from "@/data/plans";
 import { useNames } from "@/i18n/use-names";
+import Reveal from "@/components/ui/Reveal";
+import OrangeSky from "./OrangeSky";
 
 export default function PricingBand() {
   const t = useTranslations("homeRedesign");
@@ -14,7 +16,7 @@ export default function PricingBand() {
   const tRegions = useTranslations("regions");
   const tv = useTranslations("home.valueProps");
   const names = useNames();
-  const hl = (c: React.ReactNode) => <span className="font-medium text-orange">{c}</span>;
+  const hl = (c: React.ReactNode) => <span className="font-semibold">{c}</span>;
   const europe = getRegionBySlug("europe");
   const asia = getRegionBySlug("asia");
   const globalFrom = Math.min(...getGlobalPlans("budget").map((p) => p.price));
@@ -26,35 +28,50 @@ export default function PricingBand() {
   ].filter(Boolean) as { key: string; name: string; count: string; price: number; href: string; featured?: boolean }[];
 
   return (
-    <section className="bg-gradient-to-b from-orange/25 via-orange-soft/10 to-cream py-16 sm:py-20">
+    <section className="relative isolate py-20 sm:py-28">
+      <OrangeSky />
       <div className="container-page">
-        <h2 className="text-center text-3xl font-light tracking-tight text-ink sm:text-4xl">{t.rich("pricingTitle", { hl })}</h2>
-        <p className="mx-auto mt-3 max-w-md text-center text-sm text-ink/70">{t("pricingSubtitle")}</p>
+        <Reveal>
+          <h2 className="text-center text-3xl font-light tracking-tight text-white sm:text-5xl">{t.rich("pricingTitle", { hl })}</h2>
+          <p className="mx-auto mt-4 max-w-md text-center text-sm text-white/85">{t("pricingSubtitle")}</p>
+        </Reveal>
 
-        <div className="mx-auto mt-10 grid max-w-4xl items-center gap-5 sm:grid-cols-3">
-          {cards.map((c) => (
-            <div key={c.key} className={clsx("rounded-3xl bg-white p-6 shadow-lg shadow-orange/10", c.featured && "sm:-my-4 sm:py-10 ring-2 ring-orange/30")}>
-              <p className="font-medium text-ink">{c.name}</p>
-              <p className="text-xs text-muted">{c.count}</p>
-              <p className="mt-4 text-sm text-muted">{t("from")}</p>
-              <p className="text-4xl font-bold tracking-tight text-ink">{names.price(c.price)}</p>
-              <ul className="mt-5 space-y-2 text-sm text-ink/80">
-                {[tv("instantDeliveryTitle"), tv("keepNumberTitle"), t("noContracts")].map((line) => (
-                  <li key={line} className="flex items-start gap-2">
-                    <Check className="mt-0.5 size-4 shrink-0 text-orange" /> {line}
-                  </li>
-                ))}
-              </ul>
-              <Link
-                href={c.href}
-                className={clsx(
-                  "mt-6 block rounded-full px-5 py-2.5 text-center text-sm font-semibold transition-colors",
-                  c.featured ? "bg-orange text-white hover:bg-orange-soft" : "border border-ink/20 text-ink hover:bg-ink/5",
-                )}
-              >
-                {t("getStarted")}
-              </Link>
-            </div>
+        <div className="mx-auto mt-14 grid max-w-5xl items-center gap-5 sm:grid-cols-3">
+          {cards.map((c, i) => (
+            <Reveal key={c.key} delay={i * 120}>
+              <div className={clsx("rounded-[1.75rem] bg-white p-7 shadow-2xl shadow-[#a33a00]/25 transition-transform duration-300 hover:-translate-y-1", c.featured && "sm:-my-6 sm:py-12")}>
+                <div className="flex items-center justify-between">
+                  <span className="flex size-9 items-center justify-center rounded-xl bg-orange/10 text-orange">
+                    <Wifi className="size-4" />
+                  </span>
+                </div>
+                <p className="mt-4 text-lg font-medium text-ink">{c.name}</p>
+                <p className="text-xs text-muted">{c.count}</p>
+                <p className="mt-5 flex items-baseline gap-1.5">
+                  <span className="text-sm text-muted">{t("from")}</span>
+                  <span className="text-4xl font-bold tracking-tight text-ink">{names.price(c.price)}</span>
+                </p>
+                <ul className="mt-6 space-y-2.5 border-t border-line pt-5 text-sm text-ink/80">
+                  {[tv("instantDeliveryTitle"), tv("keepNumberTitle"), t("noContracts")].map((line) => (
+                    <li key={line} className="flex items-start gap-2">
+                      <span className="mt-0.5 flex size-4 shrink-0 items-center justify-center rounded-full bg-orange text-white">
+                        <Check className="size-2.5" strokeWidth={3} />
+                      </span>
+                      {line}
+                    </li>
+                  ))}
+                </ul>
+                <Link
+                  href={c.href}
+                  className={clsx(
+                    "mt-7 block rounded-full px-5 py-3 text-center text-sm font-semibold transition-colors",
+                    c.featured ? "bg-orange text-white hover:bg-orange-soft" : "border border-ink/15 text-ink hover:bg-ink/5",
+                  )}
+                >
+                  {t("getStarted")}
+                </Link>
+              </div>
+            </Reveal>
           ))}
         </div>
       </div>

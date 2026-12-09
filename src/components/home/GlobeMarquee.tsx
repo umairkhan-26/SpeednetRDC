@@ -5,6 +5,7 @@ import { Link } from "@/i18n/navigation";
 import { countries } from "@/data/countries";
 import { useNames } from "@/i18n/use-names";
 import Flag from "@/components/ui/Flag";
+import Reveal from "@/components/ui/Reveal";
 
 const ROWS = 3;
 const PER_ROW = 10;
@@ -19,10 +20,10 @@ export default function GlobeMarquee() {
 
   return (
     <section className="py-12 sm:py-16">
-      <div className="container-page">
-        <h2 className="max-w-md text-3xl font-light tracking-tight text-ink sm:text-4xl">{t.rich("globeTitle", { hl })}</h2>
+      <Reveal className="container-page">
+        <h2 className="max-w-lg text-3xl font-light tracking-tight text-ink sm:text-5xl">{t.rich("globeTitle", { hl })}</h2>
         <p className="mt-3 max-w-md text-sm text-muted">{t("globeSubtitle")}</p>
-      </div>
+      </Reveal>
 
       <div className="mt-8 space-y-3 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_12%,black_88%,transparent)]">
         {rows.map((row, r) => (
@@ -31,7 +32,7 @@ export default function GlobeMarquee() {
               <Link
                 key={`${c.slug}-${i}`}
                 href={`/destinations/${c.slug}`}
-                className="flex shrink-0 items-center gap-2.5 rounded-full border border-line bg-white px-4 py-2 text-sm font-medium text-ink transition-colors hover:border-orange/50"
+                className="flex shrink-0 items-center gap-2.5 rounded-full border border-white bg-white/80 px-4 py-2.5 text-sm font-medium text-ink shadow-sm transition-colors hover:border-orange/50 hover:text-orange"
               >
                 <Flag iso={c.iso} className="h-4 w-6" />
                 {names.country(c)}

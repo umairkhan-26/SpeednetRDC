@@ -32,13 +32,13 @@ export default async function HomeFaq({ locale }: { locale: string }) {
     <section className="py-12 sm:py-16">
       <div className="container-page grid gap-8 lg:grid-cols-[1fr_1.6fr] lg:gap-16">
         <div>
-          <h2 className="text-3xl font-light tracking-tight text-ink sm:text-4xl">{t("title")}</h2>
+          <h2 className="text-3xl font-light tracking-tight text-ink sm:text-5xl">{t("title")}</h2>
           <p className="mt-3 max-w-xs text-sm text-muted">{tr("faqIntro")}</p>
           <Link href="/help" className="mt-4 inline-block text-sm font-semibold text-orange hover:underline">
             {tNav("help")} →
           </Link>
         </div>
-        <div className="rounded-3xl border border-line bg-white px-6 py-2">
+        <div className="rounded-3xl border border-white bg-white/80 px-6 py-2 shadow-sm">
           <Accordion items={items} />
         </div>
       </div>
