@@ -1,30 +1,50 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { Headset, Phone, ShieldCheck, Zap } from "lucide-react";
+import { Globe, Headset, Phone, ShieldCheck, Zap } from "lucide-react";
 
-const props = [
+const small = [
   { icon: Zap, titleKey: "instantDeliveryTitle", descriptionKey: "instantDeliveryDescription" },
-  { icon: ShieldCheck, titleKey: "securePaymentsTitle", descriptionKey: "securePaymentsDescription" },
   { icon: Phone, titleKey: "keepNumberTitle", descriptionKey: "keepNumberDescription" },
+  { icon: ShieldCheck, titleKey: "securePaymentsTitle", descriptionKey: "securePaymentsDescription" },
   { icon: Headset, titleKey: "supportTitle", descriptionKey: "supportDescription" },
 ] as const;
 
-/** Facts bar straight under the hero: what you get, in four short lines. */
+/** "Why travelers trust us": one wide coverage card and four short ones. */
 export default function ValueProps() {
   const t = useTranslations("home.valueProps");
+  const tr = useTranslations("homeRedesign");
+  const hl = (c: React.ReactNode) => <span className="font-medium text-orange">{c}</span>;
 
   return (
-    <section className="border-b border-line bg-white">
-      <div className="container-page grid grid-cols-2 gap-x-4 gap-y-5 py-6 sm:gap-x-8 sm:gap-y-6 sm:py-8 lg:grid-cols-4">
-        {props.map((p) => (
-          <div key={p.titleKey} className="flex items-start gap-3">
-            <span className="hidden size-10 sm:flex shrink-0 items-center justify-center rounded-xl bg-orange/10 text-orange">
+    <section className="container-page py-12 sm:py-16">
+      <h2 className="mx-auto max-w-md text-center text-3xl font-light tracking-tight text-ink sm:text-4xl">{tr.rich("whyTitle", { hl })}</h2>
+      <p className="mx-auto mt-3 max-w-md text-center text-sm text-muted">{tr("stepsSubtitle")}</p>
+
+      <div className="mt-10 grid gap-4 sm:grid-cols-6">
+        <div className="relative overflow-hidden rounded-3xl border border-line bg-white p-6 sm:col-span-4 sm:min-h-52">
+          <p className="max-w-xs text-xl font-medium text-ink">{tr("coverageTitle")}</p>
+          <p className="mt-2 max-w-xs text-sm text-muted">{tr("coverageText")}</p>
+          <Globe className="absolute -bottom-10 -end-8 size-52 text-orange/20" strokeWidth={1} />
+          <Globe className="absolute -bottom-3 end-6 size-24 text-orange" strokeWidth={1.25} />
+        </div>
+        {small.slice(0, 1).map((p) => (
+          <div key={p.titleKey} className="rounded-3xl border border-line bg-white p-6 sm:col-span-2">
+            <span className="flex size-10 items-center justify-center rounded-xl bg-orange/10 text-orange">
+              <p.icon className="size-5" />
+            </span>
+            <p className="mt-4 font-medium text-ink">{t(p.titleKey)}</p>
+            <p className="mt-1.5 text-sm text-muted">{t(p.descriptionKey)}</p>
+          </div>
+        ))}
+        {small.slice(1).map((p) => (
+          <div key={p.titleKey} className="flex gap-4 rounded-3xl border border-line bg-white p-6 sm:col-span-2">
+            <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-orange/10 text-orange">
               <p.icon className="size-5" />
             </span>
             <div>
-              <p className="font-semibold text-ink">{t(p.titleKey)}</p>
-              <p className="mt-0.5 hidden text-sm text-muted sm:block">{t(p.descriptionKey)}</p>
+              <p className="font-medium text-ink">{t(p.titleKey)}</p>
+              <p className="mt-1.5 text-sm text-muted">{t(p.descriptionKey)}</p>
             </div>
           </div>
         ))}

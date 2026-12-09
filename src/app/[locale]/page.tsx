@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 import Hero from "@/components/home/Hero";
 import { pageUrls } from "@/i18n/metadata";
-import DestinationExplorer from "@/components/home/DestinationExplorer";
+import IntroStatement from "@/components/home/IntroStatement";
+import GlobeMarquee from "@/components/home/GlobeMarquee";
+import PricingBand from "@/components/home/PricingBand";
+import CtaBand from "@/components/home/CtaBand";
 import StepsSection from "@/components/home/StepsSection";
 import ValueProps from "@/components/home/ValueProps";
 import HomeFaq from "@/components/home/HomeFaq";
@@ -19,12 +22,15 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   return (
     <>
       <Hero />
-      <ValueProps />
-      <DestinationExplorer />
+      <IntroStatement />
       <StepsSection />
+      <GlobeMarquee />
+      <ValueProps />
+      <PricingBand />
       <Testimonials locale={locale} />
       <PhysicalSimPromo gb={includedPlanFacts().gb} />
       <HomeFaq locale={locale} />
+      <CtaBand />
     </>
   );
 }

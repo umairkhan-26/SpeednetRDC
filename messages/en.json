@@ -1,4 +1,22 @@
 {
+  "homeRedesign": {
+    "introLead": "At SpeedNetRDC, we keep you <hl>connected</hl> worldwide with simple, reliable and <hl>hassle-free</hl> eSIM data.",
+    "stepsTitle": "Get connected in <hl>3 simple steps</hl>",
+    "stepsSubtitle": "Activate your eSIM in minutes: choose a plan, scan, and connect instantly.",
+    "globeTitle": "Connect <hl>seamlessly</hl> across the globe",
+    "globeSubtitle": "Stay connected in 180+ countries, perfect for work, study or travel.",
+    "whyTitle": "Why travelers <hl>trust</hl> SpeedNetRDC",
+    "coverageTitle": "Global coverage in 180+ countries",
+    "coverageText": "From Europe to the Caribbean, one eSIM works across borders.",
+    "noContracts": "No contracts, no hidden fees",
+    "pricingTitle": "Simple & transparent <hl>pricing</hl>",
+    "pricingSubtitle": "Flexible eSIM plans with no contracts or hidden fees, perfect for every journey.",
+    "getStarted": "Get started",
+    "from": "from",
+    "ctaTitle": "Switch to smart connectivity today",
+    "ctaSubtitle": "Flexible eSIM plans with no contracts or hidden fees, perfect for every journey.",
+    "faqIntro": "Find quick answers about our eSIM service."
+  },
   "nav": {
     "esimStore": "eSIM Store",
     "destinations": "Destinations",

@@ -92,7 +92,8 @@ export default async function Footer({ locale }: { locale: AppLocale }) {
   const bottomLink = "text-ink/75 underline-offset-4 transition-colors hover:text-orange hover:underline";
 
   return (
-    <footer className="border-t border-line bg-white text-ink">
+    <footer className="px-3 pb-3 pt-4 text-ink sm:px-6 sm:pb-6">
+      <div className="mx-auto max-w-[84rem] overflow-hidden rounded-3xl border border-line bg-white shadow-sm">
       <div className="container-page grid grid-cols-2 gap-x-6 gap-y-10 py-12 sm:gap-x-8 lg:grid-cols-5 lg:py-14">
         <div>
           <h3 className={headingClass}>{t("popularDestinations")}</h3>
@@ -221,6 +222,7 @@ export default async function Footer({ locale }: { locale: AppLocale }) {
             CoreNovaIT
           </a>
         </div>
+      </div>
       </div>
     </footer>
   );
