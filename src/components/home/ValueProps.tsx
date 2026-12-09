@@ -10,19 +10,22 @@ const props = [
   { icon: Headset, titleKey: "supportTitle", descriptionKey: "supportDescription" },
 ] as const;
 
+/** Facts bar straight under the hero: what you get, in four short lines. */
 export default function ValueProps() {
   const t = useTranslations("home.valueProps");
 
   return (
-    <section className="bg-white py-16 sm:py-20">
-      <div className="container-page grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+    <section className="border-b border-line bg-white">
+      <div className="container-page grid grid-cols-2 gap-x-4 gap-y-5 py-6 sm:gap-x-8 sm:gap-y-6 sm:py-8 lg:grid-cols-4">
         {props.map((p) => (
-          <div key={p.titleKey} className="flex flex-col items-start gap-3">
-            <span className="flex size-11 items-center justify-center rounded-xl bg-orange/10 text-orange">
+          <div key={p.titleKey} className="flex items-start gap-3">
+            <span className="hidden size-10 sm:flex shrink-0 items-center justify-center rounded-xl bg-orange/10 text-orange">
               <p.icon className="size-5" />
             </span>
-            <p className="font-semibold text-ink">{t(p.titleKey)}</p>
-            <p className="text-sm text-muted">{t(p.descriptionKey)}</p>
+            <div>
+              <p className="font-semibold text-ink">{t(p.titleKey)}</p>
+              <p className="mt-0.5 hidden text-sm text-muted sm:block">{t(p.descriptionKey)}</p>
+            </div>
           </div>
         ))}
       </div>

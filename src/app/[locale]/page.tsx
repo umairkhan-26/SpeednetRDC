@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import Hero from "@/components/home/Hero";
 import { pageUrls } from "@/i18n/metadata";
-import PopularDestinations from "@/components/home/PopularDestinations";
-import RegionalStrip from "@/components/home/RegionalStrip";
+import DestinationExplorer from "@/components/home/DestinationExplorer";
 import StepsSection from "@/components/home/StepsSection";
 import ValueProps from "@/components/home/ValueProps";
+import HomeFaq from "@/components/home/HomeFaq";
 import Testimonials from "@/components/reviews/Testimonials";
 import PhysicalSimPromo from "@/components/home/PhysicalSimPromo";
 import { includedPlanFacts } from "@/lib/physical-sim";
@@ -19,12 +19,12 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   return (
     <>
       <Hero />
-      <PopularDestinations />
-      <RegionalStrip />
+      <ValueProps />
+      <DestinationExplorer />
       <StepsSection />
       <Testimonials locale={locale} />
       <PhysicalSimPromo gb={includedPlanFacts().gb} />
-      <ValueProps />
+      <HomeFaq locale={locale} />
     </>
   );
 }

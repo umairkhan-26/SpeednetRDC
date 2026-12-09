@@ -1,0 +1,164 @@
+"use client";
+
+import { useState } from "react";
+import { useTranslations } from "next-intl";
+import { Link } from "@/i18n/navigation";
+import { ArrowRight, ChevronRight, Globe } from "lucide-react";
+import { clsx } from "clsx";
+import { popularDestinations } from "@/data/popular-destinations";
+import { getCountryBySlug } from "@/data/countries";
+import { getRegionBySlug } from "@/data/regions";
+import { getGlobalCountryCount, getGlobalPlans } from "@/data/plans";
+import { useNames } from "@/i18n/use-names";
+import SectionHeading from "@/components/ui/SectionHeading";
+import Flag from "@/components/ui/Flag";
+
+const TABS = ["countries", "regions", "global"] as const;
+type Tab = (typeof TABS)[number];
+
+const REGIONS: { slug: string; icon: string }[] = [
+  { slug: "europe", icon: "" },
+  { slug: "asia", icon: "🌏" },
+  { slug: "americas", icon: "🌎" },
+  { slug: "africa", icon: "🌍" },
+  { slug: "middle-east", icon: "🕌" },
+  { slug: "caribbean", icon: "🏝️" },
+];
+
+// Single-country tiles only (Europe and Global have their own tabs), plus the
+// United States, which the popular grid does not list. Nine fills three rows.
+const COUNTRIES = [
+  ...popularDestinations.filter((d) => d.href.startsWith("/destinations/")).map((d) => ({ slug: d.slug, name: d.name, iso: d.iso, fromPrice: d.fromPrice })),
+  ...(["united-states"] as const).flatMap((slug) => {
+    const c = getCountryBySlug(slug);
+    return c ? [{ slug, name: c.name, iso: c.iso, fromPrice: c.fromPrice }] : [];
+  }),
+];
+
+const cardClass =
+  "group flex items-center gap-3 rounded-2xl border border-line bg-white p-4 transition-all hover:-translate-y-0.5 hover:border-orange/40 hover:shadow-lg";
+
+function Card({
+  href,
+  lead,
+  title,
+  meta,
+  price,
+}: {
+  href: string;
+  lead: React.ReactNode;
+  title: string;
+  meta?: string;
+  price: string;
+}) {
+  return (
+    <Link href={href} className={cardClass}>
+      <span className="flex h-10 w-14 shrink-0 items-center justify-center">{lead}</span>
+      <span className="min-w-0 flex-1">
+        <span className="block truncate font-semibold text-ink">{title}</span>
+        <span className="block truncate text-sm text-muted">{meta ? `${meta} · ${price}` : price}</span>
+      </span>
+      <ChevronRight className="size-4 shrink-0 text-muted transition-transform group-hover:translate-x-0.5 rtl:-scale-x-100 rtl:group-hover:-translate-x-0.5" />
+    </Link>
+  );
+}
+
+export default function DestinationExplorer() {
+  const t = useTranslations("home.popularDestinations");
+  const tStrip = useTranslations("home.regionalStrip");
+  const tNav = useTranslations("nav");
+  const tRegions = useTranslations("regions");
+  const names = useNames();
+  const [tab, setTab] = useState<Tab>("countries");
+
+  const tabLabel: Record<Tab, string> = {
+    countries: tNav("destinations"),
+    regions: tNav("regionalPlans"),
+    global: tNav("globalPlans"),
+  };
+  const seeAll: Record<Tab, { href: string; label: string }> = {
+    countries: { href: "/destinations", label: t("allDestinations") },
+    regions: { href: "/regional-plans", label: tStrip("seeAllRegions") },
+    global: { href: "/global-plans", label: tNav("globalPlans") },
+  };
+  const from = (price: number) => tStrip("fromPrice", { price: names.price(price) });
+  const globalFrom = Math.min(...getGlobalPlans("budget").map((p) => p.price));
+
+  return (
+    <section className="container-page py-16 sm:py-20">
+      <SectionHeading
+        eyebrow={t("eyebrow")}
+        title={t("title")}
+        action={
+          <Link href={seeAll[tab].href} className="inline-flex items-center gap-1 text-sm font-semibold text-orange hover:underline">
+            {seeAll[tab].label} <ArrowRight className="size-3.5 rtl:-scale-x-100" />
+          </Link>
+        }
+      />
+
+      <div role="tablist" className="mt-6 inline-flex rounded-full border border-line bg-white p-1">
+        {TABS.map((id) => (
+          <button
+            key={id}
+            type="button"
+            role="tab"
+            id={`dest-tab-${id}`}
+            aria-selected={tab === id}
+            aria-controls="dest-panel"
+            onClick={() => setTab(id)}
+            className={clsx(
+              "rounded-full px-4 py-2 text-sm font-semibold transition-colors",
+              tab === id ? "bg-ink text-white" : "text-ink/70 hover:text-ink",
+            )}
+          >
+            {tabLabel[id]}
+          </button>
+        ))}
+      </div>
+
+      <div
+        id="dest-panel"
+        role="tabpanel"
+        aria-labelledby={`dest-tab-${tab}`}
+        className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3"
+      >
+        {tab === "countries" &&
+          COUNTRIES.map((d) => (
+            <Card
+              key={d.slug}
+              href={`/destinations/${d.slug}`}
+              lead={<Flag iso={d.iso} className="h-10 w-14" />}
+              title={names.country(d)}
+              price={from(d.fromPrice)}
+            />
+          ))}
+
+        {tab === "regions" &&
+          REGIONS.map(({ slug, icon }) => {
+            const region = getRegionBySlug(slug);
+            if (!region) return null;
+            return (
+              <Card
+                key={slug}
+                href={`/regional-plans/${slug}`}
+                lead={slug === "europe" ? <Flag iso="EU" className="h-10 w-14" /> : <span className="text-3xl">{icon}</span>}
+                title={tRegions(slug as never)}
+                meta={tStrip("countriesCountPlain", { count: region.countryCount })}
+                price={from(region.fromPrice)}
+              />
+            );
+          })}
+
+        {tab === "global" && (
+          <Card
+            href="/global-plans"
+            lead={<Globe className="size-9 text-orange" />}
+            title={tStrip("global")}
+            meta={tStrip("countriesCount", { count: getGlobalCountryCount() })}
+            price={from(globalFrom)}
+          />
+        )}
+      </div>
+    </section>
+  );
+}
