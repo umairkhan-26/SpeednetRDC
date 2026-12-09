@@ -63,7 +63,11 @@
     "contactEmail": "Email",
     "followUs": "Follow us",
     "payTitle": "Pay safely",
-    "payText": "Card checkout on Stripe: we never see or store your card number. Apple Pay and Google Pay on supported devices."
+    "payText": "Card checkout on Stripe: we never see or store your card number. Apple Pay and Google Pay on supported devices.",
+    "headerCta": "Get your eSIM",
+    "menuPopular": "Popular destinations",
+    "menuAllCountries": "All countries",
+    "menuCheckout": "Checkout"
   },
   "nav": {
     "esimStore": "eSIM Store",

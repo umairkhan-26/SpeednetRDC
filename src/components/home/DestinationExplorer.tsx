@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
-import { ArrowRight, ChevronRight, Globe, TrendingUp } from "lucide-react";
+import { ArrowRight, ChevronRight, TrendingUp } from "lucide-react";
 import { clsx } from "clsx";
 import { popularDestinations } from "@/data/popular-destinations";
 import { countries, getCountryBySlug } from "@/data/countries";
@@ -29,6 +29,29 @@ const COUNTRIES = [
     return c ? [{ slug, name: c.name, iso: c.iso, fromPrice: c.fromPrice }] : [];
   }),
 ];
+
+/** Three overlapping round flags: a region or the world at a glance. */
+function FlagStack({ isos }: { isos: string[] }) {
+  return (
+    <span className="flex -space-x-3 rtl:space-x-reverse">
+      {isos.slice(0, 3).map((iso, i) => (
+        <span key={iso} className="flex size-9 items-center justify-center overflow-hidden rounded-full ring-2 ring-panel" style={{ zIndex: 3 - i }}>
+          <Flag iso={iso} className="h-9 w-14 max-w-none" />
+        </span>
+      ))}
+    </span>
+  );
+}
+
+// Well-known countries of each region, for its flag stack (all sold in that region).
+const REGION_FLAGS: Record<string, string[]> = {
+  europe: ["FR", "ES", "DE"],
+  asia: ["JP", "TH", "KR"],
+  americas: ["US", "BR", "MX"],
+  africa: ["MA", "ZA", "KE"],
+  "middle-east": ["AE", "SA", "QA"],
+  caribbean: ["DO", "JM", "BS"],
+};
 
 const cardClass =
   "group flex items-center gap-4 rounded-2xl border border-transparent bg-panel p-4 transition-all hover:-translate-y-0.5 hover:border-orange/40 hover:shadow-[0_16px_40px_-20px_rgba(240,97,4,0.45)]";
@@ -170,7 +193,7 @@ export default function DestinationExplorer({ bestSellers = [] }: { bestSellers?
               <Card
                 key={slug}
                 href={`/regional-plans/${slug}`}
-                lead={slug === "europe" ? <Flag iso="EU" className="h-10 w-14" /> : <Globe className="size-8 text-orange" strokeWidth={1.5} />}
+                lead={<FlagStack isos={REGION_FLAGS[slug] ?? []} />}
                 title={tRegions(slug as never)}
                 meta={tStrip("countriesCountPlain", { count: region.countryCount })}
                 price={from(region.fromPrice)}
@@ -181,7 +204,7 @@ export default function DestinationExplorer({ bestSellers = [] }: { bestSellers?
         {tab === "global" && (
           <Card
             href="/global-plans"
-            lead={<Globe className="size-9 text-orange" />}
+            lead={<FlagStack isos={["US", "FR", "JP"]} />}
             title={tStrip("global")}
             meta={tStrip("countriesCount", { count: getGlobalCountryCount() })}
             price={from(globalFrom)}

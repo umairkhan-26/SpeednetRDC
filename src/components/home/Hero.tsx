@@ -10,6 +10,7 @@ import SimChip from "@/components/ui/SimChip";
 import { getPlansForRegion } from "@/data/plans";
 import { useNames } from "@/i18n/use-names";
 import DestinationSearch from "./DestinationSearch";
+import AddToCartButton from "@/components/cart/AddToCartButton";
 
 /** A real Europe plan for the floating card: 3GB for 30 days if sold, else the cheapest. */
 function heroPlan() {
@@ -50,7 +51,7 @@ export default function Hero() {
         </div>
 
         {/* Brand composition: a traveller photo on an orange block, with real product facts floating on top. */}
-        <div className="relative mx-auto h-[26rem] w-full max-w-xl sm:h-[34rem]" aria-hidden>
+        <div className="relative mx-auto h-[26rem] w-full max-w-xl sm:h-[34rem]">
           <div className="absolute bottom-0 start-[8%] top-12 w-[64%] rounded-[2.5rem] bg-orange" />
           <div className="absolute bottom-8 end-0 top-0 w-[80%] overflow-hidden rounded-[2.5rem] bg-cream-soft">
             <Image src="/home/airport-phone.webp" alt="" fill priority sizes="(min-width: 1024px) 36vw, 90vw" className="object-cover object-[58%_center]" />
@@ -71,9 +72,9 @@ export default function Hero() {
               <p className="text-lg font-medium text-ink">
                 {names.data(plan.dataAmountGb)} · {names.validity(plan.validityDays)}
               </p>
-              <div className="mt-3 flex items-end justify-between border-t border-line pt-3">
+              <div className="mt-3 flex items-center justify-between border-t border-line pt-3">
                 <span className="text-2xl font-semibold tracking-tight text-ink">{names.price(plan.price)}</span>
-                <span className="text-xs font-medium text-orange">eSIM</span>
+                <AddToCartButton plan={plan} variant="icon" />
               </div>
             </div>
           )}

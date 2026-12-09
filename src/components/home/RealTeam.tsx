@@ -1,5 +1,6 @@
 import { getTranslations } from "next-intl/server";
-import { Lock, Mail } from "lucide-react";
+import { Mail } from "lucide-react";
+import { BRAND_COLORS, BrandMark } from "@/components/ui/BrandLogos";
 import WhatsAppIcon from "@/components/ui/WhatsAppIcon";
 import { SOCIAL_LINKS, SUPPORT_EMAIL, SUPPORT_PHONE, supportWhatsappUrl } from "@/lib/contact";
 import SocialIcon from "@/components/layout/SocialIcon";
@@ -51,7 +52,7 @@ export default async function RealTeam({ locale }: { locale: string }) {
           </Reveal>
           <Reveal delay={100}>
             <a href={`mailto:${SUPPORT_EMAIL}`} className={`group block h-full ${card} transition-colors hover:bg-ink`}>
-              <span className="flex size-11 items-center justify-center rounded-2xl bg-page text-ink">
+              <span className="flex size-11 items-center justify-center rounded-2xl bg-ink text-white">
                 <Mail className="size-5" />
               </span>
               <p className="mt-8 text-sm text-ink/55 group-hover:text-white/60">{t("contactEmail")}</p>
@@ -61,8 +62,8 @@ export default async function RealTeam({ locale }: { locale: string }) {
           <Reveal delay={200} className="sm:col-span-2">
             <div className={`${card} flex flex-col gap-6`}>
               <div className="flex items-start gap-4">
-                <span className="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-page text-ink">
-                  <Lock className="size-5" />
+                <span className="flex size-11 shrink-0 items-center justify-center rounded-2xl" style={{ backgroundColor: BRAND_COLORS.stripe }}>
+                  <BrandMark name="stripe" color="#fff" className="size-5" />
                 </span>
                 <div>
                   <p className="text-lg font-medium text-ink">{t("payTitle")}</p>

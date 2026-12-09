@@ -1,33 +1,41 @@
 import { clsx } from "clsx";
+import { BRAND_COLORS, BrandMark, GoogleG, MastercardMark } from "./BrandLogos";
 
-const badge = "inline-flex h-7 min-w-11 items-center justify-center rounded-md border border-line bg-white px-1.5";
+const badge = "inline-flex h-9 items-center justify-center rounded-lg border border-ink/10 bg-white px-2.5";
 
 export function VisaBadge() {
   return (
-    <span className={badge} role="img" aria-label="Visa">
-      <svg viewBox="0 0 44 16" className="h-3 w-8" aria-hidden>
-        <text x="22" y="13" textAnchor="middle" fontFamily="Arial, Helvetica, sans-serif" fontWeight="900" fontStyle="italic" fontSize="15" fill="#1A1F71">
-          VISA
-        </text>
-      </svg>
+    <span className={clsx(badge, "w-14")} role="img" aria-label="Visa">
+      <BrandMark name="visa" color={BRAND_COLORS.visa} className="h-9 w-11" />
     </span>
   );
 }
 
 export function MastercardBadge() {
   return (
-    <span className={badge} role="img" aria-label="Mastercard">
-      <svg viewBox="0 0 32 20" className="h-4 w-7" aria-hidden>
-        <circle cx="11" cy="10" r="8" fill="#EB001B" />
-        <circle cx="21" cy="10" r="8" fill="#F79E1B" fillOpacity="0.92" />
-      </svg>
+    <span className={clsx(badge, "w-14")} role="img" aria-label="Mastercard">
+      <MastercardMark className="h-6 w-9" />
     </span>
   );
 }
 
-/** Wallet names as plain text badges (no third-party logos). */
-function WalletBadge({ label }: { label: string }) {
-  return <span className={clsx(badge, "text-[11px] font-semibold text-ink")}>{label}</span>;
+export function ApplePayBadge() {
+  return (
+    <span className={clsx(badge, "w-16")} role="img" aria-label="Apple Pay">
+      <BrandMark name="applePay" color="#000" className="h-9 w-12" />
+    </span>
+  );
+}
+
+export function GooglePayBadge() {
+  return (
+    <span className={clsx(badge, "w-[4.5rem] gap-1")} role="img" aria-label="Google Pay">
+      <GoogleG className="size-[18px]" />
+      <span aria-hidden className="text-[15px] font-medium tracking-tight text-[#5F6368]" style={{ fontFamily: "Arial, Helvetica, sans-serif" }}>
+        Pay
+      </span>
+    </span>
+  );
 }
 
 /** The payment methods the Stripe checkout takes: cards, and wallets on supported devices. */
@@ -36,8 +44,8 @@ export default function PaymentBadges({ className, wallets = true }: { className
     <span className={clsx("inline-flex flex-wrap items-center gap-2", className)}>
       <VisaBadge />
       <MastercardBadge />
-      {wallets && <WalletBadge label="Apple Pay" />}
-      {wallets && <WalletBadge label="Google Pay" />}
+      {wallets && <ApplePayBadge />}
+      {wallets && <GooglePayBadge />}
     </span>
   );
 }

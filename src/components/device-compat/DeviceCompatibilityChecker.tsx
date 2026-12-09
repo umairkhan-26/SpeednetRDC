@@ -2,13 +2,19 @@
 
 import { useState } from "react";
 import { useTranslations } from "next-intl";
-import { AlertTriangle, Apple, CheckCircle2, Smartphone } from "lucide-react";
+import { AlertTriangle, CheckCircle2, Smartphone } from "lucide-react";
+import { BRAND_COLORS, BrandMark, GoogleG } from "@/components/ui/BrandLogos";
 import { clsx } from "clsx";
 import { deviceBrands, listModelsForBrand, checkCompatibility } from "@/lib/device-compatibility";
 import type { DeviceBrand } from "@/lib/types";
 
+// Each brand shown with its own logo, so visitors find theirs at a glance.
 const brandIcons: Partial<Record<DeviceBrand, React.ReactNode>> = {
-  Apple: <Apple className="size-5" />,
+  Apple: <BrandMark name="apple" color="#000" className="size-8" />,
+  Samsung: <BrandMark name="samsung" color={BRAND_COLORS.samsung} className="h-4 w-[84px] max-w-full" />,
+  Google: <GoogleG className="size-8" />,
+  Xiaomi: <BrandMark name="xiaomi" color={BRAND_COLORS.xiaomi} className="size-8" />,
+  Motorola: <BrandMark name="motorola" color={BRAND_COLORS.motorola} className="size-8" />,
 };
 
 // Translated model labels and notes, matched on the catalogue's English model
@@ -34,7 +40,7 @@ export default function DeviceCompatibilityChecker() {
     <div className="mx-auto max-w-2xl">
       <div className="rounded-2xl border border-line bg-white p-6 sm:p-8">
         <div>
-          <p className="text-xs font-bold uppercase tracking-wide text-orange">{t("pickBrand")}</p>
+          <p className="text-sm font-semibold text-ink">{t("pickBrand")}</p>
           <div className="mt-4 grid grid-cols-3 gap-3 sm:grid-cols-6">
             {deviceBrands.map((b) => (
               <button
@@ -42,13 +48,13 @@ export default function DeviceCompatibilityChecker() {
                 type="button"
                 onClick={() => selectBrand(b)}
                 className={clsx(
-                  "flex flex-col items-center gap-2 rounded-xl border px-2 py-4 text-xs font-semibold transition-colors",
+                  "flex flex-col items-center gap-2.5 rounded-2xl border px-2 py-4 text-xs font-semibold transition-all hover:-translate-y-0.5 hover:shadow-[0_10px_24px_-16px_rgba(10,10,10,0.4)]",
                   brand === b
                     ? "border-orange bg-orange/10 text-orange"
                     : "border-line text-ink hover:border-orange/40",
                 )}
               >
-                {brandIcons[b] ?? <Smartphone className="size-5" />}
+                <span className="flex h-8 items-center justify-center">{brandIcons[b] ?? <Smartphone className="size-7 text-ink/70" strokeWidth={1.5} />}</span>
                 {b === "Other" ? t("otherBrand") : b}
               </button>
             ))}
@@ -57,7 +63,7 @@ export default function DeviceCompatibilityChecker() {
 
         {brand && (
           <div className="mt-8">
-            <p className="text-xs font-bold uppercase tracking-wide text-orange">{t("selectModel")}</p>
+            <p className="text-sm font-semibold text-ink">{t("selectModel")}</p>
             <select
               value={model}
               onChange={(e) => setModel(e.target.value)}

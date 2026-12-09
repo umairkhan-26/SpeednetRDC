@@ -63,7 +63,11 @@
     "contactEmail": "E-Mail",
     "followUs": "Folgen Sie uns",
     "payTitle": "Sicher bezahlen",
-    "payText": "Kartenzahlung über Stripe: Wir sehen oder speichern Ihre Kartennummer nie. Apple Pay und Google Pay auf unterstützten Geräten."
+    "payText": "Kartenzahlung über Stripe: Wir sehen oder speichern Ihre Kartennummer nie. Apple Pay und Google Pay auf unterstützten Geräten.",
+    "headerCta": "eSIM holen",
+    "menuPopular": "Beliebte Reiseziele",
+    "menuAllCountries": "Alle Länder",
+    "menuCheckout": "Zur Kasse"
   },
   "nav": {
     "esimStore": "eSIM-Shop",

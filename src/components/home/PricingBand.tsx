@@ -3,13 +3,14 @@
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
-import { ArrowRight, ChevronRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { clsx } from "clsx";
 import type { Plan, RegionSlug } from "@/lib/types";
 import { getGlobalPlans, getPlansForRegion } from "@/data/plans";
 import { useNames } from "@/i18n/use-names";
 import Eyebrow from "@/components/ui/Eyebrow";
 import Reveal from "@/components/ui/Reveal";
+import AddToCartButton from "@/components/cart/AddToCartButton";
 
 const AREAS = ["europe", "asia", "africa", "global"] as const;
 type Area = (typeof AREAS)[number];
@@ -76,24 +77,23 @@ export default function PricingBand() {
                 <p className="text-lg font-medium text-ink">{label(area)}</p>
                 {countries ? <p className="text-sm text-ink/55">{tStrip("countriesCountPlain", { count: countries })}</p> : null}
               </div>
-              <div className="grid grid-cols-[1fr_1fr_auto_1.5rem] gap-x-4 px-4 pb-2 text-xs text-ink/50">
-                <span>{t("pricingData")}</span>
-                <span>{t("pricingValidity")}</span>
-                <span className="text-end">{t("pricingPrice")}</span>
-                <span />
+              <div className="grid grid-cols-[1fr_auto] gap-x-4 pb-2 pe-2 ps-4 text-xs text-ink/50">
+                <div className="grid grid-cols-[1fr_1fr_auto] gap-x-4">
+                  <span>{t("pricingData")}</span>
+                  <span>{t("pricingValidity")}</span>
+                  <span className="text-end">{t("pricingPrice")}</span>
+                </div>
+                <span className="w-10" />
               </div>
               <ul className="space-y-1.5">
                 {list.map((p) => (
-                  <li key={p.id}>
-                    <Link
-                      href={planHref(p)}
-                      className="group grid grid-cols-[1fr_1fr_auto_1.5rem] items-center gap-x-4 rounded-2xl bg-panel px-4 py-4 transition-shadow hover:shadow-[0_12px_32px_-18px_rgba(240,97,4,0.5)]"
-                    >
+                  <li key={p.id} className="group grid grid-cols-[1fr_auto] items-center gap-x-4 rounded-2xl bg-panel py-2 pe-2 ps-4 transition-shadow hover:shadow-[0_12px_32px_-18px_rgba(240,97,4,0.5)]">
+                    <Link href={planHref(p)} className="grid grid-cols-[1fr_1fr_auto] items-center gap-x-4 py-2">
                       <span className="font-medium text-ink">{names.data(p.dataAmountGb)}</span>
                       <span className="text-ink/65">{names.validity(p.validityDays)}</span>
                       <span className="text-end font-semibold text-ink">{names.price(p.price)}</span>
-                      <ChevronRight className="size-4 text-ink/30 transition-colors group-hover:text-orange rtl:-scale-x-100" />
-                    </Link>
+                      </Link>
+                    <AddToCartButton plan={p} variant="icon" />
                   </li>
                 ))}
               </ul>
