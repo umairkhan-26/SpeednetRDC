@@ -51,19 +51,20 @@ export default function Hero() {
         </div>
 
         {/* Brand composition: a traveller photo on an orange block, with real product facts floating on top. */}
-        <div className="relative mx-auto h-[26rem] w-full max-w-xl sm:h-[34rem]">
-          <div className="absolute bottom-0 start-[8%] top-12 w-[64%] rounded-[2.5rem] bg-orange" />
-          <div className="absolute bottom-8 end-0 top-0 w-[80%] overflow-hidden rounded-[2.5rem] bg-cream-soft">
-            <Image src="/home/airport-phone.webp" alt="" fill priority sizes="(min-width: 1024px) 36vw, 90vw" className="object-cover object-[58%_center]" />
+        <div className="relative mx-auto mb-14 h-[26rem] w-full max-w-xl sm:mb-0 sm:h-[34rem]">
+          {/* The couple stands on the orange block, heads rising above it. */}
+          <div className="absolute inset-x-[4%] bottom-0 h-[62%] rounded-[2.5rem] bg-gradient-to-br from-orange-soft to-orange" />
+          <div className="absolute inset-x-[4%] bottom-0 top-0 overflow-hidden rounded-b-[2.5rem]">
+            <Image src="/home/hero-mountain-couple.webp" alt="" fill priority quality={90} sizes="(min-width: 1024px) 60vw, 150vw" className="object-cover object-[42%_bottom]" />
           </div>
 
-          <div className="absolute start-0 top-[12%] flex items-center gap-2.5 rounded-full bg-white py-2 pe-4 ps-2 text-sm font-medium text-ink shadow-[0_12px_32px_-12px_rgba(10,10,10,0.3)] motion-safe:animate-float">
+          <div className="absolute -start-2 top-[18%] flex items-center gap-2.5 rounded-full bg-white py-2 pe-4 ps-2 text-sm font-medium text-ink shadow-[0_12px_32px_-12px_rgba(10,10,10,0.3)] motion-safe:animate-float">
             <span className="flex size-8 items-center justify-center rounded-full bg-ink text-white"><QrCode className="size-4" /></span>
             {tSteps("scanTitle")}
           </div>
 
           {plan && (
-            <div className="absolute bottom-0 start-0 w-60 rounded-3xl bg-white p-5 shadow-[0_24px_60px_-20px_rgba(10,10,10,0.35)] sm:w-64">
+            <div className="absolute -bottom-14 start-0 w-52 rounded-3xl bg-white p-4 shadow-[0_24px_60px_-20px_rgba(10,10,10,0.35)] sm:bottom-0 sm:w-64 sm:p-5">
               <div className="flex items-center justify-between">
                 <SimChip className="size-9" />
                 <SignalBars animate className="h-4 w-5 text-ink" />
