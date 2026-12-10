@@ -5,11 +5,12 @@ import { Link } from "@/i18n/navigation";
 import type { Plan } from "@/lib/types";
 import { useNames } from "@/i18n/use-names";
 import { getCountryBySlug } from "@/data/countries";
-import { Globe } from "lucide-react";
 import { useCheckoutStore } from "@/lib/store/checkout-store";
 import SectionHeading from "./SectionHeading";
 import TopUpSimPicker from "./TopUpSimPicker";
 import TopUpCoverageNotice from "./TopUpCoverageNotice";
+
+import PlanIcon from "@/components/plans/PlanIcon";
 
 export default function PlanSection({ plan, simError }: { plan: Plan; /** Pay was pressed before a SIM was chosen. */ simError: string | null }) {
   const t = useTranslations("checkout.planStep");
@@ -23,15 +24,7 @@ export default function PlanSection({ plan, simError }: { plan: Plan; /** Pay wa
       <SectionHeading number={1} title={t("title")} subtitle={isTopUp ? t("subtitleTopUp") : t("subtitle")} />
 
       <div className="flex items-center gap-4 rounded-2xl border border-line bg-cream p-4 sm:p-5">
-        {country ? (
-          <span className="flex h-10 w-15 shrink-0 items-center justify-center rounded-md bg-white text-xs font-bold text-ink">
-            {country.iso}
-          </span>
-        ) : (
-          <span className="flex h-10 w-15 shrink-0 items-center justify-center rounded-md bg-orange/10 text-orange">
-            <Globe className="size-6" />
-          </span>
-        )}
+        <PlanIcon plan={plan} />
         <div className="min-w-0 flex-1">
           <p className="font-semibold text-ink">{country ? names.country(country) : names.planName(plan)}</p>
           <p className="text-sm text-muted">

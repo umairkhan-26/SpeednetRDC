@@ -1,6 +1,5 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { Globe } from "lucide-react";
 import { getGlobalPlans, getPlanById } from "@/data/plans";
 import Testimonials from "@/components/reviews/Testimonials";
 import { getTranslations } from "next-intl/server";
@@ -9,6 +8,8 @@ import { pageMetadata, pageUrls } from "@/i18n/metadata";
 import PlanDetailView from "@/components/plans/PlanDetailView";
 import { isEsimCheckoutEnabled } from "@/lib/checkout/availability";
 import { isTopUpEnabled } from "@/lib/topup";
+
+import PlanIcon from "@/components/plans/PlanIcon";
 
 export async function generateMetadata({
   params,
@@ -44,9 +45,7 @@ export default async function GlobalPlanDetailPage({
         title={t("title", { area: names.planArea(plan) })}
         subtitle={`${names.data(plan.dataAmountGb)} · ${names.validity(plan.validityDays)}`}
         iconSlot={
-          <span className="flex h-10 w-[3.75rem] shrink-0 items-center justify-center rounded-md bg-orange/10 text-orange">
-            <Globe className="size-6" />
-          </span>
+          <PlanIcon plan={plan} />
         }
       />
       <Testimonials locale={locale} planIds={getGlobalPlans().map((p) => p.id)} />

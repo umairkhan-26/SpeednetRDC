@@ -10,6 +10,8 @@ import PlanDetailView from "@/components/plans/PlanDetailView";
 import { isEsimCheckoutEnabled } from "@/lib/checkout/availability";
 import { isTopUpEnabled } from "@/lib/topup";
 
+import PlanIcon from "@/components/plans/PlanIcon";
+
 export async function generateMetadata({
   params,
 }: {
@@ -45,9 +47,7 @@ export default async function CountryPlanDetailPage({
         title={t("title", { area: names.country(country) })}
         subtitle={`${names.data(plan.dataAmountGb)} · ${names.validity(plan.validityDays)}`}
         iconSlot={
-          <span className="flex h-10 w-[3.75rem] shrink-0 items-center justify-center rounded-md bg-cream text-xs font-bold text-ink">
-            {country.iso}
-          </span>
+          <PlanIcon plan={plan} />
         }
       />
       <Testimonials locale={locale} planIds={getPlansForCountry(slug).map((p) => p.id)} />

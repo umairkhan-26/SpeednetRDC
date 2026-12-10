@@ -2,12 +2,12 @@
 
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
-import { CalendarDays, Database, Globe, MapPin } from "lucide-react";
-import Flag from "@/components/ui/Flag";
+import { CalendarDays, Database, MapPin } from "lucide-react";
 import type { Plan } from "@/lib/types";
-import { getCountryBySlug } from "@/data/countries";
 import { useNames } from "@/i18n/use-names";
 import AddToCartButton from "@/components/cart/AddToCartButton";
+
+import PlanIcon from "@/components/plans/PlanIcon";
 
 function planHref(plan: Plan) {
   if (plan.scope === "country") return `/destinations/${plan.countrySlug}/plans/${plan.id}`;
@@ -18,9 +18,7 @@ function planHref(plan: Plan) {
 export default function PlanCard({ plan }: { plan: Plan }) {
   const t = useTranslations("planCard");
   const names = useNames();
-  const country = plan.countrySlug ? getCountryBySlug(plan.countrySlug) : undefined;
   const label = names.planArea(plan);
-  const iso = plan.scope === "country" && !plan.zone ? country?.iso : undefined;
   const countryCount = plan.countriesIncluded?.length ?? 0;
 
   return (
@@ -44,13 +42,7 @@ export default function PlanCard({ plan }: { plan: Plan }) {
 
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2.5">
-          {iso ? (
-            <Flag iso={iso} className="h-6 w-8 shrink-0" />
-          ) : (
-            <span className="flex size-8 items-center justify-center rounded-lg bg-panel text-orange">
-              <Globe className="size-4" />
-            </span>
-          )}
+          <PlanIcon plan={plan} size="sm" />
           <div>
             <p className="text-sm font-semibold text-ink">{label}</p>
             {countryCount > 1 && (

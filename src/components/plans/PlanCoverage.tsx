@@ -8,6 +8,8 @@ import { useNames } from "@/i18n/use-names";
 import { coveredPlaces, leftOutPlaces, type Place } from "@/lib/plan-coverage";
 
 /** Chips shown before "+N more" (the rest open on tap). */
+import Flag from "@/components/ui/Flag";
+
 const COLLAPSED_COUNT = 8;
 
 function Chips({ places, tone }: { places: Place[]; tone: "covered" | "left" }) {
@@ -25,6 +27,7 @@ function Chips({ places, tone }: { places: Place[]; tone: "covered" | "left" }) 
     <ul className={`mt-2 flex flex-wrap gap-1.5 ${open ? "max-h-44 overflow-y-auto pe-1" : ""}`}>
       {shown.map((p) => (
         <li key={`${p.iso ?? ""}-${p.name}`} className={chip}>
+          {p.iso && <Flag iso={p.iso.toUpperCase()} className="me-1.5 inline-block h-3 w-[18px] rounded-[2px] align-[-2px]" />}
           {names.country({ name: p.name, iso: p.iso ?? "" })}
         </li>
       ))}
