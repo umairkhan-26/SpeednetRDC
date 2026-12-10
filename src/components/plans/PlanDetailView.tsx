@@ -73,7 +73,7 @@ export default function PlanDetailView({
           <div className="flex items-center gap-4">
             {iconSlot}
             <div>
-              <h1 className="text-2xl font-bold text-ink sm:text-3xl">{title}</h1>
+              <h1 className="text-3xl font-light tracking-tight text-ink sm:text-4xl">{title}</h1>
               <p className="text-sm text-muted">{subtitle}</p>
             </div>
           </div>

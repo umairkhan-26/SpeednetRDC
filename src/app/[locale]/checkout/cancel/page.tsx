@@ -18,7 +18,7 @@ export default async function CheckoutCancelPage({ params }: { params: Promise<{
       <span className="flex size-16 items-center justify-center rounded-full bg-ink/5">
         <XCircle className="size-9 text-muted" />
       </span>
-      <h1 className="text-2xl font-bold text-ink">{t("title")}</h1>
+      <h1 className="text-3xl font-light tracking-tight text-ink">{t("title")}</h1>
       <p className="max-w-sm text-muted">{t("text")}</p>
       <div className="mt-2 flex gap-3">
         <LinkButton href="/esim-store" size="lg">

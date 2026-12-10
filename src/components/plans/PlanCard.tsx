@@ -7,6 +7,7 @@ import Flag from "@/components/ui/Flag";
 import type { Plan } from "@/lib/types";
 import { getCountryBySlug } from "@/data/countries";
 import { useNames } from "@/i18n/use-names";
+import AddToCartButton from "@/components/cart/AddToCartButton";
 
 function planHref(plan: Plan) {
   if (plan.scope === "country") return `/destinations/${plan.countrySlug}/plans/${plan.id}`;
@@ -23,9 +24,10 @@ export default function PlanCard({ plan }: { plan: Plan }) {
   const countryCount = plan.countriesIncluded?.length ?? 0;
 
   return (
+    <div className="relative h-full">
     <Link
       href={planHref(plan)}
-      className={`group relative flex flex-col gap-4 rounded-2xl border bg-white p-5 transition-all hover:-translate-y-0.5 hover:shadow-lg ${plan.bestValue ? "border-orange" : "border-line"}`}
+      className={`group relative flex h-full flex-col gap-4 rounded-[1.75rem] border bg-white p-5 transition-all hover:-translate-y-0.5 hover:shadow-lg ${plan.bestValue ? "border-orange" : "border-line"}`}
     >
       {plan.bestValue && (
         <span className="absolute -top-2.5 start-5 rounded-full bg-orange px-3 py-1 text-[11px] font-bold uppercase tracking-wide text-white shadow">
@@ -45,7 +47,7 @@ export default function PlanCard({ plan }: { plan: Plan }) {
           {iso ? (
             <Flag iso={iso} className="h-6 w-8 shrink-0" />
           ) : (
-            <span className="flex size-8 items-center justify-center rounded-md bg-sky-100 text-sky-600">
+            <span className="flex size-8 items-center justify-center rounded-lg bg-panel text-orange">
               <Globe className="size-4" />
             </span>
           )}
@@ -62,14 +64,14 @@ export default function PlanCard({ plan }: { plan: Plan }) {
       </div>
 
       <div className="grid grid-cols-2 gap-2">
-        <div className="rounded-lg bg-cream p-2.5">
+        <div className="rounded-xl bg-panel p-2.5">
           <p className="flex items-center gap-1 text-[10px] text-muted">
             <Database className="size-3" /> {t("data")}
           </p>
           <p className="text-sm font-bold text-ink">{names.data(plan.dataAmountGb)}</p>
           {plan.fairUseGb && <p className="text-[10px] text-muted">{t("fairUse", { gb: plan.fairUseGb })}</p>}
         </div>
-        <div className="rounded-lg bg-cream p-2.5">
+        <div className="rounded-xl bg-panel p-2.5">
           <p className="flex items-center gap-1 text-[10px] text-muted">
             <CalendarDays className="size-3" /> {t("validity")}
           </p>
@@ -77,7 +79,7 @@ export default function PlanCard({ plan }: { plan: Plan }) {
         </div>
       </div>
 
-      <div className="flex items-center justify-between border-t border-line pt-4">
+      <div className="mt-auto flex items-center justify-between border-t border-line pt-4 pe-12">
         <div>
           <p className="text-xs text-muted">{t("from")}</p>
           <p className="text-lg font-bold text-orange">{names.price(plan.price)}</p>
@@ -87,5 +89,10 @@ export default function PlanCard({ plan }: { plan: Plan }) {
         </span>
       </div>
     </Link>
+    {/* Outside the link: a button cannot sit inside an <a>. */}
+    <span className="absolute bottom-5 end-5 z-10">
+      <AddToCartButton plan={plan} variant="icon" />
+    </span>
+    </div>
   );
 }

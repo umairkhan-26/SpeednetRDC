@@ -1,6 +1,8 @@
 import { clsx } from "clsx";
 import type { ReactNode } from "react";
+import Eyebrow from "./Eyebrow";
 
+/** Section title in the site style: signal-bars label, then a large light heading. */
 export default function SectionHeading({
   eyebrow,
   title,
@@ -23,18 +25,14 @@ export default function SectionHeading({
         align === "center" ? "items-center text-center" : "sm:flex-row sm:items-end sm:justify-between",
       )}
     >
-      <div className={clsx(align === "center" && "max-w-2xl")}>
+      <div className={clsx(align === "center" && "flex max-w-2xl flex-col items-center")}>
         {eyebrow && (
-          <p className={clsx("mb-2 text-xs font-semibold uppercase tracking-widest", light ? "text-orange-soft" : "text-orange")}>
+          <Eyebrow tone={light ? "light" : "dark"} className="mb-3">
             {eyebrow}
-          </p>
+          </Eyebrow>
         )}
-        <h2 className={clsx("text-3xl font-bold tracking-tight sm:text-4xl", light ? "text-white" : "text-ink")}>
-          {title}
-        </h2>
-        {subtitle && (
-          <p className={clsx("mt-3 text-base", light ? "text-white/70" : "text-muted")}>{subtitle}</p>
-        )}
+        <h2 className={clsx("text-3xl font-light tracking-tight sm:text-5xl", light ? "text-white" : "text-ink")}>{title}</h2>
+        {subtitle && <p className={clsx("mt-3 text-base", light ? "text-white/70" : "text-ink/65")}>{subtitle}</p>}
       </div>
       {action}
     </div>

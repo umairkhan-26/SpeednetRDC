@@ -38,7 +38,7 @@ export default function PhysicalSimView({
       <div className="grid gap-10 lg:grid-cols-[1fr_380px]">
         <div>
           <p className="text-xs font-semibold uppercase tracking-wide text-orange">{t("eyebrow")}</p>
-          <h1 className="mt-2 text-3xl font-bold text-ink sm:text-4xl">{t("title")}</h1>
+          <h1 className="mt-2 text-4xl font-light tracking-tight text-ink sm:text-5xl">{t("title")}</h1>
           <p className="mt-3 max-w-2xl text-muted">{t("subtitle", included)}</p>
 
           <div className="mt-8 grid gap-4 sm:grid-cols-2">

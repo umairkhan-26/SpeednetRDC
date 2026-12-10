@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import Image from "next/image";
+import Flag from "@/components/ui/Flag";
 import { Radio, ShieldCheck, Signal } from "lucide-react";
 import { getCountryBySlug, countries } from "@/data/countries";
 import { getMultiCountryPlansCovering, getPlansForCountry } from "@/data/plans";
@@ -69,7 +70,7 @@ export default async function DestinationPage({ params }: { params: Promise<{ sl
     <div>
       <JsonLd data={breadcrumbs(locale, [{ name: tNav("destinations"), path: "/destinations" }, { name: countryName, path: `/destinations/${country.slug}` }])} />
       {product && <JsonLd data={product} />}
-      <section className={`relative overflow-hidden bg-ink ${photoIsOurs ? "flex min-h-[340px] flex-col justify-center sm:min-h-[420px]" : ""}`}>
+      <section className={`relative mx-auto mt-2 w-[calc(100%-1.5rem)] max-w-[84rem] overflow-hidden rounded-[2.5rem] sm:w-[calc(100%-3rem)] bg-ink ${photoIsOurs ? "flex min-h-[340px] flex-col justify-center sm:min-h-[420px]" : ""}`}>
         <Image
           src={country.heroImage}
           alt=""
@@ -89,10 +90,8 @@ export default async function DestinationPage({ params }: { params: Promise<{ sl
           }
         />
         <div className="container-page relative flex flex-col items-center gap-5 py-16 text-center sm:py-20">
-          <span className="flex size-12 items-center justify-center rounded-xl bg-white/95 text-sm font-bold text-ink shadow">
-            {country.iso}
-          </span>
-          <h1 className="text-4xl font-extrabold tracking-tight text-white sm:text-5xl">{t("title", { country: countryName })}</h1>
+          <span className="rounded-xl bg-white/95 p-2 shadow"><Flag iso={country.iso} className="h-8 w-12 rounded-md" /></span>
+          <h1 className="text-4xl font-light tracking-tight text-white sm:text-6xl">{t("title", { country: countryName })}</h1>
           <p className="max-w-lg text-white/70">{tagline}</p>
 
           <div className="mt-2 flex flex-wrap items-center justify-center gap-3">

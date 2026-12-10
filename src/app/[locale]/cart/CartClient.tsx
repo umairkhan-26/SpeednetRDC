@@ -30,7 +30,7 @@ export default function CartClient() {
     return (
       <div className="container-page flex flex-col items-center gap-4 py-24 text-center">
         <ShoppingCart className="size-10 text-orange" aria-hidden />
-        <h1 className="text-2xl font-bold text-ink">{t("emptyTitle")}</h1>
+        <h1 className="text-3xl font-light tracking-tight text-ink">{t("emptyTitle")}</h1>
         <p className="max-w-sm text-muted">{t("emptyText")}</p>
         <LinkButton href="/esim-store">{t("browse")}</LinkButton>
       </div>
@@ -43,7 +43,7 @@ export default function CartClient() {
 
   return (
     <div className="container-page py-8 sm:py-10">
-      <h1 className="text-2xl font-bold text-ink sm:text-3xl">{t("title")}</h1>
+      <h1 className="text-3xl font-light tracking-tight text-ink sm:text-4xl">{t("title")}</h1>
       <p className="mt-1 text-sm text-muted">{t("count", { count })}</p>
 
       <div className="mt-6 grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1fr)_340px] lg:gap-x-8">

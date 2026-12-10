@@ -20,7 +20,7 @@ export default function FilterSidebar({
 }) {
   const t = useTranslations("filters");
   const names = useNames();
-  const labelClass = "mb-1.5 block text-xs font-semibold uppercase tracking-wide text-muted";
+  const labelClass = "mb-1.5 block text-sm font-medium text-ink/70";
   const selectClass = "w-full rounded-lg border border-line bg-white px-3 py-2.5 text-sm outline-none focus:border-orange";
 
   return (

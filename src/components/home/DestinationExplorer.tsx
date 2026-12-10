@@ -14,6 +14,7 @@ import { useNames } from "@/i18n/use-names";
 import Eyebrow from "@/components/ui/Eyebrow";
 import Reveal from "@/components/ui/Reveal";
 import Flag from "@/components/ui/Flag";
+import FlagStack, { REGION_FLAGS } from "@/components/ui/FlagStack";
 
 const TABS = ["popular", "countries", "regions", "global"] as const;
 type Tab = (typeof TABS)[number];
@@ -29,29 +30,6 @@ const COUNTRIES = [
     return c ? [{ slug, name: c.name, iso: c.iso, fromPrice: c.fromPrice }] : [];
   }),
 ];
-
-/** Three overlapping round flags: a region or the world at a glance. */
-function FlagStack({ isos }: { isos: string[] }) {
-  return (
-    <span className="flex -space-x-3 rtl:space-x-reverse">
-      {isos.slice(0, 3).map((iso, i) => (
-        <span key={iso} className="flex size-9 items-center justify-center overflow-hidden rounded-full ring-2 ring-panel" style={{ zIndex: 3 - i }}>
-          <Flag iso={iso} className="h-9 w-14 max-w-none" />
-        </span>
-      ))}
-    </span>
-  );
-}
-
-// Well-known countries of each region, for its flag stack (all sold in that region).
-const REGION_FLAGS: Record<string, string[]> = {
-  europe: ["FR", "ES", "DE"],
-  asia: ["JP", "TH", "KR"],
-  americas: ["US", "BR", "MX"],
-  africa: ["MA", "ZA", "KE"],
-  "middle-east": ["AE", "SA", "QA"],
-  caribbean: ["DO", "JM", "BS"],
-};
 
 const cardClass =
   "group flex items-center gap-4 rounded-2xl border border-transparent bg-panel p-4 transition-all hover:-translate-y-0.5 hover:border-orange/40 hover:shadow-[0_16px_40px_-20px_rgba(240,97,4,0.45)]";
@@ -204,7 +182,7 @@ export default function DestinationExplorer({ bestSellers = [] }: { bestSellers?
         {tab === "global" && (
           <Card
             href="/global-plans"
-            lead={<FlagStack isos={["US", "FR", "JP"]} />}
+            lead={<FlagStack isos={REGION_FLAGS.global} />}
             title={tStrip("global")}
             meta={tStrip("countriesCount", { count: getGlobalCountryCount() })}
             price={from(globalFrom)}

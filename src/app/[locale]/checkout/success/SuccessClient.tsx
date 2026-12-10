@@ -171,7 +171,7 @@ export default function SuccessClient() {
       {(state.kind === "confirming" || state.kind === "preparing") && (
         <>
           <Loader2 className="size-10 animate-spin text-orange" />
-          <h1 className="text-2xl font-bold text-ink">
+          <h1 className="text-3xl font-light tracking-tight text-ink">
             {state.kind === "confirming" ? t("confirming") : t("settingUp")}
           </h1>
           <p className="max-w-sm text-muted">{t("fewSeconds")}</p>
@@ -182,7 +182,7 @@ export default function SuccessClient() {
 
       {(state.kind === "provisioningFailed" || state.kind === "stillPreparing") && (
         <>
-          <h1 className="text-2xl font-bold text-ink">
+          <h1 className="text-3xl font-light tracking-tight text-ink">
             {state.kind === "provisioningFailed" ? t("needsMomentTitle") : t("stillPreparingTitle")}
           </h1>
           <p className="max-w-md text-muted">
@@ -201,7 +201,7 @@ export default function SuccessClient() {
 
       {(state.kind === "paymentFailed" || state.kind === "timeout" || state.kind === "error") && (
         <>
-          <h1 className="text-2xl font-bold text-ink">
+          <h1 className="text-3xl font-light tracking-tight text-ink">
             {state.kind === "paymentFailed" ? t("paymentFailedTitle") : t("notConfirmedTitle")}
           </h1>
           <p className="max-w-sm text-muted">

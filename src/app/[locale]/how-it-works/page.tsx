@@ -17,9 +17,9 @@ export default async function HowItWorksPage({ params }: { params: Promise<{ loc
   const t = await getTranslations({ locale, namespace: "howItWorks" });
   return (
     <div>
-      <section className="bg-ink py-16 sm:py-20">
+      <section className="mx-auto mt-2 w-[calc(100%-1.5rem)] max-w-[84rem] overflow-hidden rounded-[2.5rem] sm:w-[calc(100%-3rem)] mb-6 bg-ink py-16 sm:py-24">
         <div className="container-page flex flex-col items-center gap-5 text-center">
-          <h1 className="max-w-2xl text-4xl font-extrabold tracking-tight text-white sm:text-5xl">
+          <h1 className="max-w-2xl text-4xl font-light tracking-tight text-white sm:text-6xl">
             {t.rich("title", { accent: (chunks) => <span className="text-orange">{chunks}</span> })}
           </h1>
           <p className="max-w-lg text-white/70">{t("subtitle")}</p>

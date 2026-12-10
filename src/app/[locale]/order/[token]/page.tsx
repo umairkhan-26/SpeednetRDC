@@ -77,7 +77,7 @@ async function ReadyToInstall({ activationCode, planId, t, locale }: { activatio
 
   return (
     <>
-      <h1 className="mt-2 flex items-center gap-2 text-2xl font-bold text-ink sm:text-3xl">
+      <h1 className="mt-2 flex items-center gap-2 text-3xl font-light tracking-tight text-ink sm:text-4xl">
         <CheckCircle2 className="size-7 text-emerald-600" />
         {t("readyTitle")}
       </h1>
@@ -187,7 +187,7 @@ function NotReadyYet({ order, t }: { order: CheckoutOrder; t: T }) {
   const failed = order.provisioningStatus === "failed";
   return (
     <>
-      <h1 className="mt-2 flex items-center gap-2 text-2xl font-bold text-ink sm:text-3xl">
+      <h1 className="mt-2 flex items-center gap-2 text-3xl font-light tracking-tight text-ink sm:text-4xl">
         <Clock className="size-7 text-orange" />
         {failed ? t("failedTitle") : t("settingUpTitle")}
       </h1>
@@ -205,7 +205,7 @@ function SimCardOrder({ order, locale, t }: { order: CheckoutOrder; locale: stri
   const date = (iso: string) => new Date(iso).toLocaleDateString(formatTag(locale), { day: "numeric", month: "long", year: "numeric" });
   return (
     <>
-      <h1 className="mt-2 flex items-center gap-2 text-2xl font-bold text-ink sm:text-3xl">
+      <h1 className="mt-2 flex items-center gap-2 text-3xl font-light tracking-tight text-ink sm:text-4xl">
         {status === "awaiting" ? <Package className="size-7 text-orange" /> : <Truck className="size-7 text-emerald-600" />}
         {t(status === "delivered" ? "sim.deliveredTitle" : status === "shipped" ? "sim.shippedTitle" : "sim.awaitingTitle")}
       </h1>
@@ -261,7 +261,7 @@ function TopUpOrder({ order, locale, t }: { order: CheckoutOrder; locale: string
   if (order.provisioningStatus === "provisioned") {
     return (
       <>
-        <h1 className="mt-2 flex items-center gap-2 text-2xl font-bold text-ink sm:text-3xl">
+        <h1 className="mt-2 flex items-center gap-2 text-3xl font-light tracking-tight text-ink sm:text-4xl">
           <CheckCircle2 className="size-7 text-emerald-600" />
           {t("topup.readyTitle")}
         </h1>
@@ -275,7 +275,7 @@ function TopUpOrder({ order, locale, t }: { order: CheckoutOrder; locale: string
   const failed = order.provisioningStatus === "failed";
   return (
     <>
-      <h1 className="mt-2 flex items-center gap-2 text-2xl font-bold text-ink sm:text-3xl">
+      <h1 className="mt-2 flex items-center gap-2 text-3xl font-light tracking-tight text-ink sm:text-4xl">
         <Clock className="size-7 text-orange" />
         {failed ? t("topup.failedTitle") : t("topup.addingTitle", { ending })}
       </h1>

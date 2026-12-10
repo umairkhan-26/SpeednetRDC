@@ -20,7 +20,7 @@ export default async function ReviewsPage({ params }: { params: Promise<{ locale
 
   return (
     <div className="container-page py-12">
-      <h1 className="text-3xl font-bold text-ink sm:text-4xl">{t("title")}</h1>
+      <h1 className="text-4xl font-light tracking-tight text-ink sm:text-5xl">{t("title")}</h1>
       <p className="mt-2 text-muted">{t("subtitle")}</p>
       {reviews.length === 0 ? (
         <p className="mt-8 rounded-2xl border border-dashed border-line bg-white px-5 py-12 text-center text-sm text-muted">{t("empty")}</p>

@@ -31,7 +31,7 @@ export default function DestinationsClient() {
   return (
     <div className="container-page py-14">
       <div className="max-w-2xl">
-        <h1 className="text-3xl font-bold text-ink sm:text-4xl">{t("title")}</h1>
+        <h1 className="text-4xl font-light tracking-tight text-ink sm:text-5xl">{t("title")}</h1>
         <p className="mt-3 text-muted">{t("subtitle")}</p>
       </div>
 

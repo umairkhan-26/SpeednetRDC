@@ -32,7 +32,7 @@ export default function EsimStoreClient() {
   return (
     <div className="container-page py-10">
       <div className="mb-8">
-        <h1 className="text-3xl font-bold text-ink sm:text-4xl">
+        <h1 className="text-4xl font-light tracking-tight text-ink sm:text-5xl">
           {t("title", { destination: filters.destination || t("everywhere") })}
         </h1>
         <p className="mt-2 text-muted">{t("subtitle")}</p>

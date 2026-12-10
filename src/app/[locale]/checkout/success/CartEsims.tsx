@@ -16,7 +16,7 @@ export default function CartEsims({ esims }: { esims: NonNullable<OrderStatusRes
   return (
     <div className="w-full max-w-xl">
       <CheckCircle2 className="mx-auto size-10 text-emerald-600" aria-hidden />
-      <h1 className="mt-3 text-2xl font-bold text-ink">{t("cartTitle", { count: esims.length })}</h1>
+      <h1 className="mt-3 text-3xl font-light tracking-tight text-ink">{t("cartTitle", { count: esims.length })}</h1>
       <p className="mt-2 text-muted">{t("cartText")}</p>
 
       <ul className="mt-6 space-y-3 text-start">

@@ -63,7 +63,7 @@ export default function LegalPage({ title, locale, children }: { title: string; 
           {!hasLegalPlaceholders() && " All placeholders are filled in — only the flag is left."}
         </p>
       )}
-      <h1 className="text-3xl font-bold text-ink sm:text-4xl">{title}</h1>
+      <h1 className="text-4xl font-light tracking-tight text-ink sm:text-5xl">{title}</h1>
       <p className="mt-2 text-sm text-muted">
         {LAST_UPDATED_LABEL[locale] ?? LAST_UPDATED_LABEL.en} {LEGAL_LAST_UPDATED_BY_LOCALE[locale] ?? LEGAL_LAST_UPDATED_BY_LOCALE.en}
       </p>

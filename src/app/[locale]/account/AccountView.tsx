@@ -37,7 +37,7 @@ export default function AccountView({ email, orders, sims = [], tickets = [], re
     <div className="container-page max-w-3xl py-14">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-bold text-ink sm:text-4xl">{t("title")}</h1>
+          <h1 className="text-4xl font-light tracking-tight text-ink sm:text-5xl">{t("title")}</h1>
           <p className="mt-2 text-muted">{t("subtitle", { email })}</p>
         </div>
         <form action={customerLogoutAction}>

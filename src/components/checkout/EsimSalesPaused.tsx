@@ -27,7 +27,7 @@ export function EsimSalesPausedPage() {
       <span className="flex size-16 items-center justify-center rounded-full bg-orange/10">
         <Clock className="size-8 text-orange" />
       </span>
-      <h1 className="text-2xl font-bold text-ink">{t("title")}</h1>
+      <h1 className="text-3xl font-light tracking-tight text-ink">{t("title")}</h1>
       <p className="max-w-md text-muted">{t("page")}</p>
       <div className="mt-2 flex flex-wrap justify-center gap-3">
         <LinkButton href="/esim-store" size="lg">

@@ -100,7 +100,7 @@ export default function CheckoutClient({
   if (items.length === 0) {
     return (
       <div className="container-page flex flex-col items-center gap-4 py-24 text-center">
-        <h1 className="text-2xl font-bold text-ink">{t("noPlanTitle")}</h1>
+        <h1 className="text-3xl font-light tracking-tight text-ink">{t("noPlanTitle")}</h1>
         <p className="max-w-sm text-muted">{t("noPlanText")}</p>
         <LinkButton href="/esim-store">{t("browsePlans")}</LinkButton>
       </div>
@@ -165,7 +165,7 @@ export default function CheckoutClient({
 
   return (
     <div className="container-page py-8 sm:py-10">
-      <h1 className="text-2xl font-bold text-ink sm:text-3xl">{t("title")}</h1>
+      <h1 className="text-3xl font-light tracking-tight text-ink sm:text-4xl">{t("title")}</h1>
 
       {/* On phones the order summary sits just above payment; on wide screens it stays beside all three parts. */}
       <form noValidate onSubmit={handlePay} className="mt-6 grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1fr)_340px] lg:grid-rows-[auto_auto_1fr] lg:gap-x-8">

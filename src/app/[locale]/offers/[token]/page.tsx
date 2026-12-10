@@ -21,7 +21,7 @@ export default async function OfferLinkPage({ params }: { params: Promise<{ toke
 
   return (
     <div className="container-page max-w-xl py-16">
-      <h1 className="text-2xl font-bold text-ink sm:text-3xl">{t("title")}</h1>
+      <h1 className="text-3xl font-light tracking-tight text-ink sm:text-4xl">{t("title")}</h1>
       <OfferButton token={token} question={t("text", { email })} button={t("button")} done={t("done")} error={t("error")} />
     </div>
   );

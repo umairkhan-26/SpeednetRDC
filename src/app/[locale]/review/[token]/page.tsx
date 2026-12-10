@@ -33,7 +33,7 @@ export default async function WriteReviewPage({ params }: { params: Promise<{ to
 
   return (
     <div className="container-page max-w-xl py-12">
-      <h1 className="text-2xl font-bold text-ink sm:text-3xl">{t("form.title")}</h1>
+      <h1 className="text-3xl font-light tracking-tight text-ink sm:text-4xl">{t("form.title")}</h1>
       <p className="mt-2 text-sm text-muted">{t("form.intro", { id: order.id, plan: planName })}</p>
       <ReviewForm
         token={decodeURIComponent(token)}
