@@ -195,9 +195,9 @@ export default async function Footer({ locale }: { locale: AppLocale }) {
             {t("companyDetails", { address: companyAddress, registration: COMPANY.registrationNumber, vat: COMPANY.vatNumber, email: COMPANY.supportEmail })}
           </p>
         )}
-        <div className="container-page pb-6 text-[11px] text-ink/50">
+        <div className="container-page pb-6 text-xs text-ink/60">
           {t("designedBy")}{" "}
-          <a href="https://corenovait.com.au" target="_blank" rel="noopener noreferrer" className="underline-offset-4 hover:text-orange hover:underline">
+          <a href="https://corenovait.com.au" target="_blank" rel="noopener noreferrer" className="text-sm font-bold text-[#DC2626] underline-offset-4 hover:underline">
             CoreNovaIT
           </a>
         </div>

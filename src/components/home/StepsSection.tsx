@@ -9,6 +9,7 @@ import Eyebrow from "@/components/ui/Eyebrow";
 import Flag from "@/components/ui/Flag";
 import Reveal from "@/components/ui/Reveal";
 import SignalBars from "@/components/ui/SignalBars";
+import LogoMark from "@/components/layout/LogoMark";
 
 // Burgundy metal frame, lit from the top left like a real phone in a studio shot.
 const FRAME = "linear-gradient(145deg, #9a3a50 0%, #5e1a2b 30%, #3b0d1a 62%, #7d2a3f 88%, #a8475c 100%)";
@@ -25,11 +26,11 @@ function Phone({ children, className }: { children: React.ReactNode; className?:
       <span className="absolute -end-[3px] top-[29%] h-[4.5rem] w-[3px] rounded-e-[2px]" style={{ background: BUTTON }} />
 
       <div
-        className="relative h-[27.5rem] w-[12.75rem] rounded-[3rem] p-[5px] shadow-[0_40px_60px_-30px_rgba(59,13,26,0.6),0_12px_24px_-12px_rgba(10,10,10,0.35)]"
+        className="relative h-[28.5rem] w-[13.75rem] rounded-[3.3rem] p-[5px] shadow-[0_40px_60px_-30px_rgba(59,13,26,0.6),0_12px_24px_-12px_rgba(10,10,10,0.35)]"
         style={{ background: FRAME }}
       >
-        <div className="h-full w-full rounded-[2.85rem] bg-black p-[6px]">
-          <div className="relative h-full w-full overflow-hidden rounded-[2.45rem] bg-white">
+        <div className="h-full w-full rounded-[3rem] bg-black p-[6px]">
+          <div className="relative h-full w-full overflow-hidden rounded-[2.6rem] bg-white">
             {/* Status bar either side of the Dynamic Island. */}
             <div className="absolute inset-x-0 top-0 flex h-10 items-center justify-between px-5 text-[12px] font-semibold text-ink" dir="ltr">
               <span>9:41</span>
@@ -41,7 +42,15 @@ function Phone({ children, className }: { children: React.ReactNode; className?:
               </span>
             </div>
             <span className="absolute left-1/2 top-2.5 h-[21px] w-[56px] -translate-x-1/2 rounded-full bg-black" />
-            <div className="h-full px-4 pb-8 pt-14">{children}</div>
+            <div className="flex h-full flex-col px-4 pb-8 pt-12">
+              <div className="mb-3 flex items-center gap-1.5 border-b border-line pb-2.5">
+                <LogoMark className="size-5" />
+                <span className="text-[12px] font-extrabold tracking-tight text-ink">
+                  SpeedNet<span className="text-orange">RDC</span>
+                </span>
+              </div>
+              <div className="min-h-0 flex-1">{children}</div>
+            </div>
             <span className="absolute bottom-2 left-1/2 h-1 w-[4.5rem] -translate-x-1/2 rounded-full bg-ink/85" />
           </div>
         </div>
@@ -84,6 +93,7 @@ function InstallArt() {
       <div className="flex h-full flex-col items-center justify-center gap-3">
         <div className="relative rounded-2xl border border-line p-2.5">
           <QrCode className="size-24 text-ink" strokeWidth={1.25} />
+          <LogoMark className="absolute left-1/2 top-1/2 size-8 -translate-x-1/2 -translate-y-1/2" />
           <span className="absolute inset-x-1 top-1/2 h-0.5 rounded-full bg-orange/80 motion-safe:animate-float" />
         </div>
         <span className="h-1.5 w-16 rounded-full bg-ink/10" />

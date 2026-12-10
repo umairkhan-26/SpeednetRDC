@@ -4,7 +4,7 @@ import { useTranslations } from "next-intl";
 import { Truck } from "lucide-react";
 import { LinkButton } from "@/components/ui/Button";
 import Reveal from "@/components/ui/Reveal";
-import SignalBars from "@/components/ui/SignalBars";
+import LogoMark from "@/components/layout/LogoMark";
 import SimChip from "@/components/ui/SimChip";
 import { SHIPPING_PRICE_EUR, SIM_CARD_PRICE_EUR } from "@/components/physical-sim/facts";
 
@@ -16,8 +16,12 @@ function SimCard({ className }: { className?: string }) {
       style={{ clipPath: "polygon(0 0, 86% 0, 100% 22%, 100% 100%, 0 100%)" }}
     >
       <SimChip className="size-14" />
-      <SignalBars className="absolute bottom-6 end-6 h-6 w-7 text-ink" />
-      <span className="absolute bottom-6 start-6 h-1.5 w-20 rounded-full bg-ink/10" />
+      <span className="absolute bottom-6 start-6 flex items-center gap-2.5">
+        <LogoMark className="size-9" />
+        <span className="text-xl font-extrabold tracking-tight text-ink">
+          SpeedNet<span className="text-orange">RDC</span>
+        </span>
+      </span>
     </div>
   );
 }
