@@ -33,7 +33,7 @@ export default function TravelMoments() {
         </Reveal>
         <Moment src="/home/friends-santorini.webp" label={t("tripFriends")} className="aspect-[4/3] md:col-span-7" sizes="(min-width: 768px) 58vw, 100vw" />
 
-        <Moment src="/home/solo-rome.webp" label={t("tripSolo")} className="aspect-[4/5] md:col-span-4 md:aspect-[3/4]" imgClass="object-[center_30%]" sizes="(min-width: 768px) 33vw, 100vw" />
+        <Moment src="/home/solo-colosseum.webp" label={t("tripSolo")} className="aspect-[4/5] md:col-span-4 md:aspect-[3/4]" imgClass="object-[center_30%]" sizes="(min-width: 768px) 33vw, 100vw" />
         <Moment src="/home/airport-departure.webp" label={t("tripOnTheWay")} delay={120} className="aspect-[4/5] md:col-span-5 md:mt-20 md:aspect-[4/5]" imgClass="object-[center_25%]" sizes="(min-width: 768px) 42vw, 100vw" />
         <Moment src="/home/santorini-arrival.webp" label={t("tripCultures")} labelTop delay={240} className="aspect-[4/5] md:col-span-3 md:mt-40 md:aspect-[3/4]" imgClass="object-[40%_center]" sizes="(min-width: 768px) 25vw, 100vw" />
       </div>
