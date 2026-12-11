@@ -1,6 +1,10 @@
-// Google tag (Google Analytics 4 and Google Ads) in the browser. It is only
-// ever loaded after the visitor accepts cookies naming Google, and never on a
-// private page; every helper here is a no-op until then. Browser-only.
+// Google tag (Google Analytics 4 and Google Ads) in the browser, in Google's
+// "advanced" Consent Mode v2: the tag loads on every public page, never on a
+// private one. Until the visitor accepts cookies naming Google, every consent
+// signal is "denied": the tag sets no cookies and sends only cookieless pings
+// (with ad click identifiers redacted), which Google uses to estimate
+// conversions it cannot see. Accepting switches the signals to "granted";
+// rejecting later switches them back. Browser-only.
 
 import { hasConsent } from "@/lib/consent";
 import { trackingBlocked } from "./private-pages";
@@ -18,30 +22,52 @@ declare global {
 const CONSENT_SIGNALS = ["ad_storage", "analytics_storage", "ad_user_data", "ad_personalization"] as const;
 const signals = (state: "granted" | "denied") => Object.fromEntries(CONSENT_SIGNALS.map((name) => [name, state]));
 
-function mayTrack(): boolean {
-  return Boolean(GA_ID || GOOGLE_ADS_ID) && hasConsent("google") && !trackingBlocked();
+/** True when the Google tag is switched on (an ID is set). It then runs whatever the visitor chose. */
+export function googleTagEnabled(): boolean {
+  return Boolean(GA_ID || GOOGLE_ADS_ID);
+}
+
+function mayLoad(): boolean {
+  return googleTagEnabled() && !trackingBlocked();
+}
+
+// The consent state last passed to the tag on this page.
+let appliedConsent: "granted" | "denied" | null = null;
+
+/** Passes the visitor's current choice to the tag, when it changed. */
+function syncConsent(): void {
+  const state = hasConsent("google") ? "granted" : "denied";
+  if (state === appliedConsent) return;
+  window.gtag?.("consent", "update", signals(state));
+  appliedConsent = state;
 }
 
 /**
- * Loads the Google tag once; true when events can be sent. The tag counts page
- * views itself, including page changes inside the site, so none are sent here.
+ * Loads the Google tag once and keeps its consent state in step with the
+ * visitor's choice; true when events can be sent (cookieless until accepted).
+ * The tag counts page views itself, including page changes inside the site, so
+ * none are sent here.
  */
 export function loadGoogleTag(): boolean {
-  if (!mayTrack()) return false;
-  if (window.gtag) return true;
-  const dataLayer = (window.dataLayer = window.dataLayer ?? []);
-  // Google's tag only understands the "arguments" object itself, not an array.
-  window.gtag = function gtag() {
-    // eslint-disable-next-line prefer-rest-params
-    dataLayer.push(arguments);
-  };
-  // Consent Mode: everything starts refused; this code only runs once the visitor has accepted.
-  window.gtag("consent", "default", signals("denied"));
-  window.gtag("consent", "update", signals("granted"));
-  window.gtag("js", new Date());
-  if (GA_ID) window.gtag("config", GA_ID);
-  if (GOOGLE_ADS_ID) window.gtag("config", GOOGLE_ADS_ID);
-  addTrackingScript(`https://www.googletagmanager.com/gtag/js?id=${GA_ID || GOOGLE_ADS_ID}`);
+  if (!mayLoad()) return false;
+  if (!window.gtag) {
+    const dataLayer = (window.dataLayer = window.dataLayer ?? []);
+    // Google's tag only understands the "arguments" object itself, not an array.
+    window.gtag = function gtag() {
+      // eslint-disable-next-line prefer-rest-params
+      dataLayer.push(arguments);
+    };
+    // Consent Mode v2: everything starts refused, before anything else is sent.
+    window.gtag("consent", "default", signals("denied"));
+    appliedConsent = "denied";
+    // While ad cookies are refused, leave ad click identifiers out of the pings.
+    window.gtag("set", "ads_data_redaction", true);
+    window.gtag("js", new Date());
+    if (GA_ID) window.gtag("config", GA_ID);
+    if (GOOGLE_ADS_ID) window.gtag("config", GOOGLE_ADS_ID);
+    addTrackingScript(`https://www.googletagmanager.com/gtag/js?id=${GA_ID || GOOGLE_ADS_ID}`);
+  }
+  syncConsent();
   return true;
 }
 

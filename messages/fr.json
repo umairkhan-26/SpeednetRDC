@@ -1091,6 +1091,7 @@
     "title": "Cookies",
     "text": "Nous aimerions utiliser des cookies Meta (Facebook) pour mesurer nos publicités et vous en montrer de pertinentes. Seulement si vous acceptez, Meta apprend les pages et forfaits que vous consultez et vos achats, avec votre e-mail et votre pays de facturation sous forme hachée. Modifiez votre choix à tout moment via « Paramètres des cookies » en bas de page.",
     "textPartners": "Nous aimerions utiliser des cookies publicitaires et de mesure d’audience pour mesurer nos publicités et vous en montrer de pertinentes. Seulement si vous acceptez, des informations sur les pages et forfaits que vous consultez et sur vos achats sont envoyées à {partners}.",
+    "textGoogleCookieless": "Avant votre choix, Google ne reçoit que des signaux sans cookies (aucun cookie n’est déposé) pour compter les résultats des publicités dans leur ensemble.",
     "textMetaHashed": "Meta reçoit aussi votre e-mail et votre pays de facturation sous forme hachée.",
     "textChange": "Modifiez votre choix à tout moment via « Paramètres des cookies » en bas de page.",
     "accept": "Accepter",

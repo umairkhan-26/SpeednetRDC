@@ -10,6 +10,7 @@ import { getOrderStatus, type OrderStatusResult } from "@/lib/api/checkout";
 import { acceptedVendors, readConsentCookie } from "@/lib/consent";
 import { trackMeta } from "@/lib/meta/pixel";
 import { trackPurchase } from "@/lib/tracking/events";
+import { googleTagEnabled } from "@/lib/tracking/google";
 import { trackingSettled } from "@/lib/tracking/scripts";
 import { useCartStore } from "@/lib/store/cart-store";
 import { CART_CHECKOUT_KEY } from "@/lib/store/cart-checkout-flag";
@@ -94,9 +95,13 @@ function emptyPaidCart() {
   useCartStore.getState().clear();
 }
 
-/** Sends the purchase to whichever tools the buyer accepted (none: does nothing at all). */
+/**
+ * Sends the purchase to whichever tools the buyer accepted, and to the Google
+ * tag in any case (cookieless when Google was not accepted). Nothing at all
+ * when no tool would receive it.
+ */
 function trackCompletedOrder(sessionId: string, result: OrderStatusResult) {
-  if (acceptedVendors(readConsentCookie()).length === 0) return;
+  if (acceptedVendors(readConsentCookie()).length === 0 && !googleTagEnabled()) return;
   hideSessionId(sessionId);
   trackMetaPurchaseOnce(result.metaPurchase);
   if (result.purchase) trackPurchase(result.purchase);

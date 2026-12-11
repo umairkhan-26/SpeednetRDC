@@ -60,7 +60,15 @@ export default function CookieBanner({ privacyLink }: { privacyLink: boolean }) 
   const partners = new Intl.ListFormat(languageTag(locale), { type: "conjunction" }).format(vendors.map((vendor) => VENDOR_NAMES[vendor]));
   const text = metaOnly
     ? t("text")
-    : [t("textPartners", { partners }), vendors.includes("meta") ? t("textMetaHashed") : "", t("textChange")].filter(Boolean).join(" ");
+    : [
+        t("textPartners", { partners }),
+        vendors.includes("meta") ? t("textMetaHashed") : "",
+        // The Google tag runs cookieless before a choice (src/lib/tracking/google.ts).
+        vendors.includes("google") ? t("textGoogleCookieless") : "",
+        t("textChange"),
+      ]
+        .filter(Boolean)
+        .join(" ");
 
   const button =
     "min-w-28 rounded-full border border-white/30 bg-white px-5 py-2.5 text-sm font-semibold text-ink transition-colors hover:bg-white/90";

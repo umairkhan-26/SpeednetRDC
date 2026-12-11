@@ -1021,6 +1021,7 @@
     "title": "Cookie",
     "text": "我们希望使用 Meta（Facebook）Cookie 来衡量广告效果并向您展示相关广告。只有在您接受后，Meta 才会知道您浏览了哪些页面和套餐、购买了什么，以及经过加扰（哈希）处理的邮箱和账单国家。您可随时通过页面底部的“Cookie 设置”更改选择。",
     "textPartners": "我们希望使用广告和分析 Cookie 来衡量广告效果并向您展示相关广告。只有在您接受后，您浏览的页面和套餐以及购买内容的信息才会发送给 {partners}。",
+    "textGoogleCookieless": "在您做出选择之前，Google 只会收到不使用 Cookie 的信号（不会设置任何 Cookie），用于统计广告的总体效果。",
     "textMetaHashed": "Meta 还会收到经过加扰（哈希）处理的邮箱和账单国家。",
     "textChange": "您可随时通过页面底部的“Cookie 设置”更改选择。",
     "accept": "接受",
