@@ -3,12 +3,16 @@
 import { useTranslations } from "next-intl";
 import { regions } from "@/data/regions";
 import { countries } from "@/data/countries";
+import { plans } from "@/data/plans";
 import type { PlanFilters } from "@/lib/filter-plans";
 import { useNames } from "@/i18n/use-names";
 
 const dataOptions: PlanFilters["minData"][] = ["any", 1, 3, 5, 10, 15, 20];
 const durationOptions: PlanFilters["duration"][] = ["any", 3, 5, 7, 10, 15, 30];
 const maxPriceOptions: PlanFilters["maxPrice"][] = ["any", 10, 25, 50, 100];
+// Shown only while some plan really has unlimited data (none do today: Transatel's
+// "unlimited" plans stop at a fair-use amount and are sold as that amount).
+const hasUnlimited = plans.some((p) => p.dataAmountGb === "unlimited");
 const networks = Array.from(new Set(countries.flatMap((c) => c.networks))).sort();
 
 export default function FilterSidebar({
@@ -146,15 +150,17 @@ export default function FilterSidebar({
         </select>
       </div>
 
-      <label className="flex items-center justify-between text-sm font-medium text-ink">
-        {t("unlimitedOnly")}
-        <input
-          type="checkbox"
-          checked={filters.unlimitedOnly}
-          onChange={(e) => onChange({ ...filters, unlimitedOnly: e.target.checked })}
-          className="size-4 accent-orange"
-        />
-      </label>
+      {hasUnlimited && (
+        <label className="flex items-center justify-between text-sm font-medium text-ink">  
+          {t("unlimitedOnly")}  
+          <input  
+            type="checkbox"  
+            checked={filters.unlimitedOnly}  
+            onChange={(e) => onChange({ ...filters, unlimitedOnly: e.target.checked })}  
+            className="size-4 accent-orange"  
+          />  
+        </label>
+      )}
 
       <label className="flex items-center justify-between text-sm font-medium text-ink">
         {t("fiveG")}

@@ -226,8 +226,10 @@ function dataLabel(gb, unlimited) {
 
 // A handful of "500MB" plans have data_gb: null in the source (the value only
 // appears in the free-text description) — recover it from there.
+// Transatel's "unlimited" plans stop at their fair-use amount (the SIM shows
+// "used of 30 GB"), so we sell and name them as that amount, never "Unlimited".
 function resolveDataGb(p) {
-  if (p.unlimited_data) return null;
+  if (p.unlimited_data) return fairUseGb(p) ?? null;
   if (p.data_gb !== null) return p.data_gb;
   const match = /([\d.]+)\s*MB/i.exec(p.description);
   if (match) return Number(match[1]) / 1000;
@@ -280,10 +282,9 @@ for (const p of plans) {
   const resolvedGb = resolveDataGb(p);
   const base = {
     id: p.technical_reference,
-    dataAmountGb: p.unlimited_data ? "unlimited" : resolvedGb,
+    dataAmountGb: resolvedGb ?? "unlimited",
     validityDays,
     price: priceFor(p),
-    ...(fairUseGb(p) ? { fairUseGb: fairUseGb(p) } : {}),
     // Status "Closed" in the grid = Transatel stopped offering the plan. It is
     // never sold again but customers who already bought it keep their order
     // page and coverage (see retired-plans.json below).
@@ -302,7 +303,7 @@ for (const p of plans) {
       scope: "global",
       regionSlug: "global",
       globalTier,
-      name: `${globalTier === "budget" ? "Global" : "Global Plus"} ${dataLabel(resolvedGb, p.unlimited_data)} / ${validityDays} Days`,
+      name: `${globalTier === "budget" ? "Global" : "Global Plus"} ${dataLabel(resolvedGb, resolvedGb === null)} / ${validityDays} Days`,
       countriesIncluded: zones[zoneKey].map((c) => c.name),
     });
     continue;
@@ -318,7 +319,7 @@ for (const p of plans) {
       regionSlug,
       zone: area.zone,
       zoneName: area.name,
-      name: `${area.name} ${dataLabel(resolvedGb, p.unlimited_data)} / ${validityDays} Days`,
+      name: `${area.name} ${dataLabel(resolvedGb, resolvedGb === null)} / ${validityDays} Days`,
       countriesIncluded: areaCountries(area),
     });
     continue;
@@ -342,7 +343,7 @@ for (const p of plans) {
       countrySlug: slug,
       zone: "isle-of-man-channel-islands",
       zoneName: "Isle of Man & Channel Islands",
-      name: `Isle of Man & Channel Islands ${dataLabel(resolvedGb, p.unlimited_data)} / ${validityDays} Days`,
+      name: `Isle of Man & Channel Islands ${dataLabel(resolvedGb, resolvedGb === null)} / ${validityDays} Days`,
       countriesIncluded: ["Isle of Man", "Jersey", "Guernsey"],
     });
     continue;
@@ -351,7 +352,7 @@ for (const p of plans) {
     ...base,
     scope: "country",
     countrySlug: slug,
-    name: `${countryName} ${dataLabel(resolvedGb, p.unlimited_data)} / ${validityDays} Days`,
+    name: `${countryName} ${dataLabel(resolvedGb, resolvedGb === null)} / ${validityDays} Days`,
     countriesIncluded: [countryName],
   });
 }

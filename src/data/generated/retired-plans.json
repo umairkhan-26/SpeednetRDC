@@ -1,10 +1,9 @@
 [
   {
     "id": "WW_901O_STACK_ONEOFF_EU_EXTENDED_UNLIMITED_7D_FUP20",
-    "dataAmountGb": "unlimited",
+    "dataAmountGb": 20,
     "validityDays": 7,
     "price": 32.99,
-    "fairUseGb": 20,
     "network": "SpeedNetRDC",
     "speed": "4G/5G",
     "hotspot": true,
@@ -12,7 +11,7 @@
     "regionSlug": "europe",
     "zone": "europe-plus",
     "zoneName": "Europe Plus",
-    "name": "Europe Plus Unlimited / 7 Days",
+    "name": "Europe Plus 20GB / 7 Days",
     "countriesIncluded": [
       "Albania",
       "Andorra",
