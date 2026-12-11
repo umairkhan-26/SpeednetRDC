@@ -1,4 +1,5 @@
 import { randomBytes } from "node:crypto";
+import { orderPlanName } from "@/data/plans";
 import type { ResultSetHeader, RowDataPacket } from "mysql2/promise";
 import { fromMySQLDateTime, getPool, toMySQLDateTime } from "@/lib/staff/db";
 import { LIVE_ORDER_SQL, ORDER_KIND_SQL, type OrderKind } from "./order-kind";
@@ -121,7 +122,7 @@ function toCheckoutOrder(row: OrderRow): CheckoutOrder {
   return {
     id: row.id,
     planId: row.plan_id,
-    planName: row.plan_name,
+    planName: orderPlanName(row.plan_id, row.plan_name),
     countryName: row.country_name,
     countryCode: row.country_code,
     customerName: row.customer_name,

@@ -1,4 +1,5 @@
 import type { ResultSetHeader, RowDataPacket } from "mysql2/promise";
+import { orderPlanName } from "@/data/plans";
 import { fromMySQLDateTime, getPool, toMySQLDateTime } from "./db";
 import { LIVE_ORDER_SQL, orderKind } from "@/lib/checkout/order-kind";
 import { ensurePlanCostsBackfilled } from "@/lib/checkout/orders-repository";
@@ -264,6 +265,7 @@ export async function countOpenComplaints(): Promise<number> {
 }
 
 interface OrderRow extends RowDataPacket {
+  plan_id: string | null;
   id: number;
   plan_name: string;
   country_name: string;
@@ -282,7 +284,7 @@ interface OrderRow extends RowDataPacket {
 function toOrder(row: OrderRow): StoreOrder {
   return {
     id: row.id,
-    planName: row.plan_name,
+    planName: orderPlanName(row.plan_id, row.plan_name),
     countryName: row.country_name,
     countryCode: row.country_code,
     customerName: row.customer_name,

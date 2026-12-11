@@ -1,4 +1,5 @@
 import type { ResultSetHeader, RowDataPacket } from "mysql2/promise";
+import { orderPlanName } from "@/data/plans";
 import { LIVE_ORDER_SQL } from "@/lib/checkout/order-kind";
 import { fromMySQLDateTime, getPool, toMySQLDateTime } from "@/lib/staff/db";
 import { CONSENT_REQUIRED_COUNTRIES, REQUEST_MIN_AGE_DAYS, type HideReason, type ReviewStatus } from "./rules";
@@ -126,6 +127,7 @@ export interface AdminReview {
 interface AdminRow extends RowDataPacket {
   id: number;
   order_id: number;
+  plan_id: string | null;
   plan_name: string;
   customer_name: string;
   customer_email: string;
@@ -142,7 +144,7 @@ interface AdminRow extends RowDataPacket {
 export async function listReviewsForAdmin(status: ReviewStatus): Promise<AdminReview[]> {
   const pool = await getPool();
   const [rows] = await pool.query<AdminRow[]>(
-    `SELECT r.*, o.plan_name, o.customer_name, o.customer_email
+    `SELECT r.*, o.plan_id, o.plan_name, o.customer_name, o.customer_email
      FROM reviews r JOIN orders o ON o.id = r.order_id
      WHERE r.status = ? ORDER BY r.created_at DESC, r.id DESC LIMIT 200`,
     [status]
@@ -150,7 +152,7 @@ export async function listReviewsForAdmin(status: ReviewStatus): Promise<AdminRe
   return rows.map((row) => ({
     id: row.id,
     orderId: row.order_id,
-    planName: row.plan_name,
+    planName: orderPlanName(row.plan_id, row.plan_name),
     customerName: row.customer_name,
     customerEmail: row.customer_email,
     rating: row.rating,
@@ -269,7 +271,7 @@ export async function listRequestCandidates(leaveOutConsentCountries: boolean): 
       orderId: row.id,
       email,
       customerName: row.customer_name,
-      planName: row.plan_name,
+      planName: orderPlanName(row.plan_id, row.plan_name),
       planId: row.plan_id,
       productType: row.product_type,
       locale: row.locale,

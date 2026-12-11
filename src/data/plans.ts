@@ -22,6 +22,15 @@ export function getPlanForOrder(id: string) {
   return getPlanById(id) ?? retiredPlans.find((p) => p.id === id);
 }
 
+/**
+ * The name to show for an order's plan: the plan's current name (so a renamed plan,
+ * e.g. the old "Unlimited" ones now named by their real GB, reads right on old
+ * orders too), or the name saved with the order when the plan is not in our list.
+ */
+export function orderPlanName(planId: string | null | undefined, savedName: string): string {
+  return (planId && getPlanForOrder(planId)?.name) || savedName;
+}
+
 export function getPlansForCountry(countrySlug: string) {
   return plans.filter((p) => p.scope === "country" && p.countrySlug === countrySlug);
 }

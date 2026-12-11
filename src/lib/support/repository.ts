@@ -1,4 +1,5 @@
 import type { ResultSetHeader, RowDataPacket } from "mysql2/promise";
+import { orderPlanName } from "@/data/plans";
 import { fromMySQLDateTime, getPool, toMySQLDateTime } from "@/lib/staff/db";
 import type { SupportCategory, TicketStatus } from "./categories";
 
@@ -183,7 +184,7 @@ export async function listTicketsForAdmin(filter: TicketFilter): Promise<TicketL
     customerName: row.customer_name,
     orderId: row.order_id,
     planId: row.plan_id,
-    planName: row.plan_name,
+    planName: orderPlanName(row.plan_id, row.plan_name),
     iccid: row.iccid,
     category: row.category,
     status: row.status,

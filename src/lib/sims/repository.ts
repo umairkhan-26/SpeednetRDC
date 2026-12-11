@@ -1,4 +1,5 @@
 import type { RowDataPacket } from "mysql2/promise";
+import { orderPlanName } from "@/data/plans";
 import { fromMySQLDateTime, getPool, toMySQLDateTime } from "@/lib/staff/db";
 import type { PaymentStatus, ProvisioningStatus } from "@/lib/checkout/orders-repository";
 import type { PlanSubscription } from "@/lib/transatel/client";
@@ -133,7 +134,7 @@ function toSoldSim(row: SoldSimRow): SoldSim {
     paymentStatus: row.payment_status,
     provisioningStatus: row.provisioning_status,
     planId: row.plan_id,
-    planName: row.plan_name,
+    planName: orderPlanName(row.plan_id, row.plan_name),
     countryName: row.country_name,
     countryCode: row.country_code,
     customerName: row.customer_name,
