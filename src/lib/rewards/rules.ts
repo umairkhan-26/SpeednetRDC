@@ -5,7 +5,7 @@
 /** Coins earned on what is paid. */
 export const EARN_PERCENT = 5;
 /** Days after delivery before coins can be used (refunds happen first). */
-export const MATURE_DAYS = 14;
+export const MATURE_DAYS = 7;
 /** Months a coin lasts once it can be used. */
 export const EXPIRY_MONTHS = 12;
 /** What a friend gets off their first order. */
