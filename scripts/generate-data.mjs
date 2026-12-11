@@ -9,6 +9,11 @@ const { classification } = JSON.parse(
 );
 const newPhotos = JSON.parse(fs.readFileSync(new URL("./country-photos.json", import.meta.url)));
 
+// Our own destination photos (Unsplash, picked per country; credits in
+// scripts/destination-photo-credits.json) win over the older Wikimedia links.
+const destinationPhoto = (slug) =>
+  fs.existsSync(new URL(`../public/destinations/${slug}.webp`, import.meta.url)) ? `/destinations/${slug}.webp` : undefined;
+
 // Countries Transatel's live catalogue states for a zone's plans but the price
 // grid leaves out of that zone's list. Checked 25 Nov 2026 on all eight Global
 // Plus plans; added on the owner's instruction. A grid that lists them itself
@@ -67,7 +72,7 @@ for (const m of matchData.matched) {
     name: curated ? curated.name : zoneName,
     region: classification[m.code],
     iso: iso2,
-    heroImage: curated ? curated.heroImage : newPhotos[m.code],
+    heroImage: destinationPhoto(slug) ?? (curated ? curated.heroImage : newPhotos[m.code]),
     tagline: curated ? curated.tagline : `Instant eSIM data for ${curated ? curated.name : zoneName}.`,
     speed: curated ? curated.speed : "4G/5G",
     networks: ["SpeedNetRDC"],
