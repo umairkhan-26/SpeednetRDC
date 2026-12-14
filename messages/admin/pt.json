@@ -843,6 +843,10 @@
     "range1": "24 horas",
     "range7": "7 dias",
     "range30": "30 dias",
-    "mapLabel": "Mapa-múndi de adições ao carrinho por país do visitante"
+    "mapLabel": "Mapa-múndi de adições ao carrinho por país do visitante",
+    "autoTitle": "Oferta automática",
+    "autoText": "Enviada uma vez a cada pessoa, {hours} horas após a confirmação, se não tiver comprado: um código próprio de {percent}%, de uso único, válido por {days} dias. Não vale para planos que deixariam menos de 1 €.",
+    "autoSent": "Enviadas até agora: {count}",
+    "autoCron": "Só funciona se este comando estiver configurado como tarefa cron de hora em hora no painel de hospedagem. Mantenha a linha privada."
   }
 }

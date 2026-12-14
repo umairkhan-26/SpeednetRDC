@@ -6,6 +6,9 @@ import { adminDateLocale } from "@/i18n/admin-locale";
 import { getPlanById } from "@/data/plans";
 import { routing } from "@/i18n/routing";
 import { sendOfferAction } from "@/lib/offers/admin-actions";
+import { AUTO_DELAY_HOURS, AUTO_PERCENT, AUTO_VALID_DAYS } from "@/lib/offers/auto";
+import { autoRunKey } from "@/lib/offers/tokens";
+import { SITE_URL } from "@/lib/site";
 import { dueForOffer, getCartCountries, getCartFigures, listSubscribers, OFFER_BATCH, OFFER_GAP_DAYS } from "@/lib/offers/repository";
 
 const RANGES = [1, 7, 30];
@@ -47,6 +50,7 @@ export default async function AdminOffersPage({ searchParams }: { searchParams: 
   const params = await searchParams;
   const t = await getAdminT();
   const s = (key: string, values?: Record<string, string | number>) => t(`offers.${key}`, values);
+  const key = autoRunKey();
   const days = RANGES.find((d) => String(d) === params.days) ?? 30;
   const [subscribers, figures, countries] = await Promise.all([listSubscribers(), getCartFigures(days), getCartCountries(days)]);
   const regions = new Intl.DisplayNames([adminDateLocale(t.locale)], { type: "region" });
@@ -82,6 +86,18 @@ export default async function AdminOffersPage({ searchParams }: { searchParams: 
         rows={subscribers.map((p) => [p.email, p.locale, p.planIds.map(planName).join(", ") || "—", date(p.confirmedAt), s(p.bought ? "yes" : "no"), p.lastOfferAt ? date(p.lastOfferAt) : "—"])}
         empty={s("empty")}
       />
+
+      <section className="max-w-2xl space-y-2 rounded-2xl border border-line bg-white p-5">
+        <h2 className="text-lg font-bold text-ink">{s("autoTitle")}</h2>
+        <p className="text-sm text-muted">{s("autoText", { percent: AUTO_PERCENT, hours: AUTO_DELAY_HOURS, days: AUTO_VALID_DAYS })}</p>
+        <p className="text-sm font-medium text-ink">{s("autoSent", { count: subscribers.filter((p) => p.autoOfferAt).length })}</p>
+        {key && (
+          <>
+            <p className="text-sm text-muted">{s("autoCron")}</p>
+            <p dir="ltr" className="select-all break-all rounded-lg bg-ink/5 p-3 font-mono text-xs text-ink">{`curl -s "${SITE_URL}/api/offers/auto?key=${key}"`}</p>
+          </>
+        )}
+      </section>
 
       <form action={sendOfferAction} className="max-w-2xl space-y-4 rounded-2xl border border-line bg-white p-5">
         <h2 className="text-lg font-bold text-ink">{s("write")}</h2>

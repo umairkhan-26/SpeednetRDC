@@ -742,7 +742,8 @@
       "discount": "折扣（{percent}%）",
       "errorInvalid": "此优惠码无效、已过期或已被使用。",
       "errorTooMany": "尝试次数过多，请稍后再试。",
-      "errorGeneric": "无法验证优惠码，请重试。"
+      "errorGeneric": "无法验证优惠码，请重试。",
+      "errorOrder": "此优惠码不适用于本订单。"
     }
   },
   "orderPage": {
@@ -1234,7 +1235,12 @@
       "code": "您的优惠码：{code}（结账时输入）。",
       "shop": "查看套餐",
       "why": "您收到此邮件是因为您向 SpeedNetRDC 订阅了优惠信息。",
-      "stop": "退订"
+      "stop": "退订",
+      "autoSubject": "SpeedNetRDC 送您 {percent}% 优惠码",
+      "autoPlan": "您看过 {plan}。现在送您 {percent}% 折扣。",
+      "autoGeneral": "下一个流量套餐送您 {percent}% 折扣。",
+      "autoTerms": "您的优惠码：{code}。限用一次，{date} 前有效，适用于流量套餐（非全部套餐，不含 SIM 卡）。结账时输入即可。",
+      "autoButton": "查看套餐"
     }
   }
 }

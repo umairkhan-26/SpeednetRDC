@@ -24,6 +24,7 @@ interface Row extends RowDataPacket {
   confirmed_at: string | null;
   confirm_sent_at: string | null;
   last_offer_at: string | null;
+  auto_offer_at: string | null;
 }
 
 /**
@@ -82,6 +83,7 @@ export interface Subscriber {
   planIds: string[];
   confirmedAt: string;
   lastOfferAt: string | null;
+  autoOfferAt: string | null;
   /** Paid an order after signing up. */
   bought: boolean;
 }
@@ -103,6 +105,7 @@ export async function listSubscribers(): Promise<Subscriber[]> {
     planIds: r.plan_ids.split(",").filter(Boolean),
     confirmedAt: fromMySQLDateTime(r.confirmed_at ?? r.created_at),
     lastOfferAt: r.last_offer_at ? fromMySQLDateTime(r.last_offer_at) : null,
+    autoOfferAt: r.auto_offer_at ? fromMySQLDateTime(r.auto_offer_at) : null,
     bought: (lastOrder.get(r.email) ?? "") >= r.created_at,
   }));
 }
@@ -128,6 +131,22 @@ export async function claimForOffer(id: number): Promise<boolean> {
 export async function releaseOffer(id: number): Promise<void> {
   const pool = await getPool();
   await pool.query("UPDATE offer_subscribers SET last_offer_at = NULL WHERE id = ?", [id]);
+}
+
+/** Takes one person for their automatic offer. They only ever get one. */
+export async function claimForAutoOffer(id: number): Promise<boolean> {
+  const pool = await getPool();
+  const [result] = await pool.query<ResultSetHeader>(
+    "UPDATE offer_subscribers SET auto_offer_at = ?, last_offer_at = ? WHERE id = ? AND status = 'confirmed' AND auto_offer_at IS NULL AND (last_offer_at IS NULL OR last_offer_at < ?)",
+    [now(), now(), id, ago(OFFER_GAP_DAYS * 86_400_000)]
+  );
+  return result.affectedRows === 1;
+}
+
+/** The email didn't go: try again on the next run. */
+export async function releaseAutoOffer(id: number, lastOfferAt: string | null): Promise<void> {
+  const pool = await getPool();
+  await pool.query("UPDATE offer_subscribers SET auto_offer_at = NULL, last_offer_at = ? WHERE id = ?", [lastOfferAt ? toMySQLDateTime(new Date(lastOfferAt)) : null, id]);
 }
 
 export async function recordCartAdd(planId: string, country: string | null): Promise<void> {

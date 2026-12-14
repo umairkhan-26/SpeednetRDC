@@ -843,6 +843,10 @@
     "range1": "24 heures",
     "range7": "7 jours",
     "range30": "30 jours",
-    "mapLabel": "Carte du monde des ajouts au panier par pays du visiteur"
+    "mapLabel": "Carte du monde des ajouts au panier par pays du visiteur",
+    "autoTitle": "Offre automatique",
+    "autoText": "Envoyée une seule fois à chaque personne, {hours} heures après sa confirmation, si elle n’a rien acheté : un code personnel de {percent} %, utilisable une fois, valable {days} jours. Il ne s’applique pas aux forfaits qui laisseraient moins de 1 €.",
+    "autoSent": "Envoyées jusqu’ici : {count}",
+    "autoCron": "Elle ne fonctionne que si cette commande est programmée toutes les heures (tâche cron) dans le panneau d’hébergement. Gardez cette ligne privée."
   }
 }

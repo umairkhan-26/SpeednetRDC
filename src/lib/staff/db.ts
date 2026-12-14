@@ -398,6 +398,11 @@ const STAFF_MEMBERS_NEW_COLUMNS: NewColumn[] = [
 // The visitor's country, from their device's time zone (src/lib/offers).
 const CART_ADDS_NEW_COLUMNS: NewColumn[] = [{ name: "country", ddl: "CHAR(2) NULL" }];
 
+// When the one automatic offer went out (src/lib/offers/auto.ts).
+const OFFER_SUBSCRIBERS_NEW_COLUMNS: NewColumn[] = [{ name: "auto_offer_at", ddl: "DATETIME NULL" }];
+// 1: the code only works while the order still earns something (automatic offers).
+const PROMO_CODES_NEW_COLUMNS: NewColumn[] = [{ name: "keep_profit", ddl: "TINYINT(1) NOT NULL DEFAULT 0" }];
+
 const ORDERS_NEW_COLUMNS: NewColumn[] = [
   { name: "plan_id", ddl: "VARCHAR(255) NULL" },
   { name: "stripe_checkout_session_id", ddl: "VARCHAR(255) NULL" },
@@ -528,6 +533,8 @@ async function ensureSchema(pool: mysql.Pool): Promise<number> {
   await ensureColumns(pool, "staff_members", STAFF_MEMBERS_NEW_COLUMNS, step);
   await ensureColumns(pool, "orders", ORDERS_NEW_COLUMNS, step);
   await ensureColumns(pool, "cart_adds", CART_ADDS_NEW_COLUMNS, step);
+  await ensureColumns(pool, "offer_subscribers", OFFER_SUBSCRIBERS_NEW_COLUMNS, step);
+  await ensureColumns(pool, "promo_codes", PROMO_CODES_NEW_COLUMNS, step);
   await ensureColumns(pool, "sim_inventory", SIM_INVENTORY_NEW_COLUMNS, step);
   return failures;
 }

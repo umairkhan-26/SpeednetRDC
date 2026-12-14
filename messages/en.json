@@ -812,7 +812,8 @@
       "discount": "Discount ({percent}%)",
       "errorInvalid": "This code isn’t valid, has expired or has already been used.",
       "errorTooMany": "Too many attempts. Please try again later.",
-      "errorGeneric": "We couldn’t check the code. Please try again."
+      "errorGeneric": "We couldn’t check the code. Please try again.",
+      "errorOrder": "This code doesn’t apply to this order."
     }
   },
   "orderPage": {
@@ -1304,7 +1305,12 @@
       "code": "Your code: {code} (enter it at checkout).",
       "shop": "See the plans",
       "why": "You get this because you asked SpeedNetRDC for offers.",
-      "stop": "Unsubscribe"
+      "stop": "Unsubscribe",
+      "autoSubject": "Your {percent}% code from SpeedNetRDC",
+      "autoPlan": "You were looking at {plan}. Here is {percent}% off for you.",
+      "autoGeneral": "Here is {percent}% off your next data plan.",
+      "autoTerms": "Your code: {code}. It works once, until {date}, on data plans (not every plan, and not SIM cards). Enter it at checkout.",
+      "autoButton": "See the plan"
     }
   }
 }

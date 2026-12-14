@@ -8,12 +8,7 @@ import { useNames } from "@/i18n/use-names";
 import AddToCartButton from "@/components/cart/AddToCartButton";
 
 import PlanIcon from "@/components/plans/PlanIcon";
-
-function planHref(plan: Plan) {
-  if (plan.scope === "country") return `/destinations/${plan.countrySlug}/plans/${plan.id}`;
-  if (plan.scope === "global") return `/global-plans/${plan.id}`;
-  return `/regional-plans/${plan.regionSlug}/${plan.id}`;
-}
+import { planHref } from "@/lib/plan-href";
 
 export default function PlanCard({ plan }: { plan: Plan }) {
   const t = useTranslations("planCard");

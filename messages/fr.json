@@ -812,7 +812,8 @@
       "discount": "Remise ({percent} %)",
       "errorInvalid": "Ce code n’est pas valide, a expiré ou a déjà été utilisé.",
       "errorTooMany": "Trop de tentatives. Veuillez réessayer plus tard.",
-      "errorGeneric": "Impossible de vérifier le code. Veuillez réessayer."
+      "errorGeneric": "Impossible de vérifier le code. Veuillez réessayer.",
+      "errorOrder": "Ce code ne s’applique pas à cette commande."
     }
   },
   "orderPage": {
@@ -1304,7 +1305,12 @@
       "code": "Votre code : {code} (à saisir au paiement).",
       "shop": "Voir les forfaits",
       "why": "Vous recevez cet e-mail parce que vous avez demandé des offres à SpeedNetRDC.",
-      "stop": "Se désabonner"
+      "stop": "Se désabonner",
+      "autoSubject": "Votre code de {percent} % chez SpeedNetRDC",
+      "autoPlan": "Vous avez regardé {plan}. Voici {percent} % de remise pour vous.",
+      "autoGeneral": "Voici {percent} % de remise sur votre prochain forfait data.",
+      "autoTerms": "Votre code : {code}. Utilisable une fois, jusqu’au {date}, sur les forfaits data (pas tous, et pas les cartes SIM). Saisissez-le au paiement.",
+      "autoButton": "Voir le forfait"
     }
   }
 }

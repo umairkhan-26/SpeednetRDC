@@ -742,7 +742,8 @@
       "discount": "割引（{percent}%）",
       "errorInvalid": "このコードは無効か、期限切れ、または使用済みです。",
       "errorTooMany": "試行回数が多すぎます。しばらくしてからお試しください。",
-      "errorGeneric": "コードを確認できませんでした。もう一度お試しください。"
+      "errorGeneric": "コードを確認できませんでした。もう一度お試しください。",
+      "errorOrder": "このコードはこの注文には使えません。"
     }
   },
   "orderPage": {
@@ -1234,7 +1235,12 @@
       "code": "クーポンコード：{code}（お支払い時に入力）",
       "shop": "プランを見る",
       "why": "SpeedNetRDCのお得な情報にご登録いただいたため、お送りしています。",
-      "stop": "配信停止"
+      "stop": "配信停止",
+      "autoSubject": "SpeedNetRDCの{percent}%オフコード",
+      "autoPlan": "{plan}をご覧いただきました。{percent}%オフをご用意しました。",
+      "autoGeneral": "次のデータプランが{percent}%オフになります。",
+      "autoTerms": "コード：{code}。1回限り、{date}まで、データプランで使えます（一部のプランとSIMカードは対象外）。お支払い時に入力してください。",
+      "autoButton": "プランを見る"
     }
   }
 }

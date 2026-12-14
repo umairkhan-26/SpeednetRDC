@@ -22,6 +22,7 @@ interface PromoRow extends RowDataPacket {
   expires_on: string | null;
   note: string | null;
   active: number;
+  keep_profit: number;
   created_at: string;
   uses: number;
 }
@@ -38,6 +39,8 @@ export interface PromoCode {
   note: string | null;
   uses: number;
   status: PromoStatus;
+  /** Only works while the order still earns something. */
+  keepProfit: boolean;
   createdAt: string;
 }
 
@@ -51,7 +54,7 @@ function toPromoCode(row: PromoRow): PromoCode {
       : row.max_uses !== null && uses >= row.max_uses
         ? "usedUp"
         : "active";
-  return { id: row.id, code: row.code, percent: row.percent, maxUses: row.max_uses, expiresOn, note: row.note, uses, status, createdAt: fromMySQLDateTime(row.created_at) };
+  return { id: row.id, code: row.code, percent: row.percent, maxUses: row.max_uses, expiresOn, note: row.note, uses, status, keepProfit: Boolean(row.keep_profit), createdAt: fromMySQLDateTime(row.created_at) };
 }
 
 /** The code if a customer can use it right now, otherwise null. */
@@ -105,7 +108,9 @@ export interface NewPromoCodes {
   maxUses: number | null;
   expiresOn: string | null;
   note: string | null;
-  createdBy: number;
+  /** The admin who made it; null when the site did. */
+  createdBy: number | null;
+  keepProfit?: boolean;
 }
 
 /** Returns the codes created; empty if the chosen code already exists. */
@@ -116,13 +121,20 @@ export async function createPromoCodes(input: NewPromoCodes): Promise<string[]> 
   for (let attempt = 0; created.length < wanted && attempt < wanted + 20; attempt++) {
     const code = input.code ?? randomCode();
     const [result] = await pool.query<ResultSetHeader>(
-      "INSERT IGNORE INTO promo_codes (code, percent, max_uses, expires_on, note, active, created_by, created_at) VALUES (?, ?, ?, ?, ?, 1, ?, ?)",
-      [code, input.percent, input.maxUses, input.expiresOn, input.note, input.createdBy, toMySQLDateTime(new Date())]
+      "INSERT IGNORE INTO promo_codes (code, percent, max_uses, expires_on, note, active, created_by, created_at, keep_profit) VALUES (?, ?, ?, ?, ?, 1, ?, ?, ?)",
+      [code, input.percent, input.maxUses, input.expiresOn, input.note, input.createdBy, toMySQLDateTime(new Date()), input.keepProfit ? 1 : 0]
     );
     if (result.affectedRows === 1) created.push(code);
     else if (input.code) break;
   }
   return created;
+}
+
+/** A code the site made earlier for the same purpose, so a retry reuses it. */
+export async function findPromoByNote(note: string): Promise<{ code: string; expiresOn: string | null } | null> {
+  const pool = await getPool();
+  const [rows] = await pool.query<PromoRow[]>("SELECT code, expires_on FROM promo_codes WHERE note = ? AND keep_profit = 1 AND active = 1 ORDER BY id DESC LIMIT 1", [note]);
+  return rows[0] ? { code: rows[0].code, expiresOn: rows[0].expires_on ? String(rows[0].expires_on).slice(0, 10) : null } : null;
 }
 
 export async function setPromoActive(id: number, active: boolean): Promise<void> {

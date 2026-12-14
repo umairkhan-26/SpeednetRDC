@@ -812,7 +812,8 @@
       "discount": "Rabatt ({percent} %)",
       "errorInvalid": "Dieser Code ist ungültig, abgelaufen oder bereits eingelöst.",
       "errorTooMany": "Zu viele Versuche. Bitte versuchen Sie es später erneut.",
-      "errorGeneric": "Der Code konnte nicht geprüft werden. Bitte versuchen Sie es erneut."
+      "errorGeneric": "Der Code konnte nicht geprüft werden. Bitte versuchen Sie es erneut.",
+      "errorOrder": "Dieser Code gilt nicht für diese Bestellung."
     }
   },
   "orderPage": {
@@ -1304,7 +1305,12 @@
       "code": "Ihr Code: {code} (beim Bezahlen eingeben).",
       "shop": "Tarife ansehen",
       "why": "Sie erhalten diese E-Mail, weil Sie bei SpeedNetRDC Angebote angefordert haben.",
-      "stop": "Abbestellen"
+      "stop": "Abbestellen",
+      "autoSubject": "Ihr {percent}-%-Code von SpeedNetRDC",
+      "autoPlan": "Sie haben sich {plan} angesehen. Hier sind {percent} % Rabatt für Sie.",
+      "autoGeneral": "Hier sind {percent} % Rabatt auf Ihren nächsten Datentarif.",
+      "autoTerms": "Ihr Code: {code}. Einmal einlösbar, bis {date}, für Datentarife (nicht alle, und nicht für SIM-Karten). Geben Sie ihn beim Bezahlen ein.",
+      "autoButton": "Tarif ansehen"
     }
   }
 }

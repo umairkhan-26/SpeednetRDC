@@ -742,7 +742,8 @@
       "discount": "Korting ({percent}%)",
       "errorInvalid": "Deze code is niet geldig, verlopen of al gebruikt.",
       "errorTooMany": "Te veel pogingen. Probeer het later opnieuw.",
-      "errorGeneric": "We konden de code niet controleren. Probeer het opnieuw."
+      "errorGeneric": "We konden de code niet controleren. Probeer het opnieuw.",
+      "errorOrder": "Deze code geldt niet voor deze bestelling."
     }
   },
   "orderPage": {
@@ -1234,7 +1235,12 @@
       "code": "Je code: {code} (invullen bij het afrekenen).",
       "shop": "Bekijk de bundels",
       "why": "Je krijgt deze e-mail omdat je SpeedNetRDC om aanbiedingen hebt gevraagd.",
-      "stop": "Uitschrijven"
+      "stop": "Uitschrijven",
+      "autoSubject": "Je code voor {percent}% korting van SpeedNetRDC",
+      "autoPlan": "Je bekeek {plan}. Hier is {percent}% korting voor je.",
+      "autoGeneral": "Hier is {percent}% korting op je volgende databundel.",
+      "autoTerms": "Je code: {code}. Eén keer te gebruiken, tot en met {date}, op databundels (niet op alle, en niet op simkaarten). Vul hem in bij het afrekenen.",
+      "autoButton": "Bekijk de bundel"
     }
   }
 }

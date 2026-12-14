@@ -742,7 +742,8 @@
       "discount": "Sconto ({percent}%)",
       "errorInvalid": "Questo codice non è valido, è scaduto o è già stato usato.",
       "errorTooMany": "Troppi tentativi. Riprova più tardi.",
-      "errorGeneric": "Non è stato possibile verificare il codice. Riprova."
+      "errorGeneric": "Non è stato possibile verificare il codice. Riprova.",
+      "errorOrder": "Questo codice non vale per questo ordine."
     }
   },
   "orderPage": {
@@ -1234,7 +1235,12 @@
       "code": "Il tuo codice: {code} (da inserire al pagamento).",
       "shop": "Vedi i piani",
       "why": "Ricevi questa e-mail perché hai chiesto offerte a SpeedNetRDC.",
-      "stop": "Annulla iscrizione"
+      "stop": "Annulla iscrizione",
+      "autoSubject": "Il tuo codice del {percent}% di SpeedNetRDC",
+      "autoPlan": "Stavi guardando {plan}. Ecco uno sconto del {percent}% per te.",
+      "autoGeneral": "Ecco uno sconto del {percent}% sul tuo prossimo piano dati.",
+      "autoTerms": "Il tuo codice: {code}. Vale una volta, fino al {date}, sui piani dati (non tutti, e non sulle SIM). Inseriscilo al pagamento.",
+      "autoButton": "Vedi il piano"
     }
   }
 }

@@ -200,7 +200,7 @@ export default function CheckoutClient({
           <PaymentSection
             promoField={
               <>
-                <PromoCodeField promo={promo} onChange={setPromo} />
+                <PromoCodeField promo={promo} items={items.map((i) => ({ planId: i.plan.id, quantity: i.quantity }))} onChange={setPromo} />
                 <RewardsBox rewards={rewards} spend={spend} useCoins={rewards.useCoins} onUseCoins={rewards.setUseCoins} hasPromo={promo !== null} />
               </>
             }

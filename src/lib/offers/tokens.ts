@@ -11,6 +11,19 @@ function sign(data: string): string | null {
   return secret ? createHmac("sha256", secret).update(`offers|${data}`).digest("base64url") : null;
 }
 
+/** The password in the cron job's address for /api/offers/auto. */
+export function autoRunKey(): string | null {
+  return sign("auto-run");
+}
+
+export function isAutoRunKey(value: string): boolean {
+  const expected = autoRunKey();
+  if (!expected) return false;
+  const a = Buffer.from(expected);
+  const b = Buffer.from(value);
+  return a.length === b.length && timingSafeEqual(a, b);
+}
+
 export function offerToken(action: OfferAction, subscriberId: number): string | null {
   const signature = sign(`${action}|${subscriberId}`);
   return signature ? `${action}~${subscriberId}~${signature}` : null;

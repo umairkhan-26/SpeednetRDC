@@ -61,3 +61,10 @@ test("referral codes and self-invites", () => {
   assert.equal(r.sameMailbox("Jo.Doe+x@gmail.com", "jodoe@googlemail.com"), true);
   assert.equal(r.sameMailbox("a.b@example.com", "ab@example.com"), false);
 });
+
+test("automatic offer codes: only while the order still earns €1", async () => {
+  const { keepsProfit } = await import("../src/lib/promo/rules.ts");
+  assert.equal(keepsProfit(1439, 500), true);
+  assert.equal(keepsProfit(1439, 1100), false);
+  assert.equal(keepsProfit(1439, null), false);
+});

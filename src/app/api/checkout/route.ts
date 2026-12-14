@@ -17,6 +17,7 @@ import { findTopUpTarget } from "@/lib/sims/eligibility";
 import { getClientIp, isRateLimited, rateLimitBucket, recordAttempt } from "@/lib/auth/rate-limit";
 import { findUsablePromo, LIMITED_CODE_SESSION_MINUTES, recordOrderPromo, withPromoLock } from "@/lib/promo/repository";
 import { MIN_CHARGE_EUR, normalizeCode } from "@/lib/promo/rules";
+import { discountKeepsProfit } from "@/lib/promo/profit";
 import { getCustomerEmail } from "@/lib/customer/session";
 import { COIN_SESSION_MINUTES, isRewardsEnabled, recordCoins, recordReferral, withCoinLock } from "@/lib/rewards/repository";
 import { friendQuote } from "@/lib/rewards/quote";
@@ -202,6 +203,7 @@ export async function POST(request: Request) {
     ? await withPromoLock(promoCode, async () => {
         const promo = await findUsablePromo(promoCode);
         if (!promo || lines.some(({ plan }) => calculateOrderTotals(plan.price, promo.percent).total < MIN_CHARGE_EUR)) return null;
+        if (promo.keepProfit && !discountKeepsProfit(promo.percent, lines)) return null;
         return { promo, orders: await withCoins(promo.percent) };
       })
     : { promo: null, orders: await withCoins(friend?.percent ?? 0) };

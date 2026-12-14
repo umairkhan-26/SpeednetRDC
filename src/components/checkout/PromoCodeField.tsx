@@ -9,10 +9,19 @@ export interface AppliedPromo {
   percent: number;
 }
 
-const ERRORS: Record<string, string> = { invalid: "errorInvalid", tooMany: "errorTooMany" };
+const ERRORS: Record<string, string> = { invalid: "errorInvalid", tooMany: "errorTooMany", order: "errorOrder" };
 
 /** "Promo code" box above the pay button. Enter applies the code; it never submits the order. */
-export default function PromoCodeField({ promo, onChange }: { promo: AppliedPromo | null; onChange: (promo: AppliedPromo | null) => void }) {
+export default function PromoCodeField({
+  promo,
+  items,
+  onChange,
+}: {
+  promo: AppliedPromo | null;
+  /** What is being bought: some codes don't go on every plan. */
+  items: { planId: string; quantity: number }[];
+  onChange: (promo: AppliedPromo | null) => void;
+}) {
   const t = useTranslations("checkout.promo");
   const [code, setCode] = useState("");
   const [checking, setChecking] = useState(false);
@@ -23,7 +32,7 @@ export default function PromoCodeField({ promo, onChange }: { promo: AppliedProm
     setChecking(true);
     setError(null);
     try {
-      const response = await fetch("/api/checkout/promo", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ code }) });
+      const response = await fetch("/api/checkout/promo", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ code, items }) });
       const body = await response.json();
       if (response.ok) {
         onChange({ code: body.code, percent: body.percent });
