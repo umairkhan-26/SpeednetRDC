@@ -1,4 +1,11 @@
 {
+  "imageAlt": {
+    "hero": "Twee reizigers met rugzakken kijken op een telefoon voor besneeuwde bergen",
+    "friends": "Groep vrienden maakt een selfie op Santorini bij zonsondergang",
+    "solo": "Soloreiziger met een telefoon bij het Colosseum in Rome",
+    "onTheWay": "Reiziger met telefoon en koffer bij een raam op de luchthaven",
+    "cultures": "Reiziger gebruikt zijn telefoon naast een koffer op Santorini"
+  },
   "nav": {
     "esimStore": "eSIM-winkel",
     "destinations": "Bestemmingen",

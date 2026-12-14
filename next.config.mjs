@@ -18,11 +18,19 @@ const nextConfig = {
     return [
       // One address per page: www.speednetrdc.com goes to speednetrdc.com
       // (the canonical address everywhere), keeping the path and the query.
+      // /api keeps 308, which makes a redirected POST stay a POST; pages get
+      // the classic 301. The /api rule must stay first.
+      {
+        source: "/api/:path*",
+        has: [{ type: "host", value: "www.speednetrdc.com" }],
+        destination: "https://speednetrdc.com/api/:path*",
+        permanent: true,
+      },
       {
         source: "/:path*",
         has: [{ type: "host", value: "www.speednetrdc.com" }],
         destination: "https://speednetrdc.com/:path*",
-        permanent: true,
+        statusCode: 301,
       },
       { source: "/", destination: "/en", permanent: false },
       // Transatel's catalogue spelled Namibia "Nambia"; keep the old address working.

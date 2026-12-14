@@ -64,6 +64,8 @@ export default async function DestinationPage({ params }: { params: Promise<{ sl
     description: tMeta("desc.destination", { country: countryName }),
     url: `${SITE_URL}/${locale}/destinations/${country.slug}`,
     prices: plans.map((p) => p.price),
+    image: new URL(country.heroImage, SITE_URL).href,
+    lowestOnly: true,
   });
 
   return (

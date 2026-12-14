@@ -1,4 +1,11 @@
 {
+  "imageAlt": {
+    "hero": "Two travellers with backpacks checking a phone against snowy mountains",
+    "friends": "Group of friends taking a selfie in Santorini at sunset",
+    "solo": "Solo traveller holding a phone near the Colosseum in Rome",
+    "onTheWay": "Traveller with a phone and suitcase at an airport window",
+    "cultures": "Traveller using a phone beside a suitcase in Santorini"
+  },
   "homeRedesign": {
     "eyebrowHero": "eSIM data in 180+ countries",
     "statement": "The world is yours to explore. <hl>Staying connected should be the easy part.</hl>",

@@ -1,4 +1,11 @@
 {
+  "imageAlt": {
+    "hero": "Due viaggiatori con zaino guardano un telefono davanti a montagne innevate",
+    "friends": "Gruppo di amici che si fa un selfie a Santorini al tramonto",
+    "solo": "Viaggiatore solitario con un telefono vicino al Colosseo a Roma",
+    "onTheWay": "Viaggiatrice con telefono e valigia davanti a una vetrata in aeroporto",
+    "cultures": "Viaggiatore che usa il telefono accanto a una valigia a Santorini"
+  },
   "nav": {
     "esimStore": "Negozio eSIM",
     "destinations": "Destinazioni",

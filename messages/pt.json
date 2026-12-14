@@ -1,4 +1,11 @@
 {
+  "imageAlt": {
+    "hero": "Dois viajantes com mochilas a ver um telemóvel diante de montanhas nevadas",
+    "friends": "Grupo de amigos a tirar uma selfie em Santorini ao pôr do sol",
+    "solo": "Viajante a solo com um telemóvel junto ao Coliseu de Roma",
+    "onTheWay": "Viajante com telemóvel e mala junto a uma janela do aeroporto",
+    "cultures": "Viajante a usar o telemóvel ao lado de uma mala em Santorini"
+  },
   "nav": {
     "esimStore": "Loja eSIM",
     "destinations": "Destinos",
@@ -321,7 +328,7 @@
   },
   "meta": {
     "siteTitle": "SpeedNetRDC — Dados eSIM instantâneos, em qualquer lugar",
-    "siteDescription": "Fique ligado em mais de 180 países com dados eSIM instantâneos. Escolha um plano, receba o seu código QR logo após o pagamento e comece a navegar. Sem contratos.",
+    "siteDescription": "Fique ligado em mais de 180 países com dados eSIM instantâneos. Escolha um plano, receba o seu código QR após o pagamento e comece a navegar. Sem contratos.",
     "login": "Entrar",
     "desc": {
       "store": "Veja todos os planos de dados eSIM da SpeedNetRDC por país, por região ou em todo o mundo. Código QR imediato e sem contratos.",

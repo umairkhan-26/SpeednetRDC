@@ -25,25 +25,27 @@ export function breadcrumbs(locale: string, trail: { name: string; path: string 
 }
 
 /**
- * An eSIM product with the range of prices on the page. Prices are the ones
- * shown on the plan cards, in euros. Returns null when no plan is on sale, so
- * the page claims no offer it cannot back up.
+ * An eSIM product with its offer. Prices are the ones shown on the plan cards,
+ * in euros. By default the offer is the range of those prices; with
+ * `lowestOnly` it is a single offer at the cheapest one. Returns null when no
+ * plan is on sale, so the page claims no offer it cannot back up.
  */
-export function esimProduct(args: { name: string; description: string; url: string; prices: number[] }): Record<string, unknown> | null {
+export function esimProduct(args: { name: string; description: string; url: string; prices: number[]; image?: string; lowestOnly?: boolean }): Record<string, unknown> | null {
   if (!args.prices.length) return null;
+  const lowest = Math.min(...args.prices).toFixed(2);
   return {
     "@context": "https://schema.org",
     "@type": "Product",
     name: args.name,
     description: args.description,
     url: args.url,
+    ...(args.image && { image: args.image }),
     brand: { "@type": "Brand", name: "SpeedNetRDC" },
     offers: {
-      "@type": "AggregateOffer",
+      ...(args.lowestOnly
+        ? { "@type": "Offer", price: lowest, url: args.url }
+        : { "@type": "AggregateOffer", lowPrice: lowest, highPrice: Math.max(...args.prices).toFixed(2), offerCount: args.prices.length }),
       priceCurrency: "EUR",
-      lowPrice: Math.min(...args.prices).toFixed(2),
-      highPrice: Math.max(...args.prices).toFixed(2),
-      offerCount: args.prices.length,
       availability: "https://schema.org/InStock",
     },
   };

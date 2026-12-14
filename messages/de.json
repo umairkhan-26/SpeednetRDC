@@ -1,4 +1,11 @@
 {
+  "imageAlt": {
+    "hero": "Zwei Reisende mit Rucksäcken schauen vor verschneiten Bergen auf ein Handy",
+    "friends": "Freundesgruppe macht bei Sonnenuntergang ein Selfie auf Santorin",
+    "solo": "Alleinreisender mit Handy am Kolosseum in Rom",
+    "onTheWay": "Reisende mit Handy und Koffer am Fenster eines Flughafens",
+    "cultures": "Reisender nutzt sein Handy neben einem Koffer auf Santorin"
+  },
   "homeRedesign": {
     "eyebrowHero": "eSIM-Daten in über 180 Ländern",
     "statement": "Die Welt wartet auf Sie. <hl>Verbunden zu bleiben sollte der einfache Teil sein.</hl>",

@@ -1,4 +1,11 @@
 {
+  "imageAlt": {
+    "hero": "Deux voyageurs avec sacs à dos regardant un téléphone devant des montagnes enneigées",
+    "friends": "Groupe d'amis prenant un selfie à Santorin au coucher du soleil",
+    "solo": "Voyageur en solo tenant un téléphone près du Colisée à Rome",
+    "onTheWay": "Voyageuse avec téléphone et valise devant une baie vitrée d'aéroport",
+    "cultures": "Voyageur utilisant son téléphone à côté d'une valise à Santorin"
+  },
   "homeRedesign": {
     "eyebrowHero": "Données eSIM dans plus de 180 pays",
     "statement": "Le monde est à vous. <hl>Rester connecté devrait être la partie facile.</hl>",
@@ -391,7 +398,7 @@
   },
   "meta": {
     "siteTitle": "SpeedNetRDC — Données eSIM instantanées, partout",
-    "siteDescription": "Restez connecté dans plus de 180 pays avec des données eSIM instantanées. Choisissez un forfait, recevez votre QR code dès le paiement et connectez-vous. Sans contrat.",
+    "siteDescription": "Restez connecté dans plus de 180 pays avec des données eSIM. Choisissez un forfait, recevez votre QR code dès le paiement et connectez-vous. Sans contrat.",
     "login": "Connexion",
     "desc": {
       "store": "Parcourez tous les forfaits data eSIM SpeedNetRDC par pays, par région ou dans le monde entier. QR code instantané, sans contrat.",
