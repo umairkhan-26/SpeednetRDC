@@ -845,7 +845,7 @@
     "range30": "30 giorni",
     "mapLabel": "Mappa mondiale delle aggiunte al carrello per Paese del visitatore",
     "autoTitle": "Offerta automatica",
-    "autoText": "Inviata una sola volta a ciascuno, {hours} ore dopo la conferma, se non ha acquistato: un codice personale del {percent}%, utilizzabile una volta, valido {days} giorni. Non vale sui piani che lascerebbero meno di 1 €.",
+    "autoText": "Inviata una sola volta a ciascuno non appena conferma l'e-mail, se non ha acquistato: un codice personale del {percent}%, utilizzabile una volta, valido {days} giorni. Non vale sui piani che lascerebbero meno di 1 €.",
     "autoSent": "Inviate finora: {count}",
     "autoCron": "Funziona solo se questo comando è impostato come attività cron ogni ora nel pannello di hosting. Tieni la riga privata."
   }

@@ -81,7 +81,7 @@ export default function CookieBanner({ privacyLink }: { privacyLink: boolean }) 
             {t("title")}
           </p>
           <p className="mt-1 text-white/80">
-            {text}
+            {t("benefit")} {text}
             {privacyLink && (
               <>
                 {" "}

@@ -1026,7 +1026,7 @@
     "close": "Cerrar la ayuda"
   },
   "consent": {
-    "title": "Cookies",
+    "title": "Cookies para una mejor experiencia",
     "text": "Queremos usar cookies de Meta (Facebook) para medir nuestros anuncios y mostrarte anuncios relevantes. Solo si aceptas, Meta sabrá qué páginas y planes ves y qué compras, con tu correo y tu país de facturación codificados (hash). Cambia tu elección cuando quieras en «Configuración de cookies», al final de la página.",
     "textPartners": "Queremos usar cookies publicitarias y de análisis para medir nuestros anuncios y mostrarte anuncios relevantes. Solo si aceptas, se envían a {partners} datos sobre las páginas y planes que ves y sobre lo que compras.",
     "textGoogleCookieless": "Antes de que elijas, Google solo recibe señales sin cookies (no se instala ninguna) para contar los resultados de los anuncios en conjunto.",
@@ -1034,7 +1034,8 @@
     "textChange": "Cambia tu elección cuando quieras en «Configuración de cookies», al final de la página.",
     "accept": "Aceptar",
     "reject": "Rechazar",
-    "learnMore": "Política de privacidad"
+    "learnMore": "Política de privacidad",
+    "benefit": "Acéptalas y podremos mostrarte ofertas adaptadas a tu viaje y seguir mejorando SpeedNetRDC para ti."
   },
   "topUpPicker": {
     "title": "¿A qué SIM añadimos este plan?",
@@ -1224,7 +1225,7 @@
       "title": "Confirma los correos de ofertas",
       "text": "¿Enviar ofertas y descuentos a {email}?",
       "button": "Sí, enviadme ofertas",
-      "done": "Listo. Te escribiremos cuando tengamos una oferta.",
+      "done": "Listo. Tu código del 10 % va de camino a tu bandeja de entrada.",
       "error": "Este enlace ya no funciona. Vuelve a apuntarte en nuestra web."
     },
     "stop": {
@@ -1236,7 +1237,7 @@
     },
     "email": {
       "subject": "Confirma: ofertas de SpeedNetRDC",
-      "body": "Alguien, esperamos que tú, nos pidió enviar ofertas y descuentos a esta dirección. Confírmalo con el botón de abajo.",
+      "body": "Alguien, esperamos que tú, nos pidió enviar ofertas y descuentos a esta dirección. Confírmalo con el botón de abajo y te enviaremos tu código del 10 %.",
       "button": "Confirmar",
       "ignore": "Si no fuiste tú, ignora este correo y no enviaremos nada más.",
       "code": "Tu código: {code} (introdúcelo al pagar).",
@@ -1248,6 +1249,22 @@
       "autoGeneral": "Aquí tienes un {percent} % de descuento en tu próximo plan de datos.",
       "autoTerms": "Tu código: {code}. Sirve una vez, hasta el {date}, en planes de datos (no en todos, ni en tarjetas SIM). Introdúcelo al pagar.",
       "autoButton": "Ver el plan"
+    },
+    "welcome": {
+      "title": "10 % de descuento en tu primera eSIM",
+      "text": "Apúntate a nuestra lista de ofertas y te enviaremos por correo un código único del 10 %. Confirma tu correo y es tuyo.",
+      "email": "Tu correo electrónico",
+      "button": "Enviarme mi código del 10 %",
+      "close": "Cerrar",
+      "done": "¡Casi listo! Revisa tu bandeja de entrada y confirma tu correo: tu código del 10 % llega justo después.",
+      "invalid": "Introduce un correo electrónico válido.",
+      "error": "No ha funcionado. Inténtalo de nuevo más tarde.",
+      "note": "El código sirve una vez, durante 7 días, en planes de datos (no en todos los planes ni en tarjetas SIM). Puedes darte de baja en cualquier momento.",
+      "privacy": "Política de privacidad",
+      "noThanks": "No, gracias"
     }
+  },
+  "festive": {
+    "toggle": "Activar o desactivar la nieve"
   }
 }

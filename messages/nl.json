@@ -1026,7 +1026,7 @@
     "close": "Hulp sluiten"
   },
   "consent": {
-    "title": "Cookies",
+    "title": "Cookies voor een betere ervaring",
     "text": "We willen graag cookies van Meta (Facebook) gebruiken om onze advertenties te meten en je relevante advertenties te tonen. Alleen als je accepteert, verneemt Meta welke pagina’s en pakketten je bekijkt en wat je koopt, met je e-mailadres en factuurland in versleutelde (gehashte) vorm. Wijzig je keuze wanneer je wilt via “Cookie-instellingen” onderaan de pagina.",
     "textPartners": "We willen graag advertentie- en analysecookies gebruiken om onze advertenties te meten en je relevante advertenties te tonen. Alleen als je accepteert, worden gegevens over de pagina’s en pakketten die je bekijkt en over wat je koopt doorgestuurd naar {partners}.",
     "textGoogleCookieless": "Voordat je kiest, ontvangt Google alleen signalen zonder cookies (er worden geen cookies geplaatst) om advertentieresultaten in totaal te tellen.",
@@ -1034,7 +1034,8 @@
     "textChange": "Wijzig je keuze wanneer je wilt via “Cookie-instellingen” onderaan de pagina.",
     "accept": "Accepteren",
     "reject": "Weigeren",
-    "learnMore": "Privacybeleid"
+    "learnMore": "Privacybeleid",
+    "benefit": "Accepteer ze en we kunnen je aanbiedingen tonen die bij je reis passen en SpeedNetRDC voor je blijven verbeteren."
   },
   "topUpPicker": {
     "title": "Op welke simkaart moet dit pakket?",
@@ -1224,7 +1225,7 @@
       "title": "Bevestig je aanbiedingsmails",
       "text": "Aanbiedingen en kortingen sturen naar {email}?",
       "button": "Ja, stuur mij aanbiedingen",
-      "done": "Klaar. We mailen je als we een aanbieding hebben.",
+      "done": "Klaar. Je 10%-code is onderweg naar je inbox.",
       "error": "Deze link werkt niet meer. Meld je opnieuw aan op onze website."
     },
     "stop": {
@@ -1236,7 +1237,7 @@
     },
     "email": {
       "subject": "Bevestig: aanbiedingen van SpeedNetRDC",
-      "body": "Iemand, hopelijk jij, vroeg ons om aanbiedingen en kortingen naar dit adres te sturen. Bevestig met de knop hieronder.",
+      "body": "Iemand, hopelijk jij, vroeg ons om aanbiedingen en kortingen naar dit adres te sturen. Bevestig met de knop hieronder en we sturen je 10%-code.",
       "button": "Bevestigen",
       "ignore": "Was jij dit niet, negeer deze e-mail dan. Er wordt niets meer gestuurd.",
       "code": "Je code: {code} (invullen bij het afrekenen).",
@@ -1248,6 +1249,22 @@
       "autoGeneral": "Hier is {percent}% korting op je volgende databundel.",
       "autoTerms": "Je code: {code}. Eén keer te gebruiken, tot en met {date}, op databundels (niet op alle, en niet op simkaarten). Vul hem in bij het afrekenen.",
       "autoButton": "Bekijk de bundel"
+    },
+    "welcome": {
+      "title": "10% korting op je eerste eSIM",
+      "text": "Meld je aan voor onze aanbiedingen en we mailen je een eenmalige code voor 10% korting. Bevestig je e-mailadres en de code is van jou.",
+      "email": "Je e-mailadres",
+      "button": "Stuur me mijn 10%-code",
+      "close": "Sluiten",
+      "done": "Bijna klaar! Check je inbox en bevestig je e-mailadres: je 10%-code komt direct daarna.",
+      "invalid": "Vul een geldig e-mailadres in.",
+      "error": "Dat is niet gelukt. Probeer het later opnieuw.",
+      "note": "De code is één keer te gebruiken, 7 dagen lang, op databundels (niet op alle, en niet op simkaarten). Je kunt je op elk moment afmelden.",
+      "privacy": "Privacybeleid",
+      "noThanks": "Nee, bedankt"
     }
+  },
+  "festive": {
+    "toggle": "Sneeuw aan- of uitzetten"
   }
 }
