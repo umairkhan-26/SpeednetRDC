@@ -300,7 +300,7 @@
     "oneSim": "Una tarjeta SIM por pedido.",
     "submit": "Continuar al pago · {total}",
     "submitting": "Abriendo el pago seguro…",
-    "invalid": "Introduce tu nombre completo y un correo válido.",
+    "invalid": "Introduce tu nombre completo, un correo electrónico válido y tu número de teléfono.",
     "error": "Algo ha fallado. Inténtalo de nuevo.",
     "faqTitle": "Preguntas",
     "faq": {
@@ -324,7 +324,8 @@
       "twoA": "Los planes se acumulan: cada uno conserva sus datos y su caducidad. {priority}",
       "returnsQ": "¿Puedo devolver la tarjeta SIM?",
       "returnsA": "{returns}"
-    }
+    },
+    "phoneLabel": "Número de teléfono"
   },
   "meta": {
     "siteTitle": "SpeedNetRDC — Datos eSIM al instante, en cualquier lugar",
@@ -662,7 +663,10 @@
       "emailPlaceholder": "tu@ejemplo.com",
       "emailError": "Escribe un correo electrónico válido.",
       "signedIn": "Has iniciado sesión",
-      "change": "Usar otros datos"
+      "change": "Usar otros datos",
+      "phone": "Número de teléfono",
+      "phonePlaceholder": "+34 612 34 56 78",
+      "phoneError": "Introduce tu número de teléfono, con el prefijo del país."
     },
     "paymentStep": {
       "title": "Pago",
@@ -672,7 +676,7 @@
       "legal": "Al continuar, aceptas nuestros <terms>Términos y condiciones</terms> y nuestra <refunds>Política de reembolso</refunds>. Consulta cómo usamos tus datos en nuestra <privacy>Política de privacidad</privacy>.",
       "pay": "Continuar al pago seguro · {total}",
       "errorPaused": "Los pedidos de eSIM no están disponibles temporalmente. Volveremos muy pronto: inténtalo de nuevo más tarde.",
-      "errorDetails": "Escribe un nombre y un correo electrónico válidos.",
+      "errorDetails": "Introduce tu nombre completo, un correo electrónico válido y tu número de teléfono.",
       "errorPlan": "Este plan ya no está disponible. Elige otro plan.",
       "errorConsent": "Marca la casilla para confirmar la entrega inmediata de tu eSIM.",
       "errorGeneric": "No se ha podido iniciar el pago. Inténtalo de nuevo.",

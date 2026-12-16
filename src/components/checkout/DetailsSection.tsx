@@ -2,7 +2,7 @@
 
 import { useTranslations } from "next-intl";
 import { UserCheck } from "lucide-react";
-import { isValidEmail, isValidFullName } from "@/lib/validation";
+import { isValidEmail, isValidFullName, isValidPhone } from "@/lib/validation";
 import type { CheckoutCustomer } from "@/lib/customer/checkout-customer";
 import SectionHeading from "./SectionHeading";
 import SocialSignInButtons from "@/components/auth/SocialSignInButtons";
@@ -16,6 +16,8 @@ export default function DetailsSection({
   fullName,
   email,
   onChange,
+  phone,
+  onPhoneChange,
   showErrors,
   signIn,
 }: {
@@ -25,6 +27,8 @@ export default function DetailsSection({
   fullName: string;
   email: string;
   onChange: (fullName: string, email: string) => void;
+  phone: string;
+  onPhoneChange: (phone: string) => void;
   /** True once pay was pressed. */
   showErrors: boolean;
   /** "Continue with Google" above the fields, for visitors who aren't signed in. */
@@ -127,6 +131,31 @@ export default function DetailsSection({
           )}
         </div>
       )}
+
+      {/* Asked from everyone: accounts have no phone number. */}
+      <div className="sm:max-w-sm">
+        <label htmlFor="checkout-phone" className="mb-1.5 block text-sm font-medium text-ink">
+          {t("phone")}
+        </label>
+        <input
+          id="checkout-phone"
+          type="tel"
+          inputMode="tel"
+          autoComplete="tel"
+          dir="ltr"
+          value={phone}
+          onChange={(e) => onPhoneChange(e.target.value)}
+          placeholder={t("phonePlaceholder")}
+          aria-invalid={showErrors && !isValidPhone(phone)}
+          aria-describedby={showErrors && !isValidPhone(phone) ? "checkout-phone-error" : undefined}
+          className={INPUT}
+        />
+        {showErrors && !isValidPhone(phone) && (
+          <p id="checkout-phone-error" className="mt-1 text-xs text-red-600">
+            {t("phoneError")}
+          </p>
+        )}
+      </div>
     </div>
   );
 }

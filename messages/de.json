@@ -370,7 +370,7 @@
     "oneSim": "Eine SIM-Karte pro Bestellung.",
     "submit": "Weiter zur Zahlung · {total}",
     "submitting": "Sichere Zahlung wird geöffnet …",
-    "invalid": "Geben Sie Ihren vollständigen Namen und eine gültige E-Mail-Adresse ein.",
+    "invalid": "Geben Sie Ihren vollständigen Namen, eine gültige E-Mail-Adresse und Ihre Telefonnummer ein.",
     "error": "Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut.",
     "faqTitle": "Fragen",
     "faq": {
@@ -394,7 +394,8 @@
       "twoA": "Tarife werden addiert: Jeder behält eigenes Volumen und Ablaufdatum. {priority}",
       "returnsQ": "Kann ich die SIM-Karte zurückgeben?",
       "returnsA": "{returns}"
-    }
+    },
+    "phoneLabel": "Telefonnummer"
   },
   "meta": {
     "siteTitle": "SpeedNetRDC — Sofortige eSIM-Daten, überall",
@@ -732,7 +733,10 @@
       "emailPlaceholder": "sie@beispiel.com",
       "emailError": "Geben Sie eine gültige E-Mail-Adresse ein.",
       "signedIn": "Sie sind angemeldet",
-      "change": "Andere Angaben verwenden"
+      "change": "Andere Angaben verwenden",
+      "phone": "Telefonnummer",
+      "phonePlaceholder": "+49 151 23456789",
+      "phoneError": "Geben Sie Ihre Telefonnummer mit Ländervorwahl ein."
     },
     "paymentStep": {
       "title": "Zahlung",
@@ -742,7 +746,7 @@
       "legal": "Mit dem Fortfahren akzeptieren Sie unsere <terms>AGB</terms> und <refunds>Erstattungsrichtlinie</refunds>. Wie wir Ihre Daten nutzen, steht in unserer <privacy>Datenschutzerklärung</privacy>.",
       "pay": "Weiter zur sicheren Zahlung · {total}",
       "errorPaused": "eSIM-Bestellungen sind vorübergehend nicht möglich. Wir sind bald zurück – bitte versuchen Sie es später.",
-      "errorDetails": "Gültigen Namen und E-Mail eingeben",
+      "errorDetails": "Geben Sie Ihren vollständigen Namen, eine gültige E-Mail-Adresse und Ihre Telefonnummer ein.",
       "errorPlan": "Unbekannter Tarif",
       "errorConsent": "Bitte bestätigen Sie die sofortige Lieferung Ihrer eSIM per Häkchen.",
       "errorGeneric": "Der Bezahlvorgang konnte nicht gestartet werden. Bitte erneut versuchen.",

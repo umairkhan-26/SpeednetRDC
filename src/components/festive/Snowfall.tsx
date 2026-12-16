@@ -87,10 +87,8 @@ export default function Snowfall() {
     function draw() {
       time += 0.016;
       ctx!.clearRect(0, 0, width, height);
-      // White flakes with a faint blue edge, so they show on a white page too.
-      ctx!.fillStyle = "rgba(255,255,255,0.96)";
-      ctx!.shadowColor = "rgba(80,120,180,0.55)";
-      ctx!.shadowBlur = 5;
+      // Pale blue, solid flakes: they show on the white page and on dark areas.
+      ctx!.fillStyle = "rgba(186,212,244,0.9)";
       for (let i = 0; i < flakes.length; i++) {
         const f = flakes[i];
         f.y += f.speed * (0.6 + f.radius / 4);

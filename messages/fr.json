@@ -370,7 +370,7 @@
     "oneSim": "Une carte SIM par commande.",
     "submit": "Passer au paiement · {total}",
     "submitting": "Ouverture du paiement sécurisé…",
-    "invalid": "Saisissez votre nom complet et une adresse e-mail valide.",
+    "invalid": "Saisissez votre nom complet, une adresse e-mail valide et votre numéro de téléphone.",
     "error": "Une erreur s'est produite. Veuillez réessayer.",
     "faqTitle": "Questions",
     "faq": {
@@ -394,7 +394,8 @@
       "twoA": "Les forfaits se cumulent : chacun garde ses données et sa date d'expiration. {priority}",
       "returnsQ": "Puis-je retourner la carte SIM ?",
       "returnsA": "{returns}"
-    }
+    },
+    "phoneLabel": "Numéro de téléphone"
   },
   "meta": {
     "siteTitle": "SpeedNetRDC — Données eSIM instantanées, partout",
@@ -732,7 +733,10 @@
       "emailPlaceholder": "vous@exemple.com",
       "emailError": "Saisissez une adresse e-mail valide.",
       "signedIn": "Vous êtes connecté",
-      "change": "Utiliser d’autres coordonnées"
+      "change": "Utiliser d’autres coordonnées",
+      "phone": "Numéro de téléphone",
+      "phonePlaceholder": "+32 470 12 34 56",
+      "phoneError": "Saisissez votre numéro de téléphone, avec l’indicatif du pays."
     },
     "paymentStep": {
       "title": "Paiement",
@@ -742,7 +746,7 @@
       "legal": "En continuant, vous acceptez nos <terms>Conditions générales</terms> et notre <refunds>Politique de remboursement</refunds>. Découvrez comment nous utilisons vos données dans notre <privacy>Politique de confidentialité</privacy>.",
       "pay": "Continuer vers le paiement sécurisé · {total}",
       "errorPaused": "Les commandes d'eSIM sont momentanément indisponibles. Nous revenons très vite — veuillez réessayer plus tard.",
-      "errorDetails": "Saisissez un nom et une adresse e-mail valides.",
+      "errorDetails": "Saisissez votre nom complet, une adresse e-mail valide et votre numéro de téléphone.",
       "errorPlan": "Ce forfait n'est plus disponible. Veuillez en choisir un autre.",
       "errorConsent": "Veuillez cocher la case pour confirmer la livraison immédiate de votre eSIM.",
       "errorGeneric": "Impossible de lancer le paiement. Veuillez réessayer.",

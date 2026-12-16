@@ -480,6 +480,8 @@ const ORDERS_NEW_COLUMNS: NewColumn[] = [
   // The promo code used and what it took off; amount_eur is what was paid.
   { name: "promo_code", ddl: "VARCHAR(32) NULL" },
   { name: "discount_eur", ddl: "DECIMAL(10,2) NULL" },
+  // Asked for at checkout; orders placed before that have none.
+  { name: "customer_phone", ddl: "VARCHAR(32) NULL" },
 ];
 
 // A connection-level failure (database down, wrong credentials) is not a

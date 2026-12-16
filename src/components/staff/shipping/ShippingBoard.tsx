@@ -92,6 +92,7 @@ export default async function ShippingBoard({ basePath, statusParam }: { basePat
                     <td className="px-4 py-3">
                       <p className="text-ink">{order.customerName}</p>
                       <p className="text-xs text-muted">{order.customerEmail}</p>
+                      {order.customerPhone && <p className="text-xs text-muted" dir="ltr">{order.customerPhone}</p>}
                     </td>
                     <td className="px-4 py-3 text-xs text-ink">
                       {order.shippingAddressDeletedAt ? (

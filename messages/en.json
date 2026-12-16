@@ -370,7 +370,7 @@
     "oneSim": "One SIM card per order.",
     "submit": "Continue to payment · {total}",
     "submitting": "Opening secure payment…",
-    "invalid": "Enter your full name and a valid email address.",
+    "invalid": "Enter your full name, a valid email address and your phone number.",
     "error": "Something went wrong. Please try again.",
     "faqTitle": "Questions",
     "faq": {
@@ -394,7 +394,8 @@
       "twoA": "Plans stack: each keeps its own data and expiry. {priority}",
       "returnsQ": "Can I return the SIM card?",
       "returnsA": "{returns}"
-    }
+    },
+    "phoneLabel": "Phone number"
   },
   "meta": {
     "siteTitle": "SpeedNetRDC — Instant eSIM Data, Anywhere",
@@ -732,7 +733,10 @@
       "emailPlaceholder": "you@example.com",
       "emailError": "Enter a valid email address.",
       "signedIn": "You’re signed in",
-      "change": "Use other details"
+      "change": "Use other details",
+      "phone": "Phone number",
+      "phonePlaceholder": "+32 470 12 34 56",
+      "phoneError": "Enter your phone number, with the country code."
     },
     "paymentStep": {
       "title": "Payment",
@@ -742,7 +746,7 @@
       "legal": "By continuing you agree to our <terms>Terms & Conditions</terms> and <refunds>Refund Policy</refunds>. Read how we use your data in our <privacy>Privacy Policy</privacy>.",
       "pay": "Continue to secure payment · {total}",
       "errorPaused": "eSIM orders are temporarily unavailable. We'll be back soon — please try again later.",
-      "errorDetails": "Enter a valid name and email address",
+      "errorDetails": "Enter your full name, a valid email address and your phone number.",
       "errorPlan": "Unknown plan",
       "errorConsent": "Please tick the box to confirm immediate delivery of your eSIM.",
       "errorGeneric": "Could not start checkout. Please try again.",

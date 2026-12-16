@@ -10,6 +10,7 @@ interface CheckoutState {
   plan: Plan | null;
   fullName: string;
   email: string;
+  phone: string;
   mode: CheckoutMode;
   /** The SIM the plan goes on, once checked (top-ups only). */
   topUpIccid: string | null;
@@ -20,6 +21,7 @@ interface CheckoutState {
   topUpCountrySlug: string | null;
   startCheckout: (plan: Plan, mode?: CheckoutMode) => void;
   setAccountDetails: (fullName: string, email: string) => void;
+  setPhone: (phone: string) => void;
   setTopUpIccid: (iccid: string | null, countrySlug?: string | null) => void;
   suggestTopUp: (iccid: string, countrySlug?: string | null) => void;
   reset: () => void;
@@ -29,6 +31,7 @@ export const useCheckoutStore = create<CheckoutState>()((set) => ({
   plan: null,
   fullName: "",
   email: "",
+  phone: "",
   mode: "new",
   topUpIccid: null,
   suggestedIccid: null,
@@ -36,7 +39,8 @@ export const useCheckoutStore = create<CheckoutState>()((set) => ({
   topUpCountrySlug: null,
   startCheckout: (plan, mode = "new") => set({ plan, mode, topUpIccid: null, topUpCountrySlug: null }),
   setAccountDetails: (fullName, email) => set({ fullName, email }),
+  setPhone: (phone) => set({ phone }),
   setTopUpIccid: (iccid, countrySlug = null) => set({ topUpIccid: iccid, topUpCountrySlug: iccid ? countrySlug : null }),
   suggestTopUp: (iccid, countrySlug = null) => set({ suggestedIccid: iccid, suggestedCountrySlug: countrySlug, mode: "topup" }),
-  reset: () => set({ plan: null, fullName: "", email: "", mode: "new", topUpIccid: null, suggestedIccid: null, suggestedCountrySlug: null, topUpCountrySlug: null }),
+  reset: () => set({ plan: null, fullName: "", email: "", phone: "", mode: "new", topUpIccid: null, suggestedIccid: null, suggestedCountrySlug: null, topUpCountrySlug: null }),
 }));

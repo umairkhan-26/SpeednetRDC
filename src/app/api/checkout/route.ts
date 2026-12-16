@@ -4,7 +4,7 @@ import { routing } from "@/i18n/routing";
 import { getPlanById } from "@/data/plans";
 import { countEsims, parseCart } from "@/lib/cart";
 import { calculateCartTotals, calculateOrderTotals } from "@/lib/pricing";
-import { isValidEmail, isValidFullName } from "@/lib/validation";
+import { isValidEmail, isValidFullName, isValidPhone } from "@/lib/validation";
 import { resolveDestination } from "@/lib/checkout/destination";
 import { getAppUrl, getStripe } from "@/lib/checkout/stripe";
 import { attachStripeCheckoutSession, createPendingOrder, recordWithdrawalConsent } from "@/lib/checkout/orders-repository";
@@ -28,6 +28,7 @@ interface CheckoutRequestBody {
   planId?: unknown;
   fullName?: unknown;
   email?: unknown;
+  phone?: unknown;
   locale?: unknown;
   withdrawalConsent?: unknown;
   meta?: unknown;
@@ -61,14 +62,14 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Invalid request body" }, { status: 400 });
   }
 
-  const { fullName, email, locale } = body;
+  const { fullName, email, phone, locale } = body;
   const isCart = body.items !== undefined;
   const planId = isCart ? "" : body.planId;
   if (typeof planId !== "string" || typeof fullName !== "string" || typeof email !== "string") {
     return NextResponse.json({ error: "planId, fullName, and email are required" }, { status: 400 });
   }
-  if (!isValidFullName(fullName) || !isValidEmail(email)) {
-    return NextResponse.json({ error: "Enter a valid name and email address" }, { status: 400 });
+  if (!isValidFullName(fullName) || !isValidEmail(email) || typeof phone !== "string" || !isValidPhone(phone)) {
+    return NextResponse.json({ error: "Enter a valid name, email address and phone number" }, { status: 400 });
   }
 
   // Each plan's price is looked up server-side from plans data rather than
@@ -175,6 +176,7 @@ export async function POST(request: Request) {
           countryCode: destination.code,
           customerName: fullName.trim(),
           customerEmail: email.trim(),
+          customerPhone: phone.trim(),
           amountEur: paidCents / 100,
           locale: resolvedLocale,
           topUpIccid,
