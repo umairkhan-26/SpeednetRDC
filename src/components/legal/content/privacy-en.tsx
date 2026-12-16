@@ -24,7 +24,7 @@ export default function PrivacyEn() {
       <H2>2. What we collect and why</H2>
       <UL>
         <li>
-          <strong>Your order:</strong> your name, email address, the plan and destination you chose, the price and the order date — to sell you the eSIM or SIM card, send it to you and keep the records the law requires. Legal basis: performance of our contract with you, and our legal
+          <strong>Your order:</strong> your name, email address, phone number, the plan and destination you chose, the price and the order date — to sell you the eSIM or SIM card, send it to you and keep the records the law requires. Legal basis: performance of our contract with you, and our legal
           obligations (accounting and tax).
         </li>
         <li>

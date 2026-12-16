@@ -25,7 +25,7 @@ export default function PrivacyDe() {
       <H2>2. Was wir erheben und warum</H2>
       <UL>
         <li>
-          <strong>Ihre Bestellung:</strong> Name, E-Mail-Adresse, gewählter Tarif und Reiseziel, Preis und Bestelldatum – um Ihnen die eSIM
+          <strong>Ihre Bestellung:</strong> Name, E-Mail-Adresse, Telefonnummer, gewählter Tarif und Reiseziel, Preis und Bestelldatum – um Ihnen die eSIM
           oder SIM-Karte zu verkaufen, zuzustellen und die gesetzlich vorgeschriebenen Unterlagen zu führen. Rechtsgrundlage: Erfüllung des
           Vertrags mit Ihnen und unsere gesetzlichen Pflichten (Buchführung und Steuern).
         </li>
