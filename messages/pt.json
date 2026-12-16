@@ -666,7 +666,8 @@
       "change": "Usar outros dados",
       "phone": "Número de telefone",
       "phonePlaceholder": "+351 912 345 678",
-      "phoneError": "Introduza o seu número de telefone, com o indicativo do país."
+      "phoneError": "Introduza o seu número de telefone, com o indicativo do país.",
+      "noReminders": "Não me enviem e-mails se eu não concluir a encomenda. Caso contrário, podemos enviar até 3 lembretes com um código de desconto."
     },
     "paymentStep": {
       "title": "Pagamento",
@@ -1252,7 +1253,11 @@
       "autoPlan": "Você estava vendo {plan}. Aqui está um desconto de {percent}% para você.",
       "autoGeneral": "Aqui está um desconto de {percent}% no seu próximo plano de dados.",
       "autoTerms": "Seu código: {code}. Vale uma vez, até {date}, em planos de dados (não em todos, nem em cartões SIM). Digite-o no pagamento.",
-      "autoButton": "Ver o plano"
+      "autoButton": "Ver o plano",
+      "remind1": "Ainda a planear a viagem? Aqui tem {percent}% de desconto no seu plano de dados.",
+      "remind2": "O seu código de {percent}% ainda está à sua espera",
+      "remind3": "Última oportunidade: o seu código de {percent}% está quase a expirar",
+      "whyCheckout": "Recebe este e-mail porque começou uma encomenda no SpeedNetRDC."
     },
     "welcome": {
       "title": "10% de desconto no seu primeiro eSIM",
@@ -1263,7 +1268,7 @@
       "done": "Quase lá! Verifique a sua caixa de entrada e confirme o seu e-mail: o seu código de 10% chega logo a seguir.",
       "invalid": "Introduza um endereço de e-mail válido.",
       "error": "Não funcionou. Tente novamente mais tarde.",
-      "note": "O código vale uma vez, durante 7 dias, em planos de dados (não em todos, nem em cartões SIM). Pode cancelar a subscrição a qualquer momento.",
+      "note": "O código vale uma vez, durante 10 dias, em planos de dados (não em todos, nem em cartões SIM). Pode cancelar a subscrição a qualquer momento.",
       "privacy": "Política de privacidade",
       "noThanks": "Não, obrigado"
     }

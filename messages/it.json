@@ -666,7 +666,8 @@
       "change": "Usa altri dati",
       "phone": "Numero di telefono",
       "phonePlaceholder": "+39 312 345 6789",
-      "phoneError": "Inserisci il tuo numero di telefono, con il prefisso internazionale."
+      "phoneError": "Inserisci il tuo numero di telefono, con il prefisso internazionale.",
+      "noReminders": "Non inviatemi e-mail se non completo l'ordine. Altrimenti possiamo inviarti fino a 3 promemoria con un codice sconto."
     },
     "paymentStep": {
       "title": "Pagamento",
@@ -1252,7 +1253,11 @@
       "autoPlan": "Stavi guardando {plan}. Ecco uno sconto del {percent}% per te.",
       "autoGeneral": "Ecco uno sconto del {percent}% sul tuo prossimo piano dati.",
       "autoTerms": "Il tuo codice: {code}. Vale una volta, fino al {date}, sui piani dati (non tutti, e non sulle SIM). Inseriscilo al pagamento.",
-      "autoButton": "Vedi il piano"
+      "autoButton": "Vedi il piano",
+      "remind1": "Stai ancora organizzando il viaggio? Ecco uno sconto del {percent}% sul tuo piano dati.",
+      "remind2": "Il tuo codice del {percent}% ti aspetta ancora",
+      "remind3": "Ultima occasione: il tuo codice del {percent}% sta per scadere",
+      "whyCheckout": "Ricevi questa e-mail perché hai iniziato un ordine su SpeedNetRDC."
     },
     "welcome": {
       "title": "10% di sconto sulla tua prima eSIM",
@@ -1263,7 +1268,7 @@
       "done": "Quasi fatto! Controlla la posta in arrivo e conferma la tua e-mail: il tuo codice del 10% arriva subito dopo.",
       "invalid": "Inserisci un indirizzo e-mail valido.",
       "error": "Non ha funzionato. Riprova più tardi.",
-      "note": "Il codice vale una volta, per 7 giorni, sui piani dati (non tutti, e non sulle SIM). Puoi annullare l'iscrizione in qualsiasi momento.",
+      "note": "Il codice vale una volta, per 10 giorni, sui piani dati (non tutti, e non sulle SIM). Puoi annullare l'iscrizione in qualsiasi momento.",
       "privacy": "Informativa sulla privacy",
       "noThanks": "No, grazie"
     }

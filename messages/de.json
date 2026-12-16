@@ -736,7 +736,8 @@
       "change": "Andere Angaben verwenden",
       "phone": "Telefonnummer",
       "phonePlaceholder": "+49 151 23456789",
-      "phoneError": "Geben Sie Ihre Telefonnummer mit Ländervorwahl ein."
+      "phoneError": "Geben Sie Ihre Telefonnummer mit Ländervorwahl ein.",
+      "noReminders": "Keine E-Mail, falls ich die Bestellung nicht abschließe. Andernfalls senden wir Ihnen bis zu 3 Erinnerungen mit einem Rabattcode."
     },
     "paymentStep": {
       "title": "Zahlung",
@@ -1322,7 +1323,11 @@
       "autoPlan": "Sie haben sich {plan} angesehen. Hier sind {percent} % Rabatt für Sie.",
       "autoGeneral": "Hier sind {percent} % Rabatt auf Ihren nächsten Datentarif.",
       "autoTerms": "Ihr Code: {code}. Einmal einlösbar, bis {date}, für Datentarife (nicht alle, und nicht für SIM-Karten). Geben Sie ihn beim Bezahlen ein.",
-      "autoButton": "Tarif ansehen"
+      "autoButton": "Tarif ansehen",
+      "remind1": "Planen Sie noch Ihre Reise? Hier sind {percent} % Rabatt auf Ihren Datentarif.",
+      "remind2": "Ihr {percent}-%-Code wartet noch auf Sie",
+      "remind3": "Letzte Chance: Ihr {percent}-%-Code läuft bald ab",
+      "whyCheckout": "Sie erhalten diese E-Mail, weil Sie bei SpeedNetRDC eine Bestellung begonnen haben."
     },
     "welcome": {
       "title": "10 % Rabatt auf Ihre erste eSIM",
@@ -1333,7 +1338,7 @@
       "done": "Fast geschafft! Prüfen Sie Ihr Postfach und bestätigen Sie Ihre E-Mail-Adresse: Ihr 10-%-Code kommt gleich danach.",
       "invalid": "Geben Sie eine gültige E-Mail-Adresse ein.",
       "error": "Das hat nicht geklappt. Bitte versuchen Sie es später noch einmal.",
-      "note": "Der Code gilt einmal, 7 Tage lang, für Datentarife (nicht für jeden Tarif und nicht für SIM-Karten). Sie können sich jederzeit abmelden.",
+      "note": "Der Code gilt einmal, 10 Tage lang, für Datentarife (nicht für jeden Tarif und nicht für SIM-Karten). Sie können sich jederzeit abmelden.",
       "privacy": "Datenschutzerklärung",
       "noThanks": "Nein, danke"
     }

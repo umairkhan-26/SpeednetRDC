@@ -353,13 +353,14 @@ const SCHEMA_STATEMENTS = [
     email VARCHAR(255) NOT NULL UNIQUE,
     locale VARCHAR(8) NOT NULL,
     plan_ids VARCHAR(2600) NOT NULL,
-    status ENUM('pending', 'confirmed', 'stopped') NOT NULL,
+    status ENUM('pending', 'confirmed', 'stopped', 'reminder') NOT NULL,
     created_at DATETIME NOT NULL,
     confirm_sent_at DATETIME NULL,
     confirmed_at DATETIME NULL,
     stopped_at DATETIME NULL,
     last_offer_at DATETIME NULL
   ) DEFAULT CHARSET=utf8mb4`,
+  `ALTER TABLE offer_subscribers MODIFY COLUMN status ENUM('pending', 'confirmed', 'stopped', 'reminder') NOT NULL`,
   // Anonymous: only which plan was added to a cart, and when.
   `CREATE TABLE IF NOT EXISTS cart_adds (
     id INT PRIMARY KEY AUTO_INCREMENT,
@@ -399,7 +400,13 @@ const STAFF_MEMBERS_NEW_COLUMNS: NewColumn[] = [
 const CART_ADDS_NEW_COLUMNS: NewColumn[] = [{ name: "country", ddl: "CHAR(2) NULL" }];
 
 // When the one automatic offer went out (src/lib/offers/auto.ts).
-const OFFER_SUBSCRIBERS_NEW_COLUMNS: NewColumn[] = [{ name: "auto_offer_at", ddl: "DATETIME NULL" }];
+const OFFER_SUBSCRIBERS_NEW_COLUMNS: NewColumn[] = [
+  { name: "auto_offer_at", ddl: "DATETIME NULL" },
+  // The three reminder emails (src/lib/offers/reminders.ts).
+  { name: "reminder_start", ddl: "DATETIME NULL" },
+  { name: "reminder_stage", ddl: "TINYINT NOT NULL DEFAULT 0" },
+  { name: "reminder_sent_at", ddl: "DATETIME NULL" },
+];
 // 1: the code only works while the order still earns something (automatic offers).
 const PROMO_CODES_NEW_COLUMNS: NewColumn[] = [{ name: "keep_profit", ddl: "TINYINT(1) NOT NULL DEFAULT 0" }];
 
@@ -482,6 +489,8 @@ const ORDERS_NEW_COLUMNS: NewColumn[] = [
   { name: "discount_eur", ddl: "DECIMAL(10,2) NULL" },
   // Asked for at checkout; orders placed before that have none.
   { name: "customer_phone", ddl: "VARCHAR(32) NULL" },
+  // Ticked "don't email me if I don't finish" at checkout.
+  { name: "no_reminders", ddl: "TINYINT(1) NOT NULL DEFAULT 0" },
 ];
 
 // A connection-level failure (database down, wrong credentials) is not a

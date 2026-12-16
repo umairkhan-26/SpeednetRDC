@@ -666,7 +666,8 @@
       "change": "Andere gegevens gebruiken",
       "phone": "Telefoonnummer",
       "phonePlaceholder": "+32 470 12 34 56",
-      "phoneError": "Vul je telefoonnummer in, met landcode."
+      "phoneError": "Vul je telefoonnummer in, met landcode.",
+      "noReminders": "Mail me niet als ik mijn bestelling niet afrond. Anders kunnen we je tot 3 herinneringen met een kortingscode sturen."
     },
     "paymentStep": {
       "title": "Betaling",
@@ -1252,7 +1253,11 @@
       "autoPlan": "Je bekeek {plan}. Hier is {percent}% korting voor je.",
       "autoGeneral": "Hier is {percent}% korting op je volgende databundel.",
       "autoTerms": "Je code: {code}. Eén keer te gebruiken, tot en met {date}, op databundels (niet op alle, en niet op simkaarten). Vul hem in bij het afrekenen.",
-      "autoButton": "Bekijk de bundel"
+      "autoButton": "Bekijk de bundel",
+      "remind1": "Nog bezig met je reisplannen? Hier is {percent}% korting op je databundel.",
+      "remind2": "Je code voor {percent}% korting wacht nog op je",
+      "remind3": "Laatste kans: je code voor {percent}% korting verloopt bijna",
+      "whyCheckout": "Je krijgt deze mail omdat je een bestelling bent begonnen bij SpeedNetRDC."
     },
     "welcome": {
       "title": "10% korting op je eerste eSIM",
@@ -1263,7 +1268,7 @@
       "done": "Bijna klaar! Check je inbox en bevestig je e-mailadres: je 10%-code komt direct daarna.",
       "invalid": "Vul een geldig e-mailadres in.",
       "error": "Dat is niet gelukt. Probeer het later opnieuw.",
-      "note": "De code is één keer te gebruiken, 7 dagen lang, op databundels (niet op alle, en niet op simkaarten). Je kunt je op elk moment afmelden.",
+      "note": "De code is één keer te gebruiken, 10 dagen lang, op databundels (niet op alle, en niet op simkaarten). Je kunt je op elk moment afmelden.",
       "privacy": "Privacybeleid",
       "noThanks": "Nee, bedankt"
     }

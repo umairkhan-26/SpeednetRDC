@@ -666,7 +666,8 @@
       "change": "使用其他信息",
       "phone": "电话号码",
       "phonePlaceholder": "+86 138 0013 8000",
-      "phoneError": "请输入带国家代码的电话号码。"
+      "phoneError": "请输入带国家代码的电话号码。",
+      "noReminders": "如果我未完成订单，请不要给我发邮件。否则我们可能最多发送 3 封附折扣码的提醒。"
     },
     "paymentStep": {
       "title": "付款",
@@ -1252,7 +1253,11 @@
       "autoPlan": "您看过 {plan}。现在送您 {percent}% 折扣。",
       "autoGeneral": "下一个流量套餐送您 {percent}% 折扣。",
       "autoTerms": "您的优惠码：{code}。限用一次，{date} 前有效，适用于流量套餐（非全部套餐，不含 SIM 卡）。结账时输入即可。",
-      "autoButton": "查看套餐"
+      "autoButton": "查看套餐",
+      "remind1": "还在计划行程吗？您的流量套餐可享 {percent}% 优惠。",
+      "remind2": "您的 {percent}% 优惠码仍在等您使用",
+      "remind3": "最后机会：您的 {percent}% 优惠码即将到期",
+      "whyCheckout": "您收到此邮件，是因为您在 SpeedNetRDC 开始了一笔订单。"
     },
     "welcome": {
       "title": "首次购买 eSIM 立减 10%",
@@ -1263,7 +1268,7 @@
       "done": "快完成了！请查看收件箱并确认邮箱，确认后立即收到 10% 折扣码。",
       "invalid": "请输入有效的邮箱地址。",
       "error": "操作失败，请稍后再试。",
-      "note": "折扣码限用一次，7 天内有效，适用于流量套餐（非全部套餐，不含 SIM 卡）。您可随时取消订阅。",
+      "note": "折扣码限用一次，10 天内有效，适用于流量套餐（非全部套餐，不含 SIM 卡）。您可随时取消订阅。",
       "privacy": "隐私政策",
       "noThanks": "不用了"
     }

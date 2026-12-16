@@ -10,14 +10,16 @@ import { claimForAutoOffer, dueForOffer, listSubscribers, releaseAutoOffer, type
 
 export const AUTO_PERCENT = 10;
 export const AUTO_DELAY_HOURS = 0;
-export const AUTO_VALID_DAYS = 7;
+/** Long enough for the last reminder (day 9). */
+export const AUTO_VALID_DAYS = 10;
 const AUTO_BATCH = 20;
 
 /** The person's code, made once. */
-async function codeFor(subscriberId: number): Promise<{ code: string; expiresOn: string } | null> {
+export async function codeFor(subscriberId: number, validUntil = ""): Promise<{ code: string; expiresOn: string } | null> {
   const note = `Automatic offer ${subscriberId}`;
   const existing = await findPromoByNote(note);
-  if (existing?.expiresOn) return { code: existing.code, expiresOn: existing.expiresOn };
+  // An earlier code is reused unless it would run out too soon.
+  if (existing?.expiresOn && existing.expiresOn >= validUntil) return { code: existing.code, expiresOn: existing.expiresOn };
   const expiresOn = new Date(Date.now() + AUTO_VALID_DAYS * 86_400_000).toISOString().slice(0, 10);
   const [code] = await createPromoCodes({ code: null, quantity: 1, percent: AUTO_PERCENT, maxUses: 1, expiresOn, note, createdBy: null, keepProfit: true });
   return code ? { code, expiresOn } : null;

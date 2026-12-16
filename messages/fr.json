@@ -736,7 +736,8 @@
       "change": "Utiliser d’autres coordonnées",
       "phone": "Numéro de téléphone",
       "phonePlaceholder": "+32 470 12 34 56",
-      "phoneError": "Saisissez votre numéro de téléphone, avec l’indicatif du pays."
+      "phoneError": "Saisissez votre numéro de téléphone, avec l’indicatif du pays.",
+      "noReminders": "Ne m'envoyez pas d'e-mail si je ne termine pas ma commande. Sinon, nous pouvons vous envoyer jusqu'à 3 rappels avec un code de réduction."
     },
     "paymentStep": {
       "title": "Paiement",
@@ -1322,7 +1323,11 @@
       "autoPlan": "Vous avez regardé {plan}. Voici {percent} % de remise pour vous.",
       "autoGeneral": "Voici {percent} % de remise sur votre prochain forfait data.",
       "autoTerms": "Votre code : {code}. Utilisable une fois, jusqu’au {date}, sur les forfaits data (pas tous, et pas les cartes SIM). Saisissez-le au paiement.",
-      "autoButton": "Voir le forfait"
+      "autoButton": "Voir le forfait",
+      "remind1": "Vous préparez toujours votre voyage ? Voici {percent} % de réduction sur votre forfait.",
+      "remind2": "Votre code de {percent} % vous attend toujours",
+      "remind3": "Dernière chance : votre code de {percent} % expire bientôt",
+      "whyCheckout": "Vous recevez cet e-mail parce que vous avez commencé une commande sur SpeedNetRDC."
     },
     "welcome": {
       "title": "10 % de réduction sur votre première eSIM",
@@ -1333,7 +1338,7 @@
       "done": "Presque fini ! Vérifiez votre boîte de réception et confirmez votre e-mail : votre code de 10 % arrive juste après.",
       "invalid": "Saisissez une adresse e-mail valide.",
       "error": "Cela n'a pas fonctionné. Veuillez réessayer plus tard.",
-      "note": "Le code est valable une fois, 7 jours, sur les forfaits data (pas tous les forfaits, ni les cartes SIM). Vous pouvez vous désinscrire à tout moment.",
+      "note": "Le code est valable une fois, 10 jours, sur les forfaits data (pas tous les forfaits, ni les cartes SIM). Vous pouvez vous désinscrire à tout moment.",
       "privacy": "Politique de confidentialité",
       "noThanks": "Non merci"
     }

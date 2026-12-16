@@ -736,7 +736,8 @@
       "change": "Use other details",
       "phone": "Phone number",
       "phonePlaceholder": "+32 470 12 34 56",
-      "phoneError": "Enter your phone number, with the country code."
+      "phoneError": "Enter your phone number, with the country code.",
+      "noReminders": "Don't email me if I don't finish my order. Otherwise we may send up to 3 reminders with a discount code."
     },
     "paymentStep": {
       "title": "Payment",
@@ -1322,7 +1323,11 @@
       "autoPlan": "You were looking at {plan}. Here is {percent}% off for you.",
       "autoGeneral": "Here is {percent}% off your next data plan.",
       "autoTerms": "Your code: {code}. It works once, until {date}, on data plans (not every plan, and not SIM cards). Enter it at checkout.",
-      "autoButton": "See the plan"
+      "autoButton": "See the plan",
+      "remind1": "Still planning your trip? Here is {percent}% off your data plan.",
+      "remind2": "Your {percent}% code is still waiting for you",
+      "remind3": "Last chance: your {percent}% code ends soon",
+      "whyCheckout": "You get this because you started an order on SpeedNetRDC."
     },
     "welcome": {
       "title": "Get 10% off your first eSIM",
@@ -1333,7 +1338,7 @@
       "done": "Almost there! Check your inbox and confirm your email: your 10% code arrives right after.",
       "invalid": "Enter a valid email address.",
       "error": "That didn't work. Please try again later.",
-      "note": "The code works once, for 7 days, on data plans (not every plan, and not SIM cards). You can unsubscribe at any time.",
+      "note": "The code works once, for 10 days, on data plans (not every plan, and not SIM cards). You can unsubscribe at any time.",
       "privacy": "Privacy Policy",
       "noThanks": "No thanks"
     }

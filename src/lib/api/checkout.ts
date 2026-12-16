@@ -12,6 +12,8 @@ export interface CheckoutPayload {
   locale: string;
   /** The checkout's withdrawal-right consent box (only shown once the legal pages are live). */
   withdrawalConsent?: boolean;
+  /** Don't send reminder emails if this checkout isn't finished. */
+  noReminders?: boolean;
   /** Set only when the visitor accepted Meta cookies. */
   meta?: { consent: true; fbp?: string; fbc?: string };
   /** "Add to my SIM": the ICCID of the customer's SIM (already checked). */
@@ -64,6 +66,7 @@ export async function submitOrder(payload: CheckoutPayload): Promise<CheckoutSes
       phone: payload.phone,
       locale: payload.locale,
       withdrawalConsent: payload.withdrawalConsent === true,
+      ...(payload.noReminders ? { noReminders: true } : {}),
       ...(payload.meta ? { meta: payload.meta } : {}),
       ...(payload.topUpIccid ? { topUpIccid: payload.topUpIccid } : {}),
       ...(payload.promoCode ? { promoCode: payload.promoCode } : {}),

@@ -7,7 +7,7 @@ import { calculateCartTotals, calculateOrderTotals } from "@/lib/pricing";
 import { isValidEmail, isValidFullName, isValidPhone } from "@/lib/validation";
 import { resolveDestination } from "@/lib/checkout/destination";
 import { getAppUrl, getStripe } from "@/lib/checkout/stripe";
-import { attachStripeCheckoutSession, createPendingOrder, recordWithdrawalConsent } from "@/lib/checkout/orders-repository";
+import { attachStripeCheckoutSession, createPendingOrder, recordNoReminders, recordWithdrawalConsent } from "@/lib/checkout/orders-repository";
 import { legalPagesLive } from "@/lib/legal";
 import { ESIM_CHECKOUT_PAUSED_ERROR, isEsimCheckoutEnabled } from "@/lib/checkout/availability";
 import { countAvailableEsims } from "@/lib/transatel/inventory";
@@ -31,6 +31,8 @@ interface CheckoutRequestBody {
   phone?: unknown;
   locale?: unknown;
   withdrawalConsent?: unknown;
+  /** Ticked "don't email me if I don't finish". */
+  noReminders?: unknown;
   meta?: unknown;
   /** "Add to my SIM": the ICCID of a SIM the customer already has. */
   topUpIccid?: unknown;
@@ -183,6 +185,7 @@ export async function POST(request: Request) {
         });
         if (promoCode) await recordOrderPromo(order.id, promoCode, totals.discount);
         if (consentRequired) await recordWithdrawalConsent(order.id);
+        if (body.noReminders === true) await recordNoReminders(order.id);
         if (coinOwner) await recordCoins("spend", order.id, coinOwner, share);
         // An order with a promo code or an invite discount earns nothing.
         if (rewards && !promoCode && !friend) await recordCoins("earn", order.id, buyer, coinsForPayment(paidCents));
