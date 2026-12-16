@@ -51,8 +51,7 @@ export default function TermsEn() {
       <H2>3. Orders and payment</H2>
       <UL>
         <li>
-          Prices are shown in euros. The plan price and the &ldquo;Taxes &amp; fees&rdquo; line shown at checkout make up the total you pay; the
-          total on the payment page is final and includes VAT where it applies. You pay in full at checkout through our payment provider,
+          Prices are shown in euros. The total shown at checkout is what you pay. It is final and includes VAT where it applies. You pay in full at checkout through our payment provider,
           Stripe.
         </li>
         <li>A contract is formed when your payment is confirmed. We may cancel and fully refund an order if we cannot supply it (for example, a pricing error or a plan that is no longer available).</li>

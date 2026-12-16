@@ -736,8 +736,7 @@
       "change": "Andere Angaben verwenden",
       "phone": "Telefonnummer",
       "phonePlaceholder": "+49 151 23456789",
-      "phoneError": "Geben Sie Ihre Telefonnummer mit Ländervorwahl ein.",
-      "noReminders": "Keine E-Mail, falls ich die Bestellung nicht abschließe. Andernfalls senden wir Ihnen bis zu 3 Erinnerungen mit einem Rabattcode."
+      "phoneError": "Geben Sie Ihre Telefonnummer mit Ländervorwahl ein."
     },
     "paymentStep": {
       "title": "Zahlung",
@@ -769,15 +768,12 @@
       "validity": "Laufzeit",
       "data": "Daten",
       "price": "Preis",
-      "taxes": "Steuern & Gebühren",
       "total": "Gesamt",
       "footer": "Verschlüsselte Zahlung · Sofortige Lieferung · Erstattungen: contact@speednetrdc.com",
       "addedTo": "Hinzugefügt zu",
       "simEnding": "SIM mit Endziffern {last4}",
       "chooseSim": "Ihre SIM (auswählen)",
-      "plainTotal": "Sie zahlen {total} in einer Zahlung: Tarif ({price}) plus Steuern und Gebühren ({fees}).",
-      "footerTopUp": "Verschlüsselte Zahlung · In wenigen Minuten auf Ihrer SIM · Erstattungen: contact@speednetrdc.com",
-      "cartTotal": "Sie zahlen {total} in einer Zahlung: die Tarife ({price}) plus Steuern und Gebühren ({fees})."
+      "footerTopUp": "Verschlüsselte Zahlung · In wenigen Minuten auf Ihrer SIM · Erstattungen: contact@speednetrdc.com"
     },
     "cancelled": {
       "title": "Bezahlvorgang abgebrochen",

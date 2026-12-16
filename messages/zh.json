@@ -666,8 +666,7 @@
       "change": "使用其他信息",
       "phone": "电话号码",
       "phonePlaceholder": "+86 138 0013 8000",
-      "phoneError": "请输入带国家代码的电话号码。",
-      "noReminders": "如果我未完成订单，请不要给我发邮件。否则我们可能最多发送 3 封附折扣码的提醒。"
+      "phoneError": "请输入带国家代码的电话号码。"
     },
     "paymentStep": {
       "title": "付款",
@@ -699,15 +698,12 @@
       "validity": "有效期",
       "data": "流量",
       "price": "价格",
-      "taxes": "税费和手续费",
       "total": "合计",
       "footer": "加密结账 · 即时发送 · 退款申请：contact@speednetrdc.com",
       "addedTo": "添加到",
       "simEnding": "尾号 {last4} 的 SIM 卡",
       "chooseSim": "您的 SIM 卡（请选择）",
-      "plainTotal": "您一次性支付 {total}：套餐价格（{price}）加税费和手续费（{fees}）。",
-      "footerTopUp": "加密结账 · 几分钟内添加到您的 SIM 卡 · 退款申请：contact@speednetrdc.com",
-      "cartTotal": "您一次性支付 {total}：各套餐价格（{price}）加税费和手续费（{fees}）。"
+      "footerTopUp": "加密结账 · 几分钟内添加到您的 SIM 卡 · 退款申请：contact@speednetrdc.com"
     },
     "cancelled": {
       "title": "结账已取消",

@@ -666,8 +666,7 @@
       "change": "다른 정보 사용",
       "phone": "전화번호",
       "phonePlaceholder": "+82 10 1234 5678",
-      "phoneError": "국가 번호를 포함한 전화번호를 입력해 주세요.",
-      "noReminders": "주문을 마치지 않아도 메일을 보내지 마세요. 선택하지 않으면 할인 코드가 담긴 알림을 최대 3번 보내 드릴 수 있습니다."
+      "phoneError": "국가 번호를 포함한 전화번호를 입력해 주세요."
     },
     "paymentStep": {
       "title": "결제 수단",
@@ -699,15 +698,12 @@
       "validity": "사용 기간",
       "data": "데이터",
       "price": "가격",
-      "taxes": "세금 및 수수료",
       "total": "합계",
       "footer": "암호화 결제 · 즉시 발송 · 환불 요청: contact@speednetrdc.com",
       "addedTo": "추가 대상",
       "simEnding": "끝자리 {last4} SIM",
       "chooseSim": "내 SIM(선택하세요)",
-      "plainTotal": "한 번에 {total}을 결제합니다: 요금제({price}) + 세금 및 수수료({fees}).",
-      "footerTopUp": "암호화 결제 · 몇 분 안에 SIM에 추가 · 환불 요청: contact@speednetrdc.com",
-      "cartTotal": "한 번에 {total}을 결제합니다: 요금제({price}) + 세금 및 수수료({fees})."
+      "footerTopUp": "암호화 결제 · 몇 분 안에 SIM에 추가 · 환불 요청: contact@speednetrdc.com"
     },
     "cancelled": {
       "title": "결제가 취소되었습니다",

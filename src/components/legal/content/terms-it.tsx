@@ -51,8 +51,7 @@ export default function TermsIt() {
       <H2>3. Ordini e pagamento</H2>
       <UL>
         <li>
-          I prezzi sono in euro. Il prezzo del piano e la voce &ldquo;Tasse e commissioni&rdquo; mostrata al pagamento compongono il totale;
-          il totale nella pagina di pagamento è definitivo e include l&apos;IVA dove applicabile. Paghi l&apos;intero importo al checkout tramite
+          I prezzi sono in euro. Il totale mostrato al checkout è ciò che paghi. È definitivo e include l&apos;IVA dove applicabile. Paghi l&apos;intero importo al checkout tramite
           il nostro fornitore di pagamenti, Stripe.
         </li>
         <li>Il contratto si conclude quando il pagamento è confermato. Possiamo annullare e rimborsare per intero un ordine che non siamo in grado di evadere (ad esempio per un errore di prezzo o un piano non più disponibile).</li>

@@ -29,15 +29,13 @@ export default function CartSummarySidebar({ items, percentOff = 0, coins = 0, c
         ))}
       </ul>
 
-      <div className="mt-4 space-y-2 border-t border-line pt-4 text-sm">
-        <p className="flex justify-between gap-4">
-          <span className="text-muted">{t("price")}</span>
-          <span className="font-medium text-ink">{names.price(totals.subtotal)}</span>
-        </p>
-        <p className="flex justify-between gap-4">
-          <span className="text-muted">{t("taxes")}</span>
-          <span className="font-medium text-ink">{names.price(totals.taxesAndFees)}</span>
-        </p>
+      <div className="mt-4 space-y-2 border-t border-line pt-4 text-sm empty:hidden">
+        {(totals.discount > 0 || coins > 0) && (
+          <p className="flex justify-between gap-4">
+            <span className="text-muted">{t("price")}</span>
+            <span className="font-medium text-ink">{names.price(totals.subtotal)}</span>
+          </p>
+        )}
         {totals.discount > 0 && (
           <p className="flex justify-between gap-4 font-medium text-emerald-700">
             <span>{tPromo("discount", { percent: percentOff })}</span>
@@ -56,11 +54,6 @@ export default function CartSummarySidebar({ items, percentOff = 0, coins = 0, c
         <span className="font-semibold text-ink">{t("total")}</span>
         <span className="text-xl font-bold text-orange">{names.price((Math.round(totals.total * 100) - coins) / 100)}</span>
       </div>
-      {totals.discount === 0 && coins === 0 && (
-        <p className="mt-2 text-xs text-muted">
-          {t("cartTotal", { total: names.price(totals.total), price: names.price(totals.subtotal), fees: names.price(totals.taxesAndFees) })}
-        </p>
-      )}
 
       <p className="mt-4 flex items-start gap-1.5 text-xs text-muted">
         <ShieldCheck className="mt-0.5 size-3.5 shrink-0 text-emerald-600" />

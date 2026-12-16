@@ -262,16 +262,6 @@ async function recordPhone(orderId: number, phone: string): Promise<void> {
   }
 }
 
-/** They asked not to be emailed if they don't finish. Never throws. */
-export async function recordNoReminders(orderId: number): Promise<void> {
-  try {
-    const pool = await getPool();
-    await pool.query("UPDATE orders SET no_reminders = 1 WHERE id = ?", [orderId]);
-  } catch (error) {
-    console.error(`[checkout] Couldn't record "no reminders" for order ${orderId}:`, error instanceof Error ? error.message : error);
-  }
-}
-
 /** Saves the plan's current wholesale cost on the order. Never throws: it must not block a sale. */
 async function recordPlanCost(orderId: number, costEur: number | null): Promise<void> {
   if (costEur === null) return;

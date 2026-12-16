@@ -73,7 +73,6 @@ export default function CheckoutClient({
   const [editingAccount, setEditingAccount] = useState(false);
   const [showErrors, setShowErrors] = useState(false);
   const [withdrawalConsent, setWithdrawalConsent] = useState(false);
-  const [noReminders, setNoReminders] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [promo, setPromo] = useState<AppliedPromo | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -148,7 +147,7 @@ export default function CheckoutClient({
       trackBeginCheckout({ contentId: first.plan.id, contentName: count > 1 ? `${count} eSIMs` : first.plan.name, value: totals.total, currency: "EUR" });
       const meta = hasConsent("meta") ? { consent: true as const, ...readMetaBrowserIds() } : undefined;
       const what = fromCart ? { items: items.map((i) => ({ planId: i.plan.id, quantity: i.quantity })) } : { plan: first.plan, topUpIccid: isTopUp ? topUpIccid : null };
-      const session = await submitOrder({ ...what, fullName, email, phone, locale, withdrawalConsent, noReminders, meta, promoCode: promo?.code, referralCode: rewards.referralCode, useCoins: coins > 0 });
+      const session = await submitOrder({ ...what, fullName, email, phone, locale, withdrawalConsent, meta, promoCode: promo?.code, referralCode: rewards.referralCode, useCoins: coins > 0 });
       // So the payment-success page knows to empty the cart.
       try {
         if (fromCart) sessionStorage.setItem(CART_CHECKOUT_KEY, "1");
@@ -187,8 +186,6 @@ export default function CheckoutClient({
             onChange={setAccountDetails}
             phone={phone}
             onPhoneChange={setPhone}
-            noReminders={noReminders}
-            onNoRemindersChange={setNoReminders}
             showErrors={showErrors}
             signIn={customer ? null : { providers, checkout: { planId: fromCart ? "" : items[0].plan.id, topUp: isTopUp, cart: fromCart }, failedProvider }}
           />

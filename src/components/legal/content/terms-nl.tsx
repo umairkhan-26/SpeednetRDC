@@ -51,8 +51,7 @@ export default function TermsNl() {
       <H2>3. Bestellingen en betaling</H2>
       <UL>
         <li>
-          Prijzen zijn in euro. De pakketprijs en de regel &ldquo;Belastingen en kosten&rdquo; bij het afrekenen vormen samen het totaal dat je
-          betaalt; het totaal op de betaalpagina is definitief en omvat btw waar die geldt. Je betaalt het volledige bedrag bij het afrekenen
+          Prijzen zijn in euro. Het totaal bij het afrekenen is wat je betaalt. Het is definitief en omvat btw waar die geldt. Je betaalt het volledige bedrag bij het afrekenen
           via onze betaaldienst Stripe.
         </li>
         <li>De overeenkomst komt tot stand wanneer je betaling is bevestigd. We mogen een bestelling annuleren en volledig terugbetalen als we ze niet kunnen leveren (bijvoorbeeld bij een prijsfout of een pakket dat niet meer beschikbaar is).</li>

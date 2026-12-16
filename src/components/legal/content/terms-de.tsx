@@ -52,8 +52,7 @@ export default function TermsDe() {
       <H2>3. Bestellung und Zahlung</H2>
       <UL>
         <li>
-          Preise werden in Euro angegeben. Tarifpreis und die Zeile &bdquo;Steuern &amp; Gebühren&ldquo; an der Kasse ergeben den Gesamtbetrag;
-          der Betrag auf der Bezahlseite ist endgültig und enthält gegebenenfalls die MwSt. Sie zahlen den vollen Betrag an der Kasse über
+          Preise werden in Euro angegeben. Der an der Kasse angezeigte Gesamtbetrag ist das, was Sie zahlen. Er ist endgültig und enthält gegebenenfalls die MwSt. Sie zahlen den vollen Betrag an der Kasse über
           unseren Zahlungsdienstleister Stripe.
         </li>
         <li>Der Vertrag kommt mit Bestätigung Ihrer Zahlung zustande. Wir dürfen eine Bestellung stornieren und vollständig erstatten, wenn wir sie nicht erfüllen können (zum Beispiel bei einem Preisfehler oder einem nicht mehr verfügbaren Tarif).</li>

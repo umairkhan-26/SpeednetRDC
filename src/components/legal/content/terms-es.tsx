@@ -57,8 +57,7 @@ export default function TermsEs() {
       <H2>3. Pedidos y pago</H2>
       <UL>
         <li>
-          Los precios se indican en euros. El precio del plan y la línea «Impuestos y tasas» que se muestran al pagar forman el total que
-          pagas; el total de la página de pago es definitivo e incluye el IVA cuando corresponde. Pagas el importe completo al hacer el
+          Los precios se indican en euros. El total que se muestra al pagar es lo que pagas. Es definitivo e incluye el IVA cuando corresponde. Pagas el importe completo al hacer el
           pedido, a través de nuestro proveedor de pagos, Stripe.
         </li>
         <li>

@@ -18,8 +18,6 @@ export default function DetailsSection({
   onChange,
   phone,
   onPhoneChange,
-  noReminders,
-  onNoRemindersChange,
   showErrors,
   signIn,
 }: {
@@ -31,8 +29,6 @@ export default function DetailsSection({
   onChange: (fullName: string, email: string) => void;
   phone: string;
   onPhoneChange: (phone: string) => void;
-  noReminders: boolean;
-  onNoRemindersChange: (noReminders: boolean) => void;
   /** True once pay was pressed. */
   showErrors: boolean;
   /** "Continue with Google" above the fields, for visitors who aren't signed in. */
@@ -160,12 +156,6 @@ export default function DetailsSection({
           </p>
         )}
       </div>
-
-      {/* Says what happens to the address before it is used, and lets them say no. */}
-      <label className="flex items-start gap-2.5 text-xs text-muted">
-        <input type="checkbox" checked={noReminders} onChange={(e) => onNoRemindersChange(e.target.checked)} className="mt-0.5 size-4 shrink-0 accent-orange" />
-        <span>{t("noReminders")}</span>
-      </label>
     </div>
   );
 }

@@ -35,9 +35,8 @@ export default function OrderSummarySidebar({ plan, percentOff = 0, coins = 0, c
         <PlanCoverage plan={plan} />
       </div>
 
-      <div className="mt-4 space-y-2 border-t border-line pt-4 text-sm">
-        <Row label={t("price")} value={names.price(totals.subtotal)} />
-        <Row label={t("taxes")} value={names.price(totals.taxesAndFees)} />
+      <div className="mt-4 space-y-2 border-t border-line pt-4 text-sm empty:hidden">
+        {(totals.discount > 0 || coins > 0) && <Row label={t("price")} value={names.price(totals.subtotal)} />}
         {totals.discount > 0 && (
           <div className="flex items-center justify-between gap-4 font-medium text-emerald-700">
             <dt>{tPromo("discount", { percent: percentOff })}</dt>
@@ -60,11 +59,6 @@ export default function OrderSummarySidebar({ plan, percentOff = 0, coins = 0, c
         <span className="font-semibold text-ink">{t("total")}</span>
         <span className="text-xl font-bold text-orange">{names.price((Math.round(totals.total * 100) - coins) / 100)}</span>
       </div>
-      {totals.discount === 0 && coins === 0 && (
-        <p className="mt-2 text-xs text-muted">
-          {t("plainTotal", { total: names.price(totals.total), price: names.price(totals.subtotal), fees: names.price(totals.taxesAndFees) })}
-        </p>
-      )}
 
       <p className="mt-4 flex items-start gap-1.5 text-xs text-muted">
         <ShieldCheck className="mt-0.5 size-3.5 shrink-0 text-emerald-600" />

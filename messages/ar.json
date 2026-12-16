@@ -666,8 +666,7 @@
       "change": "استخدام بيانات أخرى",
       "phone": "رقم الهاتف",
       "phonePlaceholder": "+32 470 12 34 56",
-      "phoneError": "أدخل رقم هاتفك مع رمز البلد.",
-      "noReminders": "لا ترسلوا إليّ بريدًا إن لم أُكمل طلبي. وإلا فقد نرسل ما يصل إلى 3 تذكيرات برمز خصم."
+      "phoneError": "أدخل رقم هاتفك مع رمز البلد."
     },
     "paymentStep": {
       "title": "الدفع",
@@ -699,15 +698,12 @@
       "validity": "الصلاحية",
       "data": "البيانات",
       "price": "السعر",
-      "taxes": "الضرائب والرسوم",
       "total": "الإجمالي",
       "footer": "دفع مشفّر · تسليم فوري · الاسترداد: contact@speednetrdc.com",
       "addedTo": "أُضيفت إلى",
       "simEnding": "شريحة تنتهي بـ {last4}",
       "chooseSim": "شريحتك (اخترها)",
-      "plainTotal": "تدفع {total} دفعة واحدة: الباقة ({price}) مع الضرائب والرسوم ({fees}).",
-      "footerTopUp": "دفع مشفّر · تُضاف إلى شريحتك خلال دقائق · الاسترداد: contact@speednetrdc.com",
-      "cartTotal": "تدفع {total} دفعة واحدة: ثمن الباقات ({price}) مع الضرائب والرسوم ({fees})."
+      "footerTopUp": "دفع مشفّر · تُضاف إلى شريحتك خلال دقائق · الاسترداد: contact@speednetrdc.com"
     },
     "cancelled": {
       "title": "أُلغي الدفع",

@@ -666,8 +666,7 @@
       "change": "Andere gegevens gebruiken",
       "phone": "Telefoonnummer",
       "phonePlaceholder": "+32 470 12 34 56",
-      "phoneError": "Vul je telefoonnummer in, met landcode.",
-      "noReminders": "Mail me niet als ik mijn bestelling niet afrond. Anders kunnen we je tot 3 herinneringen met een kortingscode sturen."
+      "phoneError": "Vul je telefoonnummer in, met landcode."
     },
     "paymentStep": {
       "title": "Betaling",
@@ -699,15 +698,12 @@
       "validity": "Geldigheid",
       "data": "Data",
       "price": "Prijs",
-      "taxes": "Belastingen en kosten",
       "total": "Totaal",
       "footer": "Versleuteld afrekenen · Directe levering · Terugbetalingen: contact@speednetrdc.com",
       "addedTo": "Toegevoegd aan",
       "simEnding": "Simkaart eindigend op {last4}",
       "chooseSim": "Je simkaart (kies ze)",
-      "plainTotal": "Je betaalt {total} in één keer: het pakket ({price}) plus belastingen en kosten ({fees}).",
-      "footerTopUp": "Versleuteld afrekenen · Binnen enkele minuten op je simkaart · Terugbetalingen: contact@speednetrdc.com",
-      "cartTotal": "Je betaalt {total} in één keer: de abonnementen ({price}) plus belastingen en kosten ({fees})."
+      "footerTopUp": "Versleuteld afrekenen · Binnen enkele minuten op je simkaart · Terugbetalingen: contact@speednetrdc.com"
     },
     "cancelled": {
       "title": "Betaling geannuleerd",

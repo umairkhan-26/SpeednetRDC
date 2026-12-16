@@ -57,8 +57,7 @@ export default function TermsPt() {
       <H2>3. Encomendas e pagamento</H2>
       <UL>
         <li>
-          Os preços são indicados em euros. O preço do plano e a linha «Impostos e taxas» apresentados no pagamento formam o total que
-          paga; o total da página de pagamento é definitivo e inclui o IVA quando aplicável. Paga a totalidade no momento da encomenda,
+          Os preços são indicados em euros. O total apresentado no pagamento é o que paga. É definitivo e inclui o IVA quando aplicável. Paga a totalidade no momento da encomenda,
           através do nosso prestador de pagamentos, a Stripe.
         </li>
         <li>

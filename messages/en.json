@@ -736,8 +736,7 @@
       "change": "Use other details",
       "phone": "Phone number",
       "phonePlaceholder": "+32 470 12 34 56",
-      "phoneError": "Enter your phone number, with the country code.",
-      "noReminders": "Don't email me if I don't finish my order. Otherwise we may send up to 3 reminders with a discount code."
+      "phoneError": "Enter your phone number, with the country code."
     },
     "paymentStep": {
       "title": "Payment",
@@ -769,15 +768,12 @@
       "validity": "Validity",
       "data": "Data",
       "price": "Price",
-      "taxes": "Taxes & fees",
       "total": "Total",
       "footer": "Encrypted checkout · Instant delivery · Refund requests: contact@speednetrdc.com",
       "addedTo": "Added to",
       "simEnding": "SIM ending {last4}",
       "chooseSim": "Your SIM (choose it)",
-      "plainTotal": "You pay {total} in one payment: the plan ({price}) plus taxes & fees ({fees}).",
-      "footerTopUp": "Encrypted checkout · Added to your SIM within minutes · Refund requests: contact@speednetrdc.com",
-      "cartTotal": "You pay {total} in one payment: the plans ({price}) plus taxes & fees ({fees})."
+      "footerTopUp": "Encrypted checkout · Added to your SIM within minutes · Refund requests: contact@speednetrdc.com"
     },
     "cancelled": {
       "title": "Checkout cancelled",

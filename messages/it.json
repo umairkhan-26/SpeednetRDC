@@ -666,8 +666,7 @@
       "change": "Usa altri dati",
       "phone": "Numero di telefono",
       "phonePlaceholder": "+39 312 345 6789",
-      "phoneError": "Inserisci il tuo numero di telefono, con il prefisso internazionale.",
-      "noReminders": "Non inviatemi e-mail se non completo l'ordine. Altrimenti possiamo inviarti fino a 3 promemoria con un codice sconto."
+      "phoneError": "Inserisci il tuo numero di telefono, con il prefisso internazionale."
     },
     "paymentStep": {
       "title": "Pagamento",
@@ -699,15 +698,12 @@
       "validity": "Validità",
       "data": "Dati",
       "price": "Prezzo",
-      "taxes": "Tasse e commissioni",
       "total": "Totale",
       "footer": "Pagamento crittografato · Consegna immediata · Rimborsi: contact@speednetrdc.com",
       "addedTo": "Aggiunto a",
       "simEnding": "SIM che termina con {last4}",
       "chooseSim": "La tua SIM (sceglila)",
-      "plainTotal": "Paghi {total} in un’unica soluzione: il piano ({price}) più tasse e commissioni ({fees}).",
-      "footerTopUp": "Pagamento crittografato · Sulla tua SIM in pochi minuti · Rimborsi: contact@speednetrdc.com",
-      "cartTotal": "Paghi {total} in un'unica soluzione: i piani ({price}) più tasse e commissioni ({fees})."
+      "footerTopUp": "Pagamento crittografato · Sulla tua SIM in pochi minuti · Rimborsi: contact@speednetrdc.com"
     },
     "cancelled": {
       "title": "Pagamento annullato",

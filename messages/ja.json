@@ -666,8 +666,7 @@
       "change": "別の情報を使う",
       "phone": "電話番号",
       "phonePlaceholder": "+81 90 1234 5678",
-      "phoneError": "国番号を付けて電話番号を入力してください。",
-      "noReminders": "注文を完了しない場合のメールは不要です。チェックしない場合、割引コード付きのお知らせを最大3回お送りすることがあります。"
+      "phoneError": "国番号を付けて電話番号を入力してください。"
     },
     "paymentStep": {
       "title": "お支払い",
@@ -699,15 +698,12 @@
       "validity": "有効期間",
       "data": "データ",
       "price": "価格",
-      "taxes": "税・手数料",
       "total": "合計",
       "footer": "暗号化決済 · すぐに届く · 返金のご依頼：contact@speednetrdc.com",
       "addedTo": "追加先",
       "simEnding": "末尾{last4}のSIM",
       "chooseSim": "お持ちのSIM（選択してください）",
-      "plainTotal": "お支払いは1回で{total}です：プラン（{price}）と税・手数料（{fees}）。",
-      "footerTopUp": "暗号化決済 · 数分でSIMに追加 · 返金のご依頼：contact@speednetrdc.com",
-      "cartTotal": "お支払いは1回で{total}です：プラン（{price}）と税・手数料（{fees}）。"
+      "footerTopUp": "暗号化決済 · 数分でSIMに追加 · 返金のご依頼：contact@speednetrdc.com"
     },
     "cancelled": {
       "title": "購入手続きを中止しました",

@@ -666,8 +666,7 @@
       "change": "Usar otros datos",
       "phone": "Número de teléfono",
       "phonePlaceholder": "+34 612 34 56 78",
-      "phoneError": "Introduce tu número de teléfono, con el prefijo del país.",
-      "noReminders": "No me enviéis correos si no termino el pedido. Si no, podemos enviarte hasta 3 recordatorios con un código de descuento."
+      "phoneError": "Introduce tu número de teléfono, con el prefijo del país."
     },
     "paymentStep": {
       "title": "Pago",
@@ -699,15 +698,12 @@
       "validity": "Validez",
       "data": "Datos",
       "price": "Precio",
-      "taxes": "Impuestos y comisiones",
       "total": "Total",
       "footer": "Pago cifrado · Entrega inmediata · Solicitudes de reembolso: contact@speednetrdc.com",
       "addedTo": "Se añade a",
       "simEnding": "SIM terminada en {last4}",
       "chooseSim": "Tu SIM (elígela)",
-      "plainTotal": "Pagas {total} en un solo pago: el plan ({price}) más impuestos y tasas ({fees}).",
-      "footerTopUp": "Pago cifrado · Se añade a tu SIM en minutos · Solicitudes de reembolso: contact@speednetrdc.com",
-      "cartTotal": "Pagas {total} en un solo pago: los planes ({price}) más impuestos y tasas ({fees})."
+      "footerTopUp": "Pago cifrado · Se añade a tu SIM en minutos · Solicitudes de reembolso: contact@speednetrdc.com"
     },
     "cancelled": {
       "title": "Pago cancelado",

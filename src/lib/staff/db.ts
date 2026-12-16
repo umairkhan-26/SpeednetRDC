@@ -489,7 +489,7 @@ const ORDERS_NEW_COLUMNS: NewColumn[] = [
   { name: "discount_eur", ddl: "DECIMAL(10,2) NULL" },
   // Asked for at checkout; orders placed before that have none.
   { name: "customer_phone", ddl: "VARCHAR(32) NULL" },
-  // Ticked "don't email me if I don't finish" at checkout.
+  // Set for people who refused reminders while checkout still had a box for it.
   { name: "no_reminders", ddl: "TINYINT(1) NOT NULL DEFAULT 0" },
 ];
 
