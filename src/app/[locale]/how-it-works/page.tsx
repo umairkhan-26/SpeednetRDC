@@ -15,6 +15,8 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 export default async function HowItWorksPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "howItWorks" });
+  // The explainer exists in French and English; every other language gets the English one.
+  const videoName = locale === "fr" ? "explainer-fr" : "explainer-en";
   return (
     <div>
       <section className="mx-auto mt-2 w-[calc(100%-1.5rem)] max-w-[84rem] overflow-hidden rounded-[2.5rem] sm:w-[calc(100%-3rem)] mb-6 bg-ink py-16 sm:py-24">
@@ -27,6 +29,21 @@ export default async function HowItWorksPage({ params }: { params: Promise<{ loc
             {t("explore")} <ArrowRight className="size-4 rtl:-scale-x-100" />
           </LinkButton>
         </div>
+      </section>
+
+      {/* Plain browser controls: play, volume and mute, fullscreen. Nothing plays until the visitor presses play. */}
+      <section className="container-page pb-6">
+        <video
+          key={videoName}
+          className="mx-auto aspect-video w-full max-w-4xl rounded-3xl bg-ink shadow-lg"
+          controls
+          playsInline
+          preload="none"
+          poster={`/video/${videoName}.jpg`}
+          aria-label={t("videoLabel")}
+        >
+          <source src={`/video/${videoName}.mp4`} type="video/mp4" />
+        </video>
       </section>
 
       <StepsSection />

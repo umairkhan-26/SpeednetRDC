@@ -851,7 +851,8 @@
     "subtitle": "SIM 트레이도, 매장 방문도, 로밍 요금 폭탄도 없습니다. SpeedNetRDC로 접속하는 방법을 소개합니다.",
     "explore": "eSIM 요금제 보기",
     "setupEyebrow": "설정",
-    "setupTitle": "eSIM 설치하기"
+    "setupTitle": "eSIM 설치하기",
+    "videoLabel": "영상: SpeedNetRDC 이용 방법"
   },
   "deviceChecker": {
     "pickBrand": "1 · 제조사 선택",

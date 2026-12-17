@@ -851,7 +851,8 @@
     "subtitle": "SIMトレイも来店もローミングの想定外請求もありません。SpeedNetRDCで接続する手順をご紹介します。",
     "explore": "eSIMプランを見る",
     "setupEyebrow": "設定",
-    "setupTitle": "eSIMのインストール"
+    "setupTitle": "eSIMのインストール",
+    "videoLabel": "動画：SpeedNetRDCのしくみ"
   },
   "deviceChecker": {
     "pickBrand": "1 · メーカーを選ぶ",
