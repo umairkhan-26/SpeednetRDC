@@ -25,7 +25,7 @@ export default function PrivacyIt() {
       <H2>2. Cosa raccogliamo e perché</H2>
       <UL>
         <li>
-          <strong>Il tuo ordine:</strong> nome, indirizzo e-mail, piano e destinazione scelti, prezzo e data dell&apos;ordine, per venderti
+          <strong>Il tuo ordine:</strong> nome, indirizzo e-mail, numero di telefono, piano e destinazione scelti, prezzo e data dell&apos;ordine, per venderti
           l&apos;eSIM o la SIM, consegnartela e conservare le registrazioni richieste dalla legge. Base giuridica: esecuzione del contratto con
           te e obblighi di legge (contabilità e fisco).
         </li>

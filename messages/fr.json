@@ -1,4 +1,11 @@
 {
+  "imageAlt": {
+    "hero": "Deux voyageurs avec sacs à dos regardant un téléphone devant des montagnes enneigées",
+    "friends": "Groupe d'amis prenant un selfie à Santorin au coucher du soleil",
+    "solo": "Voyageur en solo tenant un téléphone près du Colisée à Rome",
+    "onTheWay": "Voyageuse avec téléphone et valise devant une baie vitrée d'aéroport",
+    "cultures": "Voyageur utilisant son téléphone à côté d'une valise à Santorin"
+  },
   "homeRedesign": {
     "eyebrowHero": "Données eSIM dans plus de 180 pays",
     "statement": "Le monde est à vous. <hl>Rester connecté devrait être la partie facile.</hl>",
@@ -363,7 +370,7 @@
     "oneSim": "Une carte SIM par commande.",
     "submit": "Passer au paiement · {total}",
     "submitting": "Ouverture du paiement sécurisé…",
-    "invalid": "Saisissez votre nom complet et une adresse e-mail valide.",
+    "invalid": "Saisissez votre nom complet, une adresse e-mail valide et votre numéro de téléphone.",
     "error": "Une erreur s'est produite. Veuillez réessayer.",
     "faqTitle": "Questions",
     "faq": {
@@ -387,11 +394,12 @@
       "twoA": "Les forfaits se cumulent : chacun garde ses données et sa date d'expiration. {priority}",
       "returnsQ": "Puis-je retourner la carte SIM ?",
       "returnsA": "{returns}"
-    }
+    },
+    "phoneLabel": "Numéro de téléphone"
   },
   "meta": {
     "siteTitle": "SpeedNetRDC — Données eSIM instantanées, partout",
-    "siteDescription": "Restez connecté dans plus de 180 pays avec des données eSIM instantanées. Choisissez un forfait, recevez votre QR code dès le paiement et connectez-vous. Sans contrat.",
+    "siteDescription": "Restez connecté dans plus de 180 pays avec des données eSIM. Choisissez un forfait, recevez votre QR code dès le paiement et connectez-vous. Sans contrat.",
     "login": "Connexion",
     "desc": {
       "store": "Parcourez tous les forfaits data eSIM SpeedNetRDC par pays, par région ou dans le monde entier. QR code instantané, sans contrat.",
@@ -725,7 +733,10 @@
       "emailPlaceholder": "vous@exemple.com",
       "emailError": "Saisissez une adresse e-mail valide.",
       "signedIn": "Vous êtes connecté",
-      "change": "Utiliser d’autres coordonnées"
+      "change": "Utiliser d’autres coordonnées",
+      "phone": "Numéro de téléphone",
+      "phonePlaceholder": "+32 470 12 34 56",
+      "phoneError": "Saisissez votre numéro de téléphone, avec l’indicatif du pays."
     },
     "paymentStep": {
       "title": "Paiement",
@@ -735,7 +746,7 @@
       "legal": "En continuant, vous acceptez nos <terms>Conditions générales</terms> et notre <refunds>Politique de remboursement</refunds>. Découvrez comment nous utilisons vos données dans notre <privacy>Politique de confidentialité</privacy>.",
       "pay": "Continuer vers le paiement sécurisé · {total}",
       "errorPaused": "Les commandes d'eSIM sont momentanément indisponibles. Nous revenons très vite — veuillez réessayer plus tard.",
-      "errorDetails": "Saisissez un nom et une adresse e-mail valides.",
+      "errorDetails": "Saisissez votre nom complet, une adresse e-mail valide et votre numéro de téléphone.",
       "errorPlan": "Ce forfait n'est plus disponible. Veuillez en choisir un autre.",
       "errorConsent": "Veuillez cocher la case pour confirmer la livraison immédiate de votre eSIM.",
       "errorGeneric": "Impossible de lancer le paiement. Veuillez réessayer.",
@@ -757,15 +768,12 @@
       "validity": "Validité",
       "data": "Données",
       "price": "Prix",
-      "taxes": "Taxes et frais",
       "total": "Total",
       "footer": "Paiement chiffré · Livraison immédiate · Demandes de remboursement : contact@speednetrdc.com",
       "addedTo": "Ajouté à",
       "simEnding": "SIM se terminant par {last4}",
       "chooseSim": "Votre SIM (à choisir)",
-      "plainTotal": "Vous payez {total} en un seul paiement : le forfait ({price}) plus les taxes et frais ({fees}).",
-      "footerTopUp": "Paiement chiffré · Ajouté à votre SIM en quelques minutes · Demandes de remboursement : contact@speednetrdc.com",
-      "cartTotal": "Vous payez {total} en une fois : les forfaits ({price}) plus taxes et frais ({fees})."
+      "footerTopUp": "Paiement chiffré · Ajouté à votre SIM en quelques minutes · Demandes de remboursement : contact@speednetrdc.com"
     },
     "cancelled": {
       "title": "Paiement annulé",
@@ -1089,7 +1097,7 @@
     "close": "Fermer l'aide"
   },
   "consent": {
-    "title": "Cookies",
+    "title": "Des cookies pour une meilleure expérience",
     "text": "Nous aimerions utiliser des cookies Meta (Facebook) pour mesurer nos publicités et vous en montrer de pertinentes. Seulement si vous acceptez, Meta apprend les pages et forfaits que vous consultez et vos achats, avec votre e-mail et votre pays de facturation sous forme hachée. Modifiez votre choix à tout moment via « Paramètres des cookies » en bas de page.",
     "textPartners": "Nous aimerions utiliser des cookies publicitaires et de mesure d’audience pour mesurer nos publicités et vous en montrer de pertinentes. Seulement si vous acceptez, des informations sur les pages et forfaits que vous consultez et sur vos achats sont envoyées à {partners}.",
     "textGoogleCookieless": "Avant votre choix, Google ne reçoit que des signaux sans cookies (aucun cookie n’est déposé) pour compter les résultats des publicités dans leur ensemble.",
@@ -1097,7 +1105,8 @@
     "textChange": "Modifiez votre choix à tout moment via « Paramètres des cookies » en bas de page.",
     "accept": "Accepter",
     "reject": "Refuser",
-    "learnMore": "Politique de confidentialité"
+    "learnMore": "Politique de confidentialité",
+    "benefit": "Acceptez-les et nous pourrons vous montrer des offres adaptées à votre voyage et continuer d'améliorer SpeedNetRDC pour vous."
   },
   "topUpPicker": {
     "title": "Sur quelle SIM ajouter ce forfait ?",
@@ -1287,7 +1296,7 @@
       "title": "Confirmez vos e-mails d'offres",
       "text": "Envoyer des offres et des réductions à {email} ?",
       "button": "Oui, envoyez-moi les offres",
-      "done": "C'est fait. Nous vous écrirons quand nous aurons une offre.",
+      "done": "C'est fait. Votre code de 10 % arrive dans votre boîte de réception.",
       "error": "Ce lien ne fonctionne plus. Réinscrivez-vous sur notre site."
     },
     "stop": {
@@ -1299,7 +1308,7 @@
     },
     "email": {
       "subject": "Veuillez confirmer : offres SpeedNetRDC",
-      "body": "Quelqu'un, vous nous l'espérons, nous a demandé d'envoyer des offres et des réductions à cette adresse. Confirmez avec le bouton ci-dessous.",
+      "body": "Quelqu'un, vous nous l'espérons, nous a demandé d'envoyer des offres et des réductions à cette adresse. Confirmez avec le bouton ci-dessous et nous vous enverrons votre code de 10 %.",
       "button": "Confirmer",
       "ignore": "Si ce n'était pas vous, ignorez cet e-mail : rien d'autre ne sera envoyé.",
       "code": "Votre code : {code} (à saisir au paiement).",
@@ -1310,7 +1319,27 @@
       "autoPlan": "Vous avez regardé {plan}. Voici {percent} % de remise pour vous.",
       "autoGeneral": "Voici {percent} % de remise sur votre prochain forfait data.",
       "autoTerms": "Votre code : {code}. Utilisable une fois, jusqu’au {date}, sur les forfaits data (pas tous, et pas les cartes SIM). Saisissez-le au paiement.",
-      "autoButton": "Voir le forfait"
+      "autoButton": "Voir le forfait",
+      "remind1": "Vous préparez toujours votre voyage ? Voici {percent} % de réduction sur votre forfait.",
+      "remind2": "Votre code de {percent} % vous attend toujours",
+      "remind3": "Dernière chance : votre code de {percent} % expire bientôt",
+      "whyCheckout": "Vous recevez cet e-mail parce que vous avez commencé une commande sur SpeedNetRDC."
+    },
+    "welcome": {
+      "title": "10 % de réduction sur votre première eSIM",
+      "text": "Inscrivez-vous à nos offres et nous vous enverrons par e-mail un code unique de 10 %. Confirmez votre e-mail et il est à vous.",
+      "email": "Votre adresse e-mail",
+      "button": "Envoyez-moi mon code de 10 %",
+      "close": "Fermer",
+      "done": "Presque fini ! Vérifiez votre boîte de réception et confirmez votre e-mail : votre code de 10 % arrive juste après.",
+      "invalid": "Saisissez une adresse e-mail valide.",
+      "error": "Cela n'a pas fonctionné. Veuillez réessayer plus tard.",
+      "note": "Le code est valable une fois, 10 jours, sur les forfaits data (pas tous les forfaits, ni les cartes SIM). Vous pouvez vous désinscrire à tout moment.",
+      "privacy": "Politique de confidentialité",
+      "noThanks": "Non merci"
     }
+  },
+  "festive": {
+    "toggle": "Activer ou désactiver la neige"
   }
 }

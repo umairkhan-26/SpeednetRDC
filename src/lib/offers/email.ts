@@ -53,7 +53,9 @@ export async function offerEmail(
 export async function autoOfferEmail(
   id: number,
   locale: string,
-  offer: { code: string; percent: number; expiresOn: string; plan: Plan | null }
+  offer: { code: string; percent: number; expiresOn: string; plan: Plan | null },
+  /** One of the three reminders, and whether it follows an unpaid checkout (nobody signed up). */
+  reminder?: { stage: 1 | 2 | 3; fromCheckout: boolean }
 ): Promise<(EmailContent & { stopUrl: string }) | null> {
   const token = offerToken("stop", id);
   if (!token) return null;
@@ -61,9 +63,12 @@ export async function autoOfferEmail(
   const stopUrl = `${SITE_URL}/${locale}/offers/${token}`;
   const url = `${SITE_URL}/${locale}${offer.plan ? planHref(offer.plan) : "/esim-store"}`;
   const date = new Intl.DateTimeFormat(locale, { dateStyle: "long", timeZone: "UTC" }).format(new Date(`${offer.expiresOn}T00:00:00Z`));
-  const subject = t("autoSubject", { percent: offer.percent });
+  const later = reminder && reminder.stage > 1 ? t(reminder.stage === 2 ? "remind2" : "remind3", { percent: offer.percent }) : null;
+  const general = reminder ? t("remind1", { percent: offer.percent }) : t("autoGeneral", { percent: offer.percent });
+  const why = reminder?.fromCheckout ? t("whyCheckout") : t("why");
+  const subject = later ?? t("autoSubject", { percent: offer.percent });
   const paragraphs = [
-    offer.plan ? t("autoPlan", { plan: offer.plan.name, percent: offer.percent }) : t("autoGeneral", { percent: offer.percent }),
+    later ?? (offer.plan ? t("autoPlan", { plan: offer.plan.name, percent: offer.percent }) : general),
     t("autoTerms", { code: offer.code, date }),
   ];
   const button = offer.plan ? t("autoButton") : t("shop");
@@ -73,11 +78,11 @@ export async function autoOfferEmail(
       heading: subject,
       paragraphs,
       button: { label: button, url },
-      footnote: `${t("why")} ${sender()}`,
+      footnote: `${why} ${sender()}`,
       footerLink: { label: t("stop"), url: stopUrl },
       dir: textDirection(locale),
     }),
-    text: plain([...paragraphs, `${button}: ${url}`, t("why"), `${t("stop")}: ${stopUrl}`, sender()]),
+    text: plain([...paragraphs, `${button}: ${url}`, why, `${t("stop")}: ${stopUrl}`, sender()]),
     stopUrl,
   };
 }

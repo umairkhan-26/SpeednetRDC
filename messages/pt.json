@@ -1,4 +1,11 @@
 {
+  "imageAlt": {
+    "hero": "Dois viajantes com mochilas a ver um telemóvel diante de montanhas nevadas",
+    "friends": "Grupo de amigos a tirar uma selfie em Santorini ao pôr do sol",
+    "solo": "Viajante a solo com um telemóvel junto ao Coliseu de Roma",
+    "onTheWay": "Viajante com telemóvel e mala junto a uma janela do aeroporto",
+    "cultures": "Viajante a usar o telemóvel ao lado de uma mala em Santorini"
+  },
   "nav": {
     "esimStore": "Loja eSIM",
     "destinations": "Destinos",
@@ -293,7 +300,7 @@
     "oneSim": "Um cartão SIM por encomenda.",
     "submit": "Continuar para o pagamento · {total}",
     "submitting": "A abrir o pagamento seguro…",
-    "invalid": "Introduza o seu nome completo e um e-mail válido.",
+    "invalid": "Introduza o seu nome completo, um e-mail válido e o seu número de telefone.",
     "error": "Algo correu mal. Tente novamente.",
     "faqTitle": "Perguntas",
     "faq": {
@@ -317,11 +324,12 @@
       "twoA": "Os tarifários acumulam-se: cada um mantém os seus dados e a sua validade. {priority}",
       "returnsQ": "Posso devolver o cartão SIM?",
       "returnsA": "{returns}"
-    }
+    },
+    "phoneLabel": "Número de telefone"
   },
   "meta": {
     "siteTitle": "SpeedNetRDC — Dados eSIM instantâneos, em qualquer lugar",
-    "siteDescription": "Fique ligado em mais de 180 países com dados eSIM instantâneos. Escolha um plano, receba o seu código QR logo após o pagamento e comece a navegar. Sem contratos.",
+    "siteDescription": "Fique ligado em mais de 180 países com dados eSIM instantâneos. Escolha um plano, receba o seu código QR após o pagamento e comece a navegar. Sem contratos.",
     "login": "Entrar",
     "desc": {
       "store": "Veja todos os planos de dados eSIM da SpeedNetRDC por país, por região ou em todo o mundo. Código QR imediato e sem contratos.",
@@ -655,7 +663,10 @@
       "emailPlaceholder": "o.seu@email.com",
       "emailError": "Introduza um endereço de e-mail válido.",
       "signedIn": "Sessão iniciada",
-      "change": "Usar outros dados"
+      "change": "Usar outros dados",
+      "phone": "Número de telefone",
+      "phonePlaceholder": "+351 912 345 678",
+      "phoneError": "Introduza o seu número de telefone, com o indicativo do país."
     },
     "paymentStep": {
       "title": "Pagamento",
@@ -665,7 +676,7 @@
       "legal": "Ao continuar, aceita os nossos <terms>Termos e Condições</terms> e a nossa <refunds>Política de Reembolso</refunds>. Saiba como usamos os seus dados na nossa <privacy>Política de Privacidade</privacy>.",
       "pay": "Continuar para o pagamento seguro · {total}",
       "errorPaused": "As encomendas de eSIM estão temporariamente indisponíveis. Voltamos em breve — tente novamente mais tarde.",
-      "errorDetails": "Introduza um nome e um endereço de e-mail válidos.",
+      "errorDetails": "Introduza o seu nome completo, um e-mail válido e o seu número de telefone.",
       "errorPlan": "Este plano já não está disponível. Escolha outro plano.",
       "errorConsent": "Assinale a caixa para confirmar a entrega imediata do seu eSIM.",
       "errorGeneric": "Não foi possível iniciar o pagamento. Tente novamente.",
@@ -687,15 +698,12 @@
       "validity": "Validade",
       "data": "Dados",
       "price": "Preço",
-      "taxes": "Impostos e taxas",
       "total": "Total",
       "footer": "Pagamento encriptado · Entrega imediata · Pedidos de reembolso: contact@speednetrdc.com",
       "addedTo": "Adicionado a",
       "simEnding": "SIM terminado em {last4}",
       "chooseSim": "O seu SIM (escolha-o)",
-      "plainTotal": "Paga {total} num único pagamento: o plano ({price}) mais impostos e taxas ({fees}).",
-      "footerTopUp": "Pagamento encriptado · Adicionado ao seu SIM em minutos · Pedidos de reembolso: contact@speednetrdc.com",
-      "cartTotal": "Paga {total} num único pagamento: os planos ({price}) mais impostos e taxas ({fees})."
+      "footerTopUp": "Pagamento encriptado · Adicionado ao seu SIM em minutos · Pedidos de reembolso: contact@speednetrdc.com"
     },
     "cancelled": {
       "title": "Compra cancelada",
@@ -1019,7 +1027,7 @@
     "close": "Fechar a ajuda"
   },
   "consent": {
-    "title": "Cookies",
+    "title": "Cookies para uma melhor experiência",
     "text": "Queremos usar cookies da Meta (Facebook) para medir os nossos anúncios e mostrar-lhe anúncios relevantes. Só se aceitar, a Meta fica a saber que páginas e planos vê e o que compra, com o seu e-mail e o seu país de faturação codificados (hash). Mude a sua escolha quando quiser em «Definições de cookies», no fundo da página.",
     "textPartners": "Queremos usar cookies de publicidade e de análise para medir os nossos anúncios e mostrar-lhe anúncios relevantes. Só se aceitar, são enviados para {partners} dados sobre as páginas e planos que vê e sobre o que compra.",
     "textGoogleCookieless": "Antes de escolher, a Google só recebe sinais sem cookies (não é instalado nenhum cookie) para contar os resultados dos anúncios no total.",
@@ -1027,7 +1035,8 @@
     "textChange": "Mude a sua escolha quando quiser em «Definições de cookies», no fundo da página.",
     "accept": "Aceitar",
     "reject": "Rejeitar",
-    "learnMore": "Política de Privacidade"
+    "learnMore": "Política de Privacidade",
+    "benefit": "Aceite-os e poderemos mostrar-lhe ofertas adequadas à sua viagem e continuar a melhorar o SpeedNetRDC para si."
   },
   "topUpPicker": {
     "title": "A que SIM devemos adicionar este tarifário?",
@@ -1217,7 +1226,7 @@
       "title": "Confirme os e-mails de ofertas",
       "text": "Enviar ofertas e descontos para {email}?",
       "button": "Sim, enviem-me ofertas",
-      "done": "Feito. Escrevemos-lhe quando tivermos uma oferta.",
+      "done": "Feito. O seu código de 10% está a caminho da sua caixa de entrada.",
       "error": "Esta ligação já não funciona. Volte a inscrever-se no nosso site."
     },
     "stop": {
@@ -1229,7 +1238,7 @@
     },
     "email": {
       "subject": "Confirme: ofertas da SpeedNetRDC",
-      "body": "Alguém, esperamos que seja você, pediu-nos para enviar ofertas e descontos para este endereço. Confirme com o botão abaixo.",
+      "body": "Alguém, esperamos que seja você, pediu-nos para enviar ofertas e descontos para este endereço. Confirme com o botão abaixo e enviamos-lhe o seu código de 10%.",
       "button": "Confirmar",
       "ignore": "Se não foi você, ignore este e-mail e não enviaremos mais nada.",
       "code": "O seu código: {code} (introduza-o no pagamento).",
@@ -1240,8 +1249,28 @@
       "autoPlan": "Você estava vendo {plan}. Aqui está um desconto de {percent}% para você.",
       "autoGeneral": "Aqui está um desconto de {percent}% no seu próximo plano de dados.",
       "autoTerms": "Seu código: {code}. Vale uma vez, até {date}, em planos de dados (não em todos, nem em cartões SIM). Digite-o no pagamento.",
-      "autoButton": "Ver o plano"
+      "autoButton": "Ver o plano",
+      "remind1": "Ainda a planear a viagem? Aqui tem {percent}% de desconto no seu plano de dados.",
+      "remind2": "O seu código de {percent}% ainda está à sua espera",
+      "remind3": "Última oportunidade: o seu código de {percent}% está quase a expirar",
+      "whyCheckout": "Recebe este e-mail porque começou uma encomenda no SpeedNetRDC."
+    },
+    "welcome": {
+      "title": "10% de desconto no seu primeiro eSIM",
+      "text": "Junte-se à nossa lista de ofertas e enviamos-lhe por e-mail um código único de 10%. Confirme o seu e-mail e o código é seu.",
+      "email": "O seu e-mail",
+      "button": "Enviem-me o meu código de 10%",
+      "close": "Fechar",
+      "done": "Quase lá! Verifique a sua caixa de entrada e confirme o seu e-mail: o seu código de 10% chega logo a seguir.",
+      "invalid": "Introduza um endereço de e-mail válido.",
+      "error": "Não funcionou. Tente novamente mais tarde.",
+      "note": "O código vale uma vez, durante 10 dias, em planos de dados (não em todos, nem em cartões SIM). Pode cancelar a subscrição a qualquer momento.",
+      "privacy": "Política de privacidade",
+      "noThanks": "Não, obrigado"
     }
+  },
+  "festive": {
+    "toggle": "Ativar ou desativar a neve"
   },
   "homeRedesign": {
     "eyebrowHero": "Dados eSIM em mais de 180 países",

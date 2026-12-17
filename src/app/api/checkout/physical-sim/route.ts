@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import type Stripe from "stripe";
 import { hasLocale } from "next-intl";
 import { routing } from "@/i18n/routing";
-import { isValidEmail, isValidFullName } from "@/lib/validation";
+import { isValidEmail, isValidFullName, isValidPhone } from "@/lib/validation";
 import { getAppUrl, getStripe } from "@/lib/checkout/stripe";
 import { attachStripeCheckoutSession, createPhysicalSimOrder } from "@/lib/checkout/orders-repository";
 import { getCustomerEmail } from "@/lib/customer/session";
@@ -22,15 +22,15 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "SIM cards aren't on sale yet." }, { status: 404 });
   }
 
-  let body: { fullName?: unknown; email?: unknown; locale?: unknown; useCoins?: unknown };
+  let body: { fullName?: unknown; email?: unknown; phone?: unknown; locale?: unknown; useCoins?: unknown };
   try {
     body = await request.json();
   } catch {
     return NextResponse.json({ error: "Invalid request body" }, { status: 400 });
   }
-  const { fullName, email, locale } = body;
-  if (typeof fullName !== "string" || typeof email !== "string" || !isValidFullName(fullName) || !isValidEmail(email)) {
-    return NextResponse.json({ error: "Enter a valid name and email address" }, { status: 400 });
+  const { fullName, email, phone, locale } = body;
+  if (typeof fullName !== "string" || typeof email !== "string" || !isValidFullName(fullName) || !isValidEmail(email) || typeof phone !== "string" || !isValidPhone(phone)) {
+    return NextResponse.json({ error: "Enter a valid name, email address and phone number" }, { status: 400 });
   }
   const resolvedLocale = hasLocale(routing.locales, locale) ? locale : routing.defaultLocale;
   const pricing = physicalSimPricing(getPhysicalSimTaxMode());
@@ -43,6 +43,7 @@ export async function POST(request: Request) {
     const order = await createPhysicalSimOrder({
       customerName: fullName.trim(),
       customerEmail: email.trim(),
+      customerPhone: phone.trim(),
       amountEur: (totalCents - coinsUsed) / 100,
       shippingEur: pricing.shippingEur,
       locale: resolvedLocale,

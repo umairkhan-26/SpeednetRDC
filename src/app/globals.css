@@ -24,6 +24,7 @@
   --animate-signal: signal 2.4s ease-in-out infinite;
   --animate-float: float 6s ease-in-out infinite;
   --animate-hero-drift: hero-drift 24s ease-in-out infinite alternate;
+  --animate-twinkle: twinkle 1.8s ease-in-out infinite;
 
   @keyframes hero-drift {
     from {
@@ -32,6 +33,11 @@
     to {
       transform: scale(1.1) translate(-1.5%, 1%);
     }
+  }
+
+  @keyframes twinkle {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.25; }
   }
 
   @keyframes cart-pop {

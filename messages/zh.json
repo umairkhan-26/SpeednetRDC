@@ -1,4 +1,11 @@
 {
+  "imageAlt": {
+    "hero": "两位背着背包的旅行者在雪山前查看手机",
+    "friends": "一群朋友在圣托里尼的日落时分自拍",
+    "solo": "独自旅行者在罗马斗兽场附近拿着手机",
+    "onTheWay": "带着手机和行李箱的旅客站在机场落地窗旁",
+    "cultures": "旅行者在圣托里尼的行李箱旁使用手机"
+  },
   "nav": {
     "esimStore": "eSIM 商店",
     "destinations": "目的地",
@@ -293,7 +300,7 @@
     "oneSim": "每个订单限一张 SIM 卡。",
     "submit": "继续付款 · {total}",
     "submitting": "正在打开安全支付…",
-    "invalid": "请输入姓名和有效的电子邮箱。",
+    "invalid": "请输入您的姓名、有效的邮箱地址和电话号码。",
     "error": "出错了，请重试。",
     "faqTitle": "常见问题",
     "faq": {
@@ -317,7 +324,8 @@
       "twoA": "套餐可以叠加：各自保留自己的流量和到期日。{priority}",
       "returnsQ": "SIM 卡可以退货吗？",
       "returnsA": "{returns}"
-    }
+    },
+    "phoneLabel": "电话号码"
   },
   "meta": {
     "siteTitle": "SpeedNetRDC — 随处可用的即时 eSIM 流量",
@@ -655,7 +663,10 @@
       "emailPlaceholder": "you@example.com",
       "emailError": "请输入有效的电子邮箱。",
       "signedIn": "您已登录",
-      "change": "使用其他信息"
+      "change": "使用其他信息",
+      "phone": "电话号码",
+      "phonePlaceholder": "+86 138 0013 8000",
+      "phoneError": "请输入带国家代码的电话号码。"
     },
     "paymentStep": {
       "title": "付款",
@@ -665,7 +676,7 @@
       "legal": "继续即表示您同意我们的<terms>条款和条件</terms>及<refunds>退款政策</refunds>。我们如何使用您的数据，请阅读<privacy>隐私政策</privacy>。",
       "pay": "继续安全支付 · {total}",
       "errorPaused": "eSIM 暂时无法下单。我们很快恢复，请稍后再试。",
-      "errorDetails": "请输入有效的姓名和电子邮箱",
+      "errorDetails": "请输入您的姓名、有效的邮箱地址和电话号码。",
       "errorPlan": "未知套餐",
       "errorConsent": "请勾选方框，确认立即交付您的 eSIM。",
       "errorGeneric": "无法开始结账，请重试。",
@@ -687,15 +698,12 @@
       "validity": "有效期",
       "data": "流量",
       "price": "价格",
-      "taxes": "税费和手续费",
       "total": "合计",
       "footer": "加密结账 · 即时发送 · 退款申请：contact@speednetrdc.com",
       "addedTo": "添加到",
       "simEnding": "尾号 {last4} 的 SIM 卡",
       "chooseSim": "您的 SIM 卡（请选择）",
-      "plainTotal": "您一次性支付 {total}：套餐价格（{price}）加税费和手续费（{fees}）。",
-      "footerTopUp": "加密结账 · 几分钟内添加到您的 SIM 卡 · 退款申请：contact@speednetrdc.com",
-      "cartTotal": "您一次性支付 {total}：各套餐价格（{price}）加税费和手续费（{fees}）。"
+      "footerTopUp": "加密结账 · 几分钟内添加到您的 SIM 卡 · 退款申请：contact@speednetrdc.com"
     },
     "cancelled": {
       "title": "结账已取消",
@@ -1019,7 +1027,7 @@
     "close": "关闭帮助"
   },
   "consent": {
-    "title": "Cookie",
+    "title": "使用 Cookie，获得更好体验",
     "text": "我们希望使用 Meta（Facebook）Cookie 来衡量广告效果并向您展示相关广告。只有在您接受后，Meta 才会知道您浏览了哪些页面和套餐、购买了什么，以及经过加扰（哈希）处理的邮箱和账单国家。您可随时通过页面底部的“Cookie 设置”更改选择。",
     "textPartners": "我们希望使用广告和分析 Cookie 来衡量广告效果并向您展示相关广告。只有在您接受后，您浏览的页面和套餐以及购买内容的信息才会发送给 {partners}。",
     "textGoogleCookieless": "在您做出选择之前，Google 只会收到不使用 Cookie 的信号（不会设置任何 Cookie），用于统计广告的总体效果。",
@@ -1027,7 +1035,8 @@
     "textChange": "您可随时通过页面底部的“Cookie 设置”更改选择。",
     "accept": "接受",
     "reject": "拒绝",
-    "learnMore": "隐私政策"
+    "learnMore": "隐私政策",
+    "benefit": "接受后，我们可以为您展示适合行程的优惠，并持续改进 SpeedNetRDC。"
   },
   "topUpPicker": {
     "title": "要把套餐添加到哪张 SIM 卡？",
@@ -1217,7 +1226,7 @@
       "title": "确认接收优惠邮件",
       "text": "向 {email} 发送优惠和折扣信息？",
       "button": "是的，请发送优惠",
-      "done": "已完成。有优惠时我们会发邮件给您。",
+      "done": "已完成。您的 10% 折扣码正在发送到您的收件箱。",
       "error": "此链接已失效，请在我们的网站上重新订阅。"
     },
     "stop": {
@@ -1229,7 +1238,7 @@
     },
     "email": {
       "subject": "请确认：SpeedNetRDC 优惠订阅",
-      "body": "有人（希望是您本人）要求我们向此地址发送优惠和折扣信息。请点击下方按钮确认。",
+      "body": "有人（希望是您本人）要求我们向此地址发送优惠和折扣信息。请点击下方按钮确认，我们会发送 10% 折扣码给您。",
       "button": "确认",
       "ignore": "如果不是您本人，请忽略此邮件，我们不会再发送任何内容。",
       "code": "您的优惠码：{code}（结账时输入）。",
@@ -1240,8 +1249,28 @@
       "autoPlan": "您看过 {plan}。现在送您 {percent}% 折扣。",
       "autoGeneral": "下一个流量套餐送您 {percent}% 折扣。",
       "autoTerms": "您的优惠码：{code}。限用一次，{date} 前有效，适用于流量套餐（非全部套餐，不含 SIM 卡）。结账时输入即可。",
-      "autoButton": "查看套餐"
+      "autoButton": "查看套餐",
+      "remind1": "还在计划行程吗？您的流量套餐可享 {percent}% 优惠。",
+      "remind2": "您的 {percent}% 优惠码仍在等您使用",
+      "remind3": "最后机会：您的 {percent}% 优惠码即将到期",
+      "whyCheckout": "您收到此邮件，是因为您在 SpeedNetRDC 开始了一笔订单。"
+    },
+    "welcome": {
+      "title": "首次购买 eSIM 立减 10%",
+      "text": "加入我们的优惠名单，我们会通过邮件发送一次性 10% 折扣码。确认邮箱后即可领取。",
+      "email": "您的邮箱地址",
+      "button": "把 10% 折扣码发给我",
+      "close": "关闭",
+      "done": "快完成了！请查看收件箱并确认邮箱，确认后立即收到 10% 折扣码。",
+      "invalid": "请输入有效的邮箱地址。",
+      "error": "操作失败，请稍后再试。",
+      "note": "折扣码限用一次，10 天内有效，适用于流量套餐（非全部套餐，不含 SIM 卡）。您可随时取消订阅。",
+      "privacy": "隐私政策",
+      "noThanks": "不用了"
     }
+  },
+  "festive": {
+    "toggle": "开启或关闭雪花"
   },
   "homeRedesign": {
     "eyebrowHero": "覆盖 180 多个国家和地区的 eSIM 流量",

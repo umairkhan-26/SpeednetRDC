@@ -6,7 +6,7 @@ import { adminDateLocale } from "@/i18n/admin-locale";
 import { getPlanById } from "@/data/plans";
 import { routing } from "@/i18n/routing";
 import { sendOfferAction } from "@/lib/offers/admin-actions";
-import { AUTO_DELAY_HOURS, AUTO_PERCENT, AUTO_VALID_DAYS } from "@/lib/offers/auto";
+import { AUTO_PERCENT, AUTO_VALID_DAYS } from "@/lib/offers/auto";
 import { autoRunKey } from "@/lib/offers/tokens";
 import { SITE_URL } from "@/lib/site";
 import { dueForOffer, getCartCountries, getCartFigures, listSubscribers, OFFER_BATCH, OFFER_GAP_DAYS } from "@/lib/offers/repository";
@@ -89,7 +89,7 @@ export default async function AdminOffersPage({ searchParams }: { searchParams: 
 
       <section className="max-w-2xl space-y-2 rounded-2xl border border-line bg-white p-5">
         <h2 className="text-lg font-bold text-ink">{s("autoTitle")}</h2>
-        <p className="text-sm text-muted">{s("autoText", { percent: AUTO_PERCENT, hours: AUTO_DELAY_HOURS, days: AUTO_VALID_DAYS })}</p>
+        <p className="text-sm text-muted">{s("autoText", { percent: AUTO_PERCENT, days: AUTO_VALID_DAYS })}</p>
         <p className="text-sm font-medium text-ink">{s("autoSent", { count: subscribers.filter((p) => p.autoOfferAt).length })}</p>
         {key && (
           <>

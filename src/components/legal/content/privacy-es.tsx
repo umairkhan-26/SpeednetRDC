@@ -27,7 +27,7 @@ export default function PrivacyEs() {
       <H2>2. Qué recogemos y por qué</H2>
       <UL>
         <li>
-          <strong>Tu pedido:</strong> tu nombre, tu correo electrónico, el plan y el destino elegidos, el precio y la fecha del pedido, para
+          <strong>Tu pedido:</strong> tu nombre, tu correo electrónico, tu número de teléfono, el plan y el destino elegidos, el precio y la fecha del pedido, para
           venderte la eSIM o la tarjeta SIM, enviártela y conservar los registros que exige la ley. Base jurídica: ejecución de nuestro contrato contigo y
           obligaciones legales (contabilidad e impuestos).
         </li>

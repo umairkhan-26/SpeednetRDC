@@ -68,3 +68,17 @@ test("automatic offer codes: only while the order still earns €1", async () =>
   assert.equal(keepsProfit(1439, 1100), false);
   assert.equal(keepsProfit(1439, null), false);
 });
+
+test("reminders: next morning, day 4 and day 9, Brussels time", async () => {
+  const { dueReminder } = await import("../src/lib/offers/schedule.ts");
+  const at = (s) => new Date(s);
+  const start = at("2026-12-20T21:00:00Z"); // 22:00 in Brussels
+  assert.equal(dueReminder(0, start, null, at("2026-12-21T07:00:00Z")), null); // 08:00
+  assert.equal(dueReminder(0, start, null, at("2026-12-21T08:00:00Z")), 1); // 09:00
+  assert.equal(dueReminder(0, start, null, at("2026-12-21T11:00:00Z")), null); // noon
+  assert.equal(dueReminder(1, start, at("2026-12-21T08:00:00Z"), at("2026-12-23T08:00:00Z")), null);
+  assert.equal(dueReminder(1, start, at("2026-12-21T08:00:00Z"), at("2026-12-24T08:00:00Z")), 2);
+  assert.equal(dueReminder(2, start, at("2026-12-24T08:00:00Z"), at("2026-12-29T08:00:00Z")), 3);
+  assert.equal(dueReminder(3, start, null, at("2026-12-29T08:00:00Z")), null);
+  assert.equal(dueReminder(0, start, null, at("2027-01-05T08:00:00Z")), null); // too late
+});

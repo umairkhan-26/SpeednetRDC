@@ -845,7 +845,7 @@
     "range30": "30 days",
     "mapLabel": "World map of cart additions by visitor country",
     "autoTitle": "Automatic offer",
-    "autoText": "Sent once to each person, {hours} hours after they confirm, if they haven't bought: their own {percent}% code, usable once, valid {days} days. It doesn't apply to plans that would leave less than €1.",
+    "autoText": "Sent once to each person as soon as they confirm their email, if they haven't bought: their own {percent}% code, usable once, valid {days} days. It doesn't apply to plans that would leave less than €1.",
     "autoSent": "Sent so far: {count}",
     "autoCron": "It runs only when this command is set up as an hourly cron job in the hosting panel. Keep the line private."
   }

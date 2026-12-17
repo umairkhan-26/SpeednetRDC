@@ -7,6 +7,8 @@ import CursorTrail from "./CursorTrail";
 import CookieBanner from "@/components/consent/CookieBanner";
 import MetaPixel from "@/components/consent/MetaPixel";
 import AdTags from "@/components/consent/AdTags";
+import Snowfall from "@/components/festive/Snowfall";
+import WelcomeOffer from "@/components/offers/WelcomeOffer";
 import { legalPagesLive } from "@/lib/legal";
 
 export default function SiteChrome({
@@ -23,6 +25,8 @@ export default function SiteChrome({
       <Footer locale={locale} />
       <ChatBubble />
       <CursorTrail />
+      <Snowfall />
+      <WelcomeOffer />
       <MetaPixel />
       <AdTags />
       <CookieBanner privacyLink={legalPagesLive()} />

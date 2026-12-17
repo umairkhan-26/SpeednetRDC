@@ -8,6 +8,7 @@ export interface CheckoutPayload {
   items?: { planId: string; quantity: number }[];
   fullName: string;
   email: string;
+  phone: string;
   locale: string;
   /** The checkout's withdrawal-right consent box (only shown once the legal pages are live). */
   withdrawalConsent?: boolean;
@@ -60,6 +61,7 @@ export async function submitOrder(payload: CheckoutPayload): Promise<CheckoutSes
       ...(payload.items ? { items: payload.items } : { planId: payload.plan?.id }),
       fullName: payload.fullName,
       email: payload.email,
+      phone: payload.phone,
       locale: payload.locale,
       withdrawalConsent: payload.withdrawalConsent === true,
       ...(payload.meta ? { meta: payload.meta } : {}),

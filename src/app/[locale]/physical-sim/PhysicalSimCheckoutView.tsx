@@ -5,7 +5,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { CreditCard, Gift, MapPin, Package, Plane, ShoppingCart, Smartphone, Truck, Wifi } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { useNames } from "@/i18n/use-names";
-import { isValidEmail, isValidFullName } from "@/lib/validation";
+import { isValidEmail, isValidFullName, isValidPhone } from "@/lib/validation";
 import type { PhysicalSimPricing } from "@/lib/physical-sim";
 import HowSteps from "@/components/physical-sim/HowSteps";
 import { trackBeginCheckout } from "@/lib/tracking/events";
@@ -45,6 +45,7 @@ export default function PhysicalSimCheckoutView({
   const names = useNames();
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
+  const [phone, setPhone] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
 
@@ -65,14 +66,14 @@ export default function PhysicalSimCheckoutView({
 
   async function order(e: React.FormEvent) {
     e.preventDefault();
-    if (!isValidFullName(fullName) || !isValidEmail(email)) return setError(t("invalid"));
+    if (!isValidFullName(fullName) || !isValidEmail(email) || !isValidPhone(phone)) return setError(t("invalid"));
     setError(null);
     setSubmitting(true);
     try {
       const response = await fetch("/api/checkout/physical-sim", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ fullName, email, locale, useCoins: coins > 0 }),
+        body: JSON.stringify({ fullName, email, phone, locale, useCoins: coins > 0 }),
       });
       const body = await response.json().catch(() => null);
       if (!response.ok || !body?.url) {
@@ -189,6 +190,21 @@ export default function PhysicalSimCheckoutView({
                 className="w-full rounded-lg border border-line px-4 py-3 text-sm outline-none focus:border-orange"
               />
               <p className="mt-1 text-xs text-muted">{t("emailHint")}</p>
+            </div>
+            <div>
+              <label htmlFor="sim-phone" className="mb-1.5 block text-sm font-medium text-ink">
+                {t("phoneLabel")}
+              </label>
+              <input
+                id="sim-phone"
+                type="tel"
+                inputMode="tel"
+                dir="ltr"
+                value={phone}
+                onChange={(e) => setPhone(e.target.value)}
+                autoComplete="tel"
+                className="w-full rounded-lg border border-line px-4 py-3 text-sm outline-none focus:border-orange"
+              />
             </div>
             <p className="flex items-start gap-2 text-xs text-muted">
               <Wifi className="mt-0.5 size-3.5 shrink-0 text-orange" />

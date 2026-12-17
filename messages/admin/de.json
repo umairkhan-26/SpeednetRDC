@@ -845,7 +845,7 @@
     "range30": "30 Tage",
     "mapLabel": "Weltkarte der Warenkorb-Zugänge nach Land der Besucher",
     "autoTitle": "Automatisches Angebot",
-    "autoText": "Geht einmal an jede Person, {hours} Stunden nach der Bestätigung, falls sie nichts gekauft hat: ein eigener {percent}-%-Code, einmal einlösbar, {days} Tage gültig. Er gilt nicht für Tarife, bei denen weniger als 1 € übrig bliebe.",
+    "autoText": "Geht einmal an jede Person, sobald sie ihre E-Mail-Adresse bestätigt, falls sie nichts gekauft hat: ein eigener {percent}-%-Code, einmal einlösbar, {days} Tage gültig. Er gilt nicht für Tarife, bei denen weniger als 1 € übrig bliebe.",
     "autoSent": "Bisher gesendet: {count}",
     "autoCron": "Läuft nur, wenn dieser Befehl im Hosting-Panel als stündlicher Cronjob eingerichtet ist. Halten Sie die Zeile geheim."
   }

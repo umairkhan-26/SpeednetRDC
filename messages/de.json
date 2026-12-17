@@ -1,4 +1,11 @@
 {
+  "imageAlt": {
+    "hero": "Zwei Reisende mit Rucksäcken schauen vor verschneiten Bergen auf ein Handy",
+    "friends": "Freundesgruppe macht bei Sonnenuntergang ein Selfie auf Santorin",
+    "solo": "Alleinreisender mit Handy am Kolosseum in Rom",
+    "onTheWay": "Reisende mit Handy und Koffer am Fenster eines Flughafens",
+    "cultures": "Reisender nutzt sein Handy neben einem Koffer auf Santorin"
+  },
   "homeRedesign": {
     "eyebrowHero": "eSIM-Daten in über 180 Ländern",
     "statement": "Die Welt wartet auf Sie. <hl>Verbunden zu bleiben sollte der einfache Teil sein.</hl>",
@@ -363,7 +370,7 @@
     "oneSim": "Eine SIM-Karte pro Bestellung.",
     "submit": "Weiter zur Zahlung · {total}",
     "submitting": "Sichere Zahlung wird geöffnet …",
-    "invalid": "Geben Sie Ihren vollständigen Namen und eine gültige E-Mail-Adresse ein.",
+    "invalid": "Geben Sie Ihren vollständigen Namen, eine gültige E-Mail-Adresse und Ihre Telefonnummer ein.",
     "error": "Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut.",
     "faqTitle": "Fragen",
     "faq": {
@@ -387,7 +394,8 @@
       "twoA": "Tarife werden addiert: Jeder behält eigenes Volumen und Ablaufdatum. {priority}",
       "returnsQ": "Kann ich die SIM-Karte zurückgeben?",
       "returnsA": "{returns}"
-    }
+    },
+    "phoneLabel": "Telefonnummer"
   },
   "meta": {
     "siteTitle": "SpeedNetRDC — Sofortige eSIM-Daten, überall",
@@ -725,7 +733,10 @@
       "emailPlaceholder": "sie@beispiel.com",
       "emailError": "Geben Sie eine gültige E-Mail-Adresse ein.",
       "signedIn": "Sie sind angemeldet",
-      "change": "Andere Angaben verwenden"
+      "change": "Andere Angaben verwenden",
+      "phone": "Telefonnummer",
+      "phonePlaceholder": "+49 151 23456789",
+      "phoneError": "Geben Sie Ihre Telefonnummer mit Ländervorwahl ein."
     },
     "paymentStep": {
       "title": "Zahlung",
@@ -735,7 +746,7 @@
       "legal": "Mit dem Fortfahren akzeptieren Sie unsere <terms>AGB</terms> und <refunds>Erstattungsrichtlinie</refunds>. Wie wir Ihre Daten nutzen, steht in unserer <privacy>Datenschutzerklärung</privacy>.",
       "pay": "Weiter zur sicheren Zahlung · {total}",
       "errorPaused": "eSIM-Bestellungen sind vorübergehend nicht möglich. Wir sind bald zurück – bitte versuchen Sie es später.",
-      "errorDetails": "Gültigen Namen und E-Mail eingeben",
+      "errorDetails": "Geben Sie Ihren vollständigen Namen, eine gültige E-Mail-Adresse und Ihre Telefonnummer ein.",
       "errorPlan": "Unbekannter Tarif",
       "errorConsent": "Bitte bestätigen Sie die sofortige Lieferung Ihrer eSIM per Häkchen.",
       "errorGeneric": "Der Bezahlvorgang konnte nicht gestartet werden. Bitte erneut versuchen.",
@@ -757,15 +768,12 @@
       "validity": "Laufzeit",
       "data": "Daten",
       "price": "Preis",
-      "taxes": "Steuern & Gebühren",
       "total": "Gesamt",
       "footer": "Verschlüsselte Zahlung · Sofortige Lieferung · Erstattungen: contact@speednetrdc.com",
       "addedTo": "Hinzugefügt zu",
       "simEnding": "SIM mit Endziffern {last4}",
       "chooseSim": "Ihre SIM (auswählen)",
-      "plainTotal": "Sie zahlen {total} in einer Zahlung: Tarif ({price}) plus Steuern und Gebühren ({fees}).",
-      "footerTopUp": "Verschlüsselte Zahlung · In wenigen Minuten auf Ihrer SIM · Erstattungen: contact@speednetrdc.com",
-      "cartTotal": "Sie zahlen {total} in einer Zahlung: die Tarife ({price}) plus Steuern und Gebühren ({fees})."
+      "footerTopUp": "Verschlüsselte Zahlung · In wenigen Minuten auf Ihrer SIM · Erstattungen: contact@speednetrdc.com"
     },
     "cancelled": {
       "title": "Bezahlvorgang abgebrochen",
@@ -1089,7 +1097,7 @@
     "close": "Hilfe schließen"
   },
   "consent": {
-    "title": "Cookies",
+    "title": "Cookies für ein besseres Erlebnis",
     "text": "Wir möchten Cookies von Meta (Facebook) verwenden, um unsere Anzeigen zu messen und Ihnen relevante zu zeigen. Nur wenn Sie akzeptieren, erfährt Meta, welche Seiten und Tarife Sie ansehen und was Sie kaufen, samt E-Mail und Rechnungsland in verschlüsselter (gehashter) Form. Sie können Ihre Wahl jederzeit über „Cookie-Einstellungen“ unten auf der Seite ändern.",
     "textPartners": "Wir möchten Werbe- und Analyse-Cookies verwenden, um unsere Anzeigen zu messen und Ihnen relevante zu zeigen. Nur wenn Sie akzeptieren, werden Angaben zu den Seiten und Tarifen, die Sie ansehen, und zu Ihren Käufen an {partners} gesendet.",
     "textGoogleCookieless": "Bevor Sie wählen, erhält Google nur cookielose Signale (es werden keine Cookies gesetzt), um Anzeigenergebnisse insgesamt zu zählen.",
@@ -1097,7 +1105,8 @@
     "textChange": "Sie können Ihre Wahl jederzeit über „Cookie-Einstellungen“ unten auf der Seite ändern.",
     "accept": "Akzeptieren",
     "reject": "Ablehnen",
-    "learnMore": "Datenschutzerklärung"
+    "learnMore": "Datenschutzerklärung",
+    "benefit": "Wenn Sie zustimmen, können wir Ihnen passende Angebote für Ihre Reise zeigen und SpeedNetRDC für Sie weiter verbessern."
   },
   "topUpPicker": {
     "title": "Auf welche SIM soll dieser Tarif?",
@@ -1287,7 +1296,7 @@
       "title": "Angebots-E-Mails bestätigen",
       "text": "Angebote und Rabatte an {email} senden?",
       "button": "Ja, Angebote senden",
-      "done": "Erledigt. Wir schreiben Ihnen, wenn wir ein Angebot haben.",
+      "done": "Erledigt. Ihr 10-%-Code ist auf dem Weg in Ihr Postfach.",
       "error": "Dieser Link funktioniert nicht mehr. Bitte melden Sie sich auf unserer Website erneut an."
     },
     "stop": {
@@ -1299,7 +1308,7 @@
     },
     "email": {
       "subject": "Bitte bestätigen: Angebote von SpeedNetRDC",
-      "body": "Jemand, hoffentlich Sie, hat uns gebeten, Angebote und Rabatte an diese Adresse zu senden. Bestätigen Sie mit der Schaltfläche unten.",
+      "body": "Jemand, hoffentlich Sie, hat uns gebeten, Angebote und Rabatte an diese Adresse zu senden. Bestätigen Sie mit der Schaltfläche unten, dann senden wir Ihnen Ihren 10-%-Code.",
       "button": "Bestätigen",
       "ignore": "Falls Sie das nicht waren, ignorieren Sie diese E-Mail. Es wird nichts weiter gesendet.",
       "code": "Ihr Code: {code} (beim Bezahlen eingeben).",
@@ -1310,7 +1319,27 @@
       "autoPlan": "Sie haben sich {plan} angesehen. Hier sind {percent} % Rabatt für Sie.",
       "autoGeneral": "Hier sind {percent} % Rabatt auf Ihren nächsten Datentarif.",
       "autoTerms": "Ihr Code: {code}. Einmal einlösbar, bis {date}, für Datentarife (nicht alle, und nicht für SIM-Karten). Geben Sie ihn beim Bezahlen ein.",
-      "autoButton": "Tarif ansehen"
+      "autoButton": "Tarif ansehen",
+      "remind1": "Planen Sie noch Ihre Reise? Hier sind {percent} % Rabatt auf Ihren Datentarif.",
+      "remind2": "Ihr {percent}-%-Code wartet noch auf Sie",
+      "remind3": "Letzte Chance: Ihr {percent}-%-Code läuft bald ab",
+      "whyCheckout": "Sie erhalten diese E-Mail, weil Sie bei SpeedNetRDC eine Bestellung begonnen haben."
+    },
+    "welcome": {
+      "title": "10 % Rabatt auf Ihre erste eSIM",
+      "text": "Tragen Sie sich in unsere Angebotsliste ein und wir senden Ihnen per E-Mail einen einmaligen 10-%-Code. Bestätigen Sie Ihre E-Mail-Adresse und er gehört Ihnen.",
+      "email": "Ihre E-Mail-Adresse",
+      "button": "10-%-Code an mich senden",
+      "close": "Schließen",
+      "done": "Fast geschafft! Prüfen Sie Ihr Postfach und bestätigen Sie Ihre E-Mail-Adresse: Ihr 10-%-Code kommt gleich danach.",
+      "invalid": "Geben Sie eine gültige E-Mail-Adresse ein.",
+      "error": "Das hat nicht geklappt. Bitte versuchen Sie es später noch einmal.",
+      "note": "Der Code gilt einmal, 10 Tage lang, für Datentarife (nicht für jeden Tarif und nicht für SIM-Karten). Sie können sich jederzeit abmelden.",
+      "privacy": "Datenschutzerklärung",
+      "noThanks": "Nein, danke"
     }
+  },
+  "festive": {
+    "toggle": "Schnee ein- oder ausschalten"
   }
 }

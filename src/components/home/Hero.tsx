@@ -23,6 +23,7 @@ export default function Hero() {
   const tr = useTranslations("homeRedesign");
   const tSteps = useTranslations("home.steps");
   const tRegions = useTranslations("regions");
+  const tAlt = useTranslations("imageAlt");
   const names = useNames();
   const plan = heroPlan();
 
@@ -55,7 +56,7 @@ export default function Hero() {
           {/* The couple stands on the orange block, heads rising above it. */}
           <div className="absolute inset-x-[4%] bottom-0 h-[62%] rounded-[2.5rem] bg-gradient-to-br from-orange-soft to-orange" />
           <div className="absolute inset-x-[4%] bottom-0 top-0 overflow-hidden rounded-b-[2.5rem]">
-            <Image src="/home/hero-mountain-couple.webp" alt="" fill priority quality={90} sizes="(min-width: 1024px) 60vw, 150vw" className="object-cover object-[42%_bottom]" />
+            <Image src="/home/hero-mountain-couple.webp" alt={tAlt("hero")} fill priority quality={90} sizes="(min-width: 1024px) 60vw, 150vw" className="object-cover object-[42%_bottom]" />
           </div>
 
           <div className="absolute -start-2 top-[18%] flex items-center gap-2.5 rounded-full bg-white py-2 pe-4 ps-2 text-sm font-medium text-ink shadow-[0_12px_32px_-12px_rgba(10,10,10,0.3)] motion-safe:animate-float">

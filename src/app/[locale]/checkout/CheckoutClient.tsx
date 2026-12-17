@@ -28,7 +28,7 @@ import { legalPagesLive } from "@/lib/legal";
 import { hasConsent } from "@/lib/consent";
 import { readMetaBrowserIds, trackMeta } from "@/lib/meta/pixel";
 import { trackBeginCheckout } from "@/lib/tracking/events";
-import { isValidEmail, isValidFullName } from "@/lib/validation";
+import { isValidEmail, isValidFullName, isValidPhone } from "@/lib/validation";
 import type { Plan } from "@/lib/types";
 import type { SocialProvider } from "@/lib/customer/social/providers";
 
@@ -36,7 +36,7 @@ import type { SocialProvider } from "@/lib/customer/social/providers";
 // unrecognised shows the generic "couldn't start checkout" message.
 const API_ERRORS: Record<string, string> = {
   [ESIM_CHECKOUT_PAUSED_ERROR]: "errorPaused",
-  "Enter a valid name and email address": "errorDetails",
+  "Enter a valid name, email address and phone number": "errorDetails",
   "Unknown plan": "errorPlan",
   "Please tick the box to confirm immediate delivery of your eSIM.": "errorConsent",
   "Adding a plan to an existing SIM isn't available yet.": "errorTopUpUnavailable",
@@ -69,7 +69,7 @@ export default function CheckoutClient({
 }) {
   const t = useTranslations("checkout");
   const locale = useLocale();
-  const { plan, fullName: typedName, email: typedEmail, mode, topUpIccid, setAccountDetails } = useCheckoutStore();
+  const { plan, fullName: typedName, email: typedEmail, mode, topUpIccid, setAccountDetails, phone, setPhone } = useCheckoutStore();
   const [editingAccount, setEditingAccount] = useState(false);
   const [showErrors, setShowErrors] = useState(false);
   const [withdrawalConsent, setWithdrawalConsent] = useState(false);
@@ -134,7 +134,7 @@ export default function CheckoutClient({
       document.getElementById("checkout-plan")?.scrollIntoView({ behavior: "smooth", block: "start" });
       return;
     }
-    const invalid = !isValidFullName(fullName) ? "checkout-name" : !isValidEmail(email) ? "checkout-email" : null;
+    const invalid = !isValidFullName(fullName) ? "checkout-name" : !isValidEmail(email) ? "checkout-email" : !isValidPhone(phone) ? "checkout-phone" : null;
     if (invalid) {
       document.getElementById(invalid)?.focus();
       return;
@@ -147,7 +147,7 @@ export default function CheckoutClient({
       trackBeginCheckout({ contentId: first.plan.id, contentName: count > 1 ? `${count} eSIMs` : first.plan.name, value: totals.total, currency: "EUR" });
       const meta = hasConsent("meta") ? { consent: true as const, ...readMetaBrowserIds() } : undefined;
       const what = fromCart ? { items: items.map((i) => ({ planId: i.plan.id, quantity: i.quantity })) } : { plan: first.plan, topUpIccid: isTopUp ? topUpIccid : null };
-      const session = await submitOrder({ ...what, fullName, email, locale, withdrawalConsent, meta, promoCode: promo?.code, referralCode: rewards.referralCode, useCoins: coins > 0 });
+      const session = await submitOrder({ ...what, fullName, email, phone, locale, withdrawalConsent, meta, promoCode: promo?.code, referralCode: rewards.referralCode, useCoins: coins > 0 });
       // So the payment-success page knows to empty the cart.
       try {
         if (fromCart) sessionStorage.setItem(CART_CHECKOUT_KEY, "1");
@@ -184,6 +184,8 @@ export default function CheckoutClient({
             fullName={fullName}
             email={email}
             onChange={setAccountDetails}
+            phone={phone}
+            onPhoneChange={setPhone}
             showErrors={showErrors}
             signIn={customer ? null : { providers, checkout: { planId: fromCart ? "" : items[0].plan.id, topUp: isTopUp, cart: fromCart }, failedProvider }}
           />

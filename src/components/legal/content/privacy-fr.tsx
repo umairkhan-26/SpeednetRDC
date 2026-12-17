@@ -26,7 +26,7 @@ export default function PrivacyFr() {
       <H2>2. Ce que nous collectons et pourquoi</H2>
       <UL>
         <li>
-          <strong>Votre commande :</strong> votre nom, votre adresse e-mail, le forfait et la destination choisis, le prix et la date de la
+          <strong>Votre commande :</strong> votre nom, votre adresse e-mail, votre numéro de téléphone, le forfait et la destination choisis, le prix et la date de la
           commande — pour vous vendre l’eSIM ou la carte SIM, vous l’envoyer et conserver les documents exigés par la loi. Base légale : exécution de notre
           contrat avec vous et nos obligations légales (comptabilité et fiscalité).
         </li>

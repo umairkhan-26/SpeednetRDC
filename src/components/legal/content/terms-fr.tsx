@@ -58,8 +58,7 @@ export default function TermsFr() {
       <H2>3. Commandes et paiement</H2>
       <UL>
         <li>
-          Les prix sont indiqués en euros. Le prix du forfait et la ligne « Taxes et frais » affichés au paiement forment le total que vous
-          payez ; le total de la page de paiement est définitif et inclut la TVA lorsqu’elle s’applique. Vous payez la totalité au moment de
+          Les prix sont indiqués en euros. Le total affiché à la commande est le montant que vous payez. Il est définitif et inclut la TVA lorsqu’elle s’applique. Vous payez la totalité au moment de
           la commande, via notre prestataire de paiement, Stripe.
         </li>
         <li>

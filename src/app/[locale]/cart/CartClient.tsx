@@ -94,16 +94,6 @@ export default function CartClient() {
 
         <aside className="h-max rounded-2xl border border-line bg-white p-5 sm:p-6 lg:sticky lg:top-24">
           <p className="text-xs font-semibold uppercase tracking-wide text-muted">{summary("title")}</p>
-          <div className="mt-4 space-y-2 text-sm">
-            <p className="flex justify-between gap-4">
-              <span className="text-muted">{summary("price")}</span>
-              <span className="font-medium text-ink">{names.price(totals.subtotal)}</span>
-            </p>
-            <p className="flex justify-between gap-4">
-              <span className="text-muted">{summary("taxes")}</span>
-              <span className="font-medium text-ink">{names.price(totals.taxesAndFees)}</span>
-            </p>
-          </div>
           <div className="mt-4 flex items-center justify-between border-t border-line pt-4">
             <span className="font-semibold text-ink">{summary("total")}</span>
             <span className="text-xl font-bold text-orange">{names.price(totals.total)}</span>

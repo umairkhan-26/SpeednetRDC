@@ -32,6 +32,8 @@ export interface CheckoutOrder {
   countryCode: string;
   customerName: string;
   customerEmail: string;
+  /** Missing on orders placed before checkout asked for it. */
+  customerPhone?: string | null;
   amountEur: number;
   status: PaymentStatus;
   stripeCheckoutSessionId: string | null;
@@ -77,6 +79,7 @@ interface OrderRow extends RowDataPacket {
   country_code: string;
   customer_name: string;
   customer_email: string;
+  customer_phone?: string | null;
   amount_eur: string;
   status: PaymentStatus;
   stripe_checkout_session_id: string | null;
@@ -127,6 +130,7 @@ function toCheckoutOrder(row: OrderRow): CheckoutOrder {
     countryCode: row.country_code,
     customerName: row.customer_name,
     customerEmail: row.customer_email,
+    customerPhone: row.customer_phone ?? null,
     amountEur: Number(row.amount_eur),
     status: row.status,
     stripeCheckoutSessionId: row.stripe_checkout_session_id,
@@ -167,6 +171,7 @@ export async function createPendingOrder(input: {
   countryCode: string;
   customerName: string;
   customerEmail: string;
+  customerPhone: string;
   amountEur: number;
   locale: string;
   /** For a top-up: the ICCID of the customer's existing SIM (already verified). */
@@ -203,6 +208,7 @@ export async function createPendingOrder(input: {
          VALUES (?, ?, ?, ?, ?, ?, ?, 'pending', ?, ?, ?)`,
         values
       );
+  await recordPhone(result.insertId, input.customerPhone);
   const planCostEur = getPlanCostEur(input.planId);
   await recordPlanCost(result.insertId, planCostEur);
   return {
@@ -213,6 +219,7 @@ export async function createPendingOrder(input: {
     countryCode: input.countryCode,
     customerName: input.customerName,
     customerEmail: input.customerEmail,
+    customerPhone: input.customerPhone,
     amountEur: input.amountEur,
     status: "pending",
     stripeCheckoutSessionId: null,
@@ -243,6 +250,16 @@ export async function createPendingOrder(input: {
     trackingNumber: null,
     createdAt: now.toISOString(),
   };
+}
+
+/** Saves the buyer's phone number. Never throws: it must not block a sale. */
+async function recordPhone(orderId: number, phone: string): Promise<void> {
+  try {
+    const pool = await getPool();
+    await pool.query("UPDATE orders SET customer_phone = ? WHERE id = ?", [phone, orderId]);
+  } catch (error) {
+    console.error(`[checkout] Couldn't record the phone number for order ${orderId}:`, error instanceof Error ? error.message : error);
+  }
 }
 
 /** Saves the plan's current wholesale cost on the order. Never throws: it must not block a sale. */
@@ -593,6 +610,7 @@ export async function markProvisioningFailed(orderId: number): Promise<void> {
 export async function createPhysicalSimOrder(input: {
   customerName: string;
   customerEmail: string;
+  customerPhone: string;
   amountEur: number;
   shippingEur: number;
   locale: string;
@@ -606,6 +624,7 @@ export async function createPhysicalSimOrder(input: {
      VALUES (?, 'Physical SIM card', 'Worldwide', 'WW', ?, ?, ?, 'pending', ?, ?, ?, 'physical_sim', ?)`,
     [input.includedPlanId, input.customerName, input.customerEmail, input.amountEur, newAccessToken(), input.locale, toMySQLDateTime(new Date()), input.shippingEur]
   );
+  await recordPhone(result.insertId, input.customerPhone);
   const order = await getOrderById(result.insertId);
   if (!order) throw new Error("Physical SIM order not found after insert");
   return order;

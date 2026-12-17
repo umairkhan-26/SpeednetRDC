@@ -25,7 +25,7 @@ export default function PrivacyNl() {
       <H2>2. Wat we verzamelen en waarom</H2>
       <UL>
         <li>
-          <strong>Je bestelling:</strong> je naam, e-mailadres, het gekozen pakket en de bestemming, de prijs en de besteldatum: om je de eSIM
+          <strong>Je bestelling:</strong> je naam, e-mailadres, telefoonnummer, het gekozen pakket en de bestemming, de prijs en de besteldatum: om je de eSIM
           of simkaart te verkopen, te bezorgen en de wettelijk verplichte administratie bij te houden. Rechtsgrond: uitvoering van onze
           overeenkomst met jou en onze wettelijke verplichtingen (boekhouding en belastingen).
         </li>

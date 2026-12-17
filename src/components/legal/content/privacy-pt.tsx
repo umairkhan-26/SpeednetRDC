@@ -27,7 +27,7 @@ export default function PrivacyPt() {
       <H2>2. O que recolhemos e porquê</H2>
       <UL>
         <li>
-          <strong>A sua encomenda:</strong> o seu nome, o seu e-mail, o plano e o destino escolhidos, o preço e a data da encomenda, para lhe
+          <strong>A sua encomenda:</strong> o seu nome, o seu e-mail, o seu número de telefone, o plano e o destino escolhidos, o preço e a data da encomenda, para lhe
           vender a eSIM ou o cartão SIM, fazer-lhe o envio e conservar os registos exigidos por lei. Fundamento jurídico: execução do nosso contrato consigo e
           obrigações legais (contabilidade e impostos).
         </li>

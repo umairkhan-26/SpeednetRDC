@@ -845,7 +845,7 @@
     "range30": "30 dagen",
     "mapLabel": "Wereldkaart van winkelwagentoevoegingen per land van de bezoeker",
     "autoTitle": "Automatische aanbieding",
-    "autoText": "Eén keer per persoon, {hours} uur na de bevestiging, als er niets gekocht is: een eigen code van {percent}%, één keer te gebruiken, {days} dagen geldig. Niet geldig op bundels die minder dan € 1 zouden overlaten.",
+    "autoText": "Eén keer per persoon, zodra die het e-mailadres bevestigt, als er niets gekocht is: een eigen code van {percent}%, één keer te gebruiken, {days} dagen geldig. Niet geldig op bundels die minder dan € 1 zouden overlaten.",
     "autoSent": "Tot nu toe verzonden: {count}",
     "autoCron": "Werkt alleen als deze opdracht elk uur als cronjob in het hostingpaneel is ingesteld. Houd de regel privé."
   }

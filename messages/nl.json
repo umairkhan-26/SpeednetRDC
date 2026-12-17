@@ -1,4 +1,11 @@
 {
+  "imageAlt": {
+    "hero": "Twee reizigers met rugzakken kijken op een telefoon voor besneeuwde bergen",
+    "friends": "Groep vrienden maakt een selfie op Santorini bij zonsondergang",
+    "solo": "Soloreiziger met een telefoon bij het Colosseum in Rome",
+    "onTheWay": "Reiziger met telefoon en koffer bij een raam op de luchthaven",
+    "cultures": "Reiziger gebruikt zijn telefoon naast een koffer op Santorini"
+  },
   "nav": {
     "esimStore": "eSIM-winkel",
     "destinations": "Bestemmingen",
@@ -293,7 +300,7 @@
     "oneSim": "Eén simkaart per bestelling.",
     "submit": "Verder naar betalen · {total}",
     "submitting": "Beveiligde betaling openen…",
-    "invalid": "Voer je volledige naam en een geldig e-mailadres in.",
+    "invalid": "Vul je volledige naam, een geldig e-mailadres en je telefoonnummer in.",
     "error": "Er ging iets mis. Probeer het opnieuw.",
     "faqTitle": "Vragen",
     "faq": {
@@ -317,7 +324,8 @@
       "twoA": "Pakketten stapelen: elk behoudt zijn eigen data en vervaldatum. {priority}",
       "returnsQ": "Kan ik de simkaart terugsturen?",
       "returnsA": "{returns}"
-    }
+    },
+    "phoneLabel": "Telefoonnummer"
   },
   "meta": {
     "siteTitle": "SpeedNetRDC — Direct eSIM-data, overal",
@@ -655,7 +663,10 @@
       "emailPlaceholder": "jij@voorbeeld.com",
       "emailError": "Voer een geldig e-mailadres in.",
       "signedIn": "Je bent ingelogd",
-      "change": "Andere gegevens gebruiken"
+      "change": "Andere gegevens gebruiken",
+      "phone": "Telefoonnummer",
+      "phonePlaceholder": "+32 470 12 34 56",
+      "phoneError": "Vul je telefoonnummer in, met landcode."
     },
     "paymentStep": {
       "title": "Betaling",
@@ -665,7 +676,7 @@
       "legal": "Door verder te gaan ga je akkoord met onze <terms>algemene voorwaarden</terms> en ons <refunds>terugbetalingsbeleid</refunds>. Lees in ons <privacy>privacybeleid</privacy> hoe we je gegevens gebruiken.",
       "pay": "Verder naar veilig betalen · {total}",
       "errorPaused": "eSIM-bestellingen zijn tijdelijk niet mogelijk. We zijn snel terug: probeer het later opnieuw.",
-      "errorDetails": "Voer een geldige naam en e-mailadres in",
+      "errorDetails": "Vul je volledige naam, een geldig e-mailadres en je telefoonnummer in.",
       "errorPlan": "Onbekend pakket",
       "errorConsent": "Vink het vakje aan om de onmiddellijke levering van je eSIM te bevestigen.",
       "errorGeneric": "Afrekenen kon niet starten. Probeer het opnieuw.",
@@ -687,15 +698,12 @@
       "validity": "Geldigheid",
       "data": "Data",
       "price": "Prijs",
-      "taxes": "Belastingen en kosten",
       "total": "Totaal",
       "footer": "Versleuteld afrekenen · Directe levering · Terugbetalingen: contact@speednetrdc.com",
       "addedTo": "Toegevoegd aan",
       "simEnding": "Simkaart eindigend op {last4}",
       "chooseSim": "Je simkaart (kies ze)",
-      "plainTotal": "Je betaalt {total} in één keer: het pakket ({price}) plus belastingen en kosten ({fees}).",
-      "footerTopUp": "Versleuteld afrekenen · Binnen enkele minuten op je simkaart · Terugbetalingen: contact@speednetrdc.com",
-      "cartTotal": "Je betaalt {total} in één keer: de abonnementen ({price}) plus belastingen en kosten ({fees})."
+      "footerTopUp": "Versleuteld afrekenen · Binnen enkele minuten op je simkaart · Terugbetalingen: contact@speednetrdc.com"
     },
     "cancelled": {
       "title": "Betaling geannuleerd",
@@ -1019,7 +1027,7 @@
     "close": "Hulp sluiten"
   },
   "consent": {
-    "title": "Cookies",
+    "title": "Cookies voor een betere ervaring",
     "text": "We willen graag cookies van Meta (Facebook) gebruiken om onze advertenties te meten en je relevante advertenties te tonen. Alleen als je accepteert, verneemt Meta welke pagina’s en pakketten je bekijkt en wat je koopt, met je e-mailadres en factuurland in versleutelde (gehashte) vorm. Wijzig je keuze wanneer je wilt via “Cookie-instellingen” onderaan de pagina.",
     "textPartners": "We willen graag advertentie- en analysecookies gebruiken om onze advertenties te meten en je relevante advertenties te tonen. Alleen als je accepteert, worden gegevens over de pagina’s en pakketten die je bekijkt en over wat je koopt doorgestuurd naar {partners}.",
     "textGoogleCookieless": "Voordat je kiest, ontvangt Google alleen signalen zonder cookies (er worden geen cookies geplaatst) om advertentieresultaten in totaal te tellen.",
@@ -1027,7 +1035,8 @@
     "textChange": "Wijzig je keuze wanneer je wilt via “Cookie-instellingen” onderaan de pagina.",
     "accept": "Accepteren",
     "reject": "Weigeren",
-    "learnMore": "Privacybeleid"
+    "learnMore": "Privacybeleid",
+    "benefit": "Accepteer ze en we kunnen je aanbiedingen tonen die bij je reis passen en SpeedNetRDC voor je blijven verbeteren."
   },
   "topUpPicker": {
     "title": "Op welke simkaart moet dit pakket?",
@@ -1217,7 +1226,7 @@
       "title": "Bevestig je aanbiedingsmails",
       "text": "Aanbiedingen en kortingen sturen naar {email}?",
       "button": "Ja, stuur mij aanbiedingen",
-      "done": "Klaar. We mailen je als we een aanbieding hebben.",
+      "done": "Klaar. Je 10%-code is onderweg naar je inbox.",
       "error": "Deze link werkt niet meer. Meld je opnieuw aan op onze website."
     },
     "stop": {
@@ -1229,7 +1238,7 @@
     },
     "email": {
       "subject": "Bevestig: aanbiedingen van SpeedNetRDC",
-      "body": "Iemand, hopelijk jij, vroeg ons om aanbiedingen en kortingen naar dit adres te sturen. Bevestig met de knop hieronder.",
+      "body": "Iemand, hopelijk jij, vroeg ons om aanbiedingen en kortingen naar dit adres te sturen. Bevestig met de knop hieronder en we sturen je 10%-code.",
       "button": "Bevestigen",
       "ignore": "Was jij dit niet, negeer deze e-mail dan. Er wordt niets meer gestuurd.",
       "code": "Je code: {code} (invullen bij het afrekenen).",
@@ -1240,8 +1249,28 @@
       "autoPlan": "Je bekeek {plan}. Hier is {percent}% korting voor je.",
       "autoGeneral": "Hier is {percent}% korting op je volgende databundel.",
       "autoTerms": "Je code: {code}. Eén keer te gebruiken, tot en met {date}, op databundels (niet op alle, en niet op simkaarten). Vul hem in bij het afrekenen.",
-      "autoButton": "Bekijk de bundel"
+      "autoButton": "Bekijk de bundel",
+      "remind1": "Nog bezig met je reisplannen? Hier is {percent}% korting op je databundel.",
+      "remind2": "Je code voor {percent}% korting wacht nog op je",
+      "remind3": "Laatste kans: je code voor {percent}% korting verloopt bijna",
+      "whyCheckout": "Je krijgt deze mail omdat je een bestelling bent begonnen bij SpeedNetRDC."
+    },
+    "welcome": {
+      "title": "10% korting op je eerste eSIM",
+      "text": "Meld je aan voor onze aanbiedingen en we mailen je een eenmalige code voor 10% korting. Bevestig je e-mailadres en de code is van jou.",
+      "email": "Je e-mailadres",
+      "button": "Stuur me mijn 10%-code",
+      "close": "Sluiten",
+      "done": "Bijna klaar! Check je inbox en bevestig je e-mailadres: je 10%-code komt direct daarna.",
+      "invalid": "Vul een geldig e-mailadres in.",
+      "error": "Dat is niet gelukt. Probeer het later opnieuw.",
+      "note": "De code is één keer te gebruiken, 10 dagen lang, op databundels (niet op alle, en niet op simkaarten). Je kunt je op elk moment afmelden.",
+      "privacy": "Privacybeleid",
+      "noThanks": "Nee, bedankt"
     }
+  },
+  "festive": {
+    "toggle": "Sneeuw aan- of uitzetten"
   },
   "homeRedesign": {
     "eyebrowHero": "eSIM-data in 180+ landen",
