@@ -4,7 +4,7 @@ import { getGlobalPlans, getPlanById } from "@/data/plans";
 import Testimonials from "@/components/reviews/Testimonials";
 import { getTranslations } from "next-intl/server";
 import { getNames } from "@/i18n/get-names";
-import { pageMetadata, pageUrls } from "@/i18n/metadata";
+import { pageMetadata } from "@/i18n/metadata";
 import PlanDetailView from "@/components/plans/PlanDetailView";
 import { isEsimCheckoutEnabled } from "@/lib/checkout/availability";
 import { isTopUpEnabled } from "@/lib/topup";
@@ -21,8 +21,9 @@ export async function generateMetadata({
   if (!plan) return pageMetadata(locale, "planFallback");
   const names = await getNames(locale);
   const title = `${names.planName(plan)} — SpeedNetRDC`;
-  if (plan.scope !== "global") return { title };
-  return { title, ...(await pageUrls(locale, `/global-plans/${plan.id}`)) };
+  // Plan pages stay out of search results (the plans list is the one to find);
+  // links on them are still followed. No canonical or hreflang: they would contradict noindex.
+  return { title, robots: { index: false, follow: true } };
 }
 
 export default async function GlobalPlanDetailPage({

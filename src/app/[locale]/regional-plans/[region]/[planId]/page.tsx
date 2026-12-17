@@ -5,7 +5,7 @@ import Testimonials from "@/components/reviews/Testimonials";
 import { getRegionBySlug } from "@/data/regions";
 import { getTranslations } from "next-intl/server";
 import { getNames } from "@/i18n/get-names";
-import { pageMetadata, pageUrls } from "@/i18n/metadata";
+import { pageMetadata } from "@/i18n/metadata";
 import PlanDetailView from "@/components/plans/PlanDetailView";
 import { isEsimCheckoutEnabled } from "@/lib/checkout/availability";
 import { isTopUpEnabled } from "@/lib/topup";
@@ -18,13 +18,14 @@ export async function generateMetadata({
 }: {
   params: Promise<{ region: string; planId: string; locale: string }>;
 }): Promise<Metadata> {
-  const { region, planId, locale } = await params;
+  const { planId, locale } = await params;
   const plan = getPlanById(planId);
   if (!plan) return pageMetadata(locale, "planFallback");
   const names = await getNames(locale);
   const title = `${names.planName(plan)} — SpeedNetRDC`;
-  if (plan.scope !== "regional" || plan.regionSlug !== region) return { title };
-  return { title, ...(await pageUrls(locale, `/regional-plans/${region}/${plan.id}`)) };
+  // Plan pages stay out of search results (the region page is the one to find);
+  // links on them are still followed. No canonical or hreflang: they would contradict noindex.
+  return { title, robots: { index: false, follow: true } };
 }
 
 export default async function RegionalPlanDetailPage({
