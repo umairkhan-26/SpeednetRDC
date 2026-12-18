@@ -74,7 +74,13 @@
     "headerCta": "Obtenir mon eSIM",
     "menuPopular": "Destinations populaires",
     "menuAllCountries": "Tous les pays",
-    "menuCheckout": "Commander"
+    "menuCheckout": "Commander",
+    "videoEyebrow": "Comment ça marche",
+    "videoTitle": "Nouveau avec l'eSIM ? Voyez comment en <hl>acheter et utiliser</hl> une",
+    "videoSubtitle": "Vous ne savez pas comment acheter une eSIM ni comment elle fonctionne ? Regardez cette courte vidéo : choisissez votre forfait, payez, installez et connectez-vous.",
+    "videoUnmute": "Activer le son",
+    "videoMute": "Couper le son",
+    "videoLabel": "Vidéo : comment fonctionne SpeedNetRDC"
   },
   "nav": {
     "esimStore": "Boutique eSIM",

@@ -1341,6 +1341,12 @@
     "headerCta": "Koop eSIM",
     "menuPopular": "Populaire bestemmingen",
     "menuAllCountries": "Alle landen",
-    "menuCheckout": "Afrekenen"
+    "menuCheckout": "Afrekenen",
+    "videoEyebrow": "Zo werkt het",
+    "videoTitle": "Nieuw met eSIM? Zo <hl>koop en gebruik</hl> je er een",
+    "videoSubtitle": "Weet je niet hoe je een eSIM koopt of hoe het werkt? Bekijk deze korte video: kies je pakket, betaal, installeer en ga online.",
+    "videoUnmute": "Geluid aan",
+    "videoMute": "Geluid uit",
+    "videoLabel": "Video: zo werkt SpeedNetRDC"
   }
 }

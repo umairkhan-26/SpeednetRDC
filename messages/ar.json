@@ -1341,6 +1341,12 @@
     "headerCta": "احصل على eSIM",
     "menuPopular": "وجهات رائجة",
     "menuAllCountries": "كل الدول",
-    "menuCheckout": "إتمام الشراء"
+    "menuCheckout": "إتمام الشراء",
+    "videoEyebrow": "كيف يعمل",
+    "videoTitle": "جديد على eSIM؟ شاهد كيف <hl>تشتريها وتستخدمها</hl>",
+    "videoSubtitle": "لا تعرف كيف تشتري eSIM أو كيف تعمل؟ شاهد هذا الفيديو القصير: اختر باقتك، ادفع، ثبّت الشريحة واتصل بالإنترنت.",
+    "videoUnmute": "تشغيل الصوت",
+    "videoMute": "كتم الصوت",
+    "videoLabel": "فيديو: كيف يعمل SpeedNetRDC"
   }
 }

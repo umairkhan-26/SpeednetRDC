@@ -1341,6 +1341,12 @@
     "headerCta": "Ottieni la tua eSIM",
     "menuPopular": "Destinazioni popolari",
     "menuAllCountries": "Tutti i paesi",
-    "menuCheckout": "Pagamento"
+    "menuCheckout": "Pagamento",
+    "videoEyebrow": "Come funziona",
+    "videoTitle": "Nuovo alle eSIM? Scopri come <hl>acquistarla e usarla</hl>",
+    "videoSubtitle": "Non sai come acquistare una eSIM o come funziona? Guarda questo breve video: scegli il piano, paga, installa e connettiti.",
+    "videoUnmute": "Attiva audio",
+    "videoMute": "Disattiva audio",
+    "videoLabel": "Video: come funziona SpeedNetRDC"
   }
 }

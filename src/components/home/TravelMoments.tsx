@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 import { clsx } from "clsx";
 import Eyebrow from "@/components/ui/Eyebrow";
 import Reveal from "@/components/ui/Reveal";
+import ExplainerVideo from "./ExplainerVideo";
 
 /** One editorial photo with a small label, no heavy overlay. */
 function Moment({ src, alt, label, className, imgClass, sizes, delay = 0, labelTop = false }: { src: string; alt: string; label: string; className: string; imgClass?: string; sizes: string; delay?: number; labelTop?: boolean }) {
@@ -27,6 +28,15 @@ export default function TravelMoments() {
   return (
     <section className="container-page py-16 sm:py-24">
       <div className="grid gap-5 md:grid-cols-12 md:gap-6">
+        <Reveal className="md:col-span-5 md:self-center md:pb-10">
+          <Eyebrow>{t("videoEyebrow")}</Eyebrow>
+          <h2 className="mt-4 text-4xl font-light tracking-tight text-ink sm:text-5xl">{t.rich("videoTitle", { hl })}</h2>
+          <p className="mt-4 max-w-sm text-ink/65">{t("videoSubtitle")}</p>
+        </Reveal>
+        <Reveal className="aspect-video md:col-span-7">
+          <ExplainerVideo />
+        </Reveal>
+
         <Reveal className="md:col-span-5 md:self-end md:pb-10">
           <Eyebrow>{t("tripsEyebrow")}</Eyebrow>
           <h2 className="mt-4 text-4xl font-light tracking-tight text-ink sm:text-5xl">{t.rich("momentsTitle", { hl })}</h2>

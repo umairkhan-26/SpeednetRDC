@@ -74,7 +74,13 @@
     "headerCta": "Get your eSIM",
     "menuPopular": "Popular destinations",
     "menuAllCountries": "All countries",
-    "menuCheckout": "Checkout"
+    "menuCheckout": "Checkout",
+    "videoEyebrow": "How it works",
+    "videoTitle": "New to eSIMs? See how to <hl>buy and use</hl> one",
+    "videoSubtitle": "Not sure how to buy an eSIM or how it works? Watch this short video: pick your plan, pay, install and get online.",
+    "videoUnmute": "Unmute",
+    "videoMute": "Mute",
+    "videoLabel": "Video: how SpeedNetRDC works"
   },
   "nav": {
     "esimStore": "eSIM Store",

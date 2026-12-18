@@ -1341,6 +1341,12 @@
     "headerCta": "eSIMを購入",
     "menuPopular": "人気の渡航先",
     "menuAllCountries": "すべての国と地域",
-    "menuCheckout": "ご購入手続き"
+    "menuCheckout": "ご購入手続き",
+    "videoEyebrow": "ご利用の流れ",
+    "videoTitle": "eSIMは初めて？<hl>購入から使い方</hl>まで",
+    "videoSubtitle": "eSIMの買い方や仕組みがわからない方へ。短い動画で、プランの選び方、お支払い、インストール、接続までご覧ください。",
+    "videoUnmute": "音声をオン",
+    "videoMute": "ミュート",
+    "videoLabel": "動画：SpeedNetRDCのしくみ"
   }
 }

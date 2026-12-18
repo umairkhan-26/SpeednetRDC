@@ -1341,6 +1341,12 @@
     "headerCta": "获取 eSIM",
     "menuPopular": "热门目的地",
     "menuAllCountries": "所有国家和地区",
-    "menuCheckout": "结账"
+    "menuCheckout": "结账",
+    "videoEyebrow": "使用方法",
+    "videoTitle": "第一次用 eSIM？看看如何<hl>购买和使用</hl>",
+    "videoSubtitle": "不知道怎么购买 eSIM，或它如何运作？看这段短视频：选择套餐、付款、安装并上网。",
+    "videoUnmute": "开启声音",
+    "videoMute": "静音",
+    "videoLabel": "视频：SpeedNetRDC 如何使用"
   }
 }

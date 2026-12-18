@@ -19,31 +19,25 @@ export default async function HowItWorksPage({ params }: { params: Promise<{ loc
   const videoName = locale === "fr" ? "explainer-fr" : "explainer-en";
   return (
     <div>
-      <section className="mx-auto mt-2 w-[calc(100%-1.5rem)] max-w-[84rem] overflow-hidden rounded-[2.5rem] sm:w-[calc(100%-3rem)] mb-6 bg-ink py-16 sm:py-24">
-        <div className="container-page flex flex-col items-center gap-5 text-center">
-          <h1 className="max-w-2xl text-4xl font-light tracking-tight text-white sm:text-6xl">
-            {t.rich("title", { accent: (chunks) => <span className="text-orange">{chunks}</span> })}
-          </h1>
-          <p className="max-w-lg text-white/70">{t("subtitle")}</p>
+      {/* The video sits in the dark box. Plain browser controls: play, volume and mute, fullscreen; nothing plays until the visitor presses play. */}
+      <section className="mx-auto mt-2 w-[calc(100%-1.5rem)] max-w-[84rem] overflow-hidden rounded-[2.5rem] sm:w-[calc(100%-3rem)] mb-6 bg-ink py-8 sm:py-14">
+        <div className="container-page flex flex-col items-center gap-6 text-center">
+          <h1 className="sr-only">{t.rich("title", { accent: (chunks) => chunks })}</h1>
+          <video
+            key={videoName}
+            className="aspect-video w-full max-w-4xl rounded-3xl bg-black shadow-lg"
+            controls
+            playsInline
+            preload="none"
+            poster={`/video/${videoName}.jpg`}
+            aria-label={t("videoLabel")}
+          >
+            <source src={`/video/${videoName}.mp4`} type="video/mp4" />
+          </video>
           <LinkButton href="/esim-store" size="lg">
             {t("explore")} <ArrowRight className="size-4 rtl:-scale-x-100" />
           </LinkButton>
         </div>
-      </section>
-
-      {/* Plain browser controls: play, volume and mute, fullscreen. Nothing plays until the visitor presses play. */}
-      <section className="container-page pb-6">
-        <video
-          key={videoName}
-          className="mx-auto aspect-video w-full max-w-4xl rounded-3xl bg-ink shadow-lg"
-          controls
-          playsInline
-          preload="none"
-          poster={`/video/${videoName}.jpg`}
-          aria-label={t("videoLabel")}
-        >
-          <source src={`/video/${videoName}.mp4`} type="video/mp4" />
-        </video>
       </section>
 
       <StepsSection />

@@ -1341,6 +1341,12 @@
     "headerCta": "eSIM 구매하기",
     "menuPopular": "인기 여행지",
     "menuAllCountries": "모든 국가",
-    "menuCheckout": "결제"
+    "menuCheckout": "결제",
+    "videoEyebrow": "이용 방법",
+    "videoTitle": "eSIM이 처음이신가요? <hl>구매와 사용</hl> 방법을 확인하세요",
+    "videoSubtitle": "eSIM을 어떻게 사는지, 어떻게 작동하는지 모르시나요? 짧은 영상으로 요금제 선택, 결제, 설치, 연결까지 확인해 보세요.",
+    "videoUnmute": "소리 켜기",
+    "videoMute": "음소거",
+    "videoLabel": "영상: SpeedNetRDC 이용 방법"
   }
 }
