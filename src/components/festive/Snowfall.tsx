@@ -36,6 +36,9 @@ interface Flake {
   speed: number;
   sway: number;
   phase: number;
+  /** Drawn as a small six-armed snowflake that turns slowly; otherwise a tiny dot. */
+  star: boolean;
+  spin: number;
 }
 
 /**
@@ -59,15 +62,21 @@ export default function Snowfall() {
     let width = window.innerWidth;
     let height = window.innerHeight;
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const count = Math.round(Math.min(90, Math.max(35, width / 18)));
-    const make = (spread: boolean): Flake => ({
-      x: Math.random() * width,
-      y: spread ? Math.random() * height : -10,
-      radius: 1.5 + Math.random() * 2.8,
-      speed: 0.35 + Math.random() * 0.9,
-      sway: 0.3 + Math.random() * 0.7,
-      phase: Math.random() * Math.PI * 2,
-    });
+    // A light sprinkle: a handful of flakes, not a blizzard.
+    const count = Math.round(Math.min(26, Math.max(10, width / 60)));
+    const make = (spread: boolean): Flake => {
+      const star = Math.random() < 0.45;
+      return {
+        x: Math.random() * width,
+        y: spread ? Math.random() * height : -10,
+        radius: star ? 3 + Math.random() * 2.5 : 0.9 + Math.random() * 0.9,
+        speed: 0.3 + Math.random() * 0.45,
+        sway: 0.3 + Math.random() * 0.7,
+        phase: Math.random() * Math.PI * 2,
+        star,
+        spin: (Math.random() - 0.5) * 0.01,
+      };
+    };
     const flakes = Array.from({ length: count }, () => make(true));
 
     function resize() {
@@ -87,18 +96,34 @@ export default function Snowfall() {
     function draw() {
       time += 0.016;
       ctx!.clearRect(0, 0, width, height);
-      // Pale blue, solid flakes: they show on the white page and on dark areas.
-      ctx!.fillStyle = "rgba(186,212,244,0.9)";
+      // Pale blue: visible on the white page and on dark areas.
+      ctx!.fillStyle = "rgba(170,200,238,0.85)";
+      ctx!.strokeStyle = "rgba(170,200,238,0.9)";
+      ctx!.lineWidth = 1;
+      ctx!.lineCap = "round";
       for (let i = 0; i < flakes.length; i++) {
         const f = flakes[i];
-        f.y += f.speed * (0.6 + f.radius / 4);
-        f.x += Math.sin(time * f.sway + f.phase) * 0.45;
+        f.y += f.speed;
+        f.x += Math.sin(time * f.sway + f.phase) * 0.3;
         if (f.y > height + 10) flakes[i] = make(false);
         else if (f.x < -10) f.x = width + 10;
         else if (f.x > width + 10) f.x = -10;
-        ctx!.beginPath();
-        ctx!.arc(f.x, f.y, f.radius, 0, Math.PI * 2);
-        ctx!.fill();
+        if (f.star) {
+          const turn = time * f.spin * 60 + f.phase;
+          ctx!.beginPath();
+          for (let a = 0; a < 3; a++) {
+            const angle = turn + (a * Math.PI) / 3;
+            const dx = Math.cos(angle) * f.radius;
+            const dy = Math.sin(angle) * f.radius;
+            ctx!.moveTo(f.x - dx, f.y - dy);
+            ctx!.lineTo(f.x + dx, f.y + dy);
+          }
+          ctx!.stroke();
+        } else {
+          ctx!.beginPath();
+          ctx!.arc(f.x, f.y, f.radius, 0, Math.PI * 2);
+          ctx!.fill();
+        }
       }
       frame = requestAnimationFrame(draw);
     }
