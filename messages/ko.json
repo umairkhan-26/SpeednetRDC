@@ -1348,5 +1348,15 @@
     "videoUnmute": "소리 켜기",
     "videoMute": "음소거",
     "videoLabel": "영상: SpeedNetRDC 이용 방법"
+  },
+  "blog": {
+    "title": "여행 가이드",
+    "subtitle": "여행 중에도 온라인을 유지하는 간단한 팁.",
+    "read": "가이드 읽기",
+    "all": "모든 가이드",
+    "seePlans": "요금제 보기",
+    "checkPhone": "휴대폰 확인",
+    "faq": "자주 묻는 질문",
+    "draft": "초안"
   }
 }

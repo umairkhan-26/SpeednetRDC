@@ -7,6 +7,7 @@ import { POPULAR_COUNTRIES } from "@/data/popular-countries";
 import { bestSellingCountries } from "@/lib/popular-destinations";
 import { COMPANY, legalPagesLive } from "@/lib/legal";
 import { SOCIAL_LINKS, SUPPORT_EMAIL } from "@/lib/contact";
+import { getPosts } from "@/content/blog";
 import CookieSettingsButton from "@/components/consent/CookieSettingsButton";
 import { enabledVendors } from "@/lib/tracking/vendors";
 import LanguageSwitcher from "./LanguageSwitcher";
@@ -58,10 +59,13 @@ export default async function Footer({ locale }: { locale: AppLocale }) {
     { label: tNav("regionalPlans"), href: "/regional-plans" },
     { label: t("globalEsim"), href: "/global-plans" },
   ];
+  const tBlog = await getTranslations({ locale, namespace: "blog" });
   const help = [
     { label: t("helpCenter"), href: "/help" },
     { label: tNav("myEsims"), href: "/account" },
     { label: t("reviews"), href: "/reviews" },
+    // Only languages that have a guide get the link.
+    ...(getPosts(locale).length > 0 ? [{ label: tBlog("title"), href: "/blog" }] : []),
   ];
 
   const showCookieSettings = enabledVendors().length > 0;

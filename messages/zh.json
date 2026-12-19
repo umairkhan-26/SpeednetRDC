@@ -1348,5 +1348,15 @@
     "videoUnmute": "开启声音",
     "videoMute": "静音",
     "videoLabel": "视频：SpeedNetRDC 如何使用"
+  },
+  "blog": {
+    "title": "旅行指南",
+    "subtitle": "让您在旅途中保持在线的简单建议。",
+    "read": "阅读指南",
+    "all": "全部指南",
+    "seePlans": "查看套餐",
+    "checkPhone": "检查您的手机",
+    "faq": "常见问题",
+    "draft": "草稿"
   }
 }

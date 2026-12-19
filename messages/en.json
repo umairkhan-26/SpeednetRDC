@@ -1348,5 +1348,15 @@
   },
   "festive": {
     "toggle": "Turn the snow on or off"
+  },
+  "blog": {
+    "title": "Travel guides",
+    "subtitle": "Simple advice for staying online when you travel.",
+    "read": "Read the guide",
+    "all": "All guides",
+    "seePlans": "See the plans",
+    "checkPhone": "Check your phone",
+    "faq": "Common questions",
+    "draft": "Draft"
   }
 }

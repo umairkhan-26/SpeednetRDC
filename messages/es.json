@@ -1348,5 +1348,15 @@
     "videoUnmute": "Activar sonido",
     "videoMute": "Silenciar",
     "videoLabel": "Vídeo: cómo funciona SpeedNetRDC"
+  },
+  "blog": {
+    "title": "Guías de viaje",
+    "subtitle": "Consejos sencillos para estar conectado cuando viajas.",
+    "read": "Leer la guía",
+    "all": "Todas las guías",
+    "seePlans": "Ver los planes",
+    "checkPhone": "Comprobar tu móvil",
+    "faq": "Preguntas frecuentes",
+    "draft": "Borrador"
   }
 }

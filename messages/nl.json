@@ -1348,5 +1348,15 @@
     "videoUnmute": "Geluid aan",
     "videoMute": "Geluid uit",
     "videoLabel": "Video: zo werkt SpeedNetRDC"
+  },
+  "blog": {
+    "title": "Reisgidsen",
+    "subtitle": "Eenvoudige tips om online te blijven op reis.",
+    "read": "Lees de gids",
+    "all": "Alle gidsen",
+    "seePlans": "Bekijk de bundels",
+    "checkPhone": "Controleer je telefoon",
+    "faq": "Veelgestelde vragen",
+    "draft": "Concept"
   }
 }

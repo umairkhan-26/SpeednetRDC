@@ -1348,5 +1348,15 @@
   },
   "festive": {
     "toggle": "Activer ou désactiver la neige"
+  },
+  "blog": {
+    "title": "Guides de voyage",
+    "subtitle": "Des conseils simples pour rester connecté en voyage.",
+    "read": "Lire le guide",
+    "all": "Tous les guides",
+    "seePlans": "Voir les forfaits",
+    "checkPhone": "Vérifier mon téléphone",
+    "faq": "Questions fréquentes",
+    "draft": "Brouillon"
   }
 }

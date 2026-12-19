@@ -1348,5 +1348,15 @@
   },
   "festive": {
     "toggle": "Schnee ein- oder ausschalten"
+  },
+  "blog": {
+    "title": "Reiseratgeber",
+    "subtitle": "Einfache Tipps, um auf Reisen online zu bleiben.",
+    "read": "Ratgeber lesen",
+    "all": "Alle Ratgeber",
+    "seePlans": "Tarife ansehen",
+    "checkPhone": "Handy prüfen",
+    "faq": "Häufige Fragen",
+    "draft": "Entwurf"
   }
 }
