@@ -50,3 +50,29 @@ export function esimProduct(args: { name: string; description: string; url: stri
     },
   };
 }
+
+/** A travel guide. `path` is the page's path after the site address, with its language. */
+export function blogPosting(args: { title: string; summary: string; path: string; locale: string; date: string; image: string }): Record<string, unknown> {
+  const brand = { "@type": "Organization", name: "SpeedNetRDC", url: SITE_URL };
+  return {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: args.title,
+    description: args.summary,
+    inLanguage: args.locale,
+    datePublished: args.date,
+    image: `${SITE_URL}${args.image}`,
+    mainEntityOfPage: `${SITE_URL}${args.path}`,
+    author: brand,
+    publisher: brand,
+  };
+}
+
+/** The questions and answers shown on a page. */
+export function faqPage(items: { question: string; answer: string }[]): Record<string, unknown> {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: items.map((item) => ({ "@type": "Question", name: item.question, acceptedAnswer: { "@type": "Answer", text: item.answer } })),
+  };
+}

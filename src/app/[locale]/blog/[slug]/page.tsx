@@ -9,7 +9,7 @@ import PlanCard from "@/components/plans/PlanCard";
 import { getPost, postLocales } from "@/content/blog";
 import { blogMetadata } from "@/content/blog/metadata";
 import { getPlansForCountry } from "@/data/plans";
-import { breadcrumbs, JsonLd } from "@/lib/jsonld";
+import { blogPosting, breadcrumbs, faqPage, JsonLd } from "@/lib/jsonld";
 
 type Params = { params: Promise<{ locale: string; slug: string }> };
 
@@ -38,6 +38,8 @@ export default async function BlogPostPage({ params }: Params) {
   return (
     <article className="py-10">
       <JsonLd data={breadcrumbs(locale, [{ name: t("title"), path: "/blog" }, { name: text.title, path: `/blog/${slug}` }])} />
+      <JsonLd data={blogPosting({ title: text.title, summary: text.summary, path: `/${locale}/blog/${slug}`, locale, date: post.date, image: post.image })} />
+      <JsonLd data={faqPage(text.faq)} />
       <div className="container-page">
         <div className="mx-auto max-w-3xl">
           <Link href="/blog" className="text-sm font-semibold text-orange hover:underline">{t("all")}</Link>
