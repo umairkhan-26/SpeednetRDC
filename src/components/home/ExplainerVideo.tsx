@@ -57,10 +57,10 @@ export default function ExplainerVideo() {
         onClick={toggle}
         aria-label={muted ? t("videoUnmute") : t("videoMute")}
         aria-pressed={!muted}
-        className="absolute bottom-4 end-4 inline-flex items-center gap-2 rounded-full bg-white/95 px-3.5 py-2 text-sm font-medium text-ink shadow-md transition hover:bg-white"
+        className="absolute bottom-2 end-2 inline-flex items-center gap-2 rounded-full bg-white/95 p-2 sm:bottom-4 sm:end-4 sm:px-3.5 text-sm font-medium text-ink shadow-md transition hover:bg-white"
       >
         {muted ? <VolumeX className="size-4" aria-hidden /> : <Volume2 className="size-4" aria-hidden />}
-        {muted ? t("videoUnmute") : t("videoMute")}
+        <span className="max-sm:hidden">{muted ? t("videoUnmute") : t("videoMute")}</span>
       </button>
     </div>
   );
