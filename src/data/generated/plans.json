@@ -1027,7 +1027,7 @@
     "regionSlug": "asia",
     "zone": "asia-plus",
     "zoneName": "Asia Plus",
-    "name": "Asia Plus 500MB / 1 Days",
+    "name": "Asia Plus 500MB / 1 Day",
     "countriesIncluded": [
       "Azerbaijan",
       "Bangladesh",
@@ -1930,7 +1930,6 @@
       "Anguilla",
       "Albania",
       "Andorra",
-      "Netherlands Antilles",
       "United Arab Emirates",
       "Argentina",
       "Antigua and Barbuda",
@@ -2125,7 +2124,6 @@
       "Anguilla",
       "Albania",
       "Andorra",
-      "Netherlands Antilles",
       "United Arab Emirates",
       "Argentina",
       "Antigua and Barbuda",
@@ -2320,7 +2318,6 @@
       "Anguilla",
       "Albania",
       "Andorra",
-      "Netherlands Antilles",
       "United Arab Emirates",
       "Argentina",
       "Antigua and Barbuda",
@@ -2515,7 +2512,6 @@
       "Anguilla",
       "Albania",
       "Andorra",
-      "Netherlands Antilles",
       "United Arab Emirates",
       "Argentina",
       "Antigua and Barbuda",
@@ -2711,7 +2707,6 @@
       "Anguilla",
       "Albania",
       "Andorra",
-      "Netherlands Antilles",
       "United Arab Emirates",
       "Argentina",
       "Antigua and Barbuda",
@@ -2906,7 +2901,6 @@
       "Anguilla",
       "Albania",
       "Andorra",
-      "Netherlands Antilles",
       "United Arab Emirates",
       "Argentina",
       "Antigua and Barbuda",
@@ -3101,7 +3095,6 @@
       "Anguilla",
       "Albania",
       "Andorra",
-      "Netherlands Antilles",
       "United Arab Emirates",
       "Argentina",
       "Antigua and Barbuda",
@@ -3296,7 +3289,6 @@
       "Anguilla",
       "Albania",
       "Andorra",
-      "Netherlands Antilles",
       "United Arab Emirates",
       "Argentina",
       "Antigua and Barbuda",
@@ -3491,7 +3483,6 @@
       "Anguilla",
       "Albania",
       "Andorra",
-      "Netherlands Antilles",
       "United Arab Emirates",
       "Argentina",
       "Antigua and Barbuda",
@@ -3686,7 +3677,6 @@
       "Anguilla",
       "Albania",
       "Andorra",
-      "Netherlands Antilles",
       "United Arab Emirates",
       "Argentina",
       "Antigua and Barbuda",
@@ -3881,7 +3871,6 @@
       "Anguilla",
       "Albania",
       "Andorra",
-      "Netherlands Antilles",
       "United Arab Emirates",
       "Argentina",
       "Antigua and Barbuda",
@@ -4421,7 +4410,7 @@
     "regionSlug": "asia",
     "zone": "asia",
     "zoneName": "Asia",
-    "name": "Asia 1GB / 1 Days",
+    "name": "Asia 1GB / 1 Day",
     "countriesIncluded": [
       "China",
       "Hong Kong",
@@ -5900,7 +5889,6 @@
     "countriesIncluded": [
       "Aruba",
       "Anguilla",
-      "Netherlands Antilles",
       "Antigua and Barbuda",
       "Bonaire",
       "Bahamas",
@@ -5945,7 +5933,6 @@
     "countriesIncluded": [
       "Aruba",
       "Anguilla",
-      "Netherlands Antilles",
       "Antigua and Barbuda",
       "Bonaire",
       "Bahamas",
@@ -5990,7 +5977,6 @@
     "countriesIncluded": [
       "Aruba",
       "Anguilla",
-      "Netherlands Antilles",
       "Antigua and Barbuda",
       "Bonaire",
       "Bahamas",
@@ -6035,7 +6021,6 @@
     "countriesIncluded": [
       "Aruba",
       "Anguilla",
-      "Netherlands Antilles",
       "Antigua and Barbuda",
       "Bonaire",
       "Bahamas",
@@ -6080,7 +6065,6 @@
     "countriesIncluded": [
       "Aruba",
       "Anguilla",
-      "Netherlands Antilles",
       "Antigua and Barbuda",
       "Bonaire",
       "Bahamas",
@@ -6125,7 +6109,6 @@
     "countriesIncluded": [
       "Aruba",
       "Anguilla",
-      "Netherlands Antilles",
       "Antigua and Barbuda",
       "Bonaire",
       "Bahamas",
@@ -9250,7 +9233,7 @@
     "hotspot": true,
     "scope": "country",
     "countrySlug": "france",
-    "name": "France 7GB / 1 Days",
+    "name": "France 7GB / 1 Day",
     "countriesIncluded": [
       "France"
     ]
@@ -17804,7 +17787,7 @@
     "hotspot": true,
     "scope": "country",
     "countrySlug": "turkey",
-    "name": "Turkey 7GB / 1 Days",
+    "name": "Turkey 7GB / 1 Day",
     "countriesIncluded": [
       "Turkey"
     ],
@@ -17957,7 +17940,7 @@
     "hotspot": true,
     "scope": "country",
     "countrySlug": "uae",
-    "name": "United Arab Emirates 7GB / 1 Days",
+    "name": "United Arab Emirates 7GB / 1 Day",
     "countriesIncluded": [
       "United Arab Emirates"
     ]
@@ -18093,7 +18076,7 @@
     "hotspot": true,
     "scope": "country",
     "countrySlug": "united-kingdom",
-    "name": "United Kingdom 7GB / 1 Days",
+    "name": "United Kingdom 7GB / 1 Day",
     "countriesIncluded": [
       "United Kingdom"
     ]
@@ -18412,7 +18395,7 @@
     "hotspot": true,
     "scope": "country",
     "countrySlug": "united-states",
-    "name": "United States 7GB / 1 Days",
+    "name": "United States 7GB / 1 Day",
     "countriesIncluded": [
       "United States"
     ]
@@ -18769,7 +18752,6 @@
       "Anguilla",
       "Albania",
       "Andorra",
-      "Netherlands Antilles",
       "United Arab Emirates",
       "Argentina",
       "Armenia",
@@ -18988,7 +18970,6 @@
       "Anguilla",
       "Albania",
       "Andorra",
-      "Netherlands Antilles",
       "United Arab Emirates",
       "Argentina",
       "Armenia",
@@ -19207,7 +19188,6 @@
       "Anguilla",
       "Albania",
       "Andorra",
-      "Netherlands Antilles",
       "United Arab Emirates",
       "Argentina",
       "Armenia",
@@ -19426,7 +19406,6 @@
       "Anguilla",
       "Albania",
       "Andorra",
-      "Netherlands Antilles",
       "United Arab Emirates",
       "Argentina",
       "Armenia",
@@ -19646,7 +19625,6 @@
       "Anguilla",
       "Albania",
       "Andorra",
-      "Netherlands Antilles",
       "United Arab Emirates",
       "Argentina",
       "Armenia",
@@ -19865,7 +19843,6 @@
       "Anguilla",
       "Albania",
       "Andorra",
-      "Netherlands Antilles",
       "United Arab Emirates",
       "Argentina",
       "Armenia",
@@ -20084,7 +20061,6 @@
       "Anguilla",
       "Albania",
       "Andorra",
-      "Netherlands Antilles",
       "United Arab Emirates",
       "Argentina",
       "Armenia",
@@ -20304,7 +20280,6 @@
       "Anguilla",
       "Albania",
       "Andorra",
-      "Netherlands Antilles",
       "United Arab Emirates",
       "Argentina",
       "Armenia",

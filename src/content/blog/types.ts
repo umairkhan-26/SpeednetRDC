@@ -2,7 +2,13 @@ export type BlogBlock =
   | { h2: string }
   | { p: string }
   | { list: string[] }
-  | { steps: string[] };
+  | { steps: string[] }
+  /** The places one regional product covers, read from the plan data. */
+  | { coverage: string }
+  /** Links to every country of a region that has its own plans, with its lowest price. */
+  | { ownPlans: string }
+  /** Links to the named countries, with their lowest price. */
+  | { destinations: string[] };
 
 export type BlogText = {
   title: string;
@@ -21,6 +27,8 @@ export type BlogPost = {
   image: string;
   /** Country page whose plans are listed under the text, with today's prices. */
   countrySlug?: string;
+  /** A region whose multi-country plans are listed under the text. */
+  regionSlug?: import("@/lib/types").RegionSlug;
   /** Only the languages listed here get the post; the others are sent to the first. */
   text: { en: BlogText } & Partial<Record<string, BlogText>>;
 };

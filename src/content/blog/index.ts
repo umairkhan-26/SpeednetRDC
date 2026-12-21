@@ -1,7 +1,8 @@
 import type { BlogPost } from "./types";
+import { caribbeanEsim } from "./esim-caribbean";
 import { dominicanRepublicEsim } from "./esim-dominican-republic";
 
-const POSTS: BlogPost[] = [dominicanRepublicEsim];
+const POSTS: BlogPost[] = [caribbeanEsim, dominicanRepublicEsim];
 
 const visible = (post: BlogPost) => post.published || process.env.NODE_ENV !== "production";
 

@@ -8,7 +8,9 @@ import Accordion from "@/components/ui/Accordion";
 import PlanCard from "@/components/plans/PlanCard";
 import { getPost, postLocales } from "@/content/blog";
 import { blogMetadata } from "@/content/blog/metadata";
-import { getPlansForCountry } from "@/data/plans";
+import { countries } from "@/data/countries";
+import { getPlansForCountry, getPlansForRegion } from "@/data/plans";
+import { getNames } from "@/i18n/get-names";
 import { blogPosting, breadcrumbs, faqPage, JsonLd } from "@/lib/jsonld";
 
 type Params = { params: Promise<{ locale: string; slug: string }> };
@@ -32,7 +34,11 @@ export default async function BlogPostPage({ params }: Params) {
   if (!text) redirect(`/en/blog/${slug}`);
 
   const t = await getTranslations({ locale, namespace: "blog" });
-  const plans = post.countrySlug ? getPlansForCountry(post.countrySlug).sort((a, b) => a.price - b.price) : [];
+  const names = await getNames(locale);
+  const plans = [
+    ...(post.countrySlug ? getPlansForCountry(post.countrySlug) : []),
+    ...(post.regionSlug ? getPlansForRegion(post.regionSlug) : []),
+  ].sort((a, b) => a.price - b.price);
   const date = new Intl.DateTimeFormat(formatTag(locale), { dateStyle: "long", timeZone: "UTC" }).format(new Date(post.date));
 
   return (
@@ -56,6 +62,31 @@ export default async function BlogPostPage({ params }: Params) {
             {text.body.map((block, i) => {
               if ("h2" in block) return <h2 key={i} className="pt-4 text-2xl font-semibold text-ink">{block.h2}</h2>;
               if ("p" in block) return <p key={i}>{block.p}</p>;
+              if ("coverage" in block) {
+                const places = getPlansForRegion(post.regionSlug!).find((plan) => plan.zone === block.coverage)?.countriesIncluded ?? [];
+                return <p key={i} className="rounded-2xl border border-line bg-white p-5 text-sm">{names.list(names.countryList(places))}</p>;
+              }
+              if ("ownPlans" in block || "destinations" in block) {
+                const own = countries
+                  .filter((country) => ("destinations" in block ? block.destinations.includes(country.slug) : country.region === block.ownPlans))
+                  .flatMap((country) => {
+                    const prices = getPlansForCountry(country.slug).map((plan) => plan.price);
+                    return prices.length ? [{ slug: country.slug, label: names.country(country), from: Math.min(...prices) }] : [];
+                  })
+                  .sort((a, b) => a.label.localeCompare(b.label, locale));
+                return (
+                  <ul key={i} className="grid gap-2 sm:grid-cols-2">
+                    {own.map((item) => (
+                      <li key={item.slug}>
+                        <Link href={`/destinations/${item.slug}`} className="flex justify-between gap-3 rounded-xl border border-line bg-white px-4 py-2.5 text-sm hover:border-orange">
+                          <span className="font-semibold text-ink">{item.label}</span>
+                          <span className="text-orange">{names.price(item.from)}</span>
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                );
+              }
               const List = "steps" in block ? "ol" : "ul";
               const items = "steps" in block ? block.steps : block.list;
               return (

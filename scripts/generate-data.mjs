@@ -36,7 +36,9 @@ for (const [zone, additions] of Object.entries(ZONE_ADDITIONS)) {
 // Transatel's grid can repeat rows in a zone's list (WORLD ends with five
 // countries a second time): list and count every country once.
 for (const [zone, members] of Object.entries(zones)) {
-  zones[zone] = [...new Map(members.map((c) => [c.code, c])).values()];
+  // The grid still lists the Netherlands Antilles, dissolved in 2010. Its islands
+  // (Curaçao, Bonaire, Sint Maarten) are in the same lists under their own names.
+  zones[zone] = [...new Map(members.filter((c) => c.code !== "ANT").map((c) => [c.code, c])).values()];
 }
 
 // -- Existing 32 hand-curated countries keep their existing slug/photo/tagline/speed. --
@@ -225,6 +227,10 @@ const FOLD_INTO_COUNTRY = {
   "ISLE OF MAN + CHANNEL ISLANDS": "GBR", // spelled this way since the 27 Oct 2026 grid
 };
 
+function daysLabel(days) {
+  return days === 1 ? "1 Day" : `${days} Days`;
+}
+
 function dataLabel(gb, unlimited) {
   return unlimited ? "Unlimited" : gb < 1 ? `${Math.round(gb * 1000)}MB` : `${gb}GB`;
 }
@@ -308,7 +314,7 @@ for (const p of plans) {
       scope: "global",
       regionSlug: "global",
       globalTier,
-      name: `${globalTier === "budget" ? "Global" : "Global Plus"} ${dataLabel(resolvedGb, resolvedGb === null)} / ${validityDays} Days`,
+      name: `${globalTier === "budget" ? "Global" : "Global Plus"} ${dataLabel(resolvedGb, resolvedGb === null)} / ${daysLabel(validityDays)}`,
       countriesIncluded: zones[zoneKey].map((c) => c.name),
     });
     continue;
@@ -324,7 +330,7 @@ for (const p of plans) {
       regionSlug,
       zone: area.zone,
       zoneName: area.name,
-      name: `${area.name} ${dataLabel(resolvedGb, resolvedGb === null)} / ${validityDays} Days`,
+      name: `${area.name} ${dataLabel(resolvedGb, resolvedGb === null)} / ${daysLabel(validityDays)}`,
       countriesIncluded: areaCountries(area),
     });
     continue;
@@ -348,7 +354,7 @@ for (const p of plans) {
       countrySlug: slug,
       zone: "isle-of-man-channel-islands",
       zoneName: "Isle of Man & Channel Islands",
-      name: `Isle of Man & Channel Islands ${dataLabel(resolvedGb, resolvedGb === null)} / ${validityDays} Days`,
+      name: `Isle of Man & Channel Islands ${dataLabel(resolvedGb, resolvedGb === null)} / ${daysLabel(validityDays)}`,
       countriesIncluded: ["Isle of Man", "Jersey", "Guernsey"],
     });
     continue;
@@ -357,7 +363,7 @@ for (const p of plans) {
     ...base,
     scope: "country",
     countrySlug: slug,
-    name: `${countryName} ${dataLabel(resolvedGb, resolvedGb === null)} / ${validityDays} Days`,
+    name: `${countryName} ${dataLabel(resolvedGb, resolvedGb === null)} / ${daysLabel(validityDays)}`,
     countriesIncluded: [countryName],
   });
 }
