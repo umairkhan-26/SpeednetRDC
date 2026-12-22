@@ -721,7 +721,7 @@
     "subtitle": "Ask customers for a review, then publish what they write. A review appears on the website only after you publish it.",
     "request": {
       "title": "Ask for reviews by email",
-      "explain": "Customers who paid at least 3 days ago and received their eSIM, top-up or SIM card. Each address is asked once, in the language they bought in. Everyone gets the same links: never offer anything for a review.",
+      "explain": "Customers who paid at least 3 days ago and received their eSIM, top-up or SIM card. Each address is asked once, in the language they bought in, and gets one reminder 4 days later if they haven’t written a review. This happens automatically for new orders; the button below also covers older customers. Everyone gets the same links: never offer anything for a review.",
       "eligible": "{count, plural, one {# customer can be asked} other {# customers can be asked}}",
       "asked": "Already asked: {count}",
       "optedOut": "Asked us to stop: {count}",
@@ -733,7 +733,7 @@
       "emailOff": "Email isn’t configured, so nothing can be sent.",
       "secretMissing": "CUSTOMER_SESSION_SECRET isn’t set, so private review links can’t be made.",
       "googleSet": "Google review link is set: the email asks for a review on the website and on Google.",
-      "googleMissing": "No Google review link yet: the email asks for a website review only. Add GOOGLE_REVIEW_URL in Hostinger and redeploy before sending, as each customer is asked only once.",
+      "googleMissing": "The Google button opens our Google listing’s search page, where people press “Write a review”. For a direct “Write a review” window, add GOOGLE_REVIEW_URL in Hostinger (Google Business Profile → Ask for reviews → copy the link) and redeploy.",
       "preview": "See the email",
       "subject": "Subject:",
       "sendTest": "Send this example to my email",
@@ -874,5 +874,53 @@
     "missing": "Order not found.",
     "protected": "A paid order is an accounting record and can’t be deleted. Archive it instead.",
     "linked": "This order is linked to other records (a SIM, a support request, a review or coins), so it can’t be deleted. Archive it instead."
+  },
+  "customerEmails": {
+    "title": "Email your customers",
+    "explain": "Choose a template, tick the customers and send. Each email goes out in the language that customer bought in. At most {limit} emails per press, one per address.",
+    "searchPlaceholder": "Search by name, email or plan",
+    "count": "{count, plural, one {# customer} other {# customers}} with a paid order.",
+    "limit": "Showing the {limit} newest paid orders: search to find others.",
+    "template": "Template",
+    "kinds": {
+      "review": "Review request",
+      "issues": "Any issues?",
+      "custom": "Write my own"
+    },
+    "kindHelp": {
+      "review": "Asks for a review on our website and on Google. Customers who opted out are skipped. The automatic reminder follows 4 days later if they haven’t reviewed.",
+      "issues": "“Are you having any issues with your eSIM?” with a link to support and to WhatsApp. Nothing else.",
+      "custom": "Sent exactly as you write it, with no translation: write it in the language your customers use."
+    },
+    "subject": "Subject",
+    "message": "Your message (blank line between paragraphs)",
+    "selectAll": "Select all",
+    "selected": "{count, plural, one {# customer selected} other {# customers selected}}",
+    "confirm": "I want to send this email",
+    "send": "Send to {count, plural, one {# customer} other {# customers}}",
+    "tooMany": "Select at most {limit} customers at a time.",
+    "columns": {
+      "order": "Order",
+      "customer": "Customer",
+      "plan": "Plan",
+      "language": "Language / country",
+      "emails": "Emails"
+    },
+    "reviewed": "Wrote a review",
+    "optedOut": "Stopped review emails",
+    "lastReview": "Review request: {date}",
+    "lastIssues": "Issues check: {date}",
+    "lastCustom": "Own email: {date}",
+    "result": "Sent {sent}, failed {failed}, left out {skipped}.",
+    "needCustom": "Write a subject and a message first.",
+    "previewIssues": "See the “Any issues?” email"
+  },
+  "simCheck": {
+    "button": "Ask if they have issues",
+    "confirm": "Email ORD-{id} ({email}) asking if they have any issues with their eSIM? The email only offers support and WhatsApp.",
+    "sent": "Sent to {email}.",
+    "failed": "The email could not be sent.",
+    "skipped": "Not sent: this isn’t a paid, real order.",
+    "notFound": "Order not found."
   }
 }

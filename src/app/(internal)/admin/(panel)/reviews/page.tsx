@@ -5,9 +5,13 @@ import { adminDateLocale } from "@/i18n/admin-locale";
 import { hasLocale } from "next-intl";
 import { LOCALE_LABELS, routing } from "@/i18n/routing";
 import { isEmailConfigured } from "@/lib/email/send";
-import { hideReviewAction, publishReviewAction, replyToReviewAction, sendReviewRequestsAction, sendTestReviewEmailAction } from "@/lib/reviews/admin-actions";
-import { googleReviewUrl } from "@/lib/reviews/google";
-import { countReviewsByStatus, getRequestStats, listRequestCandidates, listReviewsForAdmin } from "@/lib/reviews/repository";
+import { hideReviewAction, publishReviewAction, replyToReviewAction, sendManualEmailsAction, sendReviewRequestsAction, sendTestReviewEmailAction } from "@/lib/reviews/admin-actions";
+import { hasDirectGoogleLink } from "@/lib/reviews/google";
+import { BUYER_LIST_LIMIT, countReviewsByStatus, getRequestStats, listBuyers, listRequestCandidates, listReviewsForAdmin } from "@/lib/reviews/repository";
+import { MANUAL_SEND_LIMIT } from "@/lib/reviews/manual";
+import { issuesEmail } from "@/lib/email/customer-emails";
+import { getAppUrl } from "@/lib/checkout/stripe";
+import CustomerEmailForm, { type BuyerView } from "./CustomerEmailForm";
 import { sampleReviewEmail } from "@/lib/reviews/request";
 import { HIDE_REASONS, MAX_REPLY, REQUEST_BATCH_SIZE, type ReviewStatus } from "@/lib/reviews/rules";
 import { reviewToken } from "@/lib/reviews/tokens";
@@ -23,7 +27,7 @@ const FIELD = "rounded-lg border border-line bg-white px-3 py-2 text-sm outline-
 export default async function AdminReviewsPage({
   searchParams,
 }: {
-  searchParams: Promise<{ status?: string; leaveOut?: string; lang?: string; sent?: string; failed?: string; test?: string }>;
+  searchParams: Promise<{ status?: string; leaveOut?: string; lang?: string; sent?: string; failed?: string; test?: string; q?: string; mailed?: string; mfailed?: string; mskipped?: string; need?: string }>;
 }) {
   await requireAdminSession();
   const params = await searchParams;
@@ -35,12 +39,31 @@ export default async function AdminReviewsPage({
   const s = (key: string, values?: Record<string, string | number>) => t(`reviews.${key}`, values);
   const fmt = (iso: string) => new Date(iso).toLocaleDateString(adminDateLocale(t.locale), { day: "2-digit", month: "short", year: "numeric" });
 
-  const [reviews, counts, candidates, stats] = await Promise.all([
+  const search = typeof params.q === "string" ? params.q : "";
+  const [reviews, counts, candidates, stats, buyerRows] = await Promise.all([
     listReviewsForAdmin(tab),
     countReviewsByStatus(),
     listRequestCandidates(leaveOut),
     getRequestStats(),
+    listBuyers(search),
   ]);
+  const regions = new Intl.DisplayNames([adminDateLocale(t.locale)], { type: "region" });
+  const shortDate = (iso: string | undefined) => (iso ? new Date(iso).toLocaleDateString(adminDateLocale(t.locale), { day: "2-digit", month: "short" }) : null);
+  const buyers: BuyerView[] = buyerRows.map((b) => ({
+    orderId: b.orderId,
+    name: b.customerName,
+    email: b.email,
+    plan: b.planName,
+    country: b.billingCountry ? (regions.of(b.billingCountry.toUpperCase()) ?? b.billingCountry) : "—",
+    language: hasLocale(routing.locales, b.locale) ? LOCALE_LABELS[b.locale] : LOCALE_LABELS[routing.defaultLocale],
+    bought: fmt(b.createdAt),
+    reviewed: b.reviewed,
+    optedOut: b.optedOut,
+    lastReview: shortDate(b.lastSent.review),
+    lastIssues: shortDate(b.lastSent.issues),
+    lastCustom: shortDate(b.lastSent.custom),
+  }));
+  const issuesPreview = issuesEmail({ locale: previewLocale, customerName: "Alex", planName: "Turkey 1GB / 7 Days", orderNumber: 1000, isSimCard: false, supportUrl: `${getAppUrl()}/${previewLocale}/help` });
   const preview = await sampleReviewEmail(previewLocale, "Alex");
   const emailReady = isEmailConfigured();
   const linksReady = reviewToken(1) !== null;
@@ -66,8 +89,8 @@ export default async function AdminReviewsPage({
         )}
         {!emailReady && <p className="rounded-xl bg-red-50 px-4 py-3 text-sm font-medium text-red-700">{s("request.emailOff")}</p>}
         {!linksReady && <p className="rounded-xl bg-red-50 px-4 py-3 text-sm font-medium text-red-700">{s("request.secretMissing")}</p>}
-        <p className={`rounded-xl px-4 py-3 text-sm ${googleReviewUrl() ? "bg-green-50 text-green-800" : "bg-orange/10 text-ink"}`}>
-          {googleReviewUrl() ? s("request.googleSet") : s("request.googleMissing")}
+        <p className={`rounded-xl px-4 py-3 text-sm ${hasDirectGoogleLink() ? "bg-green-50 text-green-800" : "bg-orange/10 text-ink"}`}>
+          {hasDirectGoogleLink() ? s("request.googleSet") : s("request.googleMissing")}
         </p>
 
         <div className="flex flex-wrap items-baseline gap-x-6 gap-y-1 text-sm">
@@ -133,6 +156,42 @@ export default async function AdminReviewsPage({
               {params.test === "ok" && <p className="text-sm text-green-700">{s("request.testSent")}</p>}
               {params.test === "failed" && <p className="text-sm text-red-700">{s("request.testFailed")}</p>}
             </form>
+          </div>
+        </details>
+      </section>
+
+      <section id="customer-emails" className={`${CARD} scroll-mt-24 space-y-4`}>
+        <div>
+          <h2 className="text-lg font-bold text-ink">{t("customerEmails.title")}</h2>
+          <p className="mt-1 max-w-2xl text-sm text-muted">{t("customerEmails.explain", { limit: MANUAL_SEND_LIMIT })}</p>
+        </div>
+        {params.mailed !== undefined && (
+          <p role="status" className="rounded-xl bg-green-50 px-4 py-3 text-sm font-medium text-green-800">
+            {params.need === "custom" ? t("customerEmails.needCustom") : t("customerEmails.result", { sent: Number(params.mailed) || 0, failed: Number(params.mfailed) || 0, skipped: Number(params.mskipped) || 0 })}
+          </p>
+        )}
+        <form method="get" className="flex flex-wrap items-center gap-3">
+          <input type="search" name="q" defaultValue={search} placeholder={t("customerEmails.searchPlaceholder")} className={`${FIELD} w-full max-w-md`} />
+          <button type="submit" className={SECONDARY}>
+            {t("orders.search")}
+          </button>
+        </form>
+        <p className="text-xs text-muted">{buyers.length === BUYER_LIST_LIMIT ? t("customerEmails.limit", { limit: BUYER_LIST_LIMIT }) : t("customerEmails.count", { count: buyers.length })}</p>
+        <CustomerEmailForm buyers={buyers} action={sendManualEmailsAction} emailReady={emailReady} limit={MANUAL_SEND_LIMIT} />
+        <details className="rounded-xl border border-line bg-cream p-4">
+          <summary className="cursor-pointer text-sm font-semibold text-ink">{t("customerEmails.previewIssues")}</summary>
+          <div className="mt-3 space-y-3">
+            <div className="flex flex-wrap gap-2">
+              {routing.locales.map((l) => (
+                <Link key={l} href={`/admin/reviews?lang=${l}&leaveOut=${leaveOut ? "yes" : "no"}#customer-emails`} scroll={false} className={`rounded-full px-3 py-1 text-xs font-medium ${l === previewLocale ? "bg-ink text-white" : "border border-line bg-white text-ink"}`}>
+                  {LOCALE_LABELS[l]}
+                </Link>
+              ))}
+            </div>
+            <p className="text-sm text-ink" dir="auto">
+              <span className="text-muted">{s("request.subject")}</span> {issuesPreview.subject}
+            </p>
+            <iframe title={t("customerEmails.previewIssues")} srcDoc={issuesPreview.html} sandbox="" className="h-[420px] w-full rounded-lg border border-line bg-white" />
           </div>
         </details>
       </section>

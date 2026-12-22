@@ -22,6 +22,10 @@ export type ReviewStatus = "pending" | "approved" | "hidden";
 
 /** An order must be this old before we ask about it, so the customer has had time to use it. */
 export const REQUEST_MIN_AGE_DAYS = 3;
+/** Automatic review emails only cover orders placed from this day on. */
+export const AUTO_REVIEW_SINCE = new Date("2026-12-22T00:00:00Z");
+/** The one reminder goes out this many days after the first request. */
+export const AUTO_REMINDER_AFTER_DAYS = 4;
 /** Emails sent by one press of the button in the admin panel. */
 export const REQUEST_BATCH_SIZE = 25;
 /**

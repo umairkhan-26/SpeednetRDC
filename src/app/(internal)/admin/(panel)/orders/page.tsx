@@ -18,6 +18,10 @@ function formatDateTime(iso: string, locale: string): string {
   return new Date(iso).toLocaleString(adminDateLocale(locale), { day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" });
 }
 
+function formatShortDate(iso: string, locale: string): string {
+  return new Date(iso).toLocaleDateString(adminDateLocale(locale), { day: "2-digit", month: "short" });
+}
+
 function ProfitCell({ order, t }: { order: Parameters<typeof orderProfit>[0]; t: AdminTranslator }) {
   const p = orderProfit(order, getSimCardCostEur());
   if (p.profit === null) return <span className="text-muted">—</span>;
@@ -140,10 +144,10 @@ export default async function AdminOrdersPage({
 
       {orders.length > 0 && (
         <div className="overflow-x-auto rounded-2xl border border-line bg-white">
-          <table className="w-full min-w-[68rem] text-start text-sm">
+          <table className="w-full text-start text-sm">
             <thead className="border-b border-line text-xs uppercase tracking-wide text-muted">
               <tr>
-                {(["order", "customer", "plan", "amount", "costProfit", "payment", "delivery", "sim", "customerPage", "actions"] as const).map((c) => (
+                {(["order", "customer", "plan", "amount", "costProfit", "payment", "delivery", "sim", "customerPage"] as const).map((c) => (
                   <th key={c} className="px-4 py-3 font-semibold">
                     {t(`orders.columns.${c}`)}
                   </th>
@@ -155,18 +159,18 @@ export default async function AdminOrdersPage({
                 const orderKindValue = orderKind(order.stripeCheckoutSessionId);
                 return (
                   <tr key={order.id} className="align-top">
-                    <td className="px-4 py-3">
+                    <td className="px-4 py-3 whitespace-nowrap">
                       <p className="flex items-center gap-1.5 font-medium text-ink">
                         ORD-{order.id} <KindBadge kind={orderKindValue} />
                       </p>
                       <p className="text-xs text-muted">{formatDateTime(order.createdAt, t.locale)}</p>
                     </td>
-                    <td className="px-4 py-3">
+                    <td className="px-4 py-3 whitespace-nowrap">
                       <p className="text-ink">{order.customerName}</p>
                       <p className="text-xs text-muted">{order.customerEmail}</p>
                       {order.customerPhone && <p className="text-xs text-muted" dir="ltr">{order.customerPhone}</p>}
                     </td>
-                    <td className="px-4 py-3">
+                    <td className="px-4 py-3 whitespace-nowrap">
                       <p className="text-ink">{order.planName}</p>
                       <p className="text-xs text-muted">
                         {order.productType === "physical_sim"
@@ -203,7 +207,7 @@ export default async function AdminOrdersPage({
                       {order.iccid ?? <span className="font-sans text-muted">—</span>}
                       {order.msisdn && <p className="text-muted">+{order.msisdn}</p>}
                     </td>
-                    <td className="px-4 py-3">
+                    <td className="px-4 py-3 text-xs whitespace-nowrap">
                       {order.accessToken && order.status === "completed" ? (
                         <div className="flex flex-col gap-1">
                           <a href={`/en/order/${order.accessToken}`} target="_blank" rel="noreferrer" className="text-xs font-semibold text-orange hover:underline">
@@ -212,7 +216,7 @@ export default async function AdminOrdersPage({
                           {order.provisioningStatus === "provisioned" && order.productType !== "physical_sim" && (
                             <>
                               <span className="text-xs text-muted">
-                                {order.confirmationEmailSentAt ? t("orders.emailed", { date: formatDateTime(order.confirmationEmailSentAt, t.locale) }) : t("orders.notEmailed")}
+                                {order.confirmationEmailSentAt ? t("orders.emailed", { date: formatShortDate(order.confirmationEmailSentAt, t.locale) }) : t("orders.notEmailed")}
                               </span>
                               <ResendEmailButton orderId={order.id} email={order.customerEmail} />
                             </>
@@ -221,9 +225,9 @@ export default async function AdminOrdersPage({
                       ) : (
                         <span className="text-xs text-muted">—</span>
                       )}
-                    </td>
-                    <td className="px-4 py-3">
-                      <OrderRowActions orderId={order.id} archived={Boolean(order.archivedAt)} canDelete={canDeleteOrder(order)} />
+                      <div className="mt-2 [&>div]:items-start">
+                        <OrderRowActions orderId={order.id} archived={Boolean(order.archivedAt)} canDelete={canDeleteOrder(order)} />
+                      </div>
                     </td>
                   </tr>
                 );

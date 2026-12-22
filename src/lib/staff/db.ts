@@ -302,6 +302,18 @@ const SCHEMA_STATEMENTS = [
     sent_at DATETIME NULL,
     opted_out_at DATETIME NULL
   ) DEFAULT CHARSET=utf8mb4`,
+  // Every email an admin sent by hand to a customer (review request, "any
+  // issues?" check, custom), so the list shows who was already written to.
+  `CREATE TABLE IF NOT EXISTS customer_email_log (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    order_id INT NOT NULL,
+    email VARCHAR(255) NOT NULL,
+    kind VARCHAR(16) NOT NULL,
+    sent_by INT NULL,
+    sent_at DATETIME NOT NULL,
+    INDEX (order_id),
+    INDEX (email)
+  ) DEFAULT CHARSET=utf8mb4`,
   // Percentage discounts on eSIM plans, made in the admin panel (src/lib/promo).
   `CREATE TABLE IF NOT EXISTS promo_codes (
     id INT PRIMARY KEY AUTO_INCREMENT,
@@ -400,6 +412,11 @@ const STAFF_MEMBERS_NEW_COLUMNS: NewColumn[] = [
 const CART_ADDS_NEW_COLUMNS: NewColumn[] = [{ name: "country", ddl: "CHAR(2) NULL" }];
 
 // When the one automatic offer went out (src/lib/offers/auto.ts).
+const REVIEW_REQUESTS_NEW_COLUMNS: NewColumn[] = [
+  // When the one reminder (a few days after the first email) went out.
+  { name: "reminded_at", ddl: "DATETIME NULL" },
+];
+
 const OFFER_SUBSCRIBERS_NEW_COLUMNS: NewColumn[] = [
   { name: "auto_offer_at", ddl: "DATETIME NULL" },
   // The three reminder emails (src/lib/offers/reminders.ts).
@@ -548,6 +565,7 @@ async function ensureSchema(pool: mysql.Pool): Promise<number> {
   await ensureColumns(pool, "orders", ORDERS_NEW_COLUMNS, step);
   await ensureColumns(pool, "cart_adds", CART_ADDS_NEW_COLUMNS, step);
   await ensureColumns(pool, "offer_subscribers", OFFER_SUBSCRIBERS_NEW_COLUMNS, step);
+  await ensureColumns(pool, "review_requests", REVIEW_REQUESTS_NEW_COLUMNS, step);
   await ensureColumns(pool, "promo_codes", PROMO_CODES_NEW_COLUMNS, step);
   await ensureColumns(pool, "sim_inventory", SIM_INVENTORY_NEW_COLUMNS, step);
   return failures;

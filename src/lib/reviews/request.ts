@@ -8,8 +8,9 @@ import { hasLocale } from "next-intl";
 import { getTranslations } from "next-intl/server";
 import { reviewRequestEmail } from "./email";
 import { googleReviewUrl } from "./google";
-import { claimRequest, listRequestCandidates, markRequestSent, releaseRequest, type RequestCandidate } from "./repository";
-import { REQUEST_BATCH_SIZE } from "./rules";
+import { getOrderById } from "@/lib/checkout/orders-repository";
+import { claimReminder, claimRequest, listReminderCandidates, listRequestCandidates, markRequestSent, releaseReminder, releaseRequest, type RequestCandidate } from "./repository";
+import { AUTO_REMINDER_AFTER_DAYS, AUTO_REVIEW_SINCE, REQUEST_BATCH_SIZE } from "./rules";
 import { reviewToken, stopToken } from "./tokens";
 
 // Resend accepts only a couple of requests a second.
@@ -25,7 +26,7 @@ async function boughtName(locale: string, planId: string | null, productType: st
 }
 
 /** The email for one customer, or null while the signing secret is missing. */
-async function buildRequest(candidate: RequestCandidate) {
+export async function buildRequest(candidate: Pick<RequestCandidate, "orderId" | "email" | "customerName" | "planName" | "planId" | "productType" | "locale">, reminder = false) {
   const review = reviewToken(candidate.orderId);
   const stop = stopToken(candidate.email);
   if (!review || !stop) return null;
@@ -39,6 +40,7 @@ async function buildRequest(candidate: RequestCandidate) {
     orderNumber: candidate.orderId,
     reviewUrl: `${base}/review/${review}`,
     googleUrl: googleReviewUrl(),
+    reminder,
     stopUrl,
     supportEmail: SUPPORT_EMAIL,
   });
@@ -91,4 +93,67 @@ export async function sendReviewRequests(leaveOutConsentCountries: boolean): Pro
     await new Promise((resolve) => setTimeout(resolve, PAUSE_MS));
   }
   return { sent, failed };
+}
+
+/**
+ * The automatic part, run by the hourly job: a review request for each new
+ * customer (3 days after delivery, German and Austrian customers left out
+ * because they need consent first) and, 4 days after that, one reminder for
+ * those who haven't written a review. Only orders placed since
+ * AUTO_REVIEW_SINCE; older customers can still be emailed by hand.
+ */
+export async function runAutoReviewEmails(): Promise<{ requests: number; reminders: number }> {
+  let requests = 0;
+  let reminders = 0;
+  const fresh = (await listRequestCandidates(true)).filter((c) => c.createdAt >= AUTO_REVIEW_SINCE.toISOString()).slice(0, REQUEST_BATCH_SIZE);
+  let failuresInRow = 0;
+  for (const candidate of fresh) {
+    const request = await buildRequest(candidate);
+    if (!request) break;
+    if (!(await claimRequest(candidate.email, candidate.orderId))) continue;
+    const result = await sendEmail({
+      to: candidate.email,
+      ...request.content,
+      headers: { "List-Unsubscribe": `<${request.stopUrl}>` },
+      idempotencyKey: `review-request-${candidate.orderId}`,
+    });
+    if (result.ok) {
+      requests++;
+      failuresInRow = 0;
+      await markRequestSent(candidate.email);
+    } else {
+      failuresInRow++;
+      await releaseRequest(candidate.email);
+      if (failuresInRow >= GIVE_UP_AFTER) return { requests, reminders };
+    }
+    await new Promise((resolve) => setTimeout(resolve, PAUSE_MS));
+  }
+
+  failuresInRow = 0;
+  for (const due of (await listReminderCandidates(AUTO_REMINDER_AFTER_DAYS, AUTO_REVIEW_SINCE)).slice(0, REQUEST_BATCH_SIZE)) {
+    const order = await getOrderById(due.orderId);
+    if (!order) continue;
+    const request = await buildRequest(
+      { orderId: order.id, email: due.email, customerName: order.customerName, planName: order.planName, planId: order.planId, productType: order.productType, locale: order.locale },
+      true
+    );
+    if (!request) break;
+    if (!(await claimReminder(due.email))) continue;
+    const result = await sendEmail({
+      to: due.email,
+      ...request.content,
+      headers: { "List-Unsubscribe": `<${request.stopUrl}>` },
+      idempotencyKey: `review-reminder-${order.id}`,
+    });
+    if (result.ok) {
+      reminders++;
+      failuresInRow = 0;
+    } else {
+      failuresInRow++;
+      await releaseReminder(due.email);
+      if (failuresInRow >= GIVE_UP_AFTER) break;
+    }
+    await new Promise((resolve) => setTimeout(resolve, PAUSE_MS));
+  }
+  return { requests, reminders };
 }

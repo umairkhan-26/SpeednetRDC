@@ -209,6 +209,7 @@ export interface RequestCandidate {
   planId: string | null;
   productType: string;
   locale: string | null;
+  createdAt: string;
 }
 
 // Who can be asked: the order was paid with real money, not refunded, and what
@@ -241,9 +242,10 @@ export async function listRequestCandidates(leaveOutConsentCountries: boolean): 
       product_type: string;
       locale: string | null;
       billing_country: string | null;
+      created_at: string;
     })[]
   >(
-    `SELECT o.id, o.customer_email, o.customer_name, o.plan_name, o.plan_id, o.product_type, o.locale, o.billing_country
+    `SELECT o.id, o.customer_email, o.customer_name, o.plan_name, o.plan_id, o.product_type, o.locale, o.billing_country, o.created_at
      FROM orders o WHERE ${delivered.sql} ORDER BY o.id DESC`,
     delivered.params
   );
@@ -275,6 +277,7 @@ export async function listRequestCandidates(leaveOutConsentCountries: boolean): 
       planId: row.plan_id,
       productType: row.product_type,
       locale: row.locale,
+      createdAt: fromMySQLDateTime(row.created_at),
     }))
     .reverse();
 }
@@ -313,4 +316,131 @@ export async function optOut(email: string): Promise<void> {
      ON DUPLICATE KEY UPDATE opted_out_at = COALESCE(opted_out_at, VALUES(opted_out_at))`,
     [email, at, at]
   );
+}
+
+/** Marks the one reminder as sent; false when it already was, or the customer opted out. */
+export async function claimReminder(email: string): Promise<boolean> {
+  const pool = await getPool();
+  const [result] = await pool.query<ResultSetHeader>(
+    "UPDATE review_requests SET reminded_at = ? WHERE email = ? AND reminded_at IS NULL AND opted_out_at IS NULL AND sent_at IS NOT NULL",
+    [now(), email]
+  );
+  return result.affectedRows === 1;
+}
+
+/** The reminder didn't go out: it can be tried again. */
+export async function releaseReminder(email: string): Promise<void> {
+  const pool = await getPool();
+  await pool.query("UPDATE review_requests SET reminded_at = NULL WHERE email = ?", [email]);
+}
+
+export interface ReminderCandidate {
+  email: string;
+  orderId: number;
+}
+
+/**
+ * Customers asked at least `afterDays` days ago, not yet reminded, who haven't
+ * opted out and haven't written a review. Only requests sent since `since`.
+ */
+export async function listReminderCandidates(afterDays: number, since: Date): Promise<ReminderCandidate[]> {
+  const pool = await getPool();
+  const [rows] = await pool.query<(RowDataPacket & { email: string; order_id: number })[]>(
+    `SELECT r.email, r.order_id FROM review_requests r
+     WHERE r.sent_at IS NOT NULL AND r.sent_at <= ? AND r.sent_at >= ? AND r.reminded_at IS NULL AND r.opted_out_at IS NULL AND r.order_id IS NOT NULL
+     ORDER BY r.sent_at`,
+    [toMySQLDateTime(new Date(Date.now() - afterDays * 24 * 60 * 60 * 1000)), toMySQLDateTime(since)]
+  );
+  const [reviewed] = await pool.query<(RowDataPacket & { email: string })[]>("SELECT o.customer_email AS email FROM reviews r JOIN orders o ON o.id = r.order_id");
+  const done = new Set(reviewed.map((row) => row.email.trim().toLowerCase()));
+  return rows.filter((row) => !done.has(row.email.trim().toLowerCase())).map((row) => ({ email: row.email, orderId: row.order_id }));
+}
+
+// --- Emails written by hand from the admin panel -------------------------------------
+
+export type ManualEmailKind = "review" | "issues" | "custom";
+
+export async function logManualEmail(orderId: number, email: string, kind: ManualEmailKind, staffId: number | null): Promise<void> {
+  const pool = await getPool();
+  await pool.query("INSERT INTO customer_email_log (order_id, email, kind, sent_by, sent_at) VALUES (?, ?, ?, ?, ?)", [orderId, email, kind, staffId, now()]);
+}
+
+export interface BuyerRow {
+  orderId: number;
+  customerName: string;
+  email: string;
+  planName: string;
+  productType: string;
+  locale: string | null;
+  billingCountry: string | null;
+  createdAt: string;
+  reviewed: boolean;
+  optedOut: boolean;
+  /** Last time each kind of email was sent to this address (ISO), by hand or automatically. */
+  lastSent: Partial<Record<ManualEmailKind, string>>;
+}
+
+export const BUYER_LIST_LIMIT = 150;
+
+/** Paid, real orders (newest first) with what we already know about each customer, for choosing who to email. */
+export async function listBuyers(search: string): Promise<BuyerRow[]> {
+  const pool = await getPool();
+  const q = search.trim();
+  const like = `%${q.replace(/[\\%_]/g, (ch) => `\\${ch}`)}%`;
+  const [rows] = await pool.query<
+    (RowDataPacket & {
+      id: number; customer_name: string; customer_email: string; plan_id: string | null; plan_name: string; product_type: string;
+      locale: string | null; billing_country: string | null; created_at: string;
+    })[]
+  >(
+    `SELECT id, customer_name, customer_email, plan_id, plan_name, product_type, locale, billing_country, created_at
+     FROM orders WHERE status = 'completed' AND ${LIVE_ORDER_SQL} AND archived_at IS NULL
+     ${q ? "AND (customer_name LIKE ? OR customer_email LIKE ? OR plan_name LIKE ?)" : ""}
+     ORDER BY id DESC LIMIT ${BUYER_LIST_LIMIT}`,
+    q ? [like, like, like] : []
+  );
+  const emails = [...new Set(rows.map((r) => r.customer_email.trim().toLowerCase()))];
+  const lastSent = new Map<string, Partial<Record<ManualEmailKind, string>>>();
+  const reviewed = new Set<string>();
+  const optedOut = new Set<string>();
+  if (emails.length) {
+    const [logs] = await pool.query<(RowDataPacket & { email: string; kind: ManualEmailKind; last: string })[]>(
+      "SELECT LOWER(email) AS email, kind, MAX(sent_at) AS last FROM customer_email_log WHERE LOWER(email) IN (?) GROUP BY LOWER(email), kind",
+      [emails]
+    );
+    for (const log of logs) lastSent.set(log.email, { ...lastSent.get(log.email), [log.kind]: fromMySQLDateTime(log.last) ?? undefined });
+    const [asked] = await pool.query<(RowDataPacket & { email: string; sent_at: string | null; reminded_at: string | null; opted_out_at: string | null })[]>(
+      "SELECT LOWER(email) AS email, sent_at, reminded_at, opted_out_at FROM review_requests WHERE LOWER(email) IN (?)",
+      [emails]
+    );
+    for (const a of asked) {
+      const last = a.reminded_at ?? a.sent_at;
+      const seen = lastSent.get(a.email) ?? {};
+      const iso = fromMySQLDateTime(last);
+      if (iso && (!seen.review || iso > seen.review)) seen.review = iso;
+      lastSent.set(a.email, seen);
+      if (a.opted_out_at) optedOut.add(a.email);
+    }
+    const [done] = await pool.query<(RowDataPacket & { email: string })[]>(
+      "SELECT LOWER(o.customer_email) AS email FROM reviews r JOIN orders o ON o.id = r.order_id WHERE LOWER(o.customer_email) IN (?)",
+      [emails]
+    );
+    for (const d of done) reviewed.add(d.email);
+  }
+  return rows.map((row) => {
+    const email = row.customer_email.trim().toLowerCase();
+    return {
+      orderId: row.id,
+      customerName: row.customer_name,
+      email: row.customer_email,
+      planName: orderPlanName(row.plan_id, row.plan_name),
+      productType: row.product_type,
+      locale: row.locale,
+      billingCountry: row.billing_country,
+      createdAt: fromMySQLDateTime(row.created_at) ?? row.created_at,
+      reviewed: reviewed.has(email),
+      optedOut: optedOut.has(email),
+      lastSent: lastSent.get(email) ?? {},
+    };
+  });
 }

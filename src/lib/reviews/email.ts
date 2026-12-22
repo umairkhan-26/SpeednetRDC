@@ -2,8 +2,8 @@ import { hasLocale } from "next-intl";
 import { routing, textDirection, type AppLocale } from "@/i18n/routing";
 import { layout, plain, type EmailContent } from "@/lib/email/templates";
 
-// The one email that asks a customer for a review, in the language they
-// bought in. Everyone gets the same two links whatever their experience:
+// The email that asks a customer for a review (and one reminder a few days
+// later), in the language they bought in. Everyone gets the same two links whatever their experience:
 // nothing is offered in exchange.
 
 interface Texts {
@@ -18,6 +18,10 @@ interface Texts {
   help: (email: string) => string;
   why: string;
   stop: string;
+  /** The word put before the subject of the one reminder. */
+  reminder: string;
+  /** The small print of the reminder: it says this is the last time. */
+  whyReminder: string;
 }
 
 const TEXTS: Record<AppLocale, Texts> = {
@@ -31,8 +35,10 @@ const TEXTS: Record<AppLocale, Texts> = {
     website: "Review on our website",
     google: "Review on Google",
     help: (email) => `Something not working? Write to ${email} and we will help you.`,
-    why: "You are receiving this because you bought from SpeedNetRDC. We ask only once.",
+    why: "You are receiving this because you bought from SpeedNetRDC. We send one request and at most one reminder.",
     stop: "Stop review emails",
+    reminder: "Reminder",
+    whyReminder: "You are receiving this because you bought from SpeedNetRDC. This is our one reminder, and we will not ask again.",
   },
   fr: {
     subject: "Comment s’est passé votre forfait SpeedNetRDC ?",
@@ -44,8 +50,10 @@ const TEXTS: Record<AppLocale, Texts> = {
     website: "Donner mon avis sur le site",
     google: "Donner mon avis sur Google",
     help: (email) => `Un problème ? Écrivez à ${email} et nous vous aiderons.`,
-    why: "Vous recevez cet e-mail parce que vous avez acheté chez SpeedNetRDC. Nous ne le demandons qu’une fois.",
+    why: "Vous recevez cet e-mail parce que vous avez acheté chez SpeedNetRDC. Nous envoyons une demande et, au plus, un rappel.",
     stop: "Ne plus recevoir ces demandes d’avis",
+    reminder: "Rappel",
+    whyReminder: "Vous recevez cet e-mail parce que vous avez acheté chez SpeedNetRDC. C’est notre seul rappel, nous ne le redemanderons pas.",
   },
   es: {
     subject: "¿Qué tal tu plan de datos SpeedNetRDC?",
@@ -57,8 +65,10 @@ const TEXTS: Record<AppLocale, Texts> = {
     website: "Opinar en nuestra web",
     google: "Opinar en Google",
     help: (email) => `¿Algo no funciona? Escribe a ${email} y te ayudaremos.`,
-    why: "Recibes este correo porque compraste en SpeedNetRDC. Solo lo pedimos una vez.",
+    why: "Recibes este correo porque compraste en SpeedNetRDC. Enviamos una petición y, como máximo, un recordatorio.",
     stop: "No recibir más peticiones de opinión",
+    reminder: "Recordatorio",
+    whyReminder: "Recibes este correo porque compraste en SpeedNetRDC. Es nuestro único recordatorio y no volveremos a pedirlo.",
   },
   pt: {
     subject: "Como correu o seu plano de dados SpeedNetRDC?",
@@ -70,8 +80,10 @@ const TEXTS: Record<AppLocale, Texts> = {
     website: "Opinar no nosso site",
     google: "Opinar no Google",
     help: (email) => `Algo não funciona? Escreva para ${email} e ajudamos.`,
-    why: "Recebe este e-mail porque fez uma compra na SpeedNetRDC. Só pedimos uma vez.",
+    why: "Recebe este e-mail porque fez uma compra na SpeedNetRDC. Enviamos um pedido e, no máximo, um lembrete.",
     stop: "Não receber mais pedidos de opinião",
+    reminder: "Lembrete",
+    whyReminder: "Recebe este e-mail porque fez uma compra na SpeedNetRDC. É o nosso único lembrete e não voltaremos a pedir.",
   },
   nl: {
     subject: "Hoe beviel je databundel van SpeedNetRDC?",
@@ -83,8 +95,10 @@ const TEXTS: Record<AppLocale, Texts> = {
     website: "Review op onze website",
     google: "Review op Google",
     help: (email) => `Werkt er iets niet? Mail ${email} en we helpen je.`,
-    why: "Je krijgt deze e-mail omdat je bij SpeedNetRDC hebt gekocht. We vragen het maar één keer.",
+    why: "Je krijgt deze e-mail omdat je bij SpeedNetRDC hebt gekocht. We sturen één verzoek en hooguit één herinnering.",
     stop: "Geen reviewverzoeken meer ontvangen",
+    reminder: "Herinnering",
+    whyReminder: "Je krijgt deze e-mail omdat je bij SpeedNetRDC hebt gekocht. Dit is onze enige herinnering, we vragen het daarna niet meer.",
   },
   de: {
     subject: "Wie war Ihr Datentarif von SpeedNetRDC?",
@@ -96,8 +110,10 @@ const TEXTS: Record<AppLocale, Texts> = {
     website: "Auf unserer Website bewerten",
     google: "Bei Google bewerten",
     help: (email) => `Etwas funktioniert nicht? Schreiben Sie an ${email}, wir helfen Ihnen.`,
-    why: "Sie erhalten diese E-Mail, weil Sie bei SpeedNetRDC gekauft haben. Wir fragen nur einmal.",
+    why: "Sie erhalten diese E-Mail, weil Sie bei SpeedNetRDC gekauft haben. Wir senden eine Anfrage und höchstens eine Erinnerung.",
     stop: "Keine Bewertungsanfragen mehr erhalten",
+    reminder: "Erinnerung",
+    whyReminder: "Sie erhalten diese E-Mail, weil Sie bei SpeedNetRDC gekauft haben. Dies ist unsere einzige Erinnerung, danach fragen wir nicht mehr.",
   },
   it: {
     subject: "Com’è andato il tuo piano dati SpeedNetRDC?",
@@ -109,8 +125,10 @@ const TEXTS: Record<AppLocale, Texts> = {
     website: "Recensisci sul nostro sito",
     google: "Recensisci su Google",
     help: (email) => `Qualcosa non funziona? Scrivi a ${email} e ti aiutiamo.`,
-    why: "Ricevi questa email perché hai acquistato da SpeedNetRDC. Lo chiediamo una sola volta.",
+    why: "Ricevi questa email perché hai acquistato da SpeedNetRDC. Inviamo una richiesta e, al massimo, un promemoria.",
     stop: "Non ricevere più richieste di recensione",
+    reminder: "Promemoria",
+    whyReminder: "Ricevi questa email perché hai acquistato da SpeedNetRDC. È il nostro unico promemoria e non lo chiederemo più.",
   },
   ar: {
     subject: "كيف كانت تجربتك مع باقة بيانات SpeedNetRDC؟",
@@ -122,8 +140,10 @@ const TEXTS: Record<AppLocale, Texts> = {
     website: "قيّمنا على موقعنا",
     google: "قيّمنا على Google",
     help: (email) => `هناك ما لا يعمل؟ راسلنا على ${email} وسنساعدك.`,
-    why: "تصلك هذه الرسالة لأنك اشتريت من SpeedNetRDC. نطلب ذلك مرة واحدة فقط.",
+    why: "تصلك هذه الرسالة لأنك اشتريت من SpeedNetRDC. نرسل طلباً واحداً وتذكيراً واحداً على الأكثر.",
     stop: "إيقاف رسائل طلب التقييم",
+    reminder: "تذكير",
+    whyReminder: "تصلك هذه الرسالة لأنك اشتريت من SpeedNetRDC. هذا هو تذكيرنا الوحيد ولن نطلب ذلك مرة أخرى.",
   },
   zh: {
     subject: "您的 SpeedNetRDC 流量套餐用得如何？",
@@ -135,8 +155,10 @@ const TEXTS: Record<AppLocale, Texts> = {
     website: "在我们的网站评价",
     google: "在 Google 上评价",
     help: (email) => `有什么无法使用？请写信至 ${email}，我们会帮助您。`,
-    why: "您收到此邮件是因为您在 SpeedNetRDC 购买过产品。我们只询问一次。",
+    why: "您收到此邮件是因为您在 SpeedNetRDC 购买过产品。我们只发送一次邀请，最多再发一次提醒。",
     stop: "不再接收评价邀请",
+    reminder: "提醒",
+    whyReminder: "您收到此邮件是因为您在 SpeedNetRDC 购买过产品。这是我们唯一的一次提醒，之后不会再询问。",
   },
   ja: {
     subject: "SpeedNetRDCのデータプランはいかがでしたか？",
@@ -148,8 +170,10 @@ const TEXTS: Record<AppLocale, Texts> = {
     website: "当社サイトでレビューする",
     google: "Googleでレビューする",
     help: (email) => `うまく使えないことがありましたら、${email}までご連絡ください。サポートいたします。`,
-    why: "SpeedNetRDCでご購入いただいたため、このメールをお送りしています。お願いするのは一度だけです。",
+    why: "SpeedNetRDCでご購入いただいたため、このメールをお送りしています。お願いは一度、リマインドは多くても一度だけです。",
     stop: "レビュー依頼メールを停止する",
+    reminder: "リマインダー",
+    whyReminder: "SpeedNetRDCでご購入いただいたため、このメールをお送りしています。リマインドは今回の一度だけで、以降はお願いしません。",
   },
   ko: {
     subject: "SpeedNetRDC 데이터 요금제는 어떠셨나요?",
@@ -161,8 +185,10 @@ const TEXTS: Record<AppLocale, Texts> = {
     website: "웹사이트에 후기 남기기",
     google: "Google에 후기 남기기",
     help: (email) => `작동하지 않는 것이 있었나요? ${email}(으)로 알려 주시면 도와 드리겠습니다.`,
-    why: "SpeedNetRDC에서 구매하셨기에 이 이메일을 보내 드립니다. 요청은 한 번만 합니다.",
+    why: "SpeedNetRDC에서 구매하셨기에 이 이메일을 보내 드립니다. 요청은 한 번, 알림은 많아야 한 번만 보냅니다.",
     stop: "후기 요청 이메일 그만 받기",
+    reminder: "알림",
+    whyReminder: "SpeedNetRDC에서 구매하셨기에 이 이메일을 보내 드립니다. 이번이 유일한 알림이며 다시 요청하지 않습니다.",
   },
 };
 
@@ -175,6 +201,8 @@ export function reviewRequestEmail(opts: {
   reviewUrl: string;
   /** null while no Google profile link is configured: the email then asks for a website review only. */
   googleUrl: string | null;
+  /** The reminder sent a few days after the first email. */
+  reminder?: boolean;
   stopUrl: string;
   supportEmail: string;
 }): EmailContent {
@@ -185,7 +213,7 @@ export function reviewRequestEmail(opts: {
   const ask = opts.googleUrl ? t.askWithGoogle : t.ask;
   const help = t.help(opts.supportEmail);
   return {
-    subject: t.subject,
+    subject: opts.reminder ? `${t.reminder}: ${t.subject}` : t.subject,
     html: layout({
       dir: textDirection(locale),
       heading: t.heading,
@@ -193,7 +221,7 @@ export function reviewRequestEmail(opts: {
       button: { label: t.website, url: opts.reviewUrl },
       secondButton: opts.googleUrl ? { label: t.google, url: opts.googleUrl } : undefined,
       hideLinkText: true,
-      footnote: `${help} ${t.why}`,
+      footnote: `${help} ${opts.reminder ? t.whyReminder : t.why}`,
       footerLink: { label: t.stop, url: opts.stopUrl },
     }),
     text: plain([
@@ -202,7 +230,7 @@ export function reviewRequestEmail(opts: {
       `${t.website}: ${opts.reviewUrl}`,
       opts.googleUrl && `${t.google}: ${opts.googleUrl}`,
       help,
-      t.why,
+      opts.reminder ? t.whyReminder : t.why,
       `${t.stop}: ${opts.stopUrl}`,
     ]),
   };

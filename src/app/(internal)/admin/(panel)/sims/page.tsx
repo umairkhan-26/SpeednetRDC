@@ -8,6 +8,7 @@ import { getAdminT } from "@/i18n/admin";
 import { adminDateLocale } from "@/i18n/admin-locale";
 import { HealthBadge, KindBadge, OrderDeliveryBadge, UsageBadge } from "../Badges";
 import RefreshButton from "./RefreshButton";
+import SimCheckButton from "./SimCheckButton";
 
 type Params = Record<"q" | "status" | "type" | "country" | "from" | "to", string>;
 const PARAM_KEYS: (keyof Params)[] = ["q", "status", "type", "country", "from", "to"];
@@ -63,6 +64,8 @@ export default async function AdminSimsPage({ searchParams }: { searchParams: Pr
   const t = await getAdminT();
   const s = (key: string, values?: Record<string, string | number>) => t(`sims.${key}`, values);
   const fmtDate = (iso: string | null) => formatDate(iso, t.locale);
+  const regions = new Intl.DisplayNames([adminDateLocale(t.locale)], { type: "region" });
+  const countryName = (code: string | null) => (code ? (regions.of(code.toUpperCase()) ?? code) : "—");
   const raw = await searchParams;
   const params = Object.fromEntries(PARAM_KEYS.map((k) => [k, typeof raw[k] === "string" ? raw[k] : ""])) as Params;
 
@@ -190,7 +193,7 @@ export default async function AdminSimsPage({ searchParams }: { searchParams: Pr
                     <td className="px-4 py-3">
                       <p className="text-ink">{sim.customerName}</p>
                       <p className="text-xs text-muted">{sim.customerEmail}</p>
-                      <p className="text-xs text-muted">{s("billing", { country: sim.billingCountry ?? "—" })}</p>
+                      <p className="text-xs text-muted">{s("billing", { country: countryName(sim.billingCountry) })}</p>
                     </td>
                     <td className="px-4 py-3 font-mono text-xs text-ink">
                       <Link href={`/admin/sims/${sim.iccid}`} className="hover:text-orange hover:underline">
@@ -209,7 +212,10 @@ export default async function AdminSimsPage({ searchParams }: { searchParams: Pr
                           <p>{s("lastSeen", { date: fmtDate(snap.lastSeenDate) })}</p>
                           <p>{s("lastCountry", { country: snap.lastOriginCountry ?? "—" })}</p>
                           {seenOutsidePlanCoverage(sim.planId, snap.lastOriginCountry) && (
-                            <p className="mt-1 font-medium text-orange">{s("outsideCoverage")}</p>
+                            <>
+                              <p className="mt-1 font-medium text-orange">{s("outsideCoverage")}</p>
+                              <SimCheckButton orderId={sim.orderId} email={sim.customerEmail} />
+                            </>
                           )}
                         </>
                       ) : (
