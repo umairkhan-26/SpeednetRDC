@@ -14,7 +14,8 @@ export default function OrderSummarySidebar({ plan, percentOff = 0, coins = 0, c
   const tPromo = useTranslations("checkout.promo");
   const tRewards = useTranslations("rewards.checkout");
   const names = useNames();
-  const country = plan.countrySlug ? getCountryBySlug(plan.countrySlug) : undefined;
+  // A plan with its own zone (Channel Islands, filed under the UK) keeps the zone's name.
+  const country = plan.countrySlug && !plan.zone ? getCountryBySlug(plan.countrySlug) : undefined;
   const destination = country ? names.country(country) : names.planArea(plan);
   const totals = calculateOrderTotals(plan.price, percentOff);
   const { mode, topUpIccid } = useCheckoutStore();

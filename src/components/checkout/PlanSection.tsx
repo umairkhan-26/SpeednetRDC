@@ -15,7 +15,8 @@ import PlanIcon from "@/components/plans/PlanIcon";
 export default function PlanSection({ plan, simError }: { plan: Plan; /** Pay was pressed before a SIM was chosen. */ simError: string | null }) {
   const t = useTranslations("checkout.planStep");
   const names = useNames();
-  const country = plan.countrySlug ? getCountryBySlug(plan.countrySlug) : undefined;
+  // A plan with its own zone (Channel Islands, filed under the UK) keeps the zone's name.
+  const country = plan.countrySlug && !plan.zone ? getCountryBySlug(plan.countrySlug) : undefined;
   const { mode, topUpCountrySlug } = useCheckoutStore();
   const isTopUp = mode === "topup";
 

@@ -45,7 +45,7 @@ export default async function CountryPlanDetailPage({
         plan={plan}
         salesPaused={!isEsimCheckoutEnabled()}
         topUpEnabled={isTopUpEnabled()}
-        title={t("title", { area: names.country(country) })}
+        title={t("title", { area: plan.zone ? names.planArea(plan) : names.country(country) })}
         subtitle={`${names.data(plan.dataAmountGb)} · ${names.validity(plan.validityDays)}`}
         iconSlot={
           <PlanIcon plan={plan} />
