@@ -142,13 +142,14 @@ export default async function AdminOrdersPage({
             : t("orders.count", { count: orders.length })}
       </p>
 
+      {/* Six columns that wrap, so the whole table fits the screen with no sideways scrolling. */}
       {orders.length > 0 && (
         <div className="overflow-x-auto rounded-2xl border border-line bg-white">
           <table className="w-full text-start text-sm">
             <thead className="border-b border-line text-xs uppercase tracking-wide text-muted">
               <tr>
-                {(["order", "customer", "plan", "amount", "costProfit", "payment", "delivery", "sim", "customerPage"] as const).map((c) => (
-                  <th key={c} className="px-4 py-3 font-semibold">
+                {(["order", "customer", "plan", "amount", "status", "sim"] as const).map((c) => (
+                  <th key={c} className="px-3 py-3 font-semibold">
                     {t(`orders.columns.${c}`)}
                   </th>
                 ))}
@@ -159,18 +160,18 @@ export default async function AdminOrdersPage({
                 const orderKindValue = orderKind(order.stripeCheckoutSessionId);
                 return (
                   <tr key={order.id} className="align-top">
-                    <td className="px-4 py-3 whitespace-nowrap">
-                      <p className="flex items-center gap-1.5 font-medium text-ink">
+                    <td className="px-3 py-3">
+                      <p className="flex flex-wrap items-center gap-1.5 font-medium whitespace-nowrap text-ink">
                         ORD-{order.id} <KindBadge kind={orderKindValue} />
                       </p>
                       <p className="text-xs text-muted">{formatDateTime(order.createdAt, t.locale)}</p>
                     </td>
-                    <td className="px-4 py-3 whitespace-nowrap">
+                    <td className="px-3 py-3 [overflow-wrap:anywhere]">
                       <p className="text-ink">{order.customerName}</p>
                       <p className="text-xs text-muted">{order.customerEmail}</p>
                       {order.customerPhone && <p className="text-xs text-muted" dir="ltr">{order.customerPhone}</p>}
                     </td>
-                    <td className="px-4 py-3 whitespace-nowrap">
+                    <td className="px-3 py-3">
                       <p className="text-ink">{order.planName}</p>
                       <p className="text-xs text-muted">
                         {order.productType === "physical_sim"
@@ -180,52 +181,46 @@ export default async function AdminOrdersPage({
                             : order.countryName}
                       </p>
                     </td>
-                    <td className="px-4 py-3 whitespace-nowrap text-ink">
-                      {formatPrice(order.amountEur)}
+                    <td className="px-3 py-3 text-xs">
+                      <p className="text-sm font-medium whitespace-nowrap text-ink">{formatPrice(order.amountEur)}</p>
                       {order.promoCode && (
-                        <bdi dir="ltr" className="block font-mono text-xs text-muted">
+                        <bdi dir="ltr" className="mb-1 block font-mono text-muted">
                           {order.promoCode}
                         </bdi>
                       )}
-                    </td>
-                    <td className="px-4 py-3 text-xs whitespace-nowrap">
                       <ProfitCell order={order} t={t} />
                     </td>
-                    <td className="px-4 py-3">
-                      <PaymentBadge status={order.status} />
+                    <td className="px-3 py-3">
+                      <div className="flex flex-col items-start gap-1.5">
+                        <PaymentBadge status={order.status} />
+                        <OrderDeliveryBadge
+                          kind={orderKindValue}
+                          productType={order.productType}
+                          paymentStatus={order.status}
+                          deliveryStatus={order.provisioningStatus}
+                          shippingStatus={order.shippingStatus}
+                        />
+                      </div>
                     </td>
-                    <td className="px-4 py-3">
-                      <OrderDeliveryBadge
-                        kind={orderKindValue}
-                        productType={order.productType}
-                        paymentStatus={order.status}
-                        deliveryStatus={order.provisioningStatus}
-                        shippingStatus={order.shippingStatus}
-                      />
-                    </td>
-                    <td className="px-4 py-3 font-mono text-xs text-ink">
-                      {order.iccid ?? <span className="font-sans text-muted">—</span>}
-                      {order.msisdn && <p className="text-muted">+{order.msisdn}</p>}
-                    </td>
-                    <td className="px-4 py-3 text-xs whitespace-nowrap">
-                      {order.accessToken && order.status === "completed" ? (
-                        <div className="flex flex-col gap-1">
-                          <a href={`/en/order/${order.accessToken}`} target="_blank" rel="noreferrer" className="text-xs font-semibold text-orange hover:underline">
+                    <td className="px-3 py-3 text-xs">
+                      {order.iccid && <p className="font-mono break-all text-ink">{order.iccid}</p>}
+                      {order.msisdn && <p className="font-mono text-muted">+{order.msisdn}</p>}
+                      {order.accessToken && order.status === "completed" && (
+                        <div className="mt-1 flex flex-col items-start gap-1">
+                          <a href={`/en/order/${order.accessToken}`} target="_blank" rel="noreferrer" className="font-semibold text-orange hover:underline">
                             {t("orders.open")}
                           </a>
                           {order.provisioningStatus === "provisioned" && order.productType !== "physical_sim" && (
                             <>
-                              <span className="text-xs text-muted">
+                              <span className="text-muted">
                                 {order.confirmationEmailSentAt ? t("orders.emailed", { date: formatShortDate(order.confirmationEmailSentAt, t.locale) }) : t("orders.notEmailed")}
                               </span>
                               <ResendEmailButton orderId={order.id} email={order.customerEmail} />
                             </>
                           )}
                         </div>
-                      ) : (
-                        <span className="text-xs text-muted">—</span>
                       )}
-                      <div className="mt-2 [&>div]:items-start">
+                      <div className="mt-1.5 [&>div]:items-start">
                         <OrderRowActions orderId={order.id} archived={Boolean(order.archivedAt)} canDelete={canDeleteOrder(order)} />
                       </div>
                     </td>

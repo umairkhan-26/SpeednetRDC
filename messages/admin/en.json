@@ -218,9 +218,10 @@
       "costProfit": "Cost / profit",
       "payment": "Payment",
       "delivery": "Delivery",
-      "sim": "SIM",
+      "sim": "SIM and actions",
       "customerPage": "Customer page",
-      "actions": "Actions"
+      "actions": "Actions",
+      "status": "Status"
     },
     "cost": "Cost:",
     "costUnknown": "unknown",
