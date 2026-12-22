@@ -219,7 +219,8 @@
       "payment": "Payment",
       "delivery": "Delivery",
       "sim": "SIM",
-      "customerPage": "Customer page"
+      "customerPage": "Customer page",
+      "actions": "Actions"
     },
     "cost": "Cost:",
     "costUnknown": "unknown",
@@ -235,7 +236,19 @@
     "shipsTo": "Ships to {country}",
     "addedToSim": "{country} · added to SIM …{last4}",
     "simCostParts": "Plan {plan} · Card {card} · Postage {postage}",
-    "partUnknown": "unknown"
+    "partUnknown": "unknown",
+    "month": "Month",
+    "fromDay": "From day",
+    "toDay": "To day",
+    "shownActive": "Orders in the list",
+    "shownArchived": "Archived orders",
+    "quick": "Quick filter:",
+    "range": {
+      "7": "Last 7 days",
+      "30": "Last 30 days",
+      "today": "Today"
+    },
+    "clearDates": "Show all dates"
   },
   "sims": {
     "title": "SIMs",
@@ -848,5 +861,18 @@
     "autoText": "Sent once to each person as soon as they confirm their email, if they haven't bought: their own {percent}% code, usable once, valid {days} days. It doesn't apply to plans that would leave less than €1.",
     "autoSent": "Sent so far: {count}",
     "autoCron": "It runs only when this command is set up as an hourly cron job in the hosting panel. Keep the line private."
+  },
+  "orderActions": {
+    "archive": "Archive",
+    "restore": "Restore",
+    "delete": "Delete",
+    "confirmArchive": "Archive ORD-{id}? It leaves the lists but stays in the database and in the business figures. You can restore it from the Archived orders filter.",
+    "confirmDelete": "Delete ORD-{id} for good? This cannot be undone.",
+    "archived": "ORD-{id} archived.",
+    "unarchived": "ORD-{id} restored.",
+    "deleted": "ORD-{id} deleted.",
+    "missing": "Order not found.",
+    "protected": "A paid order is an accounting record and can’t be deleted. Archive it instead.",
+    "linked": "This order is linked to other records (a SIM, a support request, a review or coins), so it can’t be deleted. Archive it instead."
   }
 }

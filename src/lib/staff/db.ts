@@ -491,6 +491,9 @@ const ORDERS_NEW_COLUMNS: NewColumn[] = [
   { name: "customer_phone", ddl: "VARCHAR(32) NULL" },
   // Set for people who refused reminders while checkout still had a box for it.
   { name: "no_reminders", ddl: "TINYINT(1) NOT NULL DEFAULT 0" },
+  // Set when an admin archives the order: it leaves the admin lists but stays
+  // in the database and in every business figure.
+  { name: "archived_at", ddl: "DATETIME NULL" },
 ];
 
 // A connection-level failure (database down, wrong credentials) is not a

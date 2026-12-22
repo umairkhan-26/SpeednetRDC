@@ -20,7 +20,7 @@ const getCarts = () => row("SELECT COUNT(*) AS month, SUM(created_at > ?) AS day
 // One payment can hold several orders (a cart), so payments are counted, not rows.
 const PAYMENTS_SQL = `SELECT MIN(id) AS id, MIN(customer_name) AS name, MIN(customer_email) AS email, MIN(plan_name) AS plan,
     COUNT(*) AS items, SUM(amount_eur) AS amount, MAX(created_at) AS created_at,
-    MAX(status IN ('completed', 'refunded')) AS paid
+    MAX(status IN ('completed', 'refunded')) AS paid, MAX(archived_at IS NULL) AS visible
   FROM orders
   WHERE stripe_checkout_session_id IS NOT NULL AND ${LIVE_ORDER_SQL} AND created_at > ?
   GROUP BY stripe_checkout_session_id`;
@@ -30,7 +30,7 @@ const getCheckouts = () => row(`SELECT COUNT(*) AS started, SUM(paid) AS paid FR
 async function getUnpaid() {
   const pool = await getPool();
   const [rows] = await pool.query<(RowDataPacket & { id: number; name: string; email: string; plan: string; items: number; amount: string; created_at: string })[]>(
-    `SELECT * FROM (${PAYMENTS_SQL}) AS p WHERE paid = 0 ORDER BY id DESC LIMIT 8`,
+    `SELECT * FROM (${PAYMENTS_SQL}) AS p WHERE paid = 0 AND visible = 1 ORDER BY id DESC LIMIT 8`,
     [since(30)]
   );
   return rows.map((r) => ({

@@ -2,7 +2,7 @@ import { randomBytes } from "node:crypto";
 import { orderPlanName } from "@/data/plans";
 import type { ResultSetHeader, RowDataPacket } from "mysql2/promise";
 import { fromMySQLDateTime, getPool, toMySQLDateTime } from "@/lib/staff/db";
-import { LIVE_ORDER_SQL, ORDER_KIND_SQL, type OrderKind } from "./order-kind";
+import { LIVE_ORDER_SQL, ORDER_KIND_SQL, orderKind, type OrderKind } from "./order-kind";
 import { getPlanCostEur } from "./plan-cost";
 
 // 24 random bytes -> 32 URL-safe characters for the private order link.
@@ -34,6 +34,8 @@ export interface CheckoutOrder {
   customerEmail: string;
   /** Missing on orders placed before checkout asked for it. */
   customerPhone?: string | null;
+  /** When an admin archived the order (hidden from the admin lists, kept everywhere else). */
+  archivedAt?: string | null;
   amountEur: number;
   status: PaymentStatus;
   stripeCheckoutSessionId: string | null;
@@ -80,6 +82,7 @@ interface OrderRow extends RowDataPacket {
   customer_name: string;
   customer_email: string;
   customer_phone?: string | null;
+  archived_at?: string | null;
   amount_eur: string;
   status: PaymentStatus;
   stripe_checkout_session_id: string | null;
@@ -131,6 +134,7 @@ function toCheckoutOrder(row: OrderRow): CheckoutOrder {
     customerName: row.customer_name,
     customerEmail: row.customer_email,
     customerPhone: row.customer_phone ?? null,
+    archivedAt: fromMySQLDateTime(row.archived_at ?? null),
     amountEur: Number(row.amount_eur),
     status: row.status,
     stripeCheckoutSessionId: row.stripe_checkout_session_id,
@@ -541,7 +545,16 @@ export const ADMIN_ORDER_SEARCH_LIMIT = 100;
  * Admin order search, newest first. `query` matches an order number
  * ("13" or "ORD-13"), customer name or email, plan, ICCID or MSISDN.
  */
-export async function searchOrdersForAdmin(query: string, kind: OrderKind | "all"): Promise<CheckoutOrder[]> {
+export interface AdminOrderFilters {
+  /** Orders created from this instant (inclusive) … */
+  from?: Date;
+  /** … until this one (exclusive). */
+  to?: Date;
+  /** "hide" (default): archived orders are left out; "only": just the archived ones; "all": both. */
+  archived?: "hide" | "only" | "all";
+}
+
+export async function searchOrdersForAdmin(query: string, kind: OrderKind | "all", filters: AdminOrderFilters = {}): Promise<CheckoutOrder[]> {
   await ensurePlanCostsBackfilled();
   const pool = await getPool();
   const conditions: string[] = [];
@@ -559,6 +572,17 @@ export async function searchOrdersForAdmin(query: string, kind: OrderKind | "all
     conditions.push(`${ORDER_KIND_SQL} = ?`);
     params.push(kind);
   }
+  if (filters.from) {
+    conditions.push("created_at >= ?");
+    params.push(toMySQLDateTime(filters.from));
+  }
+  if (filters.to) {
+    conditions.push("created_at < ?");
+    params.push(toMySQLDateTime(filters.to));
+  }
+  const archived = filters.archived ?? "hide";
+  if (archived === "hide") conditions.push("archived_at IS NULL");
+  if (archived === "only") conditions.push("archived_at IS NOT NULL");
 
   const [rows] = await pool.query<OrderRow[]>(
     `SELECT * FROM orders ${conditions.length ? `WHERE ${conditions.join(" AND ")}` : ""}
@@ -566,6 +590,42 @@ export async function searchOrdersForAdmin(query: string, kind: OrderKind | "all
     params
   );
   return rows.map(toCheckoutOrder);
+}
+
+/**
+ * Archives (or restores) an order: it leaves the admin lists but stays in the
+ * database and in every business figure. `wholePayment` also covers the other
+ * orders paid in the same cart.
+ */
+export async function setOrderArchived(orderId: number, archived: boolean, wholePayment = false): Promise<boolean> {
+  const pool = await getPool();
+  const value = archived ? toMySQLDateTime(new Date()) : null;
+  const [result] = await pool.query<ResultSetHeader>(
+    `UPDATE orders SET archived_at = ? WHERE ${wholePayment ? "(id = ? OR (stripe_checkout_session_id IS NOT NULL AND stripe_checkout_session_id = (SELECT s FROM (SELECT stripe_checkout_session_id AS s FROM orders WHERE id = ?) AS x)))" : "id = ?"}`,
+    wholePayment ? [value, orderId, orderId] : [value, orderId]
+  );
+  return result.affectedRows > 0;
+}
+
+/** A paid, real-money order is an accounting record: it can be archived, never deleted. */
+export function canDeleteOrder(order: { status: string; stripeCheckoutSessionId: string | null }): boolean {
+  const paid = order.status === "completed" || order.status === "refunded";
+  return !(paid && orderKind(order.stripeCheckoutSessionId) === "live");
+}
+
+/** Permanently deletes an unpaid, failed, test or demo order. false when it's linked to other records (a SIM, a ticket, a review…). */
+export async function deleteOrderRow(orderId: number): Promise<"deleted" | "missing" | "protected" | "linked"> {
+  const order = await getOrderById(orderId);
+  if (!order) return "missing";
+  if (!canDeleteOrder(order)) return "protected";
+  const pool = await getPool();
+  try {
+    const [result] = await pool.query<ResultSetHeader>("DELETE FROM orders WHERE id = ?", [orderId]);
+    return result.affectedRows > 0 ? "deleted" : "missing";
+  } catch (error) {
+    if ((error as { code?: string }).code === "ER_ROW_IS_REFERENCED_2") return "linked";
+    throw error;
+  }
 }
 
 /** Records which SIM (from sim_inventory) this order uses. */

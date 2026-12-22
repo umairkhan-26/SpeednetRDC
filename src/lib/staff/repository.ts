@@ -302,7 +302,7 @@ function toOrder(row: OrderRow): StoreOrder {
 /** Newest orders of every kind (live, test, demo) — each is labelled in the UI. */
 export async function listRecentOrders(limit = 8): Promise<StoreOrder[]> {
   const pool = await getPool();
-  const [rows] = await pool.query<OrderRow[]>("SELECT * FROM orders ORDER BY created_at DESC LIMIT ?", [
+  const [rows] = await pool.query<OrderRow[]>("SELECT * FROM orders WHERE archived_at IS NULL ORDER BY created_at DESC LIMIT ?", [
     limit,
   ]);
   return rows.map(toOrder);

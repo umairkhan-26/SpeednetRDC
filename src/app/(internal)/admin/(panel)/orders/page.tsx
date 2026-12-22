@@ -1,8 +1,11 @@
-import { ADMIN_ORDER_SEARCH_LIMIT, searchOrdersForAdmin } from "@/lib/checkout/orders-repository";
+import { ADMIN_ORDER_SEARCH_LIMIT, canDeleteOrder, searchOrdersForAdmin } from "@/lib/checkout/orders-repository";
 import { orderKind, type OrderKind } from "@/lib/checkout/order-kind";
 import { formatPrice } from "@/lib/format";
 import { KindBadge, OrderDeliveryBadge, PaymentBadge } from "../Badges";
 import ResendEmailButton from "./ResendEmailButton";
+import OrderRowActions from "../OrderRowActions";
+import { resolveDateRange } from "@/lib/staff/date-range";
+import Link from "next/link";
 import FetchFeesButton from "./FetchFeesButton";
 import { orderProfit } from "@/lib/checkout/order-profit";
 import { getSimCardCostEur } from "@/lib/physical-sim";
@@ -52,13 +55,19 @@ function ProfitCell({ order, t }: { order: Parameters<typeof orderProfit>[0]; t:
 export default async function AdminOrdersPage({
   searchParams,
 }: {
-  searchParams: Promise<{ q?: string | string[]; kind?: string | string[] }>;
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
   const params = await searchParams;
   const q = typeof params.q === "string" ? params.q : "";
   const kindParam = typeof params.kind === "string" ? params.kind : "all";
   const kind = KIND_FILTERS.includes(kindParam as OrderKind | "all") ? (kindParam as OrderKind | "all") : "all";
-  const orders = await searchOrdersForAdmin(q, kind);
+  const one = (v: string | string[] | undefined) => (typeof v === "string" ? v : "");
+  const range = one(params.range);
+  const month = one(params.month);
+  const from = one(params.from);
+  const to = one(params.to);
+  const shown = one(params.shown) === "archived" ? "only" : "hide";
+  const orders = await searchOrdersForAdmin(q, kind, { ...resolveDateRange({ range, month, from, to }), archived: shown });
   const t = await getAdminT();
 
   return (
@@ -72,7 +81,7 @@ export default async function AdminOrdersPage({
         </div>
       </div>
 
-      <form method="get" className="flex flex-wrap items-center gap-3">
+      <form method="get" className="flex flex-wrap items-end gap-3">
         <input
           type="search"
           name="q"
@@ -87,10 +96,39 @@ export default async function AdminOrdersPage({
             </option>
           ))}
         </select>
+        <label className="flex flex-col gap-1 text-xs text-muted">
+          {t("orders.month")}
+          <input type="month" name="month" defaultValue={month} className="rounded-lg border border-line bg-white px-3 py-1.5 text-sm text-ink outline-none focus:border-orange" />
+        </label>
+        <label className="flex flex-col gap-1 text-xs text-muted">
+          {t("orders.fromDay")}
+          <input type="date" name="from" defaultValue={from} className="rounded-lg border border-line bg-white px-3 py-1.5 text-sm text-ink outline-none focus:border-orange" />
+        </label>
+        <label className="flex flex-col gap-1 text-xs text-muted">
+          {t("orders.toDay")}
+          <input type="date" name="to" defaultValue={to} className="rounded-lg border border-line bg-white px-3 py-1.5 text-sm text-ink outline-none focus:border-orange" />
+        </label>
+        <select name="shown" defaultValue={shown === "only" ? "archived" : "active"} className="rounded-lg border border-line bg-white px-3 py-2 text-sm outline-none focus:border-orange">
+          <option value="active">{t("orders.shownActive")}</option>
+          <option value="archived">{t("orders.shownArchived")}</option>
+        </select>
         <button type="submit" className="rounded-lg bg-ink px-4 py-2 text-sm font-semibold text-white hover:opacity-90">
           {t("orders.search")}
         </button>
       </form>
+      <div className="flex flex-wrap items-center gap-2 text-xs">
+        <span className="text-muted">{t("orders.quick")}</span>
+        {(["today", "7", "30"] as const).map((r) => (
+          <Link key={r} href={`/admin/orders?range=${r}${shown === "only" ? "&shown=archived" : ""}`} className={`rounded-full border px-3 py-1 font-medium ${range === r ? "border-ink bg-ink text-white" : "border-line bg-white text-ink hover:border-orange"}`}>
+            {t(`orders.range.${r}`)}
+          </Link>
+        ))}
+        {(range || month || from || to) && (
+          <Link href="/admin/orders" className="font-semibold text-orange hover:underline">
+            {t("orders.clearDates")}
+          </Link>
+        )}
+      </div>
 
       <p className="text-xs text-muted">
         {orders.length === 0
@@ -102,10 +140,10 @@ export default async function AdminOrdersPage({
 
       {orders.length > 0 && (
         <div className="overflow-x-auto rounded-2xl border border-line bg-white">
-          <table className="w-full text-start text-sm">
+          <table className="w-full min-w-[68rem] text-start text-sm">
             <thead className="border-b border-line text-xs uppercase tracking-wide text-muted">
               <tr>
-                {(["order", "customer", "plan", "amount", "costProfit", "payment", "delivery", "sim", "customerPage"] as const).map((c) => (
+                {(["order", "customer", "plan", "amount", "costProfit", "payment", "delivery", "sim", "customerPage", "actions"] as const).map((c) => (
                   <th key={c} className="px-4 py-3 font-semibold">
                     {t(`orders.columns.${c}`)}
                   </th>
@@ -183,6 +221,9 @@ export default async function AdminOrdersPage({
                       ) : (
                         <span className="text-xs text-muted">—</span>
                       )}
+                    </td>
+                    <td className="px-4 py-3">
+                      <OrderRowActions orderId={order.id} archived={Boolean(order.archivedAt)} canDelete={canDeleteOrder(order)} />
                     </td>
                   </tr>
                 );

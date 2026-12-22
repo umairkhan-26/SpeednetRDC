@@ -305,7 +305,10 @@ export type AuditAction =
   | "order_marked_refunded"
   | "order_attention_dismissed"
   | "sim_shipped"
-  | "sim_delivered";
+  | "sim_delivered"
+  | "order_archived"
+  | "order_unarchived"
+  | "order_deleted";
 
 /** Never throws: a failed audit write is logged, and never blocks a sign-in or account change. */
 export async function logAudit(actorId: number | null, action: AuditAction, targetId: number | null, detail: string | null = null): Promise<void> {

@@ -16,6 +16,7 @@ import StatCard from "./StatCard";
 import { OrdersChart, RevenueChart, TopCountriesDonut } from "./DashboardCharts";
 import RetryProvisioningButton from "./RetryProvisioningButton";
 import DismissOrderButton from "./DismissOrderButton";
+import OrderRowActions from "./OrderRowActions";
 import { KindBadge, OrderDeliveryBadge, PaymentBadge } from "./Badges";
 import Link from "next/link";
 import { getAdminT } from "@/i18n/admin";
@@ -196,52 +197,57 @@ export default async function AdminDashboardPage() {
         </div>
       </div>
 
-      <div className="rounded-2xl border border-line bg-white">
-        <div className="border-b border-line px-5 py-4">
-          <p className="text-sm font-semibold text-ink">{d("recentCarts")}</p>
-          <p className="mt-0.5 text-xs text-muted">{d("recentCartsNote")}</p>
-        </div>
-        <div className="divide-y divide-line">
-          {!recentCarts?.length ? (
-            <p className="px-5 py-4 text-sm text-muted">{recentCarts ? d("noCarts") : "—"}</p>
-          ) : (
-            recentCarts.map((c) => (
-              <div key={c.id} className="flex flex-wrap items-center justify-between gap-3 px-5 py-3 text-sm">
-                <div className="min-w-0">
-                  <p className="font-medium text-ink">{planName(c.planId)}</p>
-                  <p className="text-xs text-muted">{c.country ? (regions.of(c.country) ?? c.country) : d("unknownCountry")}</p>
+      <div className="grid gap-5 lg:grid-cols-2">
+        <div className="rounded-2xl border border-line bg-white">
+          <div className="border-b border-line px-5 py-4">
+            <p className="text-sm font-semibold text-ink">{d("recentCarts")}</p>
+            <p className="mt-0.5 text-xs text-muted">{d("recentCartsNote")}</p>
+          </div>
+          <div className="divide-y divide-line">
+            {!recentCarts?.length ? (
+              <p className="px-5 py-4 text-sm text-muted">{recentCarts ? d("noCarts") : "—"}</p>
+            ) : (
+              recentCarts.slice(0, 8).map((c) => (
+                <div key={c.id} className="flex flex-wrap items-center justify-between gap-3 px-5 py-3 text-sm">
+                  <div className="min-w-0">
+                    <p className="font-medium text-ink">{planName(c.planId)}</p>
+                    <p className="text-xs text-muted">{c.country ? (regions.of(c.country) ?? c.country) : d("unknownCountry")}</p>
+                  </div>
+                  <p className="text-xs text-muted">{cartTime(c.createdAt)}</p>
                 </div>
-                <p className="text-xs text-muted">{cartTime(c.createdAt)}</p>
-              </div>
-            ))
-          )}
+              ))
+            )}
+          </div>
         </div>
-      </div>
 
-      <div id="unpaid" className="scroll-mt-24 rounded-2xl border border-line bg-white">
-        <div className="border-b border-line px-5 py-4">
-          <p className="text-sm font-semibold text-ink">{d("unpaidTitle")}</p>
-          <p className="mt-0.5 text-xs text-muted">{d("unpaidIntro")}</p>
-        </div>
-        <div className="divide-y divide-line">
-          {!unpaid?.length ? (
-            <p className="px-5 py-4 text-sm text-muted">{unpaid ? d("noUnpaid") : "—"}</p>
-          ) : (
-            unpaid.map((c) => (
-              <div key={c.id} className="flex flex-wrap items-center justify-between gap-3 px-5 py-3 text-sm">
-                <div className="min-w-0">
-                  <p className="font-medium text-ink">
-                    {c.name} <span className="font-normal text-muted">({c.email})</span>
-                  </p>
-                  <p className="text-xs text-muted">
-                    ORD-{c.id} &middot; {c.plan}
-                    {c.items > 1 ? ` +${c.items - 1}` : ""} &middot; {formatDateTime(c.createdAt, t.locale)}
-                  </p>
+        <div id="unpaid" className="scroll-mt-24 rounded-2xl border border-line bg-white">
+          <div className="border-b border-line px-5 py-4">
+            <p className="text-sm font-semibold text-ink">{d("unpaidTitle")}</p>
+            <p className="mt-0.5 text-xs text-muted">{d("unpaidIntro")}</p>
+          </div>
+          <div className="divide-y divide-line">
+            {!unpaid?.length ? (
+              <p className="px-5 py-4 text-sm text-muted">{unpaid ? d("noUnpaid") : "—"}</p>
+            ) : (
+              unpaid.map((c) => (
+                <div key={c.id} className="flex flex-wrap items-center justify-between gap-3 px-5 py-3 text-sm">
+                  <div className="min-w-0">
+                    <p className="font-medium text-ink">
+                      {c.name} <span className="font-normal text-muted">({c.email})</span>
+                    </p>
+                    <p className="text-xs text-muted">
+                      ORD-{c.id} &middot; {c.plan}
+                      {c.items > 1 ? ` +${c.items - 1}` : ""} &middot; {formatDateTime(c.createdAt, t.locale)}
+                    </p>
+                  </div>
+                  <div className="flex flex-col items-end gap-1">
+                    <p className="font-semibold text-ink">{formatPrice(c.amountEur)}</p>
+                    <OrderRowActions orderId={c.id} canDelete={c.items === 1} wholePayment />
+                  </div>
                 </div>
-                <p className="font-semibold text-ink">{formatPrice(c.amountEur)}</p>
-              </div>
-            ))
-          )}
+              ))
+            )}
+          </div>
         </div>
       </div>
 
@@ -279,6 +285,7 @@ export default async function AdminDashboardPage() {
                       shippingStatus={order.shippingStatus}
                     />
                   </div>
+                  <OrderRowActions orderId={order.id} canDelete={!((order.status === "completed" || order.status === "refunded") && order.kind === "live")} />
                 </div>
               </div>
             ))}
