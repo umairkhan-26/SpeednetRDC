@@ -1,10 +1,13 @@
 import type { BlogPost } from "./types";
+import { arubaEsim } from "./esim-aruba";
 import { caribbeanEsim } from "./esim-caribbean";
+import { curacaoEsim } from "./esim-curacao";
 import { dominicanRepublicEsim } from "./esim-dominican-republic";
 import { egyptEsim } from "./esim-egypt";
+import { turkeyEsim } from "./esim-turkey";
 import { warmInWinter } from "./warm-in-january-and-february";
 
-const POSTS: BlogPost[] = [caribbeanEsim, dominicanRepublicEsim, warmInWinter, egyptEsim];
+const POSTS: BlogPost[] = [caribbeanEsim, dominicanRepublicEsim, warmInWinter, egyptEsim, curacaoEsim, turkeyEsim, arubaEsim];
 
 const visible = (post: BlogPost) => post.published || process.env.NODE_ENV !== "production";
 
