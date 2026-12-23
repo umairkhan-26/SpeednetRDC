@@ -3,8 +3,9 @@
 import { useState, useTransition } from "react";
 import { useTranslations } from "next-intl";
 import { stopReviewEmailsAction } from "@/lib/reviews/actions";
+import { stopCoinEmailsAction } from "@/lib/rewards/actions";
 
-export default function StopEmails({ token, question }: { token: string; question: string }) {
+export default function StopEmails({ token, question, done, coins }: { token: string; question: string; done: string; coins: boolean }) {
   const t = useTranslations("reviews.stop");
   const [state, setState] = useState<"ask" | "done" | "error">("ask");
   const [pending, startTransition] = useTransition();
@@ -12,7 +13,7 @@ export default function StopEmails({ token, question }: { token: string; questio
   if (state === "done") {
     return (
       <p role="status" className="mt-4 rounded-2xl border border-line bg-white p-5 text-sm text-ink">
-        {t("done")}
+        {done}
       </p>
     );
   }
@@ -31,7 +32,7 @@ export default function StopEmails({ token, question }: { token: string; questio
         onClick={() =>
           startTransition(async () => {
             try {
-              setState((await stopReviewEmailsAction(token)).ok ? "done" : "error");
+              setState((await (coins ? stopCoinEmailsAction : stopReviewEmailsAction)(token)).ok ? "done" : "error");
             } catch {
               setState("error");
             }

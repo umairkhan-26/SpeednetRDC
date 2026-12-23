@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import type { ReactNode } from "react";
 import { headers } from "next/headers";
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
@@ -17,6 +18,7 @@ import { canReview } from "@/lib/reviews/eligibility";
 import { getReviewForOrder } from "@/lib/reviews/repository";
 import { reviewToken } from "@/lib/reviews/tokens";
 import RewardsCard from "@/components/rewards/RewardsCard";
+import CongratsCard, { CongratsBanner, CongratsInvite, CONGRATS_HOURS } from "@/components/rewards/CongratsCard";
 import { isRewardsEnabled } from "@/lib/rewards/repository";
 
 // The URL token is the only thing protecting the activation code shown
@@ -45,28 +47,44 @@ export default async function PrivateOrderPage({ params }: { params: Promise<{ t
   const order = await getOrderByAccessToken(token);
   if (!order || order.status !== "completed") notFound();
   const t = await getTranslations({ locale, namespace: "orderPage" });
+  // A new order gets the congratulations card in place of the two quieter ones.
+  // eslint-disable-next-line react-hooks/purity -- a server page, rendered per request
+  const fresh = Date.now() - new Date(order.createdAt).getTime() < CONGRATS_HOURS * 3_600_000;
+  // Review (and, for older orders, coins): under the eSIM, above "where it works" when the page has that.
+  const extras = fresh ? (
+    <>
+      <CongratsInvite order={order} locale={locale} />
+      <CongratsCard order={order} locale={locale} />
+    </>
+  ) : (
+    <>
+      <LeaveReview order={order} locale={locale} />
+      {isRewardsEnabled() && <RewardsCard email={order.customerEmail} locale={locale} orderId={order.id} />}
+    </>
+  );
+  const showsCoverage = order.productType !== "physical_sim" && order.productType !== "topup" && order.provisioningStatus === "provisioned" && Boolean(order.lpaActivationCode);
 
   return (
     <div className="container-page max-w-3xl py-12">
       <p className="text-sm text-muted">
         {t("orderNumber", { id: order.id })} &middot; {order.productType === "physical_sim" ? t("sim.productName") : order.planName}
       </p>
+      {fresh && <CongratsBanner order={order} locale={locale} />}
       {order.productType === "physical_sim" ? (
         <SimCardOrder order={order} locale={locale} t={t} />
       ) : order.productType === "topup" ? (
         <TopUpOrder order={order} locale={locale} t={t} />
       ) : order.provisioningStatus === "provisioned" && order.lpaActivationCode ? (
-        <ReadyToInstall activationCode={order.lpaActivationCode} planId={order.planId} t={t} locale={locale} />
+        <ReadyToInstall activationCode={order.lpaActivationCode} planId={order.planId} t={t} locale={locale} extras={extras} />
       ) : (
         <NotReadyYet order={order} t={t} />
       )}
-      <LeaveReview order={order} locale={locale} />
-      {isRewardsEnabled() && <RewardsCard email={order.customerEmail} locale={locale} orderId={order.id} />}
+      {!showsCoverage && extras}
     </div>
   );
 }
 
-async function ReadyToInstall({ activationCode, planId, t, locale }: { activationCode: string; planId: string | null; t: T; locale: string }) {
+async function ReadyToInstall({ activationCode, planId, t, locale, extras }: { activationCode: string; planId: string | null; t: T; locale: string; extras: ReactNode }) {
   const plan = planId ? getPlanForOrder(planId) : undefined;
   const names = await getNames(locale);
   const covered = (plan ? coveredPlaces(plan) : []).map((p) => names.country({ name: p.name, iso: p.iso ?? "" })).sort((a, b) => a.localeCompare(b, languageTag(locale)));
@@ -135,6 +153,7 @@ async function ReadyToInstall({ activationCode, planId, t, locale }: { activatio
         <ShieldAlert className="mt-0.5 size-4 shrink-0 text-orange" />
         {t("keepPrivate")}
       </p>
+      {extras}
       {covered.length > 0 && (
         <div className="mt-6 rounded-2xl border border-line bg-white p-5 text-sm">
           <p className="font-semibold text-ink">{t("coverageTitle")}</p>

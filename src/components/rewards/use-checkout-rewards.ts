@@ -16,7 +16,8 @@ const OFF: CheckoutRewards = { enabled: false, signedIn: false, coins: 0, friend
 export function useCheckoutRewards(items: { planId: string; quantity: number }[], email: string) {
   const [data, setData] = useState<CheckoutRewards>(OFF);
   const [referralCode, setReferralCode] = useState<string | null>(null);
-  const [useCoins, setUseCoins] = useState(false);
+  // Ticked from the start: the coins come off unless the buyer unticks them.
+  const [useCoins, setUseCoins] = useState(true);
   const request = JSON.stringify({ items, email });
 
   useEffect(() => {

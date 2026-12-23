@@ -4,8 +4,10 @@
 
 /** Coins earned on what is paid. */
 export const EARN_PERCENT = 5;
-/** Days after delivery before coins can be used (refunds happen first). */
-export const MATURE_DAYS = 7;
+// Coins can be used as soon as the order that earned them is paid. A refunded
+// order's coins are taken back from the rest of the balance.
+/** Days after delivery before the "your coins are waiting" email. */
+export const REMIND_AFTER_DAYS = 7;
 /** Months a coin lasts once it can be used. */
 export const EXPIRY_MONTHS = 12;
 /** What a friend gets off their first order. */

@@ -722,7 +722,7 @@
     "subtitle": "Ask customers for a review, then publish what they write. A review appears on the website only after you publish it.",
     "request": {
       "title": "Ask for reviews by email",
-      "explain": "Customers who paid at least 3 days ago and received their eSIM, top-up or SIM card. Each address is asked once, in the language they bought in, and gets one reminder 4 days later if they haven’t written a review. This happens automatically for new orders; the button below also covers older customers. Everyone gets the same links: never offer anything for a review.",
+      "explain": "Customers who paid at least 3 days ago and received their eSIM, top-up or SIM card. Each address is asked once, in the language they bought in, and gets one reminder 7 days later if they haven’t written a review. This happens automatically for new orders; the button below also covers older customers. Everyone gets the same links: never offer anything for a review.",
       "eligible": "{count, plural, one {# customer can be asked} other {# customers can be asked}}",
       "asked": "Already asked: {count}",
       "optedOut": "Asked us to stop: {count}",
@@ -889,7 +889,7 @@
       "custom": "Write my own"
     },
     "kindHelp": {
-      "review": "Asks for a review on our website and on Google. Customers who opted out are skipped. The automatic reminder follows 4 days later if they haven’t reviewed.",
+      "review": "Asks for a review on our website and on Google. Customers who opted out are skipped. The automatic reminder follows 7 days later if they haven’t reviewed.",
       "issues": "“Are you having any issues with your eSIM?” with a link to support and to WhatsApp. Nothing else.",
       "custom": "Sent exactly as you write it, with no translation: write it in the language your customers use."
     },

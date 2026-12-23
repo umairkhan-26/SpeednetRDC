@@ -330,6 +330,17 @@ const SCHEMA_STATEMENTS = [
   // 'referral'), negative rows spent ('spend'). Whether a row counts, and from
   // when, follows its order (paid, delivered, refunded), so nothing has to be
   // updated later.
+  // One "your coins are waiting" email per order, and who asked for no more.
+  `CREATE TABLE IF NOT EXISTS coin_reminders (
+    order_id INT PRIMARY KEY,
+    email VARCHAR(255) NOT NULL,
+    claimed_at DATETIME NOT NULL,
+    sent_at DATETIME NULL
+  ) DEFAULT CHARSET=utf8mb4`,
+  `CREATE TABLE IF NOT EXISTS coin_email_optouts (
+    email VARCHAR(255) PRIMARY KEY,
+    created_at DATETIME NOT NULL
+  ) DEFAULT CHARSET=utf8mb4`,
   `CREATE TABLE IF NOT EXISTS coin_ledger (
     id INT PRIMARY KEY AUTO_INCREMENT,
     email VARCHAR(255) NOT NULL,

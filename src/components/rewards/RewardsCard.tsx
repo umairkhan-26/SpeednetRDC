@@ -2,9 +2,10 @@ import { getTranslations } from "next-intl/server";
 import { Coins } from "lucide-react";
 import { formatTag } from "@/i18n/routing";
 import { getNames } from "@/i18n/get-names";
+import { Link } from "@/i18n/navigation";
 import { getAppUrl } from "@/lib/checkout/stripe";
 import { coinsEarnedByOrders, getCoinBalance, getReferralCode } from "@/lib/rewards/repository";
-import { EXPIRY_MONTHS, FRIEND_PERCENT, MATURE_DAYS, REFERRER_COINS } from "@/lib/rewards/rules";
+import { EXPIRY_MONTHS, FRIEND_PERCENT, REFERRER_COINS } from "@/lib/rewards/rules";
 import InviteLink from "./InviteLink";
 
 /**
@@ -14,6 +15,7 @@ import InviteLink from "./InviteLink";
  */
 export default async function RewardsCard({ email, locale, orderId }: { email: string; locale: string; orderId?: number }) {
   const t = await getTranslations({ locale, namespace: "rewards.card" });
+  const tCongrats = await getTranslations({ locale, namespace: "rewards.congrats" });
   const names = await getNames(locale);
   let data;
   try {
@@ -41,16 +43,21 @@ export default async function RewardsCard({ email, locale, orderId }: { email: s
           <p className="mt-2 text-2xl font-bold text-ink">
             {t("balance", { coins: balance.available })} <span className="text-base font-medium text-muted">= {value(balance.available)}</span>
           </p>
+          {balance.available > 0 && (
+            <Link href="/esim-store" className="mt-1 inline-block font-semibold text-orange hover:underline">
+              {tCongrats("useNow")} <span aria-hidden className="inline-block rtl:-scale-x-100">→</span>
+            </Link>
+          )}
           {balance.pending > 0 && (
             <p className="mt-1 text-muted">
               {t("pending", { coins: balance.pending })} {balance.nextArrival && t("nextArrival", { date: date(balance.nextArrival) })}
             </p>
           )}
           {balance.nextExpiry && <p className="mt-1 text-muted">{t("expires", { date: date(balance.nextExpiry) })}</p>}
-          <p className="mt-2 text-muted">{t("how", { days: MATURE_DAYS, months: EXPIRY_MONTHS })}</p>
+          <p className="mt-2 text-muted">{t("how", { months: EXPIRY_MONTHS })}</p>
         </>
       )}
-      {earned > 0 && <p className="mt-2 text-ink">{t("earned", { coins: earned, value: value(earned), days: MATURE_DAYS })}</p>}
+      {earned > 0 && <p className="mt-2 text-ink">{t("earned", { coins: earned, value: value(earned) })}</p>}
       <p className="mt-4 font-semibold text-ink">{t("inviteTitle")}</p>
       <p className="mt-1 text-muted">{t("inviteText", { percent: FRIEND_PERCENT, coins: REFERRER_COINS, value: value(REFERRER_COINS) })}</p>
       <InviteLink url={`${getAppUrl()}/${locale}?ref=${code}`} />

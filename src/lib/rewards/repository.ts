@@ -5,7 +5,7 @@ import { isCustomerSignInConfigured } from "@/lib/customer/session";
 import {
   addDays,
   coinBalance,
-  MATURE_DAYS,
+  REMIND_AFTER_DAYS,
   REFERRAL_ALPHABET,
   sameMailbox,
   type CoinBalance,
@@ -64,8 +64,8 @@ function balanceOf(rows: LedgerRow[], ignoreHolds = false, now = new Date()): Co
       // Held while the payment is open; given back if it fails or is refunded.
       if (row.status === "completed" || (!ignoreHolds && row.status === "pending" && row.created_at > holdSince)) spends.push({ coins: -row.coins, at: createdAt });
     } else if (row.status === "completed") {
-      const delivered = deliveredOn(row);
-      credits.push({ coins: row.coins, availableAt: delivered ? addDays(delivered, MATURE_DAYS) : null });
+      // Usable as soon as the order is paid.
+      credits.push({ coins: row.coins, availableAt: createdAt });
     }
   }
   return coinBalance(credits, spends, now);
@@ -215,4 +215,67 @@ export async function getRewardsOverview(): Promise<RewardsOverview> {
       createdAt: fromMySQLDateTime(r.created_at),
     })),
   };
+}
+
+// --- "Your coins are waiting" emails ---------------------------------------------
+
+export interface CoinReminderDue {
+  orderId: number;
+  email: string;
+  locale: string | null;
+  customerName: string;
+}
+
+/**
+ * Paid real orders delivered at least a week ago (a week that ended after `since`) and have had no
+ * reminder. Leaves out everyone who said no: on these emails, on reminders at
+ * checkout, or on offer emails.
+ */
+export async function listCoinReminders(since: Date, now = new Date()): Promise<CoinReminderDue[]> {
+  const pool = await getPool();
+  const [rows] = await pool.query<(LedgerRow & { order_id: number; locale: string | null; customer_name: string })[]>(
+    `SELECT l.email, l.order_id, l.kind, l.coins, l.created_at, o.locale, o.customer_name, o.status, o.product_type, o.provisioned_at, o.shipped_at, o.delivered_at
+     FROM coin_ledger l JOIN orders o ON o.id = l.order_id
+     WHERE l.kind = 'earn' AND o.status = 'completed' AND LEFT(o.stripe_checkout_session_id, 8) = 'cs_live_'
+       AND NOT EXISTS (SELECT 1 FROM coin_reminders r WHERE r.order_id = l.order_id)
+       AND NOT EXISTS (SELECT 1 FROM coin_email_optouts x WHERE x.email = l.email)
+       AND NOT EXISTS (SELECT 1 FROM orders n WHERE LOWER(n.customer_email) = l.email AND n.no_reminders = 1)
+       AND NOT EXISTS (SELECT 1 FROM offer_subscribers s WHERE LOWER(s.email) = l.email AND s.status = 'stopped')
+     ORDER BY l.order_id`
+  );
+  return rows
+    .filter((row) => {
+      const delivered = deliveredOn(row);
+      if (!delivered) return false;
+      const due = addDays(delivered, REMIND_AFTER_DAYS);
+      return due <= now && due >= since;
+    })
+    .map((row) => ({ orderId: row.order_id, email: row.email, locale: row.locale, customerName: row.customer_name }));
+}
+
+/** False when this order's reminder was already taken. */
+export async function claimCoinReminder(orderId: number, email: string): Promise<boolean> {
+  const pool = await getPool();
+  const [result] = await pool.query<ResultSetHeader>("INSERT IGNORE INTO coin_reminders (order_id, email, claimed_at) VALUES (?, ?, ?)", [
+    orderId,
+    key(email),
+    toMySQLDateTime(new Date()),
+  ]);
+  return result.affectedRows === 1;
+}
+
+export async function markCoinReminderSent(orderIds: number[]): Promise<void> {
+  const pool = await getPool();
+  await pool.query("UPDATE coin_reminders SET sent_at = ? WHERE order_id IN (?)", [toMySQLDateTime(new Date()), orderIds]);
+}
+
+/** The email didn't go out: it can be tried again. */
+export async function releaseCoinReminders(orderIds: number[]): Promise<void> {
+  const pool = await getPool();
+  await pool.query("DELETE FROM coin_reminders WHERE order_id IN (?) AND sent_at IS NULL", [orderIds]);
+}
+
+export async function stopCoinEmails(email: string): Promise<void> {
+  const pool = await getPool();
+  await pool.query("INSERT IGNORE INTO coin_email_optouts (email, created_at) VALUES (?, ?)", [key(email), toMySQLDateTime(new Date())]);
 }

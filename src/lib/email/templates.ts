@@ -89,12 +89,11 @@ export function plain(lines: (string | false | null | undefined)[]): string {
 export interface EmailRewards {
   /** Coins this order earned (0: only the invite is mentioned). */
   coins: number;
-  days: number;
   inviteUrl: string;
 }
 
 function rewardsText(r: EmailRewards): string {
-  const earned = r.coins > 0 ? `You earned ${r.coins} SpeedNet Coins (€${(r.coins / 100).toFixed(2)}). They can be used ${r.days} days after delivery. ` : "";
+  const earned = r.coins > 0 ? `You earned ${r.coins} SpeedNet Coins (€${(r.coins / 100).toFixed(2)}). You can use them right away. ` : "";
   return `${earned}Invite a friend: they get a discount on their first order (not on every plan) and you get coins.`;
 }
 
@@ -103,11 +102,11 @@ const rewardsSections = (r?: EmailRewards): EmailSection[] =>
 
 const rewardsPlain = (r?: EmailRewards) => r && `${rewardsText(r)}\nInvite a friend: ${r.inviteUrl}`;
 
-export function referralOrderedEmail(opts: { coins: number; days: number; accountUrl: string }): EmailContent {
-  const intro = `A friend used your invite. You get ${opts.coins} SpeedNet Coins (€${(opts.coins / 100).toFixed(2)}), usable ${opts.days} days after their order is delivered, unless it is refunded.`;
+export function referralOrderedEmail(opts: { coins: number; accountUrl: string }): EmailContent {
+  const intro = `A friend used your invite. You get ${opts.coins} SpeedNet Coins (€${(opts.coins / 100).toFixed(2)}), and you can use them right away.`;
   return {
-    subject: "Your friend ordered — coins are on the way",
-    html: layout({ heading: "Coins are on the way", paragraphs: [intro], button: { label: "See my coins", url: opts.accountUrl } }),
+    subject: "Your friend ordered — your coins are here",
+    html: layout({ heading: "Your coins are here", paragraphs: [intro], button: { label: "See my coins", url: opts.accountUrl } }),
     text: plain([intro, `See your coins: ${opts.accountUrl}`]),
   };
 }

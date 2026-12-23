@@ -1198,8 +1198,8 @@
       "pending": "Altre {coins} monete in arrivo.",
       "nextArrival": "Le prossime arrivano il {date}.",
       "expires": "Una parte delle monete scade il {date}.",
-      "how": "100 monete = 1 €. Guadagni il 5% di quanto paghi, utilizzabile {days} giorni dopo la consegna, per {months} mesi. Gli ordini con codice promo o sconto invito non ne danno.",
-      "earned": "Questo ordine ti ha dato {coins} monete ({value}). Potrai usarle {days} giorni dopo la consegna.",
+      "how": "100 monete = 1 €. Guadagni il 5% di quanto paghi, utilizzabile subito, per {months} mesi. Gli ordini con codice promo o sconto invito non ne danno.",
+      "earned": "Questo ordine ti ha fatto guadagnare {coins} monete ({value}). Puoi usarle subito.",
       "inviteTitle": "Invita un amico",
       "inviteText": "Il tuo amico ha il {percent}% di sconto sul primo ordine di un piano dati da 10 € (non su tutti i piani). Tu ricevi {coins} monete ({value})."
     },
@@ -1210,6 +1210,25 @@
       "friendApplied": "Lo sconto del {percent}% del tuo amico è applicato.",
       "friendCustomer": "Lo sconto invito vale solo per il primo ordine, e non con il proprio link.",
       "friendOrder": "Lo sconto invito non si applica a questo ordine. Servono almeno 10 € e non vale su tutti i piani."
+    },
+    "congrats": {
+      "title": "Congratulazioni, il tuo ordine è confermato!",
+      "inviteHeading": "Invita gli amici e risparmia di più",
+      "reviewTitle": "Com’è andata?",
+      "reviewText": "Dopo averlo usato, racconta la tua esperienza ad altri viaggiatori.",
+      "reviewLater": "Potrai recensirci quando l’ordine sarà arrivato. Ti scriveremo.",
+      "reviewSite": "Recensisci sul nostro sito",
+      "reviewGoogle": "Recensisci su Google",
+      "cartCoins": "Hai vinto {coins} SpeedNet Coins: {value} di sconto sul prossimo ordine. Apri una eSIM qui sotto per invitare gli amici.",
+      "coinsLabel": "Coins vinti",
+      "worthLabel": "sul prossimo ordine",
+      "useNow": "Usali ora",
+      "won": "Hai vinto {coins} SpeedNet Coins: {value} di sconto sul prossimo ordine. Usali subito."
+    },
+    "stop": {
+      "title": "Email sui Coins",
+      "text": "Interrompere le email sui tuoi Coins a {email}?",
+      "done": "Fatto. Non ti scriveremo più sui tuoi Coins."
     }
   },
   "offers": {

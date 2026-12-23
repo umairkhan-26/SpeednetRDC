@@ -1198,8 +1198,8 @@
       "pending": "Nog {coins} coins onderweg.",
       "nextArrival": "De volgende komen op {date}.",
       "expires": "Een deel van je coins vervalt op {date}.",
-      "how": "100 coins = € 1. Je verdient 5% van wat je betaalt, te gebruiken {days} dagen na levering, {months} maanden lang. Bestellingen met een kortingscode of uitnodigingskorting leveren niets op.",
-      "earned": "Deze bestelling levert {coins} coins op ({value}). Je kunt ze {days} dagen na levering gebruiken.",
+      "how": "100 coins = € 1. Je verdient 5% van wat je betaalt, meteen te gebruiken, {months} maanden geldig. Bestellingen met een kortingscode of uitnodigingskorting leveren niets op.",
+      "earned": "Deze bestelling leverde {coins} coins ({value}) op. Je kunt ze meteen gebruiken.",
       "inviteTitle": "Nodig een vriend uit",
       "inviteText": "Je vriend krijgt {percent}% korting op de eerste databundel vanaf € 10 (niet op elke bundel). Jij krijgt {coins} coins ({value})."
     },
@@ -1210,6 +1210,25 @@
       "friendApplied": "De {percent}% korting van je vriend is toegepast.",
       "friendCustomer": "De uitnodigingskorting is alleen voor een eerste bestelling, en niet met je eigen link.",
       "friendOrder": "De uitnodigingskorting geldt niet voor deze bestelling. Er is minstens € 10 nodig en ze geldt niet op elke bundel."
+    },
+    "congrats": {
+      "title": "Gefeliciteerd, je bestelling is binnen!",
+      "inviteHeading": "Nodig vrienden uit en bespaar meer",
+      "reviewTitle": "Hoe ging het?",
+      "reviewText": "Heb je het gebruikt? Vertel andere reizigers over je ervaring.",
+      "reviewLater": "Zodra je bestelling binnen is, kun je ons beoordelen. We mailen je.",
+      "reviewSite": "Beoordeel op onze website",
+      "reviewGoogle": "Beoordeel op Google",
+      "cartCoins": "Je hebt {coins} SpeedNet Coins gewonnen: {value} korting op je volgende bestelling. Open hieronder een eSIM om vrienden uit te nodigen.",
+      "coinsLabel": "gewonnen coins",
+      "worthLabel": "op je volgende bestelling",
+      "useNow": "Nu gebruiken",
+      "won": "Je hebt {coins} SpeedNet Coins gewonnen: {value} korting op je volgende bestelling. Meteen te gebruiken."
+    },
+    "stop": {
+      "title": "E-mails over Coins",
+      "text": "E-mails over je Coins naar {email} stoppen?",
+      "done": "Klaar. We mailen je niet meer over je Coins."
     }
   },
   "offers": {

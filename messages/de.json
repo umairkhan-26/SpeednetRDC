@@ -1274,10 +1274,10 @@
       "pending": "{coins} weitere Coins sind unterwegs.",
       "nextArrival": "Die nächsten kommen am {date}.",
       "expires": "Ein Teil deiner Coins verfällt am {date}.",
-      "how": "100 Coins = 1 €. Du erhältst 5 % deiner Zahlung, nutzbar {days} Tage nach der Lieferung, {months} Monate lang. Bestellungen mit Aktionscode oder Einladungsrabatt bringen keine.",
-      "earned": "Diese Bestellung bringt {coins} Coins ({value}). Du kannst sie {days} Tage nach der Lieferung nutzen.",
+      "how": "100 Coins = 1 €. Sie erhalten 5 % Ihrer Zahlung, sofort einlösbar, {months} Monate lang gültig. Bestellungen mit Aktionscode oder Einladungsrabatt bringen keine.",
+      "earned": "Mit dieser Bestellung haben Sie {coins} Coins ({value}) erhalten. Sie können sie sofort einlösen.",
       "inviteTitle": "Freunde einladen",
-      "inviteText": "Die eingeladene Person erhält {percent} % Rabatt auf die erste Datentarif-Bestellung ab 10 € (nicht für alle Tarife). Du erhältst {coins} Coins ({value})."
+      "inviteText": "Die eingeladene Person erhält {percent} % Rabatt auf die erste Datentarif-Bestellung ab 10 € (nicht für alle Tarife). Sie erhalten {coins} Coins ({value})."
     },
     "checkout": {
       "useCoins": "{coins} Coins einlösen (−{value}). Du hast {balance}.",
@@ -1286,6 +1286,25 @@
       "friendApplied": "Dein Einladungsrabatt von {percent} % ist angewendet.",
       "friendCustomer": "Der Einladungsrabatt gilt nur für die erste Bestellung und nicht mit dem eigenen Link.",
       "friendOrder": "Der Einladungsrabatt gilt für diese Bestellung nicht. Er braucht mindestens 10 € und gilt nicht für alle Tarife."
+    },
+    "congrats": {
+      "title": "Glückwunsch, Ihre Bestellung ist da!",
+      "inviteHeading": "Freunde einladen, mehr sparen",
+      "reviewTitle": "Wie war es?",
+      "reviewText": "Wenn Sie es genutzt haben, erzählen Sie anderen Reisenden von Ihrer Erfahrung.",
+      "reviewLater": "Sobald Ihre Bestellung angekommen ist, können Sie uns bewerten. Wir schreiben Ihnen dann.",
+      "reviewSite": "Auf unserer Website bewerten",
+      "reviewGoogle": "Auf Google bewerten",
+      "cartCoins": "Sie haben {coins} SpeedNet Coins gewonnen: {value} Rabatt auf Ihre nächste Bestellung. Öffnen Sie unten eine eSIM, um Freunde einzuladen.",
+      "coinsLabel": "gewonnene Coins",
+      "worthLabel": "auf die nächste Bestellung",
+      "useNow": "Jetzt einlösen",
+      "won": "Sie haben {coins} SpeedNet Coins gewonnen: {value} Rabatt auf Ihre nächste Bestellung. Sofort einlösbar."
+    },
+    "stop": {
+      "title": "E-Mails zu Coins",
+      "text": "E-Mails zu Ihren Coins an {email} abbestellen?",
+      "done": "Erledigt. Wir schreiben Ihnen nicht mehr zu Ihren Coins."
     }
   },
   "offers": {

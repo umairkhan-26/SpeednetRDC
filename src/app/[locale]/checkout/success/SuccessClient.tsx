@@ -25,7 +25,7 @@ const MAX_ATTEMPTS = 60;
 type ViewState =
   | { kind: "confirming" }
   | { kind: "preparing" }
-  | { kind: "cart"; esims: NonNullable<OrderStatusResult["esims"]> }
+  | { kind: "cart"; esims: NonNullable<OrderStatusResult["esims"]>; coins: number }
   | { kind: "provisioningFailed"; token: string | null }
   | { kind: "stillPreparing"; token: string | null }
   | { kind: "paymentFailed" }
@@ -141,7 +141,7 @@ export default function SuccessClient() {
           trackCompletedOrder(currentSessionId, result);
           // A cart: stay here and list every eSIM with its own link as they get ready.
           if (result.esims) {
-            setState({ kind: "cart", esims: result.esims });
+            setState({ kind: "cart", esims: result.esims, coins: result.coinsEarned ?? 0 });
             const waiting = result.esims.some((e) => e.provisioningStatus === "pending" || e.provisioningStatus === "activating");
             if (waiting && attempt < MAX_ATTEMPTS) setTimeout(poll, POLL_INTERVAL_MS);
             return;
@@ -183,7 +183,7 @@ export default function SuccessClient() {
         </>
       )}
 
-      {state.kind === "cart" && <CartEsims esims={state.esims} />}
+      {state.kind === "cart" && <CartEsims esims={state.esims} coins={state.coins} />}
 
       {(state.kind === "provisioningFailed" || state.kind === "stillPreparing") && (
         <>

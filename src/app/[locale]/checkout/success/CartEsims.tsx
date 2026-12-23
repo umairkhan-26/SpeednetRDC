@@ -6,18 +6,27 @@ import { Link } from "@/i18n/navigation";
 import { LinkButton } from "@/components/ui/Button";
 import type { OrderStatusResult } from "@/lib/api/checkout";
 import { useNames } from "@/i18n/use-names";
+import Fireworks from "@/components/rewards/Fireworks";
 
 /** After paying for several eSIMs: one line each, with the link to its own private page (and QR code). */
-export default function CartEsims({ esims }: { esims: NonNullable<OrderStatusResult["esims"]> }) {
+export default function CartEsims({ esims, coins = 0 }: { esims: NonNullable<OrderStatusResult["esims"]>; coins?: number }) {
   const t = useTranslations("checkout.success");
+  const tCongrats = useTranslations("rewards.congrats");
   const locale = useLocale();
   const names = useNames();
 
   return (
     <div className="w-full max-w-xl">
+      <Fireworks id={`cart-${esims[0]?.orderId}`} />
       <CheckCircle2 className="mx-auto size-10 text-emerald-600" aria-hidden />
       <h1 className="mt-3 text-3xl font-light tracking-tight text-ink">{t("cartTitle", { count: esims.length })}</h1>
       <p className="mt-2 text-muted">{t("cartText")}</p>
+      {coins > 0 && (
+        <p className="mt-4 rounded-2xl border-2 border-orange/40 bg-white p-4 text-ink">
+          <span className="block font-bold">{tCongrats("title")}</span>
+          {tCongrats("cartCoins", { coins, value: names.price(coins / 100) })}
+        </p>
+      )}
 
       <ul className="mt-6 space-y-3 text-start">
         {esims.map((esim, index) => {

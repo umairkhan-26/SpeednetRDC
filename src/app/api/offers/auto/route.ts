@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { runAutoOffers } from "@/lib/offers/auto";
 import { runReminders } from "@/lib/offers/reminders";
 import { runAutoReviewEmails } from "@/lib/reviews/request";
+import { runCoinReminders } from "@/lib/rewards/reminders";
 import { isAutoRunKey } from "@/lib/offers/tokens";
 
 export const dynamic = "force-dynamic";
@@ -17,7 +18,11 @@ export async function GET(request: Request) {
       console.error("[reviews] Automatic review emails failed:", error instanceof Error ? error.message : error);
       return { error: "failed" };
     });
-    return NextResponse.json({ ...offers, reminders, reviews });
+    const coins = await runCoinReminders().catch((error) => {
+      console.error("[rewards] Coin reminder emails failed:", error instanceof Error ? error.message : error);
+      return { error: "failed" };
+    });
+    return NextResponse.json({ ...offers, reminders, reviews, coins });
   } catch (error) {
     console.error("[offers] Automatic offers failed:", error instanceof Error ? error.message : error);
     return NextResponse.json({ error: "failed" }, { status: 500 });

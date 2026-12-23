@@ -1274,8 +1274,8 @@
       "pending": "{coins} coins supplémentaires en attente.",
       "nextArrival": "Les prochains arrivent le {date}.",
       "expires": "Une partie de vos coins expire le {date}.",
-      "how": "100 coins = 1 €. Vous gagnez 5 % de ce que vous payez, utilisables {days} jours après la livraison, pendant {months} mois. Les commandes avec un code promo ou une remise d’invitation n’en rapportent pas.",
-      "earned": "Cette commande rapporte {coins} coins ({value}). Vous pourrez les utiliser {days} jours après la livraison.",
+      "how": "100 coins = 1 €. Vous gagnez 5 % de ce que vous payez, utilisables tout de suite, pendant {months} mois. Les commandes avec un code promo ou une remise d’invitation n’en rapportent pas.",
+      "earned": "Cette commande vous a rapporté {coins} coins ({value}). Vous pouvez les utiliser tout de suite.",
       "inviteTitle": "Invitez un ami",
       "inviteText": "Votre ami obtient −{percent} % sur sa première commande de forfait data dès 10 € (pas sur tous les forfaits). Vous gagnez {coins} coins ({value})."
     },
@@ -1286,6 +1286,25 @@
       "friendApplied": "La remise de {percent} % de votre ami est appliquée.",
       "friendCustomer": "La remise d’invitation est réservée à une première commande, et pas avec votre propre lien.",
       "friendOrder": "La remise d’invitation ne s’applique pas à cette commande. Il faut au moins 10 €, et elle n’existe pas sur tous les forfaits."
+    },
+    "congrats": {
+      "title": "Félicitations, votre commande est enregistrée !",
+      "inviteHeading": "Invitez vos amis, économisez plus",
+      "reviewTitle": "Comment ça s’est passé ?",
+      "reviewText": "Après l’avoir utilisé, partagez votre expérience avec d’autres voyageurs.",
+      "reviewLater": "Vous pourrez donner votre avis une fois la commande arrivée. Nous vous enverrons un e-mail.",
+      "reviewSite": "Avis sur notre site",
+      "reviewGoogle": "Avis sur Google",
+      "cartCoins": "Vous avez gagné {coins} SpeedNet Coins, soit {value} de réduction sur votre prochaine commande. Ouvrez une eSIM ci-dessous pour inviter vos amis.",
+      "coinsLabel": "Coins gagnés",
+      "worthLabel": "sur la prochaine commande",
+      "useNow": "Utiliser maintenant",
+      "won": "Vous avez gagné {coins} SpeedNet Coins, soit {value} de réduction sur votre prochaine commande. Utilisables tout de suite."
+    },
+    "stop": {
+      "title": "E-mails sur les Coins",
+      "text": "Arrêter les e-mails sur vos Coins envoyés à {email} ?",
+      "done": "C’est fait. Nous ne vous écrirons plus au sujet de vos Coins."
     }
   },
   "offers": {

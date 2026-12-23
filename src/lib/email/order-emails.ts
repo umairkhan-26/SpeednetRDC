@@ -7,7 +7,6 @@ import { getPlanForOrder } from "@/data/plans";
 import { coveredPlaces } from "@/lib/plan-coverage";
 import { sendEmail } from "./send";
 import { coinsEarnedByOrders, getReferralCode, isRewardsEnabled } from "@/lib/rewards/repository";
-import { MATURE_DAYS } from "@/lib/rewards/rules";
 import { orderReadyEmail, simOnItsWayEmail, simShippedEmail, topUpReadyEmail } from "./templates";
 
 const DELIVERY_ESTIMATE = "3–5 working days";
@@ -48,7 +47,7 @@ async function emailRewards(order: CheckoutOrder) {
   if (!isRewardsEnabled()) return undefined;
   try {
     const code = await getReferralCode(order.customerEmail);
-    return { coins: await coinsEarnedByOrders([order.id]), days: MATURE_DAYS, inviteUrl: `${getAppUrl()}/${orderLocale(order)}/?ref=${code}` };
+    return { coins: await coinsEarnedByOrders([order.id]), inviteUrl: `${getAppUrl()}/${orderLocale(order)}/?ref=${code}` };
   } catch (error) {
     console.error(`[rewards] Order ${order.id}: left coins out of the email:`, error);
     return undefined;

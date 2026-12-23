@@ -1198,8 +1198,8 @@
       "pending": "{coins} monedas más en camino.",
       "nextArrival": "Las próximas llegan el {date}.",
       "expires": "Parte de tus monedas caduca el {date}.",
-      "how": "100 monedas = 1 €. Ganas el 5 % de lo que pagas, utilizable {days} días después de la entrega, durante {months} meses. Los pedidos con código promocional o descuento de invitación no suman.",
-      "earned": "Este pedido te ha dado {coins} monedas ({value}). Podrás usarlas {days} días después de la entrega.",
+      "how": "100 monedas = 1 €. Ganas el 5 % de lo que pagas, utilizable de inmediato, durante {months} meses. Los pedidos con código promocional o descuento de invitación no suman.",
+      "earned": "Con este pedido ganaste {coins} monedas ({value}). Puedes usarlas ya.",
       "inviteTitle": "Invita a un amigo",
       "inviteText": "Tu amigo obtiene un {percent} % de descuento en su primer pedido de plan de datos desde 10 € (no en todos los planes). Tú ganas {coins} monedas ({value})."
     },
@@ -1210,6 +1210,25 @@
       "friendApplied": "Se ha aplicado el {percent} % de descuento de tu amigo.",
       "friendCustomer": "El descuento de invitación es solo para un primer pedido, y no con tu propio enlace.",
       "friendOrder": "El descuento de invitación no se aplica a este pedido. Requiere 10 € o más y no está en todos los planes."
+    },
+    "congrats": {
+      "title": "¡Enhorabuena, tu pedido está hecho!",
+      "inviteHeading": "Invita a tus amigos y ahorra más",
+      "reviewTitle": "¿Qué tal ha ido?",
+      "reviewText": "Cuando lo hayas usado, cuenta tu experiencia a otros viajeros.",
+      "reviewLater": "Podrás dejar tu reseña cuando llegue tu pedido. Te enviaremos un correo.",
+      "reviewSite": "Reseña en nuestra web",
+      "reviewGoogle": "Reseña en Google",
+      "cartCoins": "Has ganado {coins} SpeedNet Coins: {value} de descuento en tu próximo pedido. Abre una eSIM abajo para invitar a tus amigos.",
+      "coinsLabel": "monedas ganadas",
+      "worthLabel": "en tu próximo pedido",
+      "useNow": "Usar ahora",
+      "won": "Has ganado {coins} SpeedNet Coins: {value} de descuento en tu próximo pedido. Úsalas ya."
+    },
+    "stop": {
+      "title": "Correos sobre Coins",
+      "text": "¿Dejar de enviar correos sobre tus Coins a {email}?",
+      "done": "Hecho. No te escribiremos más sobre tus Coins."
     }
   },
   "offers": {
