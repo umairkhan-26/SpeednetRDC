@@ -54,7 +54,7 @@
     },
     "valueProps": {
       "instantDeliveryTitle": "Entrega imediata",
-      "instantDeliveryDescription": "QR code e dados de ativação assim que paga.",
+      "instantDeliveryDescription": "Código QR e dados de ativação assim que paga.",
       "securePaymentsTitle": "Pagamentos seguros",
       "securePaymentsDescription": "Pagamento com cartão encriptado, com Apple Pay e Google Pay nos aparelhos compatíveis.",
       "keepNumberTitle": "Mantenha o seu número",
@@ -69,8 +69,8 @@
       "searchDescription": "Diga-nos para onde vai e mostramos todos os planos que o cobrem.",
       "pickTitle": "Escolha um plano e pague",
       "pickDescription": "Escolha os dados e a validade e pague em segurança em menos de um minuto.",
-      "scanTitle": "Leia o QR code",
-      "scanDescription": "Instale de imediato lendo o QR code ou introduzindo os dados de ativação.",
+      "scanTitle": "Leia o código QR",
+      "scanDescription": "Instale de imediato lendo o código QR ou introduzindo os dados de ativação.",
       "landTitle": "Aterre e ligue-se",
       "landDescription": "O seu eSIM ativa-se automaticamente na primeira rede compatível."
     },
@@ -104,7 +104,7 @@
     "regionalStrip": {
       "eyebrow": "Cobertura em vários países",
       "title": "Um só eSIM para toda a viagem",
-      "subtitle": "Vai atravessar fronteiras? Um único plano cobre todos os países da região.",
+      "subtitle": "Vai atravessar fronteiras? Um único plano cobre vários países da região.",
       "seeAllRegions": "Ver todas as regiões",
       "global": "Global",
       "countriesCount": "Mais de {count} países",
@@ -190,16 +190,16 @@
     "statusReady": "Pronto a instalar",
     "statusPreparing": "Em preparação",
     "statusRefunded": "Reembolsado",
-    "viewEsim": "Ver eSIM e QR code",
+    "viewEsim": "Ver eSIM e código QR",
     "preparingNote": "Enviamos-lhe um e-mail assim que estiver pronto.",
     "help": "Falta alguma encomenda? Aparece associada ao e-mail usado na compra. Precisa de ajuda?",
     "contactSupport": "Contactar o apoio",
     "mySimsTitle": "Os meus SIM",
-    "mySimsSubtitle": "Os seus SIM e os tarifários de dados que têm.",
+    "mySimsSubtitle": "Os seus SIM e os planos de dados que têm.",
     "simCard": "Cartão SIM",
     "esim": "eSIM",
     "ending": "terminado em {digits}",
-    "noPlan": "Este SIM não tem nenhum tarifário de dados neste momento.",
+    "noPlan": "Este SIM não tem nenhum plano de dados neste momento.",
     "planActive": "Ativo",
     "planWaiting": "Começa na primeira vez que se ligar num país abrangido",
     "dataLeft": "Restam {left} de {total}",
@@ -288,9 +288,9 @@
       "insertTitle": "Insira",
       "insertText": "Coloque o SIM num telemóvel desbloqueado e ative o roaming de dados.",
       "buyTitle": "Use os seus dados",
-      "buyText": "Os dados incluídos já estão no cartão. Precisa de mais? Escolha um tarifário e selecione «Adicionar ao meu SIM».",
+      "buyText": "Os dados incluídos já estão no cartão. Precisa de mais? Escolha um plano e selecione «Adicionar ao meu SIM».",
       "connectTitle": "Ligue-se",
-      "connectText": "O tarifário começa na primeira vez que se ligar num país abrangido."
+      "connectText": "O plano começa na primeira vez que se ligar num país abrangido."
     },
     "orderTitle": "Encomende o seu cartão SIM",
     "nameLabel": "Nome completo",
@@ -317,11 +317,11 @@
       "keepQ": "Durante quanto tempo posso ficar com o SIM?",
       "keepA": "Fica consigo: não há data de fim. Um SIM sem utilização durante {period} é desativado.",
       "dataQ": "Como adiciono mais dados?",
-      "dataA": "Escolha qualquer tarifário no nosso site e selecione «Adicionar ao meu SIM». Depois introduza o número impresso no seu cartão SIM, ou escolha-o em Os meus SIM com a sessão iniciada.",
-      "startQ": "Quando começa um tarifário?",
-      "startA": "Na primeira vez que o seu telemóvel se ligar num país abrangido pelo tarifário {window}.",
-      "twoQ": "E se tiver dois tarifários para o mesmo país?",
-      "twoA": "Os tarifários acumulam-se: cada um mantém os seus dados e a sua validade. {priority}",
+      "dataA": "Escolha qualquer plano no nosso site e selecione «Adicionar ao meu SIM». Depois introduza o número impresso no seu cartão SIM, ou escolha-o em Os meus SIM com a sessão iniciada.",
+      "startQ": "Quando começa um plano?",
+      "startA": "Na primeira vez que o seu telemóvel se ligar num país abrangido pelo plano {window}.",
+      "twoQ": "E se tiver dois planos para o mesmo país?",
+      "twoA": "Os planos acumulam-se: cada um mantém os seus dados e a sua validade. {priority}",
       "returnsQ": "Posso devolver o cartão SIM?",
       "returnsA": "{returns}"
     },
@@ -334,12 +334,12 @@
     "desc": {
       "store": "Veja todos os planos de dados eSIM da SpeedNetRDC por país, por região ou em todo o mundo. Código QR imediato e sem contratos.",
       "destinations": "Escolha o seu destino entre mais de 180 países e territórios e receba o plano de dados eSIM com o código QR logo após o pagamento.",
-      "destination": "Obtenha uma eSIM para {country}: escolha um plano de dados, receba o código QR logo após o pagamento e ligue-se à chegada. Sem contratos.",
+      "destination": "eSIM {country}: escolha um plano de dados, receba o código QR logo após o pagamento e ligue-se à chegada. Sem contratos.",
       "regionalPlans": "Compare planos de dados eSIM regionais que cobrem vários países com um único código QR. Entrega imediata e sem contratos.",
-      "regionPlans": "Planos de dados eSIM para {region}: um só plano cobre todos os países da região. Código QR imediato e sem contratos.",
+      "regionPlans": "eSIM {region}: planos de dados que cobrem vários países com um só código QR. Cada plano indica os seus países. Entrega imediata e sem contratos.",
       "globalPlans": "Planos eSIM mundiais que funcionam em muitos países com um só plano. Escolha os dados, pague e receba o código QR de imediato.",
-      "help": "Respostas sobre a instalação, a ativação, os pagamentos e os reembolsos da eSIM, com apoio da equipa SpeedNetRDC por e-mail e WhatsApp.",
-      "howItWorks": "Como funciona uma eSIM SpeedNetRDC em quatro passos: procure o destino, escolha um plano, leia o código QR e ligue-se à chegada.",
+      "help": "Respostas sobre a instalação, a ativação, os pagamentos e os reembolsos do eSIM, com apoio da equipa SpeedNetRDC por e-mail e WhatsApp.",
+      "howItWorks": "Como funciona um eSIM SpeedNetRDC em quatro passos: procure o destino, escolha um plano, leia o código QR e ligue-se à chegada.",
       "deviceCompatibility": "Verifique se o seu telemóvel ou tablet suporta eSIM antes de comprar um plano de dados SpeedNetRDC.",
       "physicalSim": "Encomende o cartão SIM físico da SpeedNetRDC se o seu dispositivo não suportar eSIM. Veja como funciona e quanto custa.",
       "reviews": "Leia o que os clientes da SpeedNetRDC dizem sobre os nossos planos eSIM, a configuração e o apoio."
@@ -434,7 +434,7 @@
     "openSettings": "Abra as definições do telemóvel",
     "selectMobile": "Escolha Dados móveis",
     "addEsim": "Toque em Adicionar eSIM",
-    "scanQr": "Leia o QR code da SpeedNetRDC",
+    "scanQr": "Leia o código QR da SpeedNetRDC",
     "enableData": "Ative a SpeedNetRDC para os dados móveis"
   },
   "destination": {
@@ -450,8 +450,8 @@
     "needDifferent": "Precisa de outro país?",
     "browseAll": "Ver todos os destinos",
     "alsoEyebrow": "Mais opções",
-    "alsoTitle": "Tarifários regionais e globais que também abrangem: {country}",
-    "alsoText": "Estes tarifários abrangem vários países, incluindo este. Cada tarifário indica os países que abrange."
+    "alsoTitle": "Planos regionais e globais que também abrangem: {country}",
+    "alsoText": "Estes planos abrangem vários países, incluindo este. Cada plano indica os países que abrange."
   },
   "coverage": {
     "eyebrow": "Cobertura",
@@ -512,7 +512,7 @@
       {
         "id": "what-is-esim",
         "question": "O que é um eSIM?",
-        "answer": "Um eSIM é um cartão SIM digital integrado no seu telemóvel. Em vez de trocar de cartão, instala um plano lendo um QR code ou tocando numa ligação — sem ir a uma loja e sem esperas."
+        "answer": "Um eSIM é um cartão SIM digital integrado no seu telemóvel. Em vez de trocar de cartão, instala um plano lendo um código QR ou tocando numa ligação — sem ir a uma loja e sem esperas."
       },
       {
         "id": "when-install",
@@ -534,7 +534,7 @@
       {
         "id": "delivery",
         "question": "Quanto tempo demora a entrega do eSIM?",
-        "answer": "É imediata. O QR code e os dados de ativação ficam disponíveis na sua conta e no seu e-mail assim que o pagamento é concluído."
+        "answer": "É imediata. O código QR e os dados de ativação ficam disponíveis na sua conta e no seu e-mail assim que o pagamento é concluído."
       },
       {
         "id": "compatible",
@@ -565,7 +565,7 @@
   },
   "regionalPlans": {
     "title": "Um só eSIM para toda a viagem",
-    "subtitle": "Vai atravessar várias fronteiras na mesma região? Um único plano cobre todos os países.",
+    "subtitle": "Vai atravessar várias fronteiras na mesma região? Um único plano cobre vários países e indica cada um deles.",
     "countries": "{count, plural, one {# país} other {Até # países}}",
     "from": "desde {price}"
   },
@@ -573,7 +573,7 @@
     "eyebrow": "eSIM {region}",
     "titleStart": "Um só eSIM.",
     "titleEnd": "Toda a região.",
-    "subtitle": "Tarifários que abrangem até {count} países desta região, sem trocar de SIM a cada fronteira. Cada tarifário indica exatamente os países que abrange.",
+    "subtitle": "Planos que abrangem até {count} países desta região, sem trocar de SIM a cada fronteira. Cada plano indica exatamente os países que abrange.",
     "statCountries": "Países cobertos",
     "statNetwork": "Rede",
     "statSpeed": "Velocidade",
@@ -619,17 +619,17 @@
     "buy": "Comprar este eSIM",
     "checkDevice": "Verificar compatibilidade",
     "instantSecure": "Entrega imediata · Pagamento seguro",
-    "whereTitle": "Onde quer este tarifário?",
+    "whereTitle": "Onde quer este plano?",
     "newEsim": "Novo eSIM",
-    "newEsimHint": "Receba um novo eSIM com este tarifário",
+    "newEsimHint": "Receba um novo eSIM com este plano",
     "addToSim": "Adicionar ao meu SIM",
     "addToSimHint": "Coloque-o num SIM que já tem",
-    "buyTopUp": "Adicionar este tarifário ao meu SIM",
+    "buyTopUp": "Adicionar este plano ao meu SIM",
     "fairUse": "Utilização razoável",
     "fairUseValue": "Limite de utilização razoável de {gb} GB",
-    "multiCountryNote": "Este tarifário só funciona num país. Vai visitar mais do que um? Escolha antes um tarifário regional ou global.",
-    "multiCountryRegional": "Tarifários regionais",
-    "multiCountryGlobal": "Tarifários globais"
+    "multiCountryNote": "Este plano só funciona num país. Vai visitar mais do que um? Escolha antes um plano regional ou global.",
+    "multiCountryRegional": "Planos regionais",
+    "multiCountryGlobal": "Planos globais"
   },
   "salesPaused": {
     "title": "As encomendas de eSIM estão temporariamente indisponíveis",
@@ -651,7 +651,7 @@
       "title": "Confirme o seu plano",
       "subtitle": "Verifique os detalhes antes de continuar.",
       "changePlan": "Não é o plano certo? Mudar de plano",
-      "subtitleTopUp": "Este tarifário será adicionado a um SIM que já tem: não precisa de instalar um novo eSIM."
+      "subtitleTopUp": "Este plano será adicionado a um SIM que já tem: não precisa de instalar um novo eSIM."
     },
     "accountStep": {
       "title": "Os seus dados",
@@ -681,14 +681,14 @@
       "errorConsent": "Assinale a caixa para confirmar a entrega imediata do seu eSIM.",
       "errorGeneric": "Não foi possível iniciar o pagamento. Tente novamente.",
       "consentTopUp": "Entreguem o meu tarifário de dados logo após o pagamento. Compreendo que, depois de entregue, o direito habitual de livre resolução de 14 dias deixa de se aplicar. Posso continuar a obter reembolso nos casos indicados na <refunds>Política de Reembolso</refunds>.",
-      "errorTopUpUnavailable": "Ainda não é possível adicionar um tarifário a um SIM existente.",
+      "errorTopUpUnavailable": "Ainda não é possível adicionar um plano a um SIM existente.",
       "errorTooMany": "Demasiadas tentativas. Tente novamente mais tarde.",
       "errorSimNotFound": "Não encontrámos esse SIM. Verifique o número impresso no seu cartão SIM.",
-      "errorChooseSim": "Antes de pagar, escolha a SIM a que quer adicionar este tarifário.",
+      "errorChooseSim": "Antes de pagar, escolha o SIM a que quer adicionar este plano.",
       "consentCart": "Entreguem as minhas eSIM logo após o pagamento. Compreendo que, depois de entregues, deixa de se aplicar o habitual direito de livre resolução de 14 dias. Continuo a poder ser reembolsado nos casos indicados na <refunds>Política de Reembolso</refunds>.",
       "errorCart": "Não é possível pagar o carrinho tal como está. Verifique-o e tente novamente.",
       "errorCartPlan": "Um plano do carrinho já não está disponível. Verifique o carrinho.",
-      "errorStock": "De momento não temos tantas eSIM disponíveis. Compre menos ou contacte-nos.",
+      "errorStock": "De momento não temos tantos eSIM disponíveis. Compre menos ou contacte-nos.",
       "errorPromo": "Este código promocional já não pode ser usado. Foi removido; verifique o total e pague novamente."
     },
     "summary": {
@@ -719,7 +719,7 @@
       "stillPreparingTitle": "Pagamento recebido — ainda estamos a preparar o seu eSIM",
       "needsMomentText": "Houve um problema ao configurar o seu eSIM automaticamente. A nossa equipa já foi avisada e vai concluir a configuração por si.",
       "stillPreparingText": "Está a demorar mais do que o habitual.",
-      "orderPageNote": "O seu eSIM e o QR code vão aparecer na página privada da sua encomenda. Guarde-a nos favoritos — qualquer pessoa com a ligação pode ver o seu eSIM.",
+      "orderPageNote": "O seu eSIM e o código QR vão aparecer na página privada da sua encomenda. Guarde-a nos favoritos — qualquer pessoa com a ligação pode ver o seu eSIM.",
       "openOrderPage": "Abrir a página da encomenda",
       "getHelp": "Obter ajuda",
       "paymentFailedTitle": "O pagamento não foi concluído",
@@ -730,12 +730,12 @@
       "somethingWrong": "Ocorreu um erro.",
       "backToPlans": "Voltar aos planos",
       "cartTitle": "Pagamento recebido: as suas {count} eSIM",
-      "cartText": "Cada eSIM tem a sua própria página com o código QR, e enviamos-lhe por e-mail uma ligação para cada uma. Partilhe uma ligação apenas com a pessoa que vai instalar essa eSIM.",
+      "cartText": "Cada eSIM tem a sua própria página com o código QR, e enviamos-lhe por e-mail uma ligação para cada um. Partilhe uma ligação apenas com a pessoa que vai instalar esse eSIM.",
       "esimNumber": "eSIM {number} · Encomenda ORD-{id}",
       "esimReady": "Pronta a instalar",
       "esimPreparing": "A ser preparada…",
       "esimDelayed": "Demora um pouco mais: avisamo-lo por e-mail",
-      "openEsim": "Abrir esta eSIM"
+      "openEsim": "Abrir este eSIM"
     },
     "cartStep": {
       "title": "Confirme os seus planos",
@@ -759,22 +759,22 @@
     "readyTitle": "O seu eSIM está pronto a instalar",
     "readyText": "O seu plano só começa a contar quando o telemóvel se ligar pela primeira vez a uma rede num dos países cobertos.",
     "installOnPhone": "Instalar neste iPhone",
-    "installOnPhoneHint": "Um toque abre a configuração do eSIM neste iPhone (iOS 17.4 ou posterior). Vai instalar noutro telemóvel? Leia o QR code abaixo com esse telemóvel.",
-    "qrAlt": "QR code para instalar o eSIM",
-    "scanTitle": "Leia este QR code com o telemóvel onde vai instalar o eSIM",
-    "iphoneSteps": "Definições › Dados móveis › Adicionar eSIM › Usar QR code",
+    "installOnPhoneHint": "Um toque abre a configuração do eSIM neste iPhone (iOS 17.4 ou posterior). Vai instalar noutro telemóvel? Leia o código QR abaixo com esse telemóvel.",
+    "qrAlt": "Código QR para instalar o eSIM",
+    "scanTitle": "Leia este código QR com o telemóvel onde vai instalar o eSIM",
+    "iphoneSteps": "Definições › Dados móveis › Adicionar eSIM › Usar código QR",
     "androidSteps": "Definições › Rede e Internet › SIMs › Adicionar eSIM (os nomes variam conforme a marca)",
     "roaming": "Ative o roaming de dados para este eSIM quando chegar.",
     "wifi": "Instale-o enquanto tem Wi-Fi — de preferência antes de viajar.",
     "manualTitle": "Não consegue ler o código? Introduza os dados manualmente",
     "smdpAddress": "Endereço SM-DP+",
     "activationCode": "Código de ativação",
-    "keepPrivate": "Mantenha esta página privada: qualquer pessoa com esta ligação ou este QR code pode instalar o seu eSIM, e só pode ser instalado uma vez. Guarde-a nos favoritos para poder voltar.",
+    "keepPrivate": "Mantenha esta página privada: qualquer pessoa com esta ligação ou este código QR pode instalar o seu eSIM, e só pode ser instalado uma vez. Guarde-a nos favoritos para poder voltar.",
     "failedTitle": "O seu eSIM precisa de um pouco mais de tempo",
     "settingUpTitle": "Estamos a preparar o seu eSIM",
     "failedText": "O seu pagamento foi concluído, mas houve um problema ao configurar o eSIM automaticamente. A nossa equipa já foi avisada, vai concluir a configuração e, se for preciso, contacta-o através de {email}.",
     "settingUpText": "O seu pagamento foi concluído. Normalmente demora menos de um minuto — atualize esta página daqui a pouco.",
-    "qrWillAppear": "O seu QR code vai aparecer aqui quando estiver pronto, por isso guarde esta página nos favoritos.",
+    "qrWillAppear": "O seu código QR vai aparecer aqui quando estiver pronto, por isso guarde esta página nos favoritos.",
     "yourEmail": "o seu e-mail",
     "questions": "Tem dúvidas?",
     "getHelp": "Obter ajuda",
@@ -784,7 +784,7 @@
       "deliveredTitle": "O seu SIM foi entregue",
       "awaitingText": "Estamos a preparar o seu cartão SIM. É enviado da Bélgica e costuma chegar 3 a 5 dias úteis depois do envio. Avisamos por e-mail quando for enviado.",
       "shippedText": "O seu cartão SIM já foi enviado e costuma chegar em 3 a 5 dias úteis.",
-      "deliveredText": "O seu cartão SIM chegou. Insira-o e adicione-lhe um tarifário de dados.",
+      "deliveredText": "O seu cartão SIM chegou. Insira-o e adicione-lhe um plano de dados.",
       "shippingTo": "Envio para",
       "status": "Estado",
       "paid": "Paga · {date}",
@@ -794,20 +794,20 @@
       "iccid": "Número do SIM (ICCID):",
       "whenArrives": "Quando chegar",
       "step1": "Insira o SIM em qualquer telemóvel desbloqueado.",
-      "step2": "Os dados internacionais incluídos já estão no cartão. Precisa de mais depois? Escolha um tarifário no nosso site e selecione «Adicionar ao meu SIM».",
-      "step3": "Ative o roaming de dados para este SIM. O tarifário começa na primeira vez que se ligar num país abrangido.",
+      "step2": "Os dados internacionais incluídos já estão no cartão. Precisa de mais depois? Escolha um plano no nosso site e selecione «Adicionar ao meu SIM».",
+      "step3": "Ative o roaming de dados para este SIM. O plano começa na primeira vez que se ligar num país abrangido.",
       "keep": "Fica consigo: adicione mais dados sempre que viajar. Um SIM sem utilização durante {period} é desativado.",
       "productName": "Cartão SIM SpeedNetRDC"
     },
     "topup": {
-      "readyTitle": "O seu tarifário já está no seu SIM",
-      "readyText": "{plan} foi adicionado ao seu SIM terminado em {ending}. Não há nada para instalar: o tarifário começa na primeira vez que o seu telemóvel se ligar num país abrangido {window}. Confirme que o roaming de dados está ativo para este SIM.",
-      "failedTitle": "O seu tarifário precisa de mais algum tempo",
-      "addingTitle": "A adicionar o tarifário ao SIM terminado em {ending}",
-      "failedText": "O seu pagamento foi efetuado, mas houve um problema ao adicionar o tarifário automaticamente. A nossa equipa já foi avisada: vai concluí-lo e contactá-lo em {email} se for preciso.",
+      "readyTitle": "O seu plano já está no seu SIM",
+      "readyText": "{plan} foi adicionado ao seu SIM terminado em {ending}. Não há nada para instalar: o plano começa na primeira vez que o seu telemóvel se ligar num país abrangido {window}. Confirme que o roaming de dados está ativo para este SIM.",
+      "failedTitle": "O seu plano precisa de mais algum tempo",
+      "addingTitle": "A adicionar o plano ao SIM terminado em {ending}",
+      "failedText": "O seu pagamento foi efetuado, mas houve um problema ao adicionar o plano automaticamente. A nossa equipa já foi avisada: vai concluí-lo e contactá-lo em {email} se for preciso.",
       "addingText": "O seu pagamento foi efetuado. Normalmente demora menos de um minuto: atualize esta página daqui a pouco."
     },
-    "coverageTitle": "Onde este tarifário funciona",
+    "coverageTitle": "Onde este plano funciona",
     "coverageText": "Os seus dados só funcionam nestes países. Fora deles não terá internet, mesmo que o telemóvel mostre rede.",
     "coverageTextSingle": "Os seus dados só funcionam em {country}. Em qualquer outro lugar não terá internet, mesmo que o telemóvel mostre rede.",
     "noInternetTitle": "Sem internet?",
@@ -825,7 +825,7 @@
     "categories": {
       "installation": {
         "title": "Ajuda com a instalação",
-        "description": "Configuração passo a passo, com QR code ou manual."
+        "description": "Configuração passo a passo, com código QR ou manual."
       },
       "compatibility": {
         "title": "Compatibilidade do telemóvel",
@@ -1040,7 +1040,7 @@
     "benefit": "Aceite-os e poderemos mostrar-lhe ofertas adequadas à sua viagem e continuar a melhorar o SpeedNetRDC para si."
   },
   "topUpPicker": {
-    "title": "A que SIM devemos adicionar este tarifário?",
+    "title": "A que SIM devemos adicionar este plano?",
     "simCard": "Cartão SIM terminado em {last4}",
     "esim": "eSIM terminado em {last4}",
     "orAnother": "Ou introduza abaixo o número de outro SIM.",
@@ -1053,8 +1053,8 @@
       "tooMany": "Demasiadas tentativas. Tente novamente mais tarde.",
       "notFound": "Não encontrámos esse SIM. Verifique o número impresso no seu cartão SIM."
     },
-    "willAddCard": "Este tarifário será adicionado ao seu cartão SIM terminado em {last4}.",
-    "willAddEsim": "Este tarifário será adicionado ao seu eSIM terminado em {last4}."
+    "willAddCard": "Este plano será adicionado ao seu cartão SIM terminado em {last4}.",
+    "willAddEsim": "Este plano será adicionado ao seu eSIM terminado em {last4}."
   },
   "recharge": {
     "coverage": {
@@ -1079,7 +1079,7 @@
     "categories": {
       "no_internet": "Sem internet / sem dados",
       "cant_install": "Não consigo instalar nem ler o eSIM",
-      "wrong_country": "O meu tarifário não abrange o país onde estou",
+      "wrong_country": "O meu plano não abrange o país onde estou",
       "data_gone": "Os meus dados acabaram ou não aparecem",
       "billing": "Pagamento ou reembolso",
       "other": "Outra coisa"
@@ -1122,8 +1122,8 @@
     "view": "Ver carrinho",
     "full": "O carrinho está cheio: {max} eSIM por pagamento.",
     "quantity": "Quantidade",
-    "decrease": "Menos uma",
-    "increase": "Mais uma",
+    "decrease": "Menos um",
+    "increase": "Mais um",
     "remove": "Remover",
     "each": "{price} cada",
     "ownCode": "Cada eSIM tem o seu próprio código QR e instala-se num único telemóvel.",
@@ -1362,8 +1362,8 @@
     "menuAllCountries": "Todos os países",
     "menuCheckout": "Finalizar compra",
     "videoEyebrow": "Como funciona",
-    "videoTitle": "Novo nas eSIM? Veja como <hl>comprar e usar</hl> uma",
-    "videoSubtitle": "Não sabe como comprar uma eSIM nem como funciona? Veja este vídeo curto: escolha o plano, pague, instale e ligue-se.",
+    "videoTitle": "Novo nos eSIM? Veja como <hl>comprar e usar</hl> um",
+    "videoSubtitle": "Não sabe como comprar um eSIM nem como funciona? Veja este vídeo curto: escolha o plano, pague, instale e ligue-se.",
     "videoUnmute": "Ativar som",
     "videoMute": "Silenciar",
     "videoLabel": "Vídeo: como funciona a SpeedNetRDC"

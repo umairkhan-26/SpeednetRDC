@@ -104,7 +104,7 @@
     "regionalStrip": {
       "eyebrow": "Cobertura en varios países",
       "title": "Una eSIM para todo tu viaje",
-      "subtitle": "¿Cruzas fronteras? Un solo plan cubre todos los países de la región.",
+      "subtitle": "¿Cruzas fronteras? Un solo plan cubre varios países de la región.",
       "seeAllRegions": "Ver todas las regiones",
       "global": "Global",
       "countriesCount": "{count}+ países",
@@ -334,9 +334,9 @@
     "desc": {
       "store": "Explora todos los planes de datos eSIM de SpeedNetRDC por país, por región o en todo el mundo. Código QR al instante y sin contratos.",
       "destinations": "Elige tu destino entre más de 180 países y territorios y recibe tu plan de datos eSIM con su código QR en cuanto pagas.",
-      "destination": "Consigue una eSIM para {country}: elige un plan de datos, recibe tu código QR en cuanto pagas y conéctate al llegar. Sin contratos.",
+      "destination": "eSIM {country}: elige un plan de datos, recibe tu código QR en cuanto pagas y conéctate al llegar. Sin contratos.",
       "regionalPlans": "Compara planes de datos eSIM regionales que cubren varios países con un único código QR. Entrega inmediata y sin contratos.",
-      "regionPlans": "Planes de datos eSIM para {region}: un solo plan cubre todos los países de la región. Código QR al instante y sin contratos.",
+      "regionPlans": "eSIM {region}: planes de datos que cubren varios países con un solo código QR. Cada plan indica sus países. Entrega inmediata y sin contratos.",
       "globalPlans": "Planes eSIM mundiales que funcionan en muchos países con un solo plan. Elige tus datos, paga y recibe tu código QR al instante.",
       "help": "Respuestas sobre la instalación, la activación, los pagos y los reembolsos de la eSIM, con ayuda del equipo de SpeedNetRDC por correo y WhatsApp.",
       "howItWorks": "Cómo funciona una eSIM de SpeedNetRDC en cuatro pasos: busca tu destino, elige un plan, escanea el código QR y conéctate al llegar.",
@@ -527,7 +527,7 @@
       {
         "id": "hotspot",
         "question": "¿Puedo compartir datos con otros dispositivos?",
-        "answer": "La mayoría de los planes de SpeedNetRDC permiten compartir conexión (punto de acceso personal) sin coste adicional. Consulta el campo «Hotspot» en la página del plan para confirmarlo."
+        "answer": "La mayoría de los planes de SpeedNetRDC permiten compartir conexión (punto de acceso personal) sin coste adicional. Consulta el campo «Compartir conexión» en la página del plan para confirmarlo."
       }
     ],
     "help": [
@@ -565,7 +565,7 @@
   },
   "regionalPlans": {
     "title": "Una eSIM para todo tu viaje",
-    "subtitle": "¿Vas a cruzar varias fronteras en la misma región? Un solo plan cubre todos sus países.",
+    "subtitle": "¿Vas a cruzar varias fronteras en la misma región? Un solo plan cubre varios países y los indica todos.",
     "countries": "{count, plural, one {# país} other {Hasta # países}}",
     "from": "desde {price}"
   },
@@ -573,7 +573,7 @@
     "eyebrow": "eSIM {region}",
     "titleStart": "Una sola eSIM.",
     "titleEnd": "Toda la región.",
-    "subtitle": "Planes que cubren hasta {count} países en {region}, sin cambiar de SIM en cada frontera. Cada plan indica exactamente qué países cubre.",
+    "subtitle": "Planes que cubren hasta {count} países ({region}), sin cambiar de SIM en cada frontera. Cada plan indica exactamente qué países cubre.",
     "statCountries": "Países cubiertos",
     "statNetwork": "Red",
     "statSpeed": "Velocidad",

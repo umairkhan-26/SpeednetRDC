@@ -336,7 +336,7 @@
       "destinations": "180以上の国と地域から行き先を選び、支払い後すぐにeSIMデータプランとQRコードを受け取れます。",
       "destination": "{country}向けeSIM：データプランを選び、支払い後すぐにQRコードを受け取って、到着したらすぐにオンラインへ。契約不要。",
       "regionalPlans": "複数の国をQRコード1つでカバーする地域別eSIMデータプランを比較。即時お届け、契約不要。",
-      "regionPlans": "{region}向けeSIMデータプラン：1つのプランで地域内のすべての国をカバー。QRコードは即時発行、契約不要。",
+      "regionPlans": "{region}のeSIM：QRコード1つで複数の国に対応するデータプラン。各プランに対象国を記載しています。即時お届け、契約不要。",
       "globalPlans": "1つのプランで多くの国で使える世界対応eSIMプラン。データ容量を選んで支払えば、すぐにQRコードが届きます。",
       "help": "eSIMの設定、有効化、支払い、返金に関する回答と、SpeedNetRDCチームによるメール・WhatsAppサポート。",
       "howItWorks": "SpeedNetRDCのeSIMは4ステップ：行き先を検索、プランを選択、QRコードを読み取り、到着後に接続。",
@@ -565,7 +565,7 @@
   },
   "regionalPlans": {
     "title": "旅全体をeSIM1枚で",
-    "subtitle": "地域内でいくつも国境を越えますか？1つのプランで各国に対応します。",
+    "subtitle": "地域内でいくつも国境を越えますか？1つのプランで複数の国に対応し、対象国をすべて記載しています。",
     "countries": "{count, plural, one {#か国} other {最大#か国}}",
     "from": "{price}から"
   },

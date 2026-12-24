@@ -180,7 +180,7 @@
     "regionalStrip": {
       "eyebrow": "Abdeckung in mehreren Ländern",
       "title": "Eine eSIM für Ihre ganze Reise",
-      "subtitle": "Grenzen überqueren? Ein Tarif deckt alle Länder der Region ab.",
+      "subtitle": "Grenzen überqueren? Ein Tarif deckt mehrere Länder der Region ab.",
       "seeAllRegions": "Alle Regionen ansehen",
       "global": "Global",
       "countriesCount": "{count}+ Länder",
@@ -410,9 +410,9 @@
     "desc": {
       "store": "Alle eSIM-Datentarife von SpeedNetRDC nach Land, Region oder weltweit. QR-Code sofort und ohne Vertrag.",
       "destinations": "Wählen Sie Ihr Reiseziel aus über 180 Ländern und Gebieten und erhalten Sie Ihren eSIM-Datentarif samt QR-Code direkt nach der Zahlung.",
-      "destination": "eSIM für {country}: Datentarif wählen, QR-Code direkt nach der Zahlung erhalten und bei der Ankunft online gehen. Ohne Vertrag.",
+      "destination": "eSIM {country}: Datentarif wählen, QR-Code direkt nach der Zahlung erhalten und bei der Ankunft online gehen. Ohne Vertrag.",
       "regionalPlans": "Vergleichen Sie regionale eSIM-Datentarife, die mehrere Länder mit einem einzigen QR-Code abdecken. Sofort geliefert, ohne Vertrag.",
-      "regionPlans": "eSIM-Datentarife für {region}: Ein Tarif deckt alle Länder der Region ab. QR-Code sofort und ohne Vertrag.",
+      "regionPlans": "eSIM {region}: Datentarife für mehrere Länder mit einem QR-Code. Jeder Tarif nennt seine Länder. Sofort geliefert und ohne Vertrag.",
       "globalPlans": "Weltweite eSIM-Tarife, die in vielen Ländern mit einem Tarif funktionieren. Datenvolumen wählen, bezahlen und den QR-Code sofort erhalten.",
       "help": "Antworten zu eSIM-Installation, Aktivierung, Zahlung und Erstattung, dazu Hilfe vom SpeedNetRDC-Team per E-Mail und WhatsApp.",
       "howItWorks": "So funktioniert eine SpeedNetRDC eSIM in vier Schritten: Reiseziel suchen, Tarif wählen, QR-Code scannen und bei der Ankunft verbinden.",
@@ -451,7 +451,7 @@
     "planName": "{area} {data} / {validity}"
   },
   "planCard": {
-    "bestValue": "Bester Preis-Wert",
+    "bestValue": "Preistipp",
     "badgePriceDrop": "Preis gesenkt",
     "badgeNew": "Neu",
     "data": "Daten",
@@ -476,7 +476,7 @@
     "price": "Niedrigster Preis",
     "data": "Meiste Daten",
     "validity": "Längste Laufzeit",
-    "value": "Bester Preis-Wert"
+    "value": "Bestes Preis-Leistungs-Verhältnis"
   },
   "filters": {
     "destination": "Reiseziel",
@@ -526,7 +526,7 @@
     "needDifferent": "Ein anderes Land gesucht?",
     "browseAll": "Alle Reiseziele ansehen",
     "alsoEyebrow": "Weitere Optionen",
-    "alsoTitle": "Regionale und globale Tarife, die auch {country} abdecken",
+    "alsoTitle": "Regionale und globale Tarife, die auch hier gelten",
     "alsoText": "Diese Tarife decken mehrere Länder ab, auch dieses. Jeder Tarif listet seine Länder auf."
   },
   "coverage": {
@@ -537,16 +537,16 @@
     "speed": "Geschwindigkeit",
     "dataOptions": "Datenoptionen",
     "worksIn": "{count, plural, one {Funktioniert in # Land} other {Funktioniert in # Ländern}}",
-    "worksOnly": "Funktioniert nur in {country}",
+    "worksOnly": "Abdeckung: nur {country}",
     "noInternet": "Außerhalb dieser Länder gibt es kein Internet.",
-    "noInternetSingle": "Außerhalb von {country} gibt es kein Internet.",
+    "noInternetSingle": "Außerhalb dieses Landes ({country}) gibt es kein Internet.",
     "notIncluded": "Nicht enthalten",
     "notIncludedHint": "In derselben Gegend, aber dieser Tarif funktioniert dort nicht:",
     "showMore": "+{count} weitere",
     "showLess": "Weniger anzeigen"
   },
   "taglines": {
-    "default": "Sofortige eSIM-Daten für {country}.",
+    "default": "{country}: sofortige eSIM-Daten.",
     "custom": {
       "argentina": "Von Buenos Aires bis Patagonien.",
       "australia": "Von Sydney bis ins Outback, voll abgedeckt.",
@@ -641,15 +641,15 @@
   },
   "regionalPlans": {
     "title": "Eine eSIM für Ihre ganze Reise",
-    "subtitle": "Mehrere Grenzen in einer Region? Ein Tarif deckt alle Länder darin ab.",
+    "subtitle": "Mehrere Grenzen in einer Region? Ein Tarif deckt mehrere Länder ab und nennt jedes davon.",
     "countries": "{count, plural, one {# Land} other {Bis zu # Länder}}",
     "from": "ab {price}"
   },
   "regionPage": {
     "eyebrow": "eSIM {region}",
     "titleStart": "Eine eSIM.",
-    "titleEnd": "Ganz {region}.",
-    "subtitle": "Tarife für bis zu {count} Länder in {region}, ohne SIM-Wechsel an der Grenze. Jeder Tarif nennt genau die abgedeckten Länder.",
+    "titleEnd": "Die ganze Region.",
+    "subtitle": "Tarife für bis zu {count} Länder ({region}), ohne SIM-Wechsel an der Grenze. Jeder Tarif nennt genau die abgedeckten Länder.",
     "statCountries": "Abgedeckte Länder",
     "statNetwork": "Netz",
     "statSpeed": "Geschwindigkeit",

@@ -180,7 +180,7 @@
     "regionalStrip": {
       "eyebrow": "Multi-country coverage",
       "title": "One eSIM for your whole trip",
-      "subtitle": "Crossing borders? One plan covers every country in the region.",
+      "subtitle": "Crossing borders? One plan covers several countries in the region.",
       "seeAllRegions": "See all regions",
       "global": "Global",
       "countriesCount": "{count}+ countries",
@@ -410,9 +410,9 @@
     "desc": {
       "store": "Browse every SpeedNetRDC eSIM data plan by country, region or worldwide. Instant QR code delivery and no contracts.",
       "destinations": "Choose your destination from 180+ countries and territories and get an eSIM data plan with your QR code the moment you pay.",
-      "destination": "Get an eSIM for {country}: pick a data plan, receive your QR code the moment you pay and go online on arrival. No contracts.",
+      "destination": "{country} eSIM: pick a data plan, receive your QR code the moment you pay and go online on arrival. No contracts.",
       "regionalPlans": "Compare regional eSIM data plans that cover several countries with a single QR code. Instant delivery, no contracts.",
-      "regionPlans": "eSIM data plans for {region}: one plan covers every country in the region. Instant QR code delivery and no contracts.",
+      "regionPlans": "{region} eSIM: data plans that cover several countries with one QR code. Each plan lists its countries. Instant delivery and no contracts.",
       "globalPlans": "Worldwide eSIM data plans that work across many countries on a single plan. Pick your data, pay and get your QR code instantly.",
       "help": "Answers about eSIM installation, activation, payments and refunds, plus email and WhatsApp support from the SpeedNetRDC team.",
       "howItWorks": "How a SpeedNetRDC eSIM works in four steps: search your destination, pick a plan, scan the QR code and connect on arrival.",
@@ -526,7 +526,7 @@
     "needDifferent": "Need a different country?",
     "browseAll": "Browse all destinations",
     "alsoEyebrow": "More options",
-    "alsoTitle": "Regional and global plans that also cover {country}",
+    "alsoTitle": "Regional and global plans that work here too",
     "alsoText": "These plans cover several countries, including this one. Each plan lists the countries it covers."
   },
   "coverage": {
@@ -537,16 +537,16 @@
     "speed": "Speed",
     "dataOptions": "Data options",
     "worksIn": "{count, plural, one {Works in # country} other {Works in # countries}}",
-    "worksOnly": "Works only in {country}",
+    "worksOnly": "Coverage: {country} only",
     "noInternet": "Outside these countries there is no internet.",
-    "noInternetSingle": "Outside {country} there is no internet.",
+    "noInternetSingle": "Outside this country ({country}) there is no internet.",
     "notIncluded": "Not included",
     "notIncludedHint": "In the same area, but this plan does not work there:",
     "showMore": "+{count} more",
     "showLess": "Show less"
   },
   "taglines": {
-    "default": "Instant eSIM data for {country}.",
+    "default": "{country}: instant eSIM data.",
     "custom": {
       "argentina": "Buenos Aires to Patagonia.",
       "australia": "Sydney to the Outback, fully covered.",
@@ -641,14 +641,14 @@
   },
   "regionalPlans": {
     "title": "One eSIM for your whole trip",
-    "subtitle": "Crossing multiple borders in a region? One plan covers every country in it.",
+    "subtitle": "Crossing multiple borders in a region? One plan covers several countries, and lists each of them.",
     "countries": "{count, plural, one {# country} other {Up to # countries}}",
     "from": "from {price}"
   },
   "regionPage": {
     "eyebrow": "{region} eSIM",
     "titleStart": "One eSIM.",
-    "titleEnd": "All of {region}.",
+    "titleEnd": "The whole region.",
     "subtitle": "Plans covering up to {count} countries in {region}, with no SIM swapping between borders. Each plan lists exactly which countries it covers.",
     "statCountries": "Countries covered",
     "statNetwork": "Network",

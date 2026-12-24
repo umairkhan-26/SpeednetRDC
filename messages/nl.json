@@ -104,7 +104,7 @@
     "regionalStrip": {
       "eyebrow": "Dekking in meerdere landen",
       "title": "Eén eSIM voor je hele reis",
-      "subtitle": "Grenzen over? Eén pakket dekt alle landen van de regio.",
+      "subtitle": "Grenzen over? Eén pakket dekt meerdere landen in de regio.",
       "seeAllRegions": "Alle regio’s bekijken",
       "global": "Wereld",
       "countriesCount": "{count}+ landen",
@@ -176,7 +176,7 @@
     "middle-east-plus": "Midden-Oosten Plus",
     "australia-new-zealand": "Australië en Nieuw-Zeeland",
     "isle-of-man-channel-islands": "Man en de Kanaaleilanden",
-    "french-caribbean": "Franse Antillen en Guyana"
+    "french-caribbean": "Franse Antillen en Frans-Guyana"
   },
   "account": {
     "title": "Mijn eSIM’s",
@@ -332,17 +332,17 @@
     "siteDescription": "Blijf verbonden in 180+ landen met directe eSIM-data. Kies een pakket, ontvang je QR-code zodra je betaalt en ga online. Zonder contract.",
     "login": "Inloggen",
     "desc": {
-      "store": "Bekijk alle eSIM-databundels van SpeedNetRDC per land, per regio of wereldwijd. QR-code direct en zonder contract.",
-      "destinations": "Kies je bestemming uit meer dan 180 landen en gebieden en ontvang je eSIM-databundel met QR-code zodra je betaalt.",
-      "destination": "Haal een eSIM voor {country}: kies een databundel, ontvang je QR-code zodra je betaalt en ga online bij aankomst. Zonder contract.",
-      "regionalPlans": "Vergelijk regionale eSIM-databundels die meerdere landen dekken met één QR-code. Direct geleverd en zonder contract.",
-      "regionPlans": "eSIM-databundels voor {region}: één bundel dekt alle landen in de regio. QR-code direct en zonder contract.",
-      "globalPlans": "Wereldwijde eSIM-bundels die in veel landen werken met één bundel. Kies je data, betaal en ontvang direct je QR-code.",
+      "store": "Bekijk alle eSIM-datapakketten van SpeedNetRDC per land, per regio of wereldwijd. QR-code direct en zonder contract.",
+      "destinations": "Kies je bestemming uit meer dan 180 landen en gebieden en ontvang je eSIM-datapakket met QR-code zodra je betaalt.",
+      "destination": "eSIM {country}: kies een datapakket, ontvang je QR-code zodra je betaalt en ga online bij aankomst. Zonder contract.",
+      "regionalPlans": "Vergelijk regionale eSIM-datapakketten die meerdere landen dekken met één QR-code. Direct geleverd en zonder contract.",
+      "regionPlans": "eSIM {region}: datapakketten die meerdere landen dekken met één QR-code. Elk pakket vermeldt zijn landen. Direct geleverd en zonder contract.",
+      "globalPlans": "Wereldwijde eSIM-pakketten die in veel landen werken met één pakket. Kies je data, betaal en ontvang direct je QR-code.",
       "help": "Antwoorden over eSIM-installatie, activering, betalingen en terugbetalingen, met hulp van het SpeedNetRDC-team via e-mail en WhatsApp.",
-      "howItWorks": "Zo werkt een SpeedNetRDC eSIM in vier stappen: zoek je bestemming, kies een bundel, scan de QR-code en maak verbinding bij aankomst.",
-      "deviceCompatibility": "Controleer of je telefoon of tablet eSIM ondersteunt voordat je een SpeedNetRDC-databundel koopt.",
+      "howItWorks": "Zo werkt een SpeedNetRDC eSIM in vier stappen: zoek je bestemming, kies een pakket, scan de QR-code en maak verbinding bij aankomst.",
+      "deviceCompatibility": "Controleer of je telefoon of tablet eSIM ondersteunt voordat je een SpeedNetRDC-datapakket koopt.",
       "physicalSim": "Bestel de fysieke simkaart van SpeedNetRDC als je toestel geen eSIM ondersteunt. Lees hoe het werkt en wat het kost.",
-      "reviews": "Lees wat klanten van SpeedNetRDC vinden van onze eSIM-bundels, de installatie en de klantenservice."
+      "reviews": "Lees wat klanten van SpeedNetRDC vinden van onze eSIM-pakketten, de installatie en de klantenservice."
     },
     "store": "eSIM-winkel",
     "destinations": "Bestemmingen",
@@ -411,7 +411,7 @@
     "anyData": "Alle volumes",
     "dataMin": "{amount}GB+",
     "duration": "Duur",
-    "anyDuration": "Alle duur",
+    "anyDuration": "Elke duur",
     "days": "{count, plural, one {# dag} other {# dagen}}",
     "maxPrice": "Maximumprijs",
     "anyPrice": "Elke prijs",
@@ -450,7 +450,7 @@
     "needDifferent": "Een ander land nodig?",
     "browseAll": "Alle bestemmingen bekijken",
     "alsoEyebrow": "Meer opties",
-    "alsoTitle": "Regionale en wereldpakketten die ook {country} dekken",
+    "alsoTitle": "Regionale en wereldpakketten die hier ook werken",
     "alsoText": "Deze pakketten dekken meerdere landen, waaronder dit land. Elk pakket vermeldt de gedekte landen."
   },
   "coverage": {
@@ -461,16 +461,16 @@
     "speed": "Snelheid",
     "dataOptions": "Dataopties",
     "worksIn": "{count, plural, one {Werkt in # land} other {Werkt in # landen}}",
-    "worksOnly": "Werkt alleen in {country}",
+    "worksOnly": "Dekking: alleen {country}",
     "noInternet": "Buiten deze landen is er geen internet.",
-    "noInternetSingle": "Buiten {country} is er geen internet.",
+    "noInternetSingle": "Buiten dit land ({country}) is er geen internet.",
     "notIncluded": "Niet inbegrepen",
     "notIncludedHint": "In dezelfde omgeving, maar dit pakket werkt daar niet:",
     "showMore": "+{count} meer",
     "showLess": "Minder tonen"
   },
   "taglines": {
-    "default": "Directe eSIM-data voor {country}.",
+    "default": "{country}: directe eSIM-data.",
     "custom": {
       "argentina": "Van Buenos Aires tot Patagonië.",
       "australia": "Van Sydney tot de outback, volledig gedekt.",
@@ -565,15 +565,15 @@
   },
   "regionalPlans": {
     "title": "Eén eSIM voor je hele reis",
-    "subtitle": "Meerdere grenzen over in een regio? Eén pakket dekt alle landen erin.",
+    "subtitle": "Meerdere grenzen over in een regio? Eén pakket dekt meerdere landen en noemt ze allemaal.",
     "countries": "{count, plural, one {# land} other {Tot # landen}}",
     "from": "vanaf {price}"
   },
   "regionPage": {
     "eyebrow": "eSIM {region}",
     "titleStart": "Eén eSIM.",
-    "titleEnd": "Heel {region}.",
-    "subtitle": "Pakketten voor tot {count} landen in {region}, zonder simkaart te wisselen aan de grens. Elk pakket vermeldt precies welke landen het dekt.",
+    "titleEnd": "De hele regio.",
+    "subtitle": "Pakketten voor maximaal {count} landen ({region}), zonder simkaart te wisselen aan de grens. Elk pakket vermeldt precies welke landen het dekt.",
     "statCountries": "Gedekte landen",
     "statNetwork": "Netwerk",
     "statSpeed": "Snelheid",
@@ -687,7 +687,7 @@
       "errorChooseSim": "Kies vóór het betalen de simkaart waarop dit pakket moet.",
       "consentCart": "Lever mijn eSIM’s direct na betaling. Ik begrijp dat het gebruikelijke herroepingsrecht van 14 dagen na levering niet meer geldt. In de gevallen uit het <refunds>Terugbetalingsbeleid</refunds> kan ik nog steeds mijn geld terugkrijgen.",
       "errorCart": "Je winkelmandje kan zo niet worden betaald. Controleer het en probeer het opnieuw.",
-      "errorCartPlan": "Een abonnement in je winkelmandje is niet meer beschikbaar. Controleer je winkelmandje.",
+      "errorCartPlan": "Een pakket in je winkelmandje is niet meer beschikbaar. Controleer je winkelmandje.",
       "errorStock": "We hebben nu niet zoveel eSIM’s beschikbaar. Koop er minder of neem contact op.",
       "errorPromo": "Deze kortingscode kan niet meer worden gebruikt. Ze is verwijderd; controleer het totaal en betaal opnieuw."
     },
@@ -738,8 +738,8 @@
       "openEsim": "Deze eSIM openen"
     },
     "cartStep": {
-      "title": "Controleer je abonnementen",
-      "subtitle": "Controleer waar elk abonnement werkt voordat je betaalt.",
+      "title": "Controleer je pakketten",
+      "subtitle": "Controleer waar elk pakket werkt voordat je betaalt.",
       "edit": "Winkelmandje wijzigen"
     },
     "promo": {
@@ -1115,8 +1115,8 @@
     "title": "Je winkelmandje",
     "count": "{count, plural, one {# eSIM} other {# eSIM’s}}",
     "emptyTitle": "Je winkelmandje is leeg",
-    "emptyText": "Voeg een of meer eSIM-abonnementen toe en betaal ze in één keer.",
-    "browse": "eSIM-abonnementen bekijken",
+    "emptyText": "Voeg een of meer eSIM-pakketten toe en betaal ze in één keer.",
+    "browse": "eSIM-pakketten bekijken",
     "add": "In winkelmandje",
     "added": "Toegevoegd aan je winkelmandje.",
     "view": "Winkelmandje bekijken",
@@ -1127,7 +1127,7 @@
     "remove": "Verwijderen",
     "each": "{price} per stuk",
     "ownCode": "Elke eSIM heeft een eigen QR-code en wordt op één telefoon geïnstalleerd.",
-    "addMore": "Nog een abonnement toevoegen",
+    "addMore": "Nog een pakket toevoegen",
     "checkout": "Afrekenen"
   },
   "reviews": {
@@ -1183,7 +1183,7 @@
   },
   "rewards": {
     "banner": {
-      "text": "Een vriend heeft je uitgenodigd: 10% korting op je eerste databundel vanaf € 10. Niet op elke bundel.",
+      "text": "Een vriend heeft je uitgenodigd: 10% korting op je eerste datapakket vanaf € 10. Niet op elk pakket.",
       "close": "Sluiten"
     },
     "invite": {
@@ -1201,7 +1201,7 @@
       "how": "100 coins = € 1. Je verdient 5% van wat je betaalt, meteen te gebruiken, {months} maanden geldig. Bestellingen met een kortingscode of uitnodigingskorting leveren niets op.",
       "earned": "Deze bestelling leverde {coins} coins ({value}) op. Je kunt ze meteen gebruiken.",
       "inviteTitle": "Nodig een vriend uit",
-      "inviteText": "Je vriend krijgt {percent}% korting op de eerste databundel vanaf € 10 (niet op elke bundel). Jij krijgt {coins} coins ({value})."
+      "inviteText": "Je vriend krijgt {percent}% korting op het eerste datapakket vanaf € 10 (niet op elk pakket). Jij krijgt {coins} coins ({value})."
     },
     "checkout": {
       "useCoins": "{coins} coins gebruiken (−{value}). Je hebt er {balance}.",
@@ -1209,7 +1209,7 @@
       "signIn": "Log in met je e-mailadres om je coins te gebruiken",
       "friendApplied": "De {percent}% korting van je vriend is toegepast.",
       "friendCustomer": "De uitnodigingskorting is alleen voor een eerste bestelling, en niet met je eigen link.",
-      "friendOrder": "De uitnodigingskorting geldt niet voor deze bestelling. Er is minstens € 10 nodig en ze geldt niet op elke bundel."
+      "friendOrder": "De uitnodigingskorting geldt niet voor deze bestelling. Er is minstens € 10 nodig en ze geldt niet op elk pakket."
     },
     "congrats": {
       "title": "Gefeliciteerd, je bestelling is binnen!",
@@ -1262,15 +1262,15 @@
       "button": "Bevestigen",
       "ignore": "Was jij dit niet, negeer deze e-mail dan. Er wordt niets meer gestuurd.",
       "code": "Je code: {code} (invullen bij het afrekenen).",
-      "shop": "Bekijk de bundels",
+      "shop": "Bekijk de pakketten",
       "why": "Je krijgt deze e-mail omdat je SpeedNetRDC om aanbiedingen hebt gevraagd.",
       "stop": "Uitschrijven",
       "autoSubject": "Je code voor {percent}% korting van SpeedNetRDC",
       "autoPlan": "Je bekeek {plan}. Hier is {percent}% korting voor je.",
-      "autoGeneral": "Hier is {percent}% korting op je volgende databundel.",
-      "autoTerms": "Je code: {code}. Eén keer te gebruiken, tot en met {date}, op databundels (niet op alle, en niet op simkaarten). Vul hem in bij het afrekenen.",
-      "autoButton": "Bekijk de bundel",
-      "remind1": "Nog bezig met je reisplannen? Hier is {percent}% korting op je databundel.",
+      "autoGeneral": "Hier is {percent}% korting op je volgende datapakket.",
+      "autoTerms": "Je code: {code}. Eén keer te gebruiken, tot en met {date}, op datapakketten (niet op alle, en niet op simkaarten). Vul hem in bij het afrekenen.",
+      "autoButton": "Bekijk het pakket",
+      "remind1": "Nog bezig met je reisplannen? Hier is {percent}% korting op je datapakket.",
       "remind2": "Je code voor {percent}% korting wacht nog op je",
       "remind3": "Laatste kans: je code voor {percent}% korting verloopt bijna",
       "whyCheckout": "Je krijgt deze mail omdat je een bestelling bent begonnen bij SpeedNetRDC."
@@ -1284,7 +1284,7 @@
       "done": "Bijna klaar! Check je inbox en bevestig je e-mailadres: je 10%-code komt direct daarna.",
       "invalid": "Vul een geldig e-mailadres in.",
       "error": "Dat is niet gelukt. Probeer het later opnieuw.",
-      "note": "De code is één keer te gebruiken, 10 dagen lang, op databundels (niet op alle, en niet op simkaarten). Je kunt je op elk moment afmelden.",
+      "note": "De code is één keer te gebruiken, 10 dagen lang, op datapakketten (niet op alle, en niet op simkaarten). Je kunt je op elk moment afmelden.",
       "privacy": "Privacybeleid",
       "noThanks": "Nee, bedankt"
     }
@@ -1373,7 +1373,7 @@
     "subtitle": "Eenvoudige tips om online te blijven op reis.",
     "read": "Lees de gids",
     "all": "Alle gidsen",
-    "seePlans": "Bekijk de bundels",
+    "seePlans": "Bekijk de pakketten",
     "checkPhone": "Controleer je telefoon",
     "faq": "Veelgestelde vragen",
     "draft": "Concept"

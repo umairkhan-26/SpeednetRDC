@@ -92,8 +92,10 @@ export function createNames(locale: string, tFormat: Translate, tRegions: Transl
   };
 
   const decimalMark = localized && !rightToLeft && locale !== "zh" && locale !== "ko" && locale !== "ja" ? "," : ".";
+  // French counts data in octets: "3 Go", "500 Mo".
+  const [gigabytes, megabytes] = locale === "fr" ? ["\u00A0Go", "\u00A0Mo"] : ["GB", "MB"];
   const data = (gb: number | "unlimited"): string =>
-    gb === "unlimited" ? tFormat("unlimited") : (gb < 1 ? `${Math.round(gb * 1000)}MB` : `${String(gb).replace(".", decimalMark)}GB`) + rtlMark;
+    gb === "unlimited" ? tFormat("unlimited") : (gb < 1 ? `${Math.round(gb * 1000)}${megabytes}` : `${String(gb).replace(".", decimalMark)}${gigabytes}`) + rtlMark;
 
   const validity = (days: number): string => tFormat("days", { count: days });
 

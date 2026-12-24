@@ -104,7 +104,7 @@
     "regionalStrip": {
       "eyebrow": "Copertura multi-paese",
       "title": "Una sola eSIM per tutto il viaggio",
-      "subtitle": "Attraversi i confini? Un solo piano copre tutti i paesi della regione.",
+      "subtitle": "Attraversi i confini? Un solo piano copre più paesi della regione.",
       "seeAllRegions": "Vedi tutte le regioni",
       "global": "Globale",
       "countriesCount": "{count}+ paesi",
@@ -176,7 +176,7 @@
     "middle-east-plus": "Medio Oriente Plus",
     "australia-new-zealand": "Australia e Nuova Zelanda",
     "isle-of-man-channel-islands": "Isola di Man e Isole del Canale",
-    "french-caribbean": "Caraibi francesi e Guyana"
+    "french-caribbean": "Caraibi francesi e Guyana francese"
   },
   "account": {
     "title": "Le mie eSIM",
@@ -334,9 +334,9 @@
     "desc": {
       "store": "Sfoglia tutti i piani dati eSIM SpeedNetRDC per paese, per regione o in tutto il mondo. Codice QR immediato e senza contratti.",
       "destinations": "Scegli la tua destinazione tra oltre 180 paesi e territori e ricevi il piano dati eSIM con il codice QR appena paghi.",
-      "destination": "Ottieni una eSIM per {country}: scegli un piano dati, ricevi il codice QR appena paghi e vai online all'arrivo. Senza contratti.",
+      "destination": "eSIM {country}: scegli un piano dati, ricevi il codice QR appena paghi e vai online all'arrivo. Senza contratti.",
       "regionalPlans": "Confronta i piani dati eSIM regionali che coprono più paesi con un solo codice QR. Consegna immediata e senza contratti.",
-      "regionPlans": "Piani dati eSIM per {region}: un solo piano copre tutti i paesi della regione. Codice QR immediato e senza contratti.",
+      "regionPlans": "eSIM {region}: piani dati che coprono più paesi con un solo codice QR. Ogni piano elenca i suoi paesi. Consegna immediata e senza contratti.",
       "globalPlans": "Piani eSIM mondiali che funzionano in molti paesi con un unico piano. Scegli i dati, paga e ricevi subito il codice QR.",
       "help": "Risposte su installazione, attivazione, pagamenti e rimborsi della eSIM, con l'assistenza del team SpeedNetRDC via e-mail e WhatsApp.",
       "howItWorks": "Come funziona una eSIM SpeedNetRDC in quattro passaggi: cerca la destinazione, scegli un piano, scansiona il codice QR e connettiti all'arrivo.",
@@ -450,7 +450,7 @@
     "needDifferent": "Ti serve un altro paese?",
     "browseAll": "Tutte le destinazioni",
     "alsoEyebrow": "Altre opzioni",
-    "alsoTitle": "Piani regionali e globali che coprono anche {country}",
+    "alsoTitle": "Piani regionali e globali che funzionano anche qui",
     "alsoText": "Questi piani coprono più paesi, incluso questo. Ogni piano elenca i paesi coperti."
   },
   "coverage": {
@@ -461,16 +461,16 @@
     "speed": "Velocità",
     "dataOptions": "Opzioni dati",
     "worksIn": "{count, plural, one {Funziona in # paese} other {Funziona in # paesi}}",
-    "worksOnly": "Funziona solo in {country}",
+    "worksOnly": "Copertura: solo {country}",
     "noInternet": "Fuori da questi paesi non c’è internet.",
-    "noInternetSingle": "Fuori da {country} non c’è internet.",
+    "noInternetSingle": "Fuori da questo paese ({country}) non c’è internet.",
     "notIncluded": "Non incluso",
     "notIncludedHint": "Nella stessa zona, ma questo piano non funziona lì:",
     "showMore": "+{count} altri",
     "showLess": "Mostra meno"
   },
   "taglines": {
-    "default": "Dati eSIM immediati per {country}.",
+    "default": "{country}: dati eSIM immediati.",
     "custom": {
       "argentina": "Da Buenos Aires alla Patagonia.",
       "australia": "Da Sydney all’outback, copertura completa.",
@@ -565,15 +565,15 @@
   },
   "regionalPlans": {
     "title": "Una sola eSIM per tutto il viaggio",
-    "subtitle": "Più confini nella stessa regione? Un solo piano copre tutti i paesi.",
+    "subtitle": "Più confini nella stessa regione? Un solo piano copre più paesi e li elenca tutti.",
     "countries": "{count, plural, one {# paese} other {Fino a # paesi}}",
     "from": "da {price}"
   },
   "regionPage": {
     "eyebrow": "eSIM {region}",
     "titleStart": "Una sola eSIM.",
-    "titleEnd": "Tutta: {region}.",
-    "subtitle": "Piani per un massimo di {count} paesi in {region}, senza cambiare SIM tra un confine e l’altro. Ogni piano elenca i paesi coperti.",
+    "titleEnd": "Tutta la regione.",
+    "subtitle": "Piani per un massimo di {count} paesi ({region}), senza cambiare SIM tra un confine e l’altro. Ogni piano elenca i paesi coperti.",
     "statCountries": "Paesi coperti",
     "statNetwork": "Rete",
     "statSpeed": "Velocità",

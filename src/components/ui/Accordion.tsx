@@ -24,7 +24,8 @@ export default function Accordion({ items }: { items: FaqItem[] }) {
                 className={`size-5 shrink-0 text-muted transition-transform ${open ? "rotate-180" : ""}`}
               />
             </button>
-            {open && <p className="pb-5 text-sm leading-relaxed text-muted">{item.answer}</p>}
+            {/* Closed answers stay in the page (hidden), so search engines can read them. */}
+            <p hidden={!open} className="pb-5 text-sm leading-relaxed text-muted">{item.answer}</p>
           </div>
         );
       })}

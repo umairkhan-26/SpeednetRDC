@@ -336,7 +336,7 @@
       "destinations": "180개 이상의 국가와 지역 중에서 여행지를 고르고, 결제 즉시 eSIM 데이터 요금제와 QR 코드를 받아보세요.",
       "destination": "{country} eSIM: 데이터 요금제를 고르고 결제 즉시 QR 코드를 받아 도착하자마자 바로 사용하세요. 약정 없음.",
       "regionalPlans": "QR 코드 하나로 여러 나라를 커버하는 지역별 eSIM 데이터 요금제를 비교해 보세요. 즉시 발급, 약정 없음.",
-      "regionPlans": "{region} eSIM 데이터 요금제: 요금제 하나로 지역 내 모든 국가를 커버합니다. QR 코드 즉시 발급, 약정 없음.",
+      "regionPlans": "{region} eSIM: QR 코드 하나로 여러 나라를 지원하는 데이터 요금제. 요금제마다 지원 국가를 표시합니다. 즉시 발급, 약정 없음.",
       "globalPlans": "요금제 하나로 많은 나라에서 쓰는 글로벌 eSIM 요금제. 데이터를 고르고 결제하면 QR 코드를 바로 받습니다.",
       "help": "eSIM 설치, 활성화, 결제, 환불에 관한 답변과 SpeedNetRDC 팀의 이메일·WhatsApp 지원을 확인하세요.",
       "howItWorks": "SpeedNetRDC eSIM은 4단계로 시작합니다. 여행지 검색, 요금제 선택, QR 코드 스캔, 도착 후 연결.",
@@ -565,7 +565,7 @@
   },
   "regionalPlans": {
     "title": "eSIM 하나로 전 일정을",
-    "subtitle": "한 지역에서 여러 국경을 넘으시나요? 요금제 하나로 여러 나라에서 사용합니다.",
+    "subtitle": "한 지역에서 여러 국경을 넘으시나요? 요금제 하나로 여러 나라를 지원하며, 지원 국가를 모두 표시합니다.",
     "countries": "{count, plural, one {#개국} other {최대 #개국}}",
     "from": "{price}부터"
   },

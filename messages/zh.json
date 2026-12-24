@@ -104,7 +104,7 @@
     "regionalStrip": {
       "eyebrow": "多国覆盖",
       "title": "一张 eSIM 走完全程",
-      "subtitle": "要跨越国境？一个套餐覆盖区域内的各个国家。",
+      "subtitle": "要跨越国境？一个套餐覆盖区域内的多个国家。",
       "seeAllRegions": "查看所有区域",
       "global": "全球",
       "countriesCount": "{count} 个以上国家和地区",
@@ -336,12 +336,12 @@
       "destinations": "从 180 多个国家和地区中选择目的地，付款后立即收到 eSIM 流量套餐及二维码。",
       "destination": "获取{country} eSIM：选好流量套餐，付款后立即收到二维码，抵达即可上网。无需合约。",
       "regionalPlans": "对比覆盖多个国家的区域 eSIM 流量套餐，一个二维码即可使用。即时送达，无需合约。",
-      "regionPlans": "{region} eSIM 流量套餐：一个套餐覆盖该地区所有国家。二维码即时送达，无需合约。",
+      "regionPlans": "{region} eSIM：一个二维码覆盖多个国家的流量套餐。每个套餐都列明所覆盖的国家。即时送达，无需合约。",
       "globalPlans": "一个套餐即可在众多国家使用的全球 eSIM 套餐。选好流量，付款后立即收到二维码。",
       "help": "解答 eSIM 安装、激活、付款与退款问题，SpeedNetRDC 团队可通过电子邮件和 WhatsApp 提供支持。",
       "howItWorks": "SpeedNetRDC eSIM 四步上手：搜索目的地、选择套餐、扫描二维码，抵达后即可连接。",
-      "deviceCompatibility": "购买 SpeedNetRDC 流量套餐前，先确认你的手机或平板是否支持 eSIM。",
-      "physicalSim": "如果你的设备不支持 eSIM，可订购 SpeedNetRDC 实体 SIM 卡。了解使用方式和价格。",
+      "deviceCompatibility": "购买 SpeedNetRDC 流量套餐前，请先确认您的手机或平板是否支持 eSIM。",
+      "physicalSim": "如果您的设备不支持 eSIM，可订购 SpeedNetRDC 实体 SIM 卡。了解使用方式和价格。",
       "reviews": "看看 SpeedNetRDC 的客户如何评价我们的 eSIM 套餐、设置过程和客户支持。"
     },
     "store": "eSIM 商店",
@@ -565,7 +565,7 @@
   },
   "regionalPlans": {
     "title": "一张 eSIM 走完全程",
-    "subtitle": "要在一个区域内跨越多国？一个套餐覆盖区域内各国。",
+    "subtitle": "要在一个区域内跨越多国？一个套餐覆盖多个国家，并逐一列明。",
     "countries": "{count, plural, one {# 个国家} other {最多 # 个国家和地区}}",
     "from": "{price} 起"
   },

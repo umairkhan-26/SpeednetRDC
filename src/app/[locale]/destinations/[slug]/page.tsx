@@ -8,6 +8,7 @@ import { Radio, ShieldCheck, Signal } from "lucide-react";
 import { getCountryBySlug, countries } from "@/data/countries";
 import { getMultiCountryPlansCovering, getPlansForCountry } from "@/data/plans";
 import { getPostsForCountry } from "@/content/blog";
+import { getDestinationText } from "@/content/destinations";
 import GuideCard from "@/components/blog/GuideCard";
 import PlanCard from "@/components/plans/PlanCard";
 import Testimonials from "@/components/reviews/Testimonials";
@@ -16,7 +17,7 @@ import Accordion from "@/components/ui/Accordion";
 import SectionHeading from "@/components/ui/SectionHeading";
 import DeviceCompatibilityChecker from "@/components/device-compat/DeviceCompatibilityChecker";
 import { getNames } from "@/i18n/get-names";
-import { breadcrumbs, esimProduct, JsonLd } from "@/lib/jsonld";
+import { breadcrumbs, esimProduct, faqPage, JsonLd } from "@/lib/jsonld";
 import { SITE_URL } from "@/lib/site";
 import { pageMetadata, pageUrls } from "@/i18n/metadata";
 import type { FaqItem } from "@/lib/types";
@@ -30,10 +31,17 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const country = getCountryBySlug(slug);
   if (!country) return pageMetadata(locale, "destinationFallback");
   const names = await getNames(locale);
-  return {
+  const plans = getPlansForCountry(country.slug);
+  const page = {
     ...(await pageMetadata(locale, "destination", { country: names.country(country) })),
     ...(await pageUrls(locale, `/destinations/${country.slug}`, { key: "destination", values: { country: names.country(country) } })),
   };
+  if (!getDestinationText(slug, plans, names)) return page;
+  // Countries with their own text also show their lowest price in the search result.
+  const t = await getTranslations({ locale });
+  const from = t("regionalPlans.from", { price: names.price(Math.min(...plans.map((p) => p.price))) });
+  const title = `${t("meta.destination", { country: names.country(country) })} ${from} — SpeedNetRDC`;
+  return { ...page, title, openGraph: { ...page.openGraph, title } };
 }
 
 export default async function DestinationPage({ params }: { params: Promise<{ slug: string; locale: string }> }) {
@@ -47,17 +55,15 @@ export default async function DestinationPage({ params }: { params: Promise<{ sl
   const tFaq = await getTranslations({ locale, namespace: "faq" });
   const names = await getNames(locale);
   const countryName = names.country(country);
-  // English keeps the catalogue's tagline; other languages use their own
-  // version of it, or a translated default.
-  const tagline = !names.localized
-    ? country.tagline
-    : tTaglines.has(`custom.${country.slug}`)
-      ? tTaglines(`custom.${country.slug}`)
-      : tTaglines("default", { country: countryName });
+  const tagline = tTaglines.has(`custom.${country.slug}`)
+    ? tTaglines(`custom.${country.slug}`)
+    : tTaglines("default", { country: countryName });
 
   const plans = getPlansForCountry(country.slug);
   const otherPlans = getMultiCountryPlansCovering(country.name);
   const guides = getPostsForCountry(locale, country);
+  const text = getDestinationText(country.slug, plans, names);
+  const faq = [...(text?.faq ?? []), ...(tFaq.raw("destination") as FaqItem[])];
   const photoIsOurs = country.heroImage.startsWith("/");
 
   const tBlog = await getTranslations({ locale, namespace: "blog" });
@@ -76,6 +82,7 @@ export default async function DestinationPage({ params }: { params: Promise<{ sl
     <div>
       <JsonLd data={breadcrumbs(locale, [{ name: tNav("destinations"), path: "/destinations" }, { name: countryName, path: `/destinations/${country.slug}` }])} />
       {product && <JsonLd data={product} />}
+      <JsonLd data={faqPage(faq)} />
       <section className={`relative mx-auto mt-2 w-[calc(100%-1.5rem)] max-w-[84rem] overflow-hidden rounded-[2.5rem] sm:w-[calc(100%-3rem)] bg-ink ${photoIsOurs ? "flex min-h-[340px] flex-col justify-center sm:min-h-[420px]" : ""}`}>
         <Image
           src={country.heroImage}
@@ -131,8 +138,25 @@ export default async function DestinationPage({ params }: { params: Promise<{ sl
         )}
       </section>
 
+      {text && (
+        <section className="bg-white py-16">
+          <div className="container-page">
+            <div className="mx-auto max-w-3xl">
+              <SectionHeading title={text.title} />
+              <p className="mt-5 leading-relaxed text-ink/85">{text.intro}</p>
+              {text.faq.map((item) => (
+                <div key={item.id} className="mt-8">
+                  <h3 className="text-xl font-semibold text-ink">{item.question}</h3>
+                  <p className="mt-2 leading-relaxed text-ink/85">{item.answer}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
       {guides.length > 0 && (
-        <section className="container-page pb-16">
+        <section className={`container-page pb-16 ${text ? "pt-16" : ""}`}>
           <SectionHeading title={tBlog("title")} align="center" />
           <div className="mt-8 flex flex-wrap justify-center gap-5 *:w-full sm:*:w-[calc(50%-0.625rem)] lg:*:w-[calc(33.333%-0.834rem)]">
             {guides.map((post) => <GuideCard key={post.slug} post={post} locale={locale} />)}
