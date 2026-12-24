@@ -6,7 +6,7 @@ import WhatsAppIcon from "@/components/ui/WhatsAppIcon";
 import { clsx } from "clsx";
 import { plans, getPlansForRegion } from "@/data/plans";
 import { useNames } from "@/i18n/use-names";
-import { supportWhatsappUrl } from "@/lib/contact";
+import { whatsappUrl } from "@/lib/contact";
 import Eyebrow from "@/components/ui/Eyebrow";
 import Reveal from "@/components/ui/Reveal";
 import SignalBars from "@/components/ui/SignalBars";
@@ -36,7 +36,7 @@ export default function ValueProps() {
   const sizes = [...new Set(europe.map((p) => p.dataAmountGb))].sort((a, b) => (a === "unlimited" ? 1 : b === "unlimited" ? -1 : a - b));
   const days = europe.map((p) => p.validityDays);
   const lowest = Math.min(...plans.map((p) => p.price));
-  const whatsapp = supportWhatsappUrl("Hello SpeedNetRDC");
+  const whatsapp = whatsappUrl("Hello SpeedNetRDC");
 
   return (
     <section className="container-page py-16 sm:py-24">

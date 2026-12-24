@@ -1,14 +1,13 @@
-// How customers reach us. The WhatsApp number comes from
-// NEXT_PUBLIC_WHATSAPP_NUMBER (international format, e.g. +32 470 12 34 56);
-// it's built into the pages, so set it before deploying. Without it, the
-// site offers email instead.
+// How customers reach us. The phone number lives only here: the header, the
+// home page and every WhatsApp link read it.
 export const SUPPORT_EMAIL = "contact@speednetrdc.com";
 
-/** A wa.me link with a pre-filled message, or null when no number is configured. */
-export function whatsappUrl(message: string): string | null {
-  const digits = (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "").replace(/\D/g, "");
-  if (digits.length < 8) return null;
-  return `https://wa.me/${digits}?text=${encodeURIComponent(message)}`;
+/** The support phone shown on the site (WhatsApp). */
+export const SUPPORT_PHONE = "+32 465 18 24 70";
+
+/** A wa.me link to the support phone with a pre-filled message. */
+export function whatsappUrl(message: string): string {
+  return `https://wa.me/${SUPPORT_PHONE.replace(/\D/g, "")}?text=${encodeURIComponent(message)}`;
 }
 
 /** Our official social accounts (footer icons and the Organization structured data). */
@@ -19,11 +18,3 @@ export const SOCIAL_LINKS = [
 ] as const;
 
 export type SocialNetwork = (typeof SOCIAL_LINKS)[number]["network"];
-
-/** The support phone shown on the site (WhatsApp). */
-export const SUPPORT_PHONE = "+32 483 17 32 16";
-
-/** A wa.me link for the support phone, with the configured number when there is one. */
-export function supportWhatsappUrl(message: string): string {
-  return whatsappUrl(message) ?? `https://wa.me/${SUPPORT_PHONE.replace(/\D/g, "")}?text=${encodeURIComponent(message)}`;
-}

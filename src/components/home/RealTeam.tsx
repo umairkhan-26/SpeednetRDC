@@ -2,7 +2,7 @@ import { getTranslations } from "next-intl/server";
 import { Mail } from "lucide-react";
 import { BRAND_COLORS, BrandMark } from "@/components/ui/BrandLogos";
 import WhatsAppIcon from "@/components/ui/WhatsAppIcon";
-import { SOCIAL_LINKS, SUPPORT_EMAIL, SUPPORT_PHONE, supportWhatsappUrl } from "@/lib/contact";
+import { SOCIAL_LINKS, SUPPORT_EMAIL, SUPPORT_PHONE, whatsappUrl } from "@/lib/contact";
 import SocialIcon from "@/components/layout/SocialIcon";
 import Eyebrow from "@/components/ui/Eyebrow";
 import PaymentBadges from "@/components/ui/PaymentBadges";
@@ -42,7 +42,7 @@ export default async function RealTeam({ locale }: { locale: string }) {
 
         <div className="grid gap-4 sm:grid-cols-2">
           <Reveal>
-            <a href={supportWhatsappUrl("Hello SpeedNetRDC")} target="_blank" rel="noopener noreferrer" className={`group block h-full ${card} transition-colors hover:bg-ink`}>
+            <a href={whatsappUrl("Hello SpeedNetRDC")} target="_blank" rel="noopener noreferrer" className={`group block h-full ${card} transition-colors hover:bg-ink`}>
               <span className="flex size-11 items-center justify-center rounded-2xl bg-[#25D366] text-white">
                 <WhatsAppIcon className="size-6" />
               </span>

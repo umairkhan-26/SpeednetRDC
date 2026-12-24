@@ -12,7 +12,7 @@ import Flag from "@/components/ui/Flag";
 import { BRAND_COLORS, BrandMark } from "@/components/ui/BrandLogos";
 import { getCountryBySlug } from "@/data/countries";
 import { POPULAR_COUNTRIES } from "@/data/popular-countries";
-import { SUPPORT_PHONE, supportWhatsappUrl } from "@/lib/contact";
+import { SUPPORT_PHONE, whatsappUrl } from "@/lib/contact";
 import { useNames } from "@/i18n/use-names";
 
 /** Slim bar above the header: three facts the site stands behind, and the WhatsApp line. */
@@ -29,7 +29,7 @@ function TopBar() {
             <BrandMark name="stripe" color="#fff" className="size-3.5" /> {t("trustStripe")}
           </span>
         </div>
-        <a href={supportWhatsappUrl("Hello SpeedNetRDC")} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 font-medium text-white hover:text-[#25D366]">
+        <a href={whatsappUrl("Hello SpeedNetRDC")} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 font-medium text-white hover:text-[#25D366]">
           <BrandMark name="whatsapp" color={BRAND_COLORS.whatsapp} className="size-4" />
           <span dir="ltr">{SUPPORT_PHONE}</span>
         </a>

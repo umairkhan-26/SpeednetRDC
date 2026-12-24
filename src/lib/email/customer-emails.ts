@@ -1,6 +1,6 @@
 import { hasLocale } from "next-intl";
 import { routing, textDirection, type AppLocale } from "@/i18n/routing";
-import { SUPPORT_EMAIL, supportWhatsappUrl } from "@/lib/contact";
+import { SUPPORT_EMAIL, whatsappUrl } from "@/lib/contact";
 import { layout, plain, type EmailContent } from "@/lib/email/templates";
 
 // Emails an admin sends by hand from the Reviews page (and from the SIMs page
@@ -130,7 +130,7 @@ export function issuesEmail(opts: { locale: string | null; customerName: string;
   const order = `ORD-${opts.orderNumber}`;
   const greeting = t.hi(opts.customerName);
   const body = t.body(opts.planName, order);
-  const whatsapp = supportWhatsappUrl(`SpeedNetRDC ${order}`);
+  const whatsapp = whatsappUrl(`SpeedNetRDC ${order}`);
   const foot = t.footnote(SUPPORT_EMAIL);
   return {
     subject: t.subject(product),
