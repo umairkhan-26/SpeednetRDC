@@ -7,6 +7,8 @@ import Flag from "@/components/ui/Flag";
 import { Radio, ShieldCheck, Signal } from "lucide-react";
 import { getCountryBySlug, countries } from "@/data/countries";
 import { getMultiCountryPlansCovering, getPlansForCountry } from "@/data/plans";
+import { getPostsForCountry } from "@/content/blog";
+import GuideCard from "@/components/blog/GuideCard";
 import PlanCard from "@/components/plans/PlanCard";
 import Testimonials from "@/components/reviews/Testimonials";
 import InstallSteps from "@/components/destinations/InstallSteps";
@@ -55,8 +57,10 @@ export default async function DestinationPage({ params }: { params: Promise<{ sl
 
   const plans = getPlansForCountry(country.slug);
   const otherPlans = getMultiCountryPlansCovering(country.name);
+  const guides = getPostsForCountry(locale, country);
   const photoIsOurs = country.heroImage.startsWith("/");
 
+  const tBlog = await getTranslations({ locale, namespace: "blog" });
   const tNav = await getTranslations({ locale, namespace: "nav" });
   const tMeta = await getTranslations({ locale, namespace: "meta" });
   const product = esimProduct({
@@ -127,6 +131,15 @@ export default async function DestinationPage({ params }: { params: Promise<{ sl
         )}
       </section>
 
+      {guides.length > 0 && (
+        <section className="container-page pb-16">
+          <SectionHeading title={tBlog("title")} align="center" />
+          <div className="mt-8 flex flex-wrap justify-center gap-5 *:w-full sm:*:w-[calc(50%-0.625rem)] lg:*:w-[calc(33.333%-0.834rem)]">
+            {guides.map((post) => <GuideCard key={post.slug} post={post} locale={locale} />)}
+          </div>
+        </section>
+      )}
+
       <Testimonials locale={locale} planIds={plans.map((p) => p.id)} />
 
       <section className="bg-white py-16">
@@ -182,7 +195,7 @@ export default async function DestinationPage({ params }: { params: Promise<{ sl
         <ShieldCheck className="mx-auto size-6 text-orange" />
         <p className="mt-2 text-sm text-muted">
           {t("needDifferent")}{" "}
-          <Link href="/destinations" className="font-semibold text-orange hover:underline">
+          <Link locale={locale} href="/destinations" className="font-semibold text-orange hover:underline">
             {t("browseAll")}
           </Link>
         </p>
