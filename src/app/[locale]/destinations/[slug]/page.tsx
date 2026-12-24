@@ -195,7 +195,7 @@ export default async function DestinationPage({ params }: { params: Promise<{ sl
         <ShieldCheck className="mx-auto size-6 text-orange" />
         <p className="mt-2 text-sm text-muted">
           {t("needDifferent")}{" "}
-          <Link locale={locale} href="/destinations" className="font-semibold text-orange hover:underline">
+          <Link href="/destinations" className="font-semibold text-orange hover:underline">
             {t("browseAll")}
           </Link>
         </p>

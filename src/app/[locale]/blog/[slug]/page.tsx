@@ -48,14 +48,14 @@ export default async function BlogPostPage({ params }: Params) {
       <JsonLd data={faqPage(text.faq)} />
       <div className="container-page">
         <div className="mx-auto max-w-3xl">
-          <Link locale={locale} href="/blog" className="text-sm font-semibold text-orange hover:underline">{t("all")}</Link>
+          <Link href="/blog" className="text-sm font-semibold text-orange hover:underline">{t("all")}</Link>
           <h1 className="mt-3 text-3xl font-light tracking-tight text-ink sm:text-5xl">{text.title}</h1>
           <p className="mt-3 text-sm text-muted">
             <time dateTime={post.date}>{date}</time>
             {!post.published && <span className="ms-2 rounded-full bg-orange px-2.5 py-0.5 text-xs font-bold text-white">{t("draft")}</span>}
           </p>
           {post.countrySlug && (
-            <Link locale={locale} href={`/destinations/${post.countrySlug}`} className="mt-5 inline-block rounded-full bg-orange px-5 py-2.5 text-sm font-semibold text-white">{t("seePlans")}</Link>
+            <Link href={`/destinations/${post.countrySlug}`} className="mt-5 inline-block rounded-full bg-orange px-5 py-2.5 text-sm font-semibold text-white">{t("seePlans")}</Link>
           )}
           <div className="relative mt-6 aspect-[16/9] overflow-hidden rounded-3xl">
             <Image src={post.image} alt="" fill priority sizes="(min-width: 768px) 768px, 100vw" className="object-cover" />
@@ -81,7 +81,7 @@ export default async function BlogPostPage({ params }: Params) {
                   <ul key={i} className="grid gap-2 sm:grid-cols-2">
                     {own.map((item) => (
                       <li key={item.slug}>
-                        <Link locale={locale} href={`/destinations/${item.slug}`} className="flex justify-between gap-3 rounded-xl border border-line bg-white px-4 py-2.5 text-sm hover:border-orange">
+                        <Link href={`/destinations/${item.slug}`} className="flex justify-between gap-3 rounded-xl border border-line bg-white px-4 py-2.5 text-sm hover:border-orange">
                           <span className="font-semibold text-ink">{item.label}</span>
                           <span className="text-orange">{names.price(item.from)}</span>
                         </Link>
@@ -110,8 +110,8 @@ export default async function BlogPostPage({ params }: Params) {
         <div className="mx-auto mt-12 max-w-3xl">
           {post.countrySlug && (
             <div className="flex flex-wrap gap-3">
-              <Link locale={locale} href={`/destinations/${post.countrySlug}`} className="rounded-full bg-orange px-5 py-2.5 text-sm font-semibold text-white">{t("seePlans")}</Link>
-              <Link locale={locale} href="/device-compatibility" className="rounded-full border border-line bg-white px-5 py-2.5 text-sm font-semibold text-ink">{t("checkPhone")}</Link>
+              <Link href={`/destinations/${post.countrySlug}`} className="rounded-full bg-orange px-5 py-2.5 text-sm font-semibold text-white">{t("seePlans")}</Link>
+              <Link href="/device-compatibility" className="rounded-full border border-line bg-white px-5 py-2.5 text-sm font-semibold text-ink">{t("checkPhone")}</Link>
             </div>
           )}
           <h2 className="mt-10 text-2xl font-semibold text-ink">{t("faq")}</h2>

@@ -3,16 +3,12 @@ import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import type { BlogPost } from "@/content/blog/types";
 
-/**
- * One travel guide as a card: on the guides page and on the country pages it is about.
- * The link names its language: without it, links in server components go to the English page.
- */
+/** One travel guide as a card: on the guides page and on the country pages it is about. */
 export default async function GuideCard({ post, locale }: { post: BlogPost; locale: string }) {
   const t = await getTranslations({ locale, namespace: "blog" });
   const text = post.text[locale]!;
   return (
     <Link
-      locale={locale}
       href={`/blog/${post.slug}`}
       className="flex flex-col overflow-hidden rounded-2xl border border-line bg-white transition-all hover:-translate-y-0.5 hover:shadow-lg"
     >
