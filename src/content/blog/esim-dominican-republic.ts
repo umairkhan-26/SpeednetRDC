@@ -13,7 +13,7 @@ export const dominicanRepublicEsim: BlogPost = {
       body: [
         { p: "You land, the taxi driver asks for the hotel address and your booking is in your email. A travel eSIM lets you open it straight away, without looking for a shop or a free Wi-Fi network." },
         { h2: "What is a travel eSIM?" },
-        { p: "An eSIM is a SIM card already built into your phone. You buy a data plan online, receive a QR code by email and scan it. Your normal SIM stays in the phone, so you keep your number for calls and texts. The eSIM is for mobile data only." },
+        { p: "An eSIM is a SIM card already built into your phone. You buy a data plan online, open the link in your email and scan the QR code on your order page. Your normal SIM stays in the phone, so you keep your number for calls and texts. The eSIM is for mobile data only." },
         { h2: "Will my phone work with an eSIM?" },
         { p: "Yes, if it supports eSIM and is unlocked, meaning not tied to one mobile operator." },
         { list: [
@@ -34,7 +34,7 @@ export const dominicanRepublicEsim: BlogPost = {
         { p: "Before you fly, at home on Wi-Fi. The plan only starts when your phone first connects to a supported network at your destination." },
         { steps: [
           "Open your phone settings and choose Mobile or Cellular.",
-          "Choose Add eSIM and scan the QR code from your email.",
+          "Choose Add eSIM and scan the QR code on your order page (linked in your email).",
           "When you arrive, choose the eSIM for mobile data.",
           "Turn on Data roaming for the eSIM line, and keep it off for your normal SIM to avoid roaming charges.",
         ] },
@@ -53,7 +53,7 @@ export const dominicanRepublicEsim: BlogPost = {
       body: [
         { p: "Vous atterrissez, le chauffeur de taxi demande l’adresse de l’hôtel et votre réservation est dans vos e-mails. Avec une eSIM de voyage, vous l’ouvrez tout de suite, sans chercher une boutique ni un Wi-Fi gratuit." },
         { h2: "Qu’est-ce qu’une eSIM de voyage ?" },
-        { p: "Une eSIM est une carte SIM déjà intégrée à votre téléphone. Vous achetez un forfait de données en ligne, vous recevez un QR code par e-mail et vous le scannez. Votre carte SIM habituelle reste dans le téléphone : vous gardez votre numéro pour les appels et les SMS. L’eSIM sert uniquement aux données mobiles." },
+        { p: "Une eSIM est une carte SIM déjà intégrée à votre téléphone. Vous achetez un forfait de données en ligne, vous ouvrez le lien reçu par e-mail et vous scannez le QR code de la page de votre commande. Votre carte SIM habituelle reste dans le téléphone : vous gardez votre numéro pour les appels et les SMS. L’eSIM sert uniquement aux données mobiles." },
         { h2: "Mon téléphone est-il compatible avec une eSIM ?" },
         { p: "Oui, s’il prend en charge l’eSIM et s’il est débloqué, c’est-à-dire non lié à un seul opérateur." },
         { list: [
@@ -74,7 +74,7 @@ export const dominicanRepublicEsim: BlogPost = {
         { p: "Avant de partir, chez vous en Wi-Fi. Le forfait ne démarre que lorsque votre téléphone se connecte pour la première fois à un réseau compatible à destination." },
         { steps: [
           "Ouvrez les réglages du téléphone et choisissez Données cellulaires ou Réseau mobile.",
-          "Choisissez « Ajouter une eSIM » et scannez le QR code reçu par e-mail.",
+          "Choisissez « Ajouter une eSIM » et scannez le QR code de la page de votre commande (lien dans l'e-mail).",
           "À votre arrivée, sélectionnez l’eSIM pour les données mobiles.",
           "Activez l’itinérance des données pour la ligne eSIM et laissez-la désactivée pour votre carte SIM habituelle, afin d’éviter des frais.",
         ] },
@@ -93,7 +93,7 @@ export const dominicanRepublicEsim: BlogPost = {
       body: [
         { p: "Sie landen, der Taxifahrer fragt nach der Hoteladresse und Ihre Buchung liegt im E-Mail-Postfach. Mit einer Reise-eSIM öffnen Sie sie sofort, ohne einen Laden oder ein freies WLAN zu suchen." },
         { h2: "Was ist eine Reise-eSIM?" },
-        { p: "Eine eSIM ist eine SIM-Karte, die schon in Ihrem Handy eingebaut ist. Sie buchen online einen Datentarif, erhalten per E-Mail einen QR-Code und scannen ihn. Ihre normale SIM bleibt im Handy, Sie behalten also Ihre Nummer für Anrufe und SMS. Die eSIM dient nur für mobile Daten." },
+        { p: "Eine eSIM ist eine SIM-Karte, die schon in Ihrem Handy eingebaut ist. Sie buchen online einen Datentarif, öffnen den Link in der E-Mail und scannen den QR-Code auf Ihrer Bestellseite. Ihre normale SIM bleibt im Handy, Sie behalten also Ihre Nummer für Anrufe und SMS. Die eSIM dient nur für mobile Daten." },
         { h2: "Funktioniert mein Handy mit einer eSIM?" },
         { p: "Ja, wenn es eSIM unterstützt und nicht gesperrt ist, also ohne SIM-Lock an keinen Anbieter gebunden." },
         { list: [
@@ -114,7 +114,7 @@ export const dominicanRepublicEsim: BlogPost = {
         { p: "Vor dem Flug, zu Hause im WLAN. Der Tarif startet erst, wenn sich Ihr Handy am Reiseziel zum ersten Mal mit einem unterstützten Netz verbindet." },
         { steps: [
           "Öffnen Sie die Einstellungen und wählen Sie Mobilfunk.",
-          "Wählen Sie „eSIM hinzufügen“ und scannen Sie den QR-Code aus Ihrer E-Mail.",
+          "Wählen Sie „eSIM hinzufügen“ und scannen Sie den QR-Code auf Ihrer Bestellseite (Link in der E-Mail).",
           "Wählen Sie nach der Ankunft die eSIM für mobile Daten.",
           "Aktivieren Sie Datenroaming für die eSIM und lassen Sie es für Ihre normale SIM ausgeschaltet, um Roaming-Kosten zu vermeiden.",
         ] },
@@ -133,7 +133,7 @@ export const dominicanRepublicEsim: BlogPost = {
       body: [
         { p: "Aterrizas, el taxista te pide la dirección del hotel y la reserva está en tu correo. Con una eSIM de viaje la abres al momento, sin buscar una tienda ni una red wifi gratuita." },
         { h2: "¿Qué es una eSIM de viaje?" },
-        { p: "Una eSIM es una tarjeta SIM que ya viene integrada en el teléfono. Compras un plan de datos en línea, recibes un código QR por correo electrónico y lo escaneas. Tu SIM habitual se queda en el teléfono, así que conservas tu número para llamadas y SMS. La eSIM es solo para datos móviles." },
+        { p: "Una eSIM es una tarjeta SIM que ya viene integrada en el teléfono. Compras un plan de datos en línea, abres el enlace del correo y escaneas el código QR de la página de tu pedido. Tu SIM habitual se queda en el teléfono, así que conservas tu número para llamadas y SMS. La eSIM es solo para datos móviles." },
         { h2: "¿Funcionará mi teléfono con una eSIM?" },
         { p: "Sí, si es compatible con eSIM y está libre, es decir, si no está bloqueado por un operador." },
         { list: [
@@ -154,7 +154,7 @@ export const dominicanRepublicEsim: BlogPost = {
         { p: "Antes de volar, en casa y con wifi. El plan solo empieza cuando tu teléfono se conecta por primera vez a una red compatible en tu destino." },
         { steps: [
           "Abre los ajustes del teléfono y elige Datos móviles o Red móvil.",
-          "Elige «Añadir eSIM» y escanea el código QR que recibiste por correo.",
+          "Elige «Añadir eSIM» y escanea el código QR de la página de tu pedido (enlace en el correo).",
           "Al llegar, elige la eSIM para los datos móviles.",
           "Activa la itinerancia de datos en la línea eSIM y déjala desactivada en tu SIM habitual para evitar cargos de roaming.",
         ] },
@@ -173,7 +173,7 @@ export const dominicanRepublicEsim: BlogPost = {
       body: [
         { p: "Aterra, o taxista pede a morada do hotel e a reserva está no seu e-mail. Com um eSIM de viagem, abre-a de imediato, sem procurar uma loja nem uma rede Wi-Fi gratuita." },
         { h2: "O que é um eSIM de viagem?" },
-        { p: "Um eSIM é um cartão SIM que já vem integrado no telemóvel. Compra um plano de dados online, recebe um código QR por e-mail e faz a leitura do código. O seu SIM habitual fica no telemóvel, por isso mantém o seu número para chamadas e SMS. O eSIM serve apenas para dados móveis." },
+        { p: "Um eSIM é um cartão SIM que já vem integrado no telemóvel. Compra um plano de dados online, abre a ligação no e-mail e lê o código QR na página da sua encomenda. O seu SIM habitual fica no telemóvel, por isso mantém o seu número para chamadas e SMS. O eSIM serve apenas para dados móveis." },
         { h2: "O meu telemóvel funciona com um eSIM?" },
         { p: "Sim, se for compatível com eSIM e estiver desbloqueado, ou seja, não preso a um operador." },
         { list: [
@@ -194,7 +194,7 @@ export const dominicanRepublicEsim: BlogPost = {
         { p: "Antes do voo, em casa e com Wi-Fi. O plano só começa quando o seu telemóvel se liga pela primeira vez a uma rede compatível no destino." },
         { steps: [
           "Abra as definições do telemóvel e escolha Dados móveis ou Rede móvel.",
-          "Escolha «Adicionar eSIM» e leia o código QR que recebeu por e-mail.",
+          "Escolha «Adicionar eSIM» e leia o código QR na página da sua encomenda (ligação no e-mail).",
           "Quando chegar, escolha o eSIM para os dados móveis.",
           "Ative o roaming de dados na linha do eSIM e mantenha-o desligado no seu SIM habitual, para evitar custos de roaming.",
         ] },
@@ -213,7 +213,7 @@ export const dominicanRepublicEsim: BlogPost = {
       body: [
         { p: "Je landt, de taxichauffeur vraagt om het adres van het hotel en je boeking staat in je e-mail. Met een reis-eSIM open je die meteen, zonder een winkel of gratis wifi te zoeken." },
         { h2: "Wat is een reis-eSIM?" },
-        { p: "Een eSIM is een simkaart die al in je telefoon zit. Je koopt online een datapakket, krijgt per e-mail een QR-code en scant die. Je gewone simkaart blijft in je telefoon, dus je houdt je nummer voor bellen en sms. De eSIM is alleen voor mobiele data." },
+        { p: "Een eSIM is een simkaart die al in je telefoon zit. Je koopt online een datapakket, opent de link in je e-mail en scant de QR-code op je bestelpagina. Je gewone simkaart blijft in je telefoon, dus je houdt je nummer voor bellen en sms. De eSIM is alleen voor mobiele data." },
         { h2: "Werkt mijn telefoon met een eSIM?" },
         { p: "Ja, als hij eSIM ondersteunt en simlockvrij is, dus niet vastzit aan één provider." },
         { list: [
@@ -234,7 +234,7 @@ export const dominicanRepublicEsim: BlogPost = {
         { p: "Voor je vertrekt, thuis via wifi. Het pakket begint pas als je telefoon op je bestemming voor het eerst verbinding maakt met een ondersteund netwerk." },
         { steps: [
           "Open de instellingen van je telefoon en kies Mobiel netwerk of Mobiele data.",
-          "Kies ‘eSIM toevoegen’ en scan de QR-code uit je e-mail.",
+          "Kies ‘eSIM toevoegen’ en scan de QR-code op je bestelpagina (link in de e-mail).",
           "Kies bij aankomst de eSIM voor mobiele data.",
           "Zet dataroaming aan voor de eSIM-lijn en laat het uit voor je gewone simkaart, zodat je geen roamingkosten krijgt.",
         ] },
@@ -253,7 +253,7 @@ export const dominicanRepublicEsim: BlogPost = {
       body: [
         { p: "Atterri, il tassista chiede l’indirizzo dell’hotel e la prenotazione è nella tua e-mail. Con una eSIM da viaggio la apri subito, senza cercare un negozio o un Wi-Fi gratuito." },
         { h2: "Che cos’è una eSIM da viaggio?" },
-        { p: "Una eSIM è una SIM già integrata nel telefono. Acquisti un piano dati online, ricevi un codice QR via e-mail e lo scansioni. La tua SIM abituale resta nel telefono, quindi mantieni il tuo numero per chiamate e SMS. La eSIM serve solo per i dati mobili." },
+        { p: "Una eSIM è una SIM già integrata nel telefono. Acquisti un piano dati online, apri il link nell'e-mail e scansioni il codice QR nella pagina del tuo ordine. La tua SIM abituale resta nel telefono, quindi mantieni il tuo numero per chiamate e SMS. La eSIM serve solo per i dati mobili." },
         { h2: "Il mio telefono funziona con una eSIM?" },
         { p: "Sì, se supporta la eSIM ed è sbloccato, cioè non legato a un solo operatore." },
         { list: [
@@ -274,7 +274,7 @@ export const dominicanRepublicEsim: BlogPost = {
         { p: "Prima di partire, a casa con il Wi-Fi. Il piano inizia solo quando il telefono si connette per la prima volta a una rete supportata a destinazione." },
         { steps: [
           "Apri le impostazioni del telefono e scegli Cellulare o Rete mobile.",
-          "Scegli «Aggiungi eSIM» e scansiona il codice QR ricevuto via e-mail.",
+          "Scegli «Aggiungi eSIM» e scansiona il codice QR nella pagina del tuo ordine (link nell'e-mail).",
           "All’arrivo, scegli la eSIM per i dati mobili.",
           "Attiva il roaming dati sulla linea eSIM e lascialo disattivato sulla tua SIM abituale, per evitare costi di roaming.",
         ] },
@@ -293,7 +293,7 @@ export const dominicanRepublicEsim: BlogPost = {
       body: [
         { p: "تهبط طائرتك، ويسألك سائق التاكسي عن عنوان الفندق، وحجزك في بريدك الإلكتروني. مع شريحة eSIM للسفر تفتحه فوراً، دون البحث عن متجر أو شبكة واي فاي مجانية." },
         { h2: "ما هي شريحة eSIM للسفر؟" },
-        { p: "شريحة eSIM هي شريحة اتصال مدمجة في هاتفك. تشتري باقة بيانات عبر الإنترنت، فيصلك رمز QR بالبريد الإلكتروني وتمسحه. تبقى شريحتك المعتادة في الهاتف، فتحتفظ برقمك للمكالمات والرسائل النصية. شريحة eSIM مخصصة لبيانات الجوال فقط." },
+        { p: "شريحة eSIM هي شريحة اتصال مدمجة في هاتفك. تشتري باقة بيانات عبر الإنترنت، ثم تفتح الرابط في بريدك الإلكتروني وتمسح رمز QR الظاهر في صفحة طلبك. تبقى شريحتك المعتادة في الهاتف، فتحتفظ برقمك للمكالمات والرسائل النصية. شريحة eSIM مخصصة لبيانات الجوال فقط." },
         { h2: "هل يعمل هاتفي مع شريحة eSIM؟" },
         { p: "نعم، إذا كان يدعم eSIM وغير مقفل، أي غير مرتبط بمشغّل واحد." },
         { list: [
@@ -333,7 +333,7 @@ export const dominicanRepublicEsim: BlogPost = {
       body: [
         { p: "飞机落地，出租车司机问您酒店地址，而预订信息在邮箱里。有了旅行 eSIM，您可以马上打开邮件，不必去找商店或免费 Wi-Fi。" },
         { h2: "什么是旅行 eSIM？" },
-        { p: "eSIM 是内置在手机里的 SIM 卡。您在网上购买流量套餐，通过邮件收到二维码，扫描即可。您平时使用的 SIM 卡仍留在手机里，因此可以保留原号码用于通话和短信。eSIM 仅用于移动数据。" },
+        { p: "eSIM 是内置在手机里的 SIM 卡。您在网上购买流量套餐，打开邮件中的链接，扫描订单页面上的二维码即可。您平时使用的 SIM 卡仍留在手机里，因此可以保留原号码用于通话和短信。eSIM 仅用于移动数据。" },
         { h2: "我的手机能用 eSIM 吗？" },
         { p: "可以，只要手机支持 eSIM 并且无锁，也就是没有绑定某一家运营商。" },
         { list: [
@@ -354,7 +354,7 @@ export const dominicanRepublicEsim: BlogPost = {
         { p: "出发前，在家里连接 Wi-Fi 时安装。手机在目的地首次连接到受支持的网络后，套餐才会开始计算。" },
         { steps: [
           "打开手机设置，选择“移动网络”或“蜂窝网络”。",
-          "选择“添加 eSIM”，扫描邮件中的二维码。",
+          "选择“添加 eSIM”，扫描订单页面（邮件中的链接）上的二维码。",
           "抵达后，将移动数据切换到这张 eSIM。",
           "为 eSIM 线路开启数据漫游，并让平时使用的 SIM 卡保持关闭漫游，以免产生漫游费。",
         ] },
@@ -373,7 +373,7 @@ export const dominicanRepublicEsim: BlogPost = {
       body: [
         { p: "空港に着き、タクシーの運転手にホテルの住所を聞かれたものの、予約情報はメールの中。旅行用eSIMがあれば、お店や無料Wi-Fiを探さなくても、すぐに開けます。" },
         { h2: "旅行用eSIMとは？" },
-        { p: "eSIMは、スマートフォンにあらかじめ内蔵されているSIMカードです。オンラインでデータプランを購入し、メールで届くQRコードを読み取ります。普段のSIMはそのまま残るので、通話やSMSにはこれまでの番号を使えます。eSIMはモバイルデータ専用です。" },
+        { p: "eSIMは、スマートフォンにあらかじめ内蔵されているSIMカードです。オンラインでデータプランを購入し、メールのリンクから注文ページを開いてQRコードを読み取ります。普段のSIMはそのまま残るので、通話やSMSにはこれまでの番号を使えます。eSIMはモバイルデータ専用です。" },
         { h2: "自分のスマートフォンでeSIMは使えますか？" },
         { p: "eSIMに対応し、SIMロックがかかっていなければ使えます。SIMロックとは、特定の通信会社でしか使えない状態のことです。" },
         { list: [
@@ -394,7 +394,7 @@ export const dominicanRepublicEsim: BlogPost = {
         { p: "出発前に、自宅のWi-Fiでインストールしてください。プランは、旅行先で対応ネットワークに初めて接続したときに始まります。" },
         { steps: [
           "スマートフォンの設定を開き、「モバイル通信」または「モバイルネットワーク」を選びます。",
-          "「eSIMを追加」を選び、メールで届いたQRコードを読み取ります。",
+          "「eSIMを追加」を選び、注文ページ（メールのリンクから開きます）のQRコードを読み取ります。",
           "到着したら、モバイルデータ通信にeSIMを選びます。",
           "eSIM回線のデータローミングをオンにします。普段のSIMはローミング料金がかからないよう、オフのままにします。",
         ] },
@@ -413,7 +413,7 @@ export const dominicanRepublicEsim: BlogPost = {
       body: [
         { p: "비행기에서 내렸는데 택시 기사가 호텔 주소를 묻고, 예약 정보는 이메일에 있습니다. 여행용 eSIM이 있으면 매장이나 무료 Wi-Fi를 찾지 않고도 바로 열어 볼 수 있습니다." },
         { h2: "여행용 eSIM이란 무엇인가요?" },
-        { p: "eSIM은 휴대폰에 이미 내장된 SIM 카드입니다. 온라인으로 데이터 요금제를 구매하고 이메일로 받은 QR 코드를 스캔하면 됩니다. 평소 쓰는 SIM은 휴대폰에 그대로 있으므로 통화와 문자에 쓰던 번호가 유지됩니다. eSIM은 모바일 데이터 전용입니다." },
+        { p: "eSIM은 휴대폰에 이미 내장된 SIM 카드입니다. 온라인으로 데이터 요금제를 구매한 뒤, 이메일의 링크로 주문 페이지를 열어 QR 코드를 스캔하면 됩니다. 평소 쓰는 SIM은 휴대폰에 그대로 있으므로 통화와 문자에 쓰던 번호가 유지됩니다. eSIM은 모바일 데이터 전용입니다." },
         { h2: "제 휴대폰에서 eSIM을 쓸 수 있나요?" },
         { p: "네, eSIM을 지원하고 잠금이 해제된 휴대폰, 즉 특정 통신사에 묶여 있지 않은 휴대폰이면 됩니다." },
         { list: [
@@ -434,7 +434,7 @@ export const dominicanRepublicEsim: BlogPost = {
         { p: "출발 전에 집에서 Wi-Fi에 연결해 설치하세요. 요금제는 여행지에서 휴대폰이 지원 네트워크에 처음 접속할 때 시작됩니다." },
         { steps: [
           "휴대폰 설정을 열고 ‘셀룰러’ 또는 ‘모바일 네트워크’를 선택하세요.",
-          "‘eSIM 추가’를 선택하고 이메일로 받은 QR 코드를 스캔하세요.",
+          "‘eSIM 추가’를 선택하고 주문 페이지(이메일의 링크)의 QR 코드를 스캔하세요.",
           "도착하면 모바일 데이터에 사용할 회선으로 eSIM을 선택하세요.",
           "eSIM 회선의 데이터 로밍을 켜고, 평소 쓰는 SIM은 로밍 요금이 나오지 않도록 꺼 두세요.",
         ] },

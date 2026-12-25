@@ -17,7 +17,7 @@ export const curacaoEsim: BlogPost = {
         { p: "You want a map to the next beach, your booking at the check-in desk and a way to send photos home. A travel eSIM for Curaçao is ready before you land." },
         { h2: "Do I need an eSIM for Curaçao?" },
         { p: "You do not have to have one, but it is a simple way to get mobile data without depending on Wi-Fi or on roaming with your home plan." },
-        { p: "An eSIM is a SIM card already built into your phone. You buy a data plan online, receive a QR code by email and scan it. The eSIM is for mobile data only. Your normal SIM stays in the phone, so you keep your number." },
+        { p: "An eSIM is a SIM card already built into your phone. You buy a data plan online, open the link in your email and scan the QR code on your order page. The eSIM is for mobile data only. Your normal SIM stays in the phone, so you keep your number." },
         { h2: "Will I have internet in Willemstad and at the beaches?" },
         { p: "In town and resort areas you can usually expect a signal. At remote spots, not always." },
         { list: [
@@ -36,7 +36,7 @@ export const curacaoEsim: BlogPost = {
         { p: "Before you fly, at home on Wi-Fi. Your phone must support eSIM and be unlocked." },
         { steps: [
           "Open your phone settings and choose Mobile or Cellular.",
-          "Choose Add eSIM and scan the QR code from your email.",
+          "Choose Add eSIM and scan the QR code on your order page (linked in your email).",
           "When you arrive, choose the eSIM for mobile data.",
           "Turn on Data roaming for the eSIM line, and keep it off for your normal SIM to avoid roaming charges.",
         ] },
@@ -70,7 +70,7 @@ export const curacaoEsim: BlogPost = {
         { p: "Der Weg zum nächsten Strand, die Buchung beim Check-in, Fotos für zu Hause: Dafür brauchen Sie Internet. Eine Reise-eSIM für Curaçao ist schon vor der Landung startklar." },
         { h2: "Brauche ich eine eSIM für Curaçao?" },
         { p: "Sie müssen keine haben, aber so bekommen Sie einfach mobiles Internet, ohne auf WLAN oder das Roaming Ihres Heimattarifs angewiesen zu sein." },
-        { p: "Eine eSIM ist eine SIM-Karte, die bereits in Ihrem Handy eingebaut ist. Sie kaufen online einen Datentarif, erhalten per E-Mail einen QR-Code und scannen ihn. Die eSIM ist nur für mobile Daten. Ihre normale SIM-Karte bleibt im Gerät, Sie behalten also Ihre Nummer." },
+        { p: "Eine eSIM ist eine SIM-Karte, die bereits in Ihrem Handy eingebaut ist. Sie kaufen online einen Datentarif, öffnen den Link in der E-Mail und scannen den QR-Code auf Ihrer Bestellseite. Die eSIM ist nur für mobile Daten. Ihre normale SIM-Karte bleibt im Gerät, Sie behalten also Ihre Nummer." },
         { h2: "Habe ich in Willemstad und an den Stränden Internet?" },
         { p: "In der Stadt und in Ferienorten haben Sie in der Regel Empfang. An abgelegenen Orten nicht immer." },
         { list: [
@@ -89,7 +89,7 @@ export const curacaoEsim: BlogPost = {
         { p: "Vor dem Flug, zu Hause im WLAN. Ihr Handy muss eSIM-fähig und darf nicht gesperrt (ohne SIM-Lock) sein." },
         { steps: [
           "Öffnen Sie die Einstellungen und wählen Sie Mobilfunk bzw. Mobile Daten.",
-          "Wählen Sie „eSIM hinzufügen“ und scannen Sie den QR-Code aus Ihrer E-Mail.",
+          "Wählen Sie „eSIM hinzufügen“ und scannen Sie den QR-Code auf Ihrer Bestellseite (Link in der E-Mail).",
           "Wählen Sie bei der Ankunft die eSIM für mobile Daten aus.",
           "Aktivieren Sie das Datenroaming für die eSIM und lassen Sie es für Ihre normale SIM-Karte ausgeschaltet, um Roaminggebühren zu vermeiden.",
         ] },
@@ -123,7 +123,7 @@ export const curacaoEsim: BlogPost = {
         { p: "Trouver la prochaine plage, montrer votre réservation à l’accueil, envoyer des photos à vos proches : tout cela demande Internet. Une eSIM de voyage pour Curaçao est prête avant l’atterrissage." },
         { h2: "Ai-je besoin d’une eSIM pour Curaçao ?" },
         { p: "Ce n’est pas obligatoire, mais c’est un moyen simple d’avoir des données mobiles sans dépendre du Wi-Fi ni de l’itinérance de votre forfait habituel." },
-        { p: "Une eSIM est une carte SIM déjà intégrée à votre téléphone. Vous achetez un forfait de données en ligne, vous recevez un QR code par e-mail et vous le scannez. L’eSIM sert uniquement aux données mobiles. Votre carte SIM habituelle reste dans le téléphone : vous gardez votre numéro." },
+        { p: "Une eSIM est une carte SIM déjà intégrée à votre téléphone. Vous achetez un forfait de données en ligne, vous ouvrez le lien reçu par e-mail et vous scannez le QR code de la page de votre commande. L’eSIM sert uniquement aux données mobiles. Votre carte SIM habituelle reste dans le téléphone : vous gardez votre numéro." },
         { h2: "Aurai-je Internet à Willemstad et sur les plages ?" },
         { p: "En ville et dans les zones touristiques, vous pouvez généralement compter sur un signal. Dans les endroits isolés, pas toujours." },
         { list: [
@@ -142,7 +142,7 @@ export const curacaoEsim: BlogPost = {
         { p: "Avant de partir, chez vous en Wi-Fi. Votre téléphone doit être compatible eSIM et débloqué." },
         { steps: [
           "Ouvrez les réglages du téléphone et choisissez Données cellulaires ou Réseau mobile.",
-          "Choisissez « Ajouter une eSIM » et scannez le QR code reçu par e-mail.",
+          "Choisissez « Ajouter une eSIM » et scannez le QR code de la page de votre commande (lien dans l'e-mail).",
           "À votre arrivée, sélectionnez l’eSIM pour les données mobiles.",
           "Activez l’itinérance des données pour la ligne eSIM et laissez-la désactivée pour votre carte SIM habituelle, afin d’éviter des frais.",
         ] },
@@ -176,7 +176,7 @@ export const curacaoEsim: BlogPost = {
         { p: "Quieres un mapa para llegar a la próxima playa, tu reserva a mano en la recepción y una forma de enviar fotos a casa. Una eSIM de viaje para Curazao está lista antes de aterrizar." },
         { h2: "¿Necesito una eSIM para Curazao?" },
         { p: "No es obligatorio, pero es una forma sencilla de tener datos móviles sin depender del wifi ni del roaming de tu tarifa habitual." },
-        { p: "Una eSIM es una tarjeta SIM que ya viene integrada en el teléfono. Compras un plan de datos en línea, recibes un código QR por correo electrónico y lo escaneas. La eSIM es solo para datos móviles. Tu SIM habitual se queda en el teléfono, así que conservas tu número." },
+        { p: "Una eSIM es una tarjeta SIM que ya viene integrada en el teléfono. Compras un plan de datos en línea, abres el enlace del correo y escaneas el código QR de la página de tu pedido. La eSIM es solo para datos móviles. Tu SIM habitual se queda en el teléfono, así que conservas tu número." },
         { h2: "¿Tendré internet en Willemstad y en las playas?" },
         { p: "En la ciudad y en las zonas turísticas normalmente hay cobertura. En lugares apartados, no siempre." },
         { list: [
@@ -195,7 +195,7 @@ export const curacaoEsim: BlogPost = {
         { p: "Antes de volar, en casa y con wifi. Tu teléfono debe ser compatible con eSIM y estar libre." },
         { steps: [
           "Abre los ajustes del teléfono y elige Datos móviles o Red móvil.",
-          "Elige «Añadir eSIM» y escanea el código QR que recibiste por correo.",
+          "Elige «Añadir eSIM» y escanea el código QR de la página de tu pedido (enlace en el correo).",
           "Al llegar, elige la eSIM para los datos móviles.",
           "Activa la itinerancia de datos en la línea eSIM y déjala desactivada en tu SIM habitual para evitar cargos de roaming.",
         ] },
@@ -229,7 +229,7 @@ export const curacaoEsim: BlogPost = {
         { p: "Quer um mapa para a próxima praia, a reserva à mão na receção e uma forma de enviar fotografias para casa. Um eSIM de viagem para Curaçao fica pronto antes de aterrar." },
         { h2: "Preciso de um eSIM para Curaçao?" },
         { p: "Não é obrigatório, mas é uma forma simples de ter dados móveis sem depender do Wi-Fi nem do roaming do seu tarifário habitual." },
-        { p: "Um eSIM é um cartão SIM que já vem integrado no telemóvel. Compra um plano de dados online, recebe um código QR por e-mail e faz a leitura do código. O eSIM serve apenas para dados móveis. O seu SIM habitual fica no telemóvel, por isso mantém o seu número." },
+        { p: "Um eSIM é um cartão SIM que já vem integrado no telemóvel. Compra um plano de dados online, abre a ligação no e-mail e lê o código QR na página da sua encomenda. O eSIM serve apenas para dados móveis. O seu SIM habitual fica no telemóvel, por isso mantém o seu número." },
         { h2: "Vou ter internet em Willemstad e nas praias?" },
         { p: "Na cidade e nas zonas turísticas, normalmente há rede. Em locais isolados, nem sempre." },
         { list: [
@@ -248,7 +248,7 @@ export const curacaoEsim: BlogPost = {
         { p: "Antes do voo, em casa e com Wi-Fi. O seu telemóvel tem de ser compatível com eSIM e estar desbloqueado." },
         { steps: [
           "Abra as definições do telemóvel e escolha Dados móveis ou Rede móvel.",
-          "Escolha «Adicionar eSIM» e leia o código QR que recebeu por e-mail.",
+          "Escolha «Adicionar eSIM» e leia o código QR na página da sua encomenda (ligação no e-mail).",
           "Quando chegar, escolha o eSIM para os dados móveis.",
           "Ative o roaming de dados na linha do eSIM e mantenha-o desligado no seu SIM habitual, para evitar custos de roaming.",
         ] },
@@ -282,7 +282,7 @@ export const curacaoEsim: BlogPost = {
         { p: "Je wilt een kaart naar het volgende strand, je boeking bij de hand bij de receptie en foto’s naar huis sturen. Een reis-eSIM voor Curaçao is al klaar voordat je landt." },
         { h2: "Heb ik een eSIM nodig voor Curaçao?" },
         { p: "Het hoeft niet, maar het is een eenvoudige manier om mobiele data te hebben zonder afhankelijk te zijn van wifi of van roaming met je eigen abonnement." },
-        { p: "Een eSIM is een simkaart die al in je telefoon zit. Je koopt online een datapakket, krijgt per e-mail een QR-code en scant die. De eSIM is alleen voor mobiele data. Je gewone simkaart blijft in je telefoon, dus je houdt je nummer." },
+        { p: "Een eSIM is een simkaart die al in je telefoon zit. Je koopt online een datapakket, opent de link in je e-mail en scant de QR-code op je bestelpagina. De eSIM is alleen voor mobiele data. Je gewone simkaart blijft in je telefoon, dus je houdt je nummer." },
         { h2: "Heb ik internet in Willemstad en op de stranden?" },
         { p: "In de stad en in toeristische gebieden heb je meestal bereik. Op afgelegen plekken niet altijd." },
         { list: [
@@ -301,7 +301,7 @@ export const curacaoEsim: BlogPost = {
         { p: "Voor je vertrekt, thuis via wifi. Je telefoon moet eSIM ondersteunen en simlockvrij zijn." },
         { steps: [
           "Open de instellingen van je telefoon en kies Mobiel netwerk of Mobiele data.",
-          "Kies ‘eSIM toevoegen’ en scan de QR-code uit je e-mail.",
+          "Kies ‘eSIM toevoegen’ en scan de QR-code op je bestelpagina (link in de e-mail).",
           "Kies bij aankomst de eSIM voor mobiele data.",
           "Zet dataroaming aan voor de eSIM-lijn en laat het uit voor je gewone simkaart, zodat je geen roamingkosten krijgt.",
         ] },
@@ -335,7 +335,7 @@ export const curacaoEsim: BlogPost = {
         { p: "Ti serve una mappa per la prossima spiaggia, la prenotazione a portata di mano alla reception e un modo per mandare foto a casa. Una eSIM da viaggio per Curaçao è pronta prima dell’atterraggio." },
         { h2: "Mi serve una eSIM per Curaçao?" },
         { p: "Non è obbligatoria, ma è un modo semplice per avere dati mobili senza dipendere dal Wi-Fi o dal roaming del tuo piano abituale." },
-        { p: "Una eSIM è una SIM già integrata nel telefono. Acquisti un piano dati online, ricevi un codice QR via e-mail e lo scansioni. La eSIM serve solo per i dati mobili. La tua SIM abituale resta nel telefono, quindi mantieni il tuo numero." },
+        { p: "Una eSIM è una SIM già integrata nel telefono. Acquisti un piano dati online, apri il link nell'e-mail e scansioni il codice QR nella pagina del tuo ordine. La eSIM serve solo per i dati mobili. La tua SIM abituale resta nel telefono, quindi mantieni il tuo numero." },
         { h2: "Avrò internet a Willemstad e in spiaggia?" },
         { p: "In città e nelle zone turistiche di solito c’è segnale. Nei luoghi isolati, non sempre." },
         { list: [
@@ -354,7 +354,7 @@ export const curacaoEsim: BlogPost = {
         { p: "Prima di partire, a casa con il Wi-Fi. Il telefono deve supportare la eSIM ed essere sbloccato." },
         { steps: [
           "Apri le impostazioni del telefono e scegli Cellulare o Rete mobile.",
-          "Scegli «Aggiungi eSIM» e scansiona il codice QR ricevuto via e-mail.",
+          "Scegli «Aggiungi eSIM» e scansiona il codice QR nella pagina del tuo ordine (link nell'e-mail).",
           "All’arrivo, scegli la eSIM per i dati mobili.",
           "Attiva il roaming dati sulla linea eSIM e lascialo disattivato sulla tua SIM abituale, per evitare costi di roaming.",
         ] },
@@ -388,7 +388,7 @@ export const curacaoEsim: BlogPost = {
         { p: "تريد خريطة إلى الشاطئ التالي، وحجزك جاهزاً عند مكتب الاستقبال، وطريقة لإرسال الصور إلى أهلك. شريحة eSIM للسفر إلى كوراساو تكون جاهزة قبل هبوطك." },
         { h2: "هل أحتاج إلى شريحة eSIM لكوراساو؟" },
         { p: "ليست إلزامية، لكنها طريقة بسيطة للحصول على بيانات الجوال دون الاعتماد على الواي فاي أو على تجوال باقتك المعتادة." },
-        { p: "شريحة eSIM هي شريحة اتصال مدمجة في هاتفك. تشتري باقة بيانات عبر الإنترنت، فيصلك رمز QR بالبريد الإلكتروني وتمسحه. شريحة eSIM مخصصة لبيانات الجوال فقط. تبقى شريحتك المعتادة في الهاتف، فتحتفظ برقمك." },
+        { p: "شريحة eSIM هي شريحة اتصال مدمجة في هاتفك. تشتري باقة بيانات عبر الإنترنت، ثم تفتح الرابط في بريدك الإلكتروني وتمسح رمز QR الظاهر في صفحة طلبك. شريحة eSIM مخصصة لبيانات الجوال فقط. تبقى شريحتك المعتادة في الهاتف، فتحتفظ برقمك." },
         { h2: "هل سيتوفر لي الإنترنت في ويلمستاد وعلى الشواطئ؟" },
         { p: "في المدينة والمناطق السياحية تتوفر الإشارة عادةً. أما في الأماكن النائية فليس دائماً." },
         { list: [
@@ -441,7 +441,7 @@ export const curacaoEsim: BlogPost = {
         { p: "您需要地图找到下一个海滩，在前台出示预订信息，还想把照片发给家人。库拉索旅行 eSIM 在落地前就能准备好。" },
         { h2: "去库拉索需要 eSIM 吗？" },
         { p: "不是必需的，但它能让您轻松使用移动数据，不必依赖 Wi-Fi 或原有套餐的漫游。" },
-        { p: "eSIM 是内置在手机里的 SIM 卡。您在网上购买流量套餐，通过邮件收到二维码，扫描即可。eSIM 仅用于移动数据。您平时使用的 SIM 卡仍留在手机里，因此号码保持不变。" },
+        { p: "eSIM 是内置在手机里的 SIM 卡。您在网上购买流量套餐，打开邮件中的链接，扫描订单页面上的二维码即可。eSIM 仅用于移动数据。您平时使用的 SIM 卡仍留在手机里，因此号码保持不变。" },
         { h2: "在威廉斯塔德和海滩有网络吗？" },
         { p: "市区和度假区通常有信号。偏远地点则不一定。" },
         { list: [
@@ -460,7 +460,7 @@ export const curacaoEsim: BlogPost = {
         { p: "出发前，在家里连接 Wi-Fi 时安装。您的手机必须支持 eSIM，并且是无锁手机。" },
         { steps: [
           "打开手机设置，选择“移动网络”或“蜂窝网络”。",
-          "选择“添加 eSIM”，扫描邮件中的二维码。",
+          "选择“添加 eSIM”，扫描订单页面（邮件中的链接）上的二维码。",
           "抵达后，将移动数据切换到这张 eSIM。",
           "为 eSIM 线路开启数据漫游，并让平时使用的 SIM 卡保持关闭漫游，以免产生漫游费。",
         ] },
@@ -494,7 +494,7 @@ export const curacaoEsim: BlogPost = {
         { p: "次のビーチへの地図、フロントで見せる予約画面、家族に送る写真。どれもインターネットが必要です。キュラソー用の旅行eSIMなら、着陸前に準備が整います。" },
         { h2: "キュラソー旅行にeSIMは必要ですか？" },
         { p: "必須ではありませんが、Wi-Fiや普段の契約のローミングに頼らずにモバイルデータを使える手軽な方法です。" },
-        { p: "eSIMは、スマートフォンにあらかじめ内蔵されているSIMカードです。オンラインでデータプランを購入し、メールで届くQRコードを読み取ります。eSIMはモバイルデータ専用です。普段のSIMはそのまま残るので、電話番号は変わりません。" },
+        { p: "eSIMは、スマートフォンにあらかじめ内蔵されているSIMカードです。オンラインでデータプランを購入し、メールのリンクから注文ページを開いてQRコードを読み取ります。eSIMはモバイルデータ専用です。普段のSIMはそのまま残るので、電話番号は変わりません。" },
         { h2: "ウィレムスタットやビーチでインターネットは使えますか？" },
         { p: "街やリゾート地では、通常は電波が入ります。人里離れた場所では、入らないこともあります。" },
         { list: [
@@ -513,7 +513,7 @@ export const curacaoEsim: BlogPost = {
         { p: "出発前に、自宅のWi-Fiでインストールしてください。お使いのスマートフォンがeSIMに対応し、SIMロックがかかっていないことが必要です。" },
         { steps: [
           "スマートフォンの設定を開き、「モバイル通信」または「モバイルネットワーク」を選びます。",
-          "「eSIMを追加」を選び、メールで届いたQRコードを読み取ります。",
+          "「eSIMを追加」を選び、注文ページ（メールのリンクから開きます）のQRコードを読み取ります。",
           "到着したら、モバイルデータ通信にeSIMを選びます。",
           "eSIM回線のデータローミングをオンにします。普段のSIMはローミング料金がかからないよう、オフのままにします。",
         ] },
@@ -547,7 +547,7 @@ export const curacaoEsim: BlogPost = {
         { p: "다음 해변으로 가는 지도, 프런트에서 보여 줄 예약 내역, 가족에게 보낼 사진. 모두 인터넷이 필요합니다. 퀴라소 여행용 eSIM은 착륙하기 전에 준비를 마칠 수 있습니다." },
         { h2: "퀴라소에 가려면 eSIM이 필요한가요?" },
         { p: "필수는 아니지만, Wi-Fi나 기존 요금제의 로밍에 의존하지 않고 모바일 데이터를 쓰는 간편한 방법입니다." },
-        { p: "eSIM은 휴대폰에 이미 내장된 SIM 카드입니다. 온라인으로 데이터 요금제를 구매하고 이메일로 받은 QR 코드를 스캔하면 됩니다. eSIM은 모바일 데이터 전용입니다. 평소 쓰는 SIM은 휴대폰에 그대로 있으므로 번호도 유지됩니다." },
+        { p: "eSIM은 휴대폰에 이미 내장된 SIM 카드입니다. 온라인으로 데이터 요금제를 구매한 뒤, 이메일의 링크로 주문 페이지를 열어 QR 코드를 스캔하면 됩니다. eSIM은 모바일 데이터 전용입니다. 평소 쓰는 SIM은 휴대폰에 그대로 있으므로 번호도 유지됩니다." },
         { h2: "빌렘스타트와 해변에서 인터넷을 쓸 수 있나요?" },
         { p: "시내와 휴양지에서는 보통 신호가 잡힙니다. 외딴곳에서는 그렇지 않을 때도 있습니다." },
         { list: [
@@ -566,7 +566,7 @@ export const curacaoEsim: BlogPost = {
         { p: "출발 전에 집에서 Wi-Fi에 연결해 설치하세요. 휴대폰이 eSIM을 지원하고 통신사 잠금이 해제되어 있어야 합니다." },
         { steps: [
           "휴대폰 설정을 열고 ‘셀룰러’ 또는 ‘모바일 네트워크’를 선택하세요.",
-          "‘eSIM 추가’를 선택하고 이메일로 받은 QR 코드를 스캔하세요.",
+          "‘eSIM 추가’를 선택하고 주문 페이지(이메일의 링크)의 QR 코드를 스캔하세요.",
           "도착하면 모바일 데이터에 사용할 회선으로 eSIM을 선택하세요.",
           "eSIM 회선의 데이터 로밍을 켜고, 평소 쓰는 SIM은 로밍 요금이 나오지 않도록 꺼 두세요.",
         ] },

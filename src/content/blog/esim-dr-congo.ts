@@ -35,7 +35,7 @@ export const drCongoEsim: BlogPost = {
         { p: "Install it at home, on Wi-Fi, before your flight." },
         { steps: [
           "Open your phone settings and choose Mobile or Cellular.",
-          "Choose Add eSIM and scan the QR code from your email.",
+          "Choose Add eSIM and scan the QR code on your order page (linked in your email).",
           "When you land, choose the eSIM for mobile data.",
           "Turn on Data roaming for the eSIM line, and keep it off for your normal SIM.",
         ] },
@@ -78,7 +78,7 @@ export const drCongoEsim: BlogPost = {
         { p: "Installez-la chez vous, en Wi-Fi, avant le vol." },
         { steps: [
           "Ouvrez les réglages du téléphone et choisissez Réseau mobile ou Données cellulaires.",
-          "Choisissez Ajouter une eSIM et scannez le code QR reçu par e-mail.",
+          "Choisissez Ajouter une eSIM et scannez le QR code de la page de votre commande (lien dans l'e-mail).",
           "À l'arrivée, choisissez l'eSIM pour les données mobiles.",
           "Activez l'itinérance des données pour la ligne eSIM et laissez-la désactivée pour votre SIM habituelle.",
         ] },
@@ -121,7 +121,7 @@ export const drCongoEsim: BlogPost = {
         { p: "Installieren Sie sie zu Hause im WLAN, vor dem Flug." },
         { steps: [
           "Öffnen Sie die Einstellungen und wählen Sie Mobilfunk oder Mobiles Netz.",
-          "Wählen Sie eSIM hinzufügen und scannen Sie den QR-Code aus Ihrer E-Mail.",
+          "Wählen Sie eSIM hinzufügen und scannen Sie den QR-Code auf Ihrer Bestellseite (Link in der E-Mail).",
           "Wählen Sie bei der Ankunft die eSIM für mobile Daten.",
           "Schalten Sie Datenroaming für die eSIM ein und lassen Sie es für Ihre normale SIM aus.",
         ] },
@@ -164,7 +164,7 @@ export const drCongoEsim: BlogPost = {
         { p: "Instálela en casa, con wifi, antes del vuelo." },
         { steps: [
           "Abra los ajustes del teléfono y elija Red móvil o Datos móviles.",
-          "Elija Añadir eSIM y escanee el código QR de su correo.",
+          "Elija Añadir eSIM y escanee el código QR de la página de su pedido (enlace en el correo).",
           "Al llegar, elija la eSIM para los datos móviles.",
           "Active la itinerancia de datos en la línea eSIM y déjela desactivada en su SIM habitual.",
         ] },
@@ -207,7 +207,7 @@ export const drCongoEsim: BlogPost = {
         { p: "Instale-o em casa, com Wi-Fi, antes do voo." },
         { steps: [
           "Abra as definições do telemóvel e escolha Rede móvel ou Dados móveis.",
-          "Escolha Adicionar eSIM e leia o código QR do e-mail.",
+          "Escolha Adicionar eSIM e leia o código QR na página da sua encomenda (ligação no e-mail).",
           "À chegada, escolha o eSIM para os dados móveis.",
           "Ative o roaming de dados na linha eSIM e deixe-o desligado no SIM habitual.",
         ] },
@@ -250,7 +250,7 @@ export const drCongoEsim: BlogPost = {
         { p: "Installeer hem thuis, via wifi, voor uw vlucht." },
         { steps: [
           "Open de instellingen van uw telefoon en kies Mobiel netwerk of Mobiele data.",
-          "Kies eSIM toevoegen en scan de QR-code uit uw e-mail.",
+          "Kies eSIM toevoegen en scan de QR-code op uw bestelpagina (link in de e-mail).",
           "Kies bij aankomst de eSIM voor mobiele data.",
           "Zet dataroaming aan voor de eSIM en laat het uit voor uw gewone simkaart.",
         ] },
@@ -293,7 +293,7 @@ export const drCongoEsim: BlogPost = {
         { p: "La installi a casa, in Wi-Fi, prima del volo." },
         { steps: [
           "Apra le impostazioni del telefono e scelga Rete mobile o Cellulare.",
-          "Scelga Aggiungi eSIM e inquadri il codice QR ricevuto via e-mail.",
+          "Scelga Aggiungi eSIM e inquadri il codice QR nella pagina del suo ordine (link nell'e-mail).",
           "All'arrivo, scelga l'eSIM per i dati mobili.",
           "Attivi il roaming dati sulla linea eSIM e lo lasci disattivato sulla SIM abituale.",
         ] },
@@ -379,7 +379,7 @@ export const drCongoEsim: BlogPost = {
         { p: "请在出发前在家用 Wi-Fi 安装。" },
         { steps: [
           "打开手机设置，选择移动网络或蜂窝网络。",
-          "选择添加 eSIM，扫描邮件中的二维码。",
+          "选择添加 eSIM，扫描订单页面（邮件中的链接）上的二维码。",
           "抵达后，将移动数据设为使用该 eSIM。",
           "为 eSIM 号码开启数据漫游，原有 SIM 卡保持关闭。",
         ] },
@@ -422,7 +422,7 @@ export const drCongoEsim: BlogPost = {
         { p: "出発前に自宅のWi-Fiでインストールしてください。" },
         { steps: [
           "設定を開き、モバイル通信を選びます。",
-          "「eSIMを追加」を選び、メールのQRコードを読み取ります。",
+          "「eSIMを追加」を選び、注文ページ（メールのリンクから開きます）のQRコードを読み取ります。",
           "到着したら、モバイルデータにeSIMを指定します。",
           "eSIM回線のデータローミングをオンにし、普段のSIMはオフのままにします。",
         ] },
@@ -465,7 +465,7 @@ export const drCongoEsim: BlogPost = {
         { p: "비행 전에 집에서 Wi-Fi로 설치하세요." },
         { steps: [
           "휴대폰 설정에서 모바일 네트워크 또는 셀룰러를 선택합니다.",
-          "eSIM 추가를 선택하고 이메일의 QR 코드를 스캔합니다.",
+          "eSIM 추가를 선택하고 주문 페이지(이메일의 링크)의 QR 코드를 스캔합니다.",
           "도착하면 모바일 데이터에 eSIM을 선택합니다.",
           "eSIM 회선의 데이터 로밍을 켜고 기존 SIM은 끈 상태로 둡니다.",
         ] },
