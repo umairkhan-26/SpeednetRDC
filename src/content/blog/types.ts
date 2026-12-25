@@ -8,7 +8,9 @@ export type BlogBlock =
   /** Links to every country of a region that has its own plans, with its lowest price. */
   | { ownPlans: string }
   /** Links to the named countries, with their lowest price. */
-  | { destinations: string[] };
+  | { destinations: string[] }
+  /** A button to another page of the site, in the reader's language. */
+  | { link: string; label: string };
 
 export type BlogText = {
   title: string;

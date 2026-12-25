@@ -1,4 +1,7 @@
 import type { BlogPost } from "./types";
+import { dataOnHoliday } from "./how-much-data-on-holiday";
+import { installEsim } from "./how-to-install-an-esim";
+import { whatIsEsim } from "./what-is-an-esim";
 import { arubaEsim } from "./esim-aruba";
 import { caribbeanEsim } from "./esim-caribbean";
 import { curacaoEsim } from "./esim-curacao";
@@ -9,7 +12,7 @@ import { luxembourgVisitors } from "./internet-luxembourg-visitors";
 import { turkeyEsim } from "./esim-turkey";
 import { warmInWinter } from "./warm-in-january-and-february";
 
-const POSTS: BlogPost[] = [drCongoEsim, luxembourgVisitors, caribbeanEsim, dominicanRepublicEsim, warmInWinter, egyptEsim, curacaoEsim, turkeyEsim, arubaEsim];
+const POSTS: BlogPost[] = [whatIsEsim, installEsim, dataOnHoliday, drCongoEsim, luxembourgVisitors, caribbeanEsim, dominicanRepublicEsim, warmInWinter, egyptEsim, curacaoEsim, turkeyEsim, arubaEsim];
 
 const visible = (post: BlogPost) => post.published || process.env.NODE_ENV !== "production";
 

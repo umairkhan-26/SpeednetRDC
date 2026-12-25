@@ -65,6 +65,7 @@ export default async function BlogPostPage({ params }: Params) {
             {text.body.map((block, i) => {
               if ("h2" in block) return <h2 key={i} className="pt-4 text-2xl font-semibold text-ink">{block.h2}</h2>;
               if ("p" in block) return <p key={i}>{block.p}</p>;
+              if ("link" in block) return <p key={i}><Link href={block.link} className="inline-block rounded-full bg-orange px-5 py-2.5 text-sm font-semibold text-white">{block.label}</Link></p>;
               if ("coverage" in block) {
                 const places = getPlansForRegion(post.regionSlug!).find((plan) => plan.zone === block.coverage)?.countriesIncluded ?? [];
                 return <p key={i} className="rounded-2xl border border-line bg-white p-5 text-sm">{names.list(names.countryList(places))}</p>;
