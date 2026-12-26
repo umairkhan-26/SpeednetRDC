@@ -337,6 +337,12 @@ const SCHEMA_STATEMENTS = [
     claimed_at DATETIME NOT NULL,
     sent_at DATETIME NULL
   ) DEFAULT CHARSET=utf8mb4`,
+  // The "is everything all right?" email for SIMs not used after 3 days.
+  `CREATE TABLE IF NOT EXISTS unused_sim_reminders (
+    order_id INT PRIMARY KEY,
+    outcome VARCHAR(16) NOT NULL,
+    checked_at DATETIME NOT NULL
+  ) DEFAULT CHARSET=utf8mb4`,
   `CREATE TABLE IF NOT EXISTS coin_email_optouts (
     email VARCHAR(255) PRIMARY KEY,
     created_at DATETIME NOT NULL

@@ -22,6 +22,8 @@ interface EmailSection {
   steps?: string[];
   /** A link under the text. */
   link?: { label: string; url: string };
+  /** Several links, one per line. */
+  links?: { label: string; url: string }[];
 }
 
 export function layout(opts: {
@@ -51,7 +53,10 @@ export function layout(opts: {
       const link = sec.link
         ? `<p style="margin:0;font-size:14px;"><a href="${escapeHtml(sec.link.url)}" style="color:#f06104;font-weight:600;">${escapeHtml(sec.link.label)}</a></p>`
         : "";
-      return `<div style="margin:0 0 16px;padding:14px 16px;background:#fcf0e6;border-radius:12px;"><p style="margin:0 0 6px;font-size:14px;font-weight:700;color:#0a0a0a;">${escapeHtml(sec.title)}</p>${text}${steps}${link}</div>`;
+      const links = (sec.links ?? [])
+        .map((l) => `<p style="margin:0 0 6px;font-size:14px;"><a href="${escapeHtml(l.url)}" style="color:#f06104;font-weight:600;">${escapeHtml(l.label)}</a></p>`)
+        .join("");
+      return `<div style="margin:0 0 16px;padding:14px 16px;background:#fcf0e6;border-radius:12px;"><p style="margin:0 0 6px;font-size:14px;font-weight:700;color:#0a0a0a;">${escapeHtml(sec.title)}</p>${text}${steps}${link}${links}</div>`;
     })
     .join("");
   const linkText =

@@ -3,6 +3,7 @@ import { runAutoOffers } from "@/lib/offers/auto";
 import { runReminders } from "@/lib/offers/reminders";
 import { runAutoReviewEmails } from "@/lib/reviews/request";
 import { runCoinReminders } from "@/lib/rewards/reminders";
+import { runUnusedSimReminders } from "@/lib/sims/unused-reminders";
 import { isAutoRunKey } from "@/lib/offers/tokens";
 
 export const dynamic = "force-dynamic";
@@ -22,7 +23,11 @@ export async function GET(request: Request) {
       console.error("[rewards] Coin reminder emails failed:", error instanceof Error ? error.message : error);
       return { error: "failed" };
     });
-    return NextResponse.json({ ...offers, reminders, reviews, coins });
+    const unusedSims = await runUnusedSimReminders().catch((error) => {
+      console.error("[sims] Unused SIM emails failed:", error instanceof Error ? error.message : error);
+      return { error: "failed" };
+    });
+    return NextResponse.json({ ...offers, reminders, reviews, coins, unusedSims });
   } catch (error) {
     console.error("[offers] Automatic offers failed:", error instanceof Error ? error.message : error);
     return NextResponse.json({ error: "failed" }, { status: 500 });
