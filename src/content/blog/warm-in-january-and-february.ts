@@ -6,7 +6,7 @@ export const warmInWinter: BlogPost = {
   slug: "warm-in-january-and-february",
   published: true,
   date: "2026-12-22",
-  image: "/destinations/curacao.webp",
+  image: "/blog/caribbean-or-egypt.webp",
   text: {
     en: {
       title: "Where is it warm in January and February?",

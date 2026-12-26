@@ -4,7 +4,7 @@ export const caribbeanEsim: BlogPost = {
   slug: "esim-caribbean",
   published: true,
   date: "2026-12-21",
-  image: "/destinations/aruba.webp",
+  image: "/destinations/guadeloupe.webp",
   regionSlug: "caribbean",
   text: {
     en: {

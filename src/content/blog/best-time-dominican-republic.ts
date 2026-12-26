@@ -6,7 +6,8 @@ export const bestTimeDominicanRepublic: BlogPost = {
   slug: "best-time-to-visit-the-dominican-republic",
   published: true,
   date: "2026-12-26",
-  image: "/destinations/dominican-republic.webp",
+  // Photo: Rodrigo Castro, unsplash.com/photos/9DAalxJGXww (Unsplash License).
+  image: "/blog/dominican-republic-aerial.webp",
   countrySlug: "dominican-republic",
   text: {
     "en": {
