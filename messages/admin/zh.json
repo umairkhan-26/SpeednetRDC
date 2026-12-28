@@ -756,8 +756,8 @@
     "codeHint": "留空则随机生成。",
     "quantity": "数量",
     "quantityHint": "最多 {max} 个随机码。自行输入优惠码时忽略此项。",
-    "maxUses": "每码可用次数",
-    "maxUsesHint": "留空 = 不限。一个购物车算一次。",
+    "maxUses": "可供多少人使用",
+    "maxUsesHint": "留空 = 不限。之后可通过“编辑”提高。每个订单计为一次，同一人下单两次计为两次。",
     "expiresOn": "最后有效日",
     "expiresHint": "留空 = 永不过期。于 UTC 午夜结束。",
     "note": "备注",
@@ -775,14 +775,37 @@
       "active": "有效",
       "off": "已停用",
       "expired": "已过期",
-      "usedUp": "已用完"
+      "usedUp": "已用完",
+      "archived": "已归档"
     },
     "errors": {
       "code": "优惠码须为 3 至 32 个字母、数字或连字符。",
       "numbers": "请检查数字：折扣须为 1 到 90 的整数。",
       "date": "最后有效日不能是过去的日期。",
-      "exists": "该优惠码已存在。"
-    }
+      "exists": "该优惠码已存在。",
+      "nameLocked": "此优惠码已被使用，无法更改名称。",
+      "missing": "未找到优惠码。"
+    },
+    "edit": "编辑",
+    "editTitle": "编辑 {code}",
+    "archive": "归档",
+    "restore": "恢复",
+    "delete": "删除",
+    "confirmArchive": "要归档 {code} 吗？它将从列表中移除，客户无法再使用。您可以在“已归档”中恢复。",
+    "confirmDelete": "要永久删除 {code} 吗？已使用 {count} 次。使用过它的订单会保留折扣。此操作无法撤销。",
+    "tabCurrent": "当前",
+    "tabArchived": "已归档（{count}）",
+    "emptyArchived": "没有已归档的优惠码。",
+    "done": {
+      "saved": "更改已保存。",
+      "archived": "优惠码已归档。",
+      "restored": "优惠码已恢复。",
+      "deleted": "优惠码已删除。"
+    },
+    "limit": "可用人数",
+    "noLimit": "不限",
+    "people": "{count} 人",
+    "left": "剩余 {count}"
   },
   "rewards": {
     "title": "SpeedNet 金币与邀请",

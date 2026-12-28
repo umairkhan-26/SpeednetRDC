@@ -23,11 +23,12 @@ interface PromoRow extends RowDataPacket {
   note: string | null;
   active: number;
   keep_profit: number;
+  archived_at: string | null;
   created_at: string;
   uses: number;
 }
 
-export type PromoStatus = "active" | "off" | "expired" | "usedUp";
+export type PromoStatus = "active" | "off" | "expired" | "usedUp" | "archived";
 
 export interface PromoCode {
   id: number;
@@ -42,19 +43,23 @@ export interface PromoCode {
   /** Only works while the order still earns something. */
   keepProfit: boolean;
   createdAt: string;
+  /** Whether it is switched on, whatever its status. */
+  active: boolean;
 }
 
 function toPromoCode(row: PromoRow): PromoCode {
   const expiresOn = row.expires_on ? String(row.expires_on).slice(0, 10) : null;
   const uses = Number(row.uses);
-  const status: PromoStatus = !row.active
+  const status: PromoStatus = row.archived_at
+    ? "archived"
+    : !row.active
     ? "off"
     : expiresOn && expiresOn < new Date().toISOString().slice(0, 10)
       ? "expired"
       : row.max_uses !== null && uses >= row.max_uses
         ? "usedUp"
         : "active";
-  return { id: row.id, code: row.code, percent: row.percent, maxUses: row.max_uses, expiresOn, note: row.note, uses, status, keepProfit: Boolean(row.keep_profit), createdAt: fromMySQLDateTime(row.created_at) };
+  return { id: row.id, code: row.code, percent: row.percent, maxUses: row.max_uses, expiresOn, note: row.note, uses, status, keepProfit: Boolean(row.keep_profit), createdAt: fromMySQLDateTime(row.created_at), active: Boolean(row.active) };
 }
 
 /** The code if a customer can use it right now, otherwise null. */
@@ -90,9 +95,9 @@ export async function recordOrderPromo(orderId: number, code: string, discountEu
   await pool.query("UPDATE orders SET promo_code = ?, discount_eur = ? WHERE id = ?", [code, discountEur, orderId]);
 }
 
-export async function listPromoCodes(): Promise<PromoCode[]> {
+export async function listPromoCodes(archived = false): Promise<PromoCode[]> {
   const pool = await getPool();
-  const [rows] = await pool.query<PromoRow[]>(`SELECT p.*, ${USES_SQL} AS uses FROM promo_codes p ORDER BY p.id DESC LIMIT 500`, [pendingSince()]);
+  const [rows] = await pool.query<PromoRow[]>(`SELECT p.*, ${USES_SQL} AS uses FROM promo_codes p WHERE p.archived_at IS ${archived ? "NOT NULL" : "NULL"} ORDER BY p.id DESC LIMIT 500`, [pendingSince()]);
   return rows.map(toPromoCode);
 }
 
@@ -133,11 +138,68 @@ export async function createPromoCodes(input: NewPromoCodes): Promise<string[]> 
 /** A code the site made earlier for the same purpose, so a retry reuses it. */
 export async function findPromoByNote(note: string): Promise<{ code: string; expiresOn: string | null } | null> {
   const pool = await getPool();
-  const [rows] = await pool.query<PromoRow[]>("SELECT code, expires_on FROM promo_codes WHERE note = ? AND keep_profit = 1 AND active = 1 ORDER BY id DESC LIMIT 1", [note]);
+  const [rows] = await pool.query<PromoRow[]>("SELECT code, expires_on FROM promo_codes WHERE note = ? AND keep_profit = 1 AND active = 1 AND archived_at IS NULL ORDER BY id DESC LIMIT 1", [note]);
   return rows[0] ? { code: rows[0].code, expiresOn: rows[0].expires_on ? String(rows[0].expires_on).slice(0, 10) : null } : null;
 }
 
 export async function setPromoActive(id: number, active: boolean): Promise<void> {
   const pool = await getPool();
   await pool.query("UPDATE promo_codes SET active = ? WHERE id = ?", [active ? 1 : 0, id]);
+}
+
+export async function getPromoById(id: number): Promise<PromoCode | null> {
+  const pool = await getPool();
+  const [rows] = await pool.query<PromoRow[]>(`SELECT p.*, ${USES_SQL} AS uses FROM promo_codes p WHERE p.id = ?`, [pendingSince(), id]);
+  return rows[0] ? toPromoCode(rows[0]) : null;
+}
+
+/** How many codes are archived. */
+export async function countArchivedPromos(): Promise<number> {
+  const pool = await getPool();
+  const [rows] = await pool.query<(RowDataPacket & { n: number })[]>("SELECT COUNT(*) AS n FROM promo_codes WHERE archived_at IS NOT NULL");
+  return Number(rows[0]?.n ?? 0);
+}
+
+export type PromoChanges = Pick<PromoCode, "code" | "percent" | "maxUses" | "expiresOn" | "note">;
+
+/**
+ * Saves an edited code. Orders point at a code by its name, so a used code
+ * keeps its name, and so does the note of a code the site made (it finds it
+ * again by that note).
+ */
+export async function updatePromo(id: number, changes: PromoChanges): Promise<"saved" | "missing" | "exists" | "nameLocked"> {
+  const current = await getPromoById(id);
+  if (!current) return "missing";
+  return withPromoLock(current.code, async () => {
+    const promo = await getPromoById(id);
+    if (!promo) return "missing";
+    if (changes.code !== promo.code && promo.uses > 0) return "nameLocked";
+    const pool = await getPool();
+    try {
+      await pool.query("UPDATE promo_codes SET code = ?, percent = ?, max_uses = ?, expires_on = ?, note = ? WHERE id = ?", [
+        changes.code,
+        changes.percent,
+        changes.maxUses,
+        changes.expiresOn,
+        promo.keepProfit ? promo.note : changes.note,
+        id,
+      ]);
+    } catch (error) {
+      if ((error as { code?: string }).code === "ER_DUP_ENTRY") return "exists";
+      throw error;
+    }
+    return "saved";
+  });
+}
+
+/** An archived code leaves the list and stops working; restoring brings it back as it was. */
+export async function setPromoArchived(id: number, archived: boolean): Promise<void> {
+  const pool = await getPool();
+  await pool.query("UPDATE promo_codes SET archived_at = ? WHERE id = ?", [archived ? toMySQLDateTime(new Date()) : null, id]);
+}
+
+/** Removes a code for good. Orders placed with it keep its name and discount. */
+export async function deletePromo(id: number): Promise<void> {
+  const pool = await getPool();
+  await pool.query("DELETE FROM promo_codes WHERE id = ?", [id]);
 }

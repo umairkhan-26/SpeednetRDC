@@ -756,8 +756,8 @@
     "codeHint": "Lascia vuoto per generare un codice casuale.",
     "quantity": "Quanti",
     "quantityHint": "Fino a {max} codici casuali. Ignorato se scrivi un codice.",
-    "maxUses": "Utilizzi per codice",
-    "maxUsesHint": "Vuoto = illimitato. Un carrello conta come un utilizzo.",
+    "maxUses": "Quante persone possono usarlo",
+    "maxUsesHint": "Vuoto = nessun limite. Puoi aumentarlo in seguito con Modifica. Ogni ordine conta uno: chi ordina due volte conta due volte.",
     "expiresOn": "Ultimo giorno",
     "expiresHint": "Vuoto = non scade. Termina a mezzanotte UTC.",
     "note": "Nota",
@@ -775,14 +775,37 @@
       "active": "Attivo",
       "off": "Disattivato",
       "expired": "Scaduto",
-      "usedUp": "Esaurito"
+      "usedUp": "Esaurito",
+      "archived": "Archiviato"
     },
     "errors": {
       "code": "Un codice ha da 3 a 32 lettere, numeri o trattini.",
       "numbers": "Controlla i numeri: lo sconto deve essere un intero da 1 a 90.",
       "date": "L’ultimo giorno non può essere nel passato.",
-      "exists": "Quel codice esiste già."
-    }
+      "exists": "Quel codice esiste già.",
+      "nameLocked": "Questo codice è già stato usato, quindi il nome non può essere modificato.",
+      "missing": "Codice non trovato."
+    },
+    "edit": "Modifica",
+    "editTitle": "Modifica {code}",
+    "archive": "Archivia",
+    "restore": "Ripristina",
+    "delete": "Elimina",
+    "confirmArchive": "Archiviare {code}? Esce dall’elenco e i clienti non potranno più usarlo. Puoi ripristinarlo da Archiviati.",
+    "confirmDelete": "Eliminare definitivamente {code}? Utilizzi finora: {count}. Gli ordini effettuati con questo codice mantengono lo sconto. L’operazione è irreversibile.",
+    "tabCurrent": "Attuali",
+    "tabArchived": "Archiviati ({count})",
+    "emptyArchived": "Nessun codice archiviato.",
+    "done": {
+      "saved": "Modifiche salvate.",
+      "archived": "Codice archiviato.",
+      "restored": "Codice ripristinato.",
+      "deleted": "Codice eliminato."
+    },
+    "limit": "Utilizzabile da",
+    "noLimit": "Nessun limite",
+    "people": "{count, plural, one {# persona} other {# persone}}",
+    "left": "Rimasti: {count}"
   },
   "rewards": {
     "title": "Monete SpeedNet e inviti",

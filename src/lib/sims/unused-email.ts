@@ -321,3 +321,96 @@ export function unusedSimEmail(opts: {
     ]),
   };
 }
+
+// "Your plan works only in its countries": sent when a SIM is seen outside them.
+
+const OUTSIDE: Record<AppLocale, { subject: string; heading: string; body: (name: string, plan: string) => string; how: string }> = {
+  en: {
+    subject: "Your plan works only in the countries it covers",
+    heading: "A note about where your plan works",
+    body: (n, p) => `Hi ${n}, your SIM with the plan ${p} was seen in a country the plan doesn’t cover.`,
+    how: "Outside the covered countries you won’t have internet with it. This is not a fault with the SIM, and there is nothing to replace. The covered countries are listed on your order page.",
+  },
+  fr: {
+    subject: "Votre forfait ne fonctionne que dans les pays couverts",
+    heading: "Où fonctionne votre forfait",
+    body: (n, p) => `Bonjour ${n}, votre SIM avec le forfait ${p} a été détectée dans un pays que ce forfait ne couvre pas.`,
+    how: "En dehors des pays couverts, vous n’aurez pas Internet avec elle. Ce n’est pas un défaut de la SIM et il n’y a rien à remplacer. La liste des pays couverts figure sur la page de votre commande.",
+  },
+  de: {
+    subject: "Ihr Tarif funktioniert nur in den abgedeckten Ländern",
+    heading: "Wo Ihr Tarif funktioniert",
+    body: (n, p) => `Hallo ${n}, Ihre SIM mit dem Tarif ${p} wurde in einem Land erkannt, das der Tarif nicht abdeckt.`,
+    how: "Außerhalb der abgedeckten Länder haben Sie damit kein Internet. Das ist kein Fehler der SIM und sie muss nicht ersetzt werden. Die abgedeckten Länder finden Sie auf Ihrer Bestellseite.",
+  },
+  es: {
+    subject: "Tu plan solo funciona en los países que cubre",
+    heading: "Dónde funciona tu plan",
+    body: (n, p) => `Hola ${n}, hemos detectado tu SIM con el plan ${p} en un país que el plan no cubre.`,
+    how: "Fuera de los países cubiertos no tendrás internet con ella. No es un fallo de la SIM y no hay que sustituirla. Los países cubiertos aparecen en la página de tu pedido.",
+  },
+  it: {
+    subject: "Il tuo piano funziona solo nei paesi coperti",
+    heading: "Dove funziona il tuo piano",
+    body: (n, p) => `Ciao ${n}, la tua SIM con il piano ${p} è stata rilevata in un paese non coperto dal piano.`,
+    how: "Fuori dai paesi coperti non avrai internet con questa SIM. Non è un guasto e non serve sostituirla. I paesi coperti sono elencati nella pagina del tuo ordine.",
+  },
+  nl: {
+    subject: "Je bundel werkt alleen in de gedekte landen",
+    heading: "Waar je bundel werkt",
+    body: (n, p) => `Hallo ${n}, je simkaart met de bundel ${p} is gezien in een land dat niet onder de bundel valt.`,
+    how: "Buiten de gedekte landen heb je er geen internet mee. Dat is geen storing en de simkaart hoeft niet vervangen te worden. De gedekte landen staan op je bestelpagina.",
+  },
+  pt: {
+    subject: "O seu plano funciona apenas nos países abrangidos",
+    heading: "Onde funciona o seu plano",
+    body: (n, p) => `Olá ${n}, o seu SIM com o plano ${p} foi detetado num país que o plano não abrange.`,
+    how: "Fora dos países abrangidos não terá internet com ele. Não é uma avaria do SIM e não é preciso substituí-lo. Os países abrangidos estão indicados na página da sua encomenda.",
+  },
+  ar: {
+    subject: "تعمل باقتك في الدول المشمولة فقط",
+    heading: "أين تعمل باقتك",
+    body: (n, p) => `مرحبًا ${n}، رُصدت شريحتك ذات الباقة ${p} في دولة لا تشملها الباقة.`,
+    how: "خارج الدول المشمولة لن يتوفر لك الإنترنت عبرها. هذا ليس عطلًا في الشريحة ولا حاجة لاستبدالها. تجد قائمة الدول المشمولة في صفحة طلبك.",
+  },
+  zh: {
+    subject: "您的套餐仅在覆盖的国家和地区可用",
+    heading: "套餐的适用范围",
+    body: (n, p) => `${n}，您好！我们发现使用 ${p} 套餐的 SIM 卡目前位于套餐未覆盖的国家或地区。`,
+    how: "在覆盖范围之外，此卡无法上网。这不是 SIM 卡故障，无需更换。覆盖的国家和地区列在您的订单页面上。",
+  },
+  ja: {
+    subject: "プランは対象の国・地域でのみ使えます",
+    heading: "ご利用いただける地域について",
+    body: (n, p) => `${n}様、${p}のSIMがプランの対象外の国で確認されました。`,
+    how: "対象外の地域では、このSIMでインターネットに接続できません。SIMの不具合ではないため、交換の必要はありません。対象の国は注文ページでご確認いただけます。",
+  },
+  ko: {
+    subject: "요금제는 해당 국가에서만 작동합니다",
+    heading: "요금제 이용 가능 지역 안내",
+    body: (n, p) => `${n}님, ${p} 요금제 SIM이 해당 요금제가 지원하지 않는 국가에서 확인되었습니다.`,
+    how: "지원 국가 밖에서는 이 SIM으로 인터넷을 사용할 수 없습니다. SIM 고장이 아니며 교체할 필요가 없습니다. 지원 국가는 주문 페이지에서 확인하실 수 있습니다.",
+  },
+};
+
+export function outsideCoverageEmail(opts: { locale: string | null; customerName: string; planName: string; orderNumber: string; accessToken: string | null; baseUrl: string }): EmailContent {
+  const locale: AppLocale = hasLocale(routing.locales, opts.locale) ? opts.locale : routing.defaultLocale;
+  const t = TEXTS[locale];
+  const o = OUTSIDE[locale];
+  const orderUrl = `${opts.baseUrl}/${locale}${opts.accessToken ? `/order/${opts.accessToken}` : "/account"}`;
+  const whatsapp = whatsappUrl(t.whatsappMessage(opts.orderNumber));
+  const paragraphs = [o.body(opts.customerName, opts.planName), o.how, t.roaming];
+  return {
+    subject: o.subject,
+    html: layout({
+      dir: textDirection(locale),
+      heading: o.heading,
+      paragraphs,
+      button: { label: t.order, url: orderUrl },
+      secondButton: { label: t.whatsapp, url: whatsapp },
+      hideLinkText: true,
+      footnote: `${t.why(opts.orderNumber)} WhatsApp: ${SUPPORT_PHONE}`,
+    }),
+    text: plain([...paragraphs, `${t.order}: ${orderUrl}`, `${t.whatsapp}: ${whatsapp}`, t.why(opts.orderNumber)]),
+  };
+}

@@ -756,8 +756,8 @@
     "codeHint": "Leer lassen für einen zufälligen Code.",
     "quantity": "Anzahl",
     "quantityHint": "Bis zu {max} zufällige Codes. Entfällt, wenn Sie selbst einen Code eingeben.",
-    "maxUses": "Einlösungen je Code",
-    "maxUsesHint": "Leer = unbegrenzt. Ein Warenkorb zählt als eine Einlösung.",
+    "maxUses": "Wie viele Personen ihn nutzen können",
+    "maxUsesHint": "Leer = unbegrenzt. Später über „Bearbeiten“ erhöhbar. Jede Bestellung zählt einmal: Wer zweimal bestellt, zählt doppelt.",
     "expiresOn": "Letzter Tag",
     "expiresHint": "Leer = läuft nie ab. Endet um Mitternacht UTC.",
     "note": "Notiz",
@@ -775,14 +775,37 @@
       "active": "Aktiv",
       "off": "Aus",
       "expired": "Abgelaufen",
-      "usedUp": "Aufgebraucht"
+      "usedUp": "Aufgebraucht",
+      "archived": "Archiviert"
     },
     "errors": {
       "code": "Ein Code hat 3 bis 32 Buchstaben, Ziffern oder Bindestriche.",
       "numbers": "Prüfen Sie die Zahlen: Der Rabatt ist eine ganze Zahl von 1 bis 90.",
       "date": "Der letzte Tag darf nicht in der Vergangenheit liegen.",
-      "exists": "Diesen Code gibt es bereits."
-    }
+      "exists": "Diesen Code gibt es bereits.",
+      "nameLocked": "Dieser Code wurde bereits verwendet, sein Name kann nicht mehr geändert werden.",
+      "missing": "Code nicht gefunden."
+    },
+    "edit": "Bearbeiten",
+    "editTitle": "{code} bearbeiten",
+    "archive": "Archivieren",
+    "restore": "Wiederherstellen",
+    "delete": "Löschen",
+    "confirmArchive": "{code} archivieren? Der Code verschwindet aus der Liste und kann nicht mehr verwendet werden. Unter „Archiviert“ lässt er sich wiederherstellen.",
+    "confirmDelete": "{code} endgültig löschen? Bisherige Nutzungen: {count}. Bestellungen mit diesem Code behalten ihren Rabatt. Das kann nicht rückgängig gemacht werden.",
+    "tabCurrent": "Aktuell",
+    "tabArchived": "Archiviert ({count})",
+    "emptyArchived": "Keine archivierten Codes.",
+    "done": {
+      "saved": "Änderungen gespeichert.",
+      "archived": "Code archiviert.",
+      "restored": "Code wiederhergestellt.",
+      "deleted": "Code gelöscht."
+    },
+    "limit": "Nutzbar von",
+    "noLimit": "Unbegrenzt",
+    "people": "{count, plural, one {# Person} other {# Personen}}",
+    "left": "Noch {count} übrig"
   },
   "rewards": {
     "title": "SpeedNet Coins und Einladungen",

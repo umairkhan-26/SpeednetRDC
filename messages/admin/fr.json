@@ -756,8 +756,8 @@
     "codeHint": "Laissez vide pour générer un code aléatoire.",
     "quantity": "Combien",
     "quantityHint": "Jusqu’à {max} codes aléatoires. Ignoré si vous saisissez un code.",
-    "maxUses": "Utilisations par code",
-    "maxUsesHint": "Vide = illimité. Un panier compte pour une utilisation.",
+    "maxUses": "Combien de personnes peuvent l’utiliser",
+    "maxUsesHint": "Vide = sans limite. Vous pourrez l’augmenter avec Modifier. Chaque commande compte pour une : une personne qui commande deux fois compte deux fois.",
     "expiresOn": "Dernier jour",
     "expiresHint": "Vide = n’expire jamais. Se termine à minuit UTC.",
     "note": "Note",
@@ -775,14 +775,37 @@
       "active": "Actif",
       "off": "Désactivé",
       "expired": "Expiré",
-      "usedUp": "Épuisé"
+      "usedUp": "Épuisé",
+      "archived": "Archivé"
     },
     "errors": {
       "code": "Un code compte de 3 à 32 lettres, chiffres ou tirets.",
       "numbers": "Vérifiez les nombres : la remise doit être un entier de 1 à 90.",
       "date": "Le dernier jour ne peut pas être dans le passé.",
-      "exists": "Ce code existe déjà."
-    }
+      "exists": "Ce code existe déjà.",
+      "nameLocked": "Ce code a déjà été utilisé : son nom ne peut plus être modifié.",
+      "missing": "Code introuvable."
+    },
+    "edit": "Modifier",
+    "editTitle": "Modifier {code}",
+    "archive": "Archiver",
+    "restore": "Restaurer",
+    "delete": "Supprimer",
+    "confirmArchive": "Archiver {code} ? Il quitte la liste et les clients ne peuvent plus l’utiliser. Vous pourrez le restaurer depuis Archivés.",
+    "confirmDelete": "Supprimer définitivement {code} ? Nombre d’utilisations : {count}. Les commandes passées avec ce code gardent leur remise. Action irréversible.",
+    "tabCurrent": "Actuels",
+    "tabArchived": "Archivés ({count})",
+    "emptyArchived": "Aucun code archivé.",
+    "done": {
+      "saved": "Modifications enregistrées.",
+      "archived": "Code archivé.",
+      "restored": "Code restauré.",
+      "deleted": "Code supprimé."
+    },
+    "limit": "Utilisable par",
+    "noLimit": "Sans limite",
+    "people": "{count, plural, one {# personne} other {# personnes}}",
+    "left": "Restant : {count}"
   },
   "rewards": {
     "title": "Coins SpeedNet et invitations",

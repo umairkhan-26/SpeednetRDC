@@ -756,8 +756,8 @@
     "codeHint": "비워 두면 임의의 코드를 만듭니다.",
     "quantity": "생성 개수",
     "quantityHint": "임의 코드 최대 {max}개. 코드를 직접 입력하면 무시됩니다.",
-    "maxUses": "코드당 사용 횟수",
-    "maxUsesHint": "비움 = 무제한. 장바구니는 1회로 계산합니다.",
+    "maxUses": "사용할 수 있는 인원",
+    "maxUsesHint": "비워 두면 제한 없음. 나중에 수정에서 늘릴 수 있습니다. 주문 1건이 1회로 계산되므로 같은 사람이 두 번 주문하면 2회입니다.",
     "expiresOn": "마지막 날",
     "expiresHint": "비움 = 만료 없음. UTC 자정에 종료됩니다.",
     "note": "메모",
@@ -775,14 +775,37 @@
       "active": "사용 가능",
       "off": "꺼짐",
       "expired": "만료",
-      "usedUp": "소진"
+      "usedUp": "소진",
+      "archived": "보관됨"
     },
     "errors": {
       "code": "코드는 3~32자의 영문자, 숫자 또는 하이픈입니다.",
       "numbers": "숫자를 확인하세요. 할인율은 1~90의 정수입니다.",
       "date": "마지막 날은 과거일 수 없습니다.",
-      "exists": "이미 있는 코드입니다."
-    }
+      "exists": "이미 있는 코드입니다.",
+      "nameLocked": "이미 사용된 코드라 이름을 바꿀 수 없습니다.",
+      "missing": "코드를 찾을 수 없습니다."
+    },
+    "edit": "수정",
+    "editTitle": "{code} 수정",
+    "archive": "보관",
+    "restore": "복원",
+    "delete": "삭제",
+    "confirmArchive": "{code} 코드를 보관할까요? 목록에서 사라지고 고객이 더 이상 사용할 수 없습니다. 보관됨에서 복원할 수 있습니다.",
+    "confirmDelete": "{code} 코드를 영구 삭제할까요? 사용 횟수: {count}회. 이 코드를 사용한 주문의 할인은 유지됩니다. 되돌릴 수 없습니다.",
+    "tabCurrent": "현재",
+    "tabArchived": "보관됨 ({count})",
+    "emptyArchived": "보관된 코드가 없습니다.",
+    "done": {
+      "saved": "변경 사항을 저장했습니다.",
+      "archived": "코드를 보관했습니다.",
+      "restored": "코드를 복원했습니다.",
+      "deleted": "코드를 삭제했습니다."
+    },
+    "limit": "사용 가능 인원",
+    "noLimit": "제한 없음",
+    "people": "{count}명",
+    "left": "{count}회 남음"
   },
   "rewards": {
     "title": "SpeedNet 코인 및 초대",

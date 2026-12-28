@@ -343,6 +343,12 @@ const SCHEMA_STATEMENTS = [
     outcome VARCHAR(16) NOT NULL,
     checked_at DATETIME NOT NULL
   ) DEFAULT CHARSET=utf8mb4`,
+  // The "works only in its countries" email for SIMs seen outside them.
+  `CREATE TABLE IF NOT EXISTS outside_coverage_reminders (
+    order_id INT PRIMARY KEY,
+    outcome VARCHAR(16) NOT NULL,
+    checked_at DATETIME NOT NULL
+  ) DEFAULT CHARSET=utf8mb4`,
   `CREATE TABLE IF NOT EXISTS coin_email_optouts (
     email VARCHAR(255) PRIMARY KEY,
     created_at DATETIME NOT NULL
@@ -442,7 +448,10 @@ const OFFER_SUBSCRIBERS_NEW_COLUMNS: NewColumn[] = [
   { name: "reminder_sent_at", ddl: "DATETIME NULL" },
 ];
 // 1: the code only works while the order still earns something (automatic offers).
-const PROMO_CODES_NEW_COLUMNS: NewColumn[] = [{ name: "keep_profit", ddl: "TINYINT(1) NOT NULL DEFAULT 0" }];
+const PROMO_CODES_NEW_COLUMNS: NewColumn[] = [
+  { name: "keep_profit", ddl: "TINYINT(1) NOT NULL DEFAULT 0" },
+  { name: "archived_at", ddl: "DATETIME NULL" },
+];
 
 const ORDERS_NEW_COLUMNS: NewColumn[] = [
   { name: "plan_id", ddl: "VARCHAR(255) NULL" },

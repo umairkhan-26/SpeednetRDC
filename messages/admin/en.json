@@ -770,8 +770,8 @@
     "codeHint": "Leave empty to generate a random code.",
     "quantity": "How many",
     "quantityHint": "Up to {max} random codes. Ignored if you type a code.",
-    "maxUses": "Uses per code",
-    "maxUsesHint": "Empty = no limit. A cart counts as one use.",
+    "maxUses": "How many people can use it",
+    "maxUsesHint": "Empty = no limit. You can raise it later with Edit. Each order counts as one, so someone who orders twice counts twice.",
     "expiresOn": "Last day",
     "expiresHint": "Empty = never expires. Ends at midnight UTC.",
     "note": "Note",
@@ -789,14 +789,37 @@
       "active": "Active",
       "off": "Off",
       "expired": "Expired",
-      "usedUp": "Used up"
+      "usedUp": "Used up",
+      "archived": "Archived"
     },
     "errors": {
       "code": "A code needs 3 to 32 letters, numbers or hyphens.",
       "numbers": "Check the numbers: the discount must be a whole number from 1 to 90.",
       "date": "The last day can’t be in the past.",
-      "exists": "That code already exists."
-    }
+      "exists": "That code already exists.",
+      "nameLocked": "This code has been used, so its name can’t be changed.",
+      "missing": "Code not found."
+    },
+    "edit": "Edit",
+    "editTitle": "Edit {code}",
+    "archive": "Archive",
+    "restore": "Restore",
+    "delete": "Delete",
+    "confirmArchive": "Archive {code}? It leaves the list and customers can’t use it any more. You can restore it from Archived.",
+    "confirmDelete": "Delete {code} for good? It has been used {count, plural, one {# time} other {# times}}. Orders placed with it keep their discount. This can’t be undone.",
+    "tabCurrent": "Current",
+    "tabArchived": "Archived ({count})",
+    "emptyArchived": "No archived codes.",
+    "done": {
+      "saved": "Changes saved.",
+      "archived": "Code archived.",
+      "restored": "Code restored.",
+      "deleted": "Code deleted."
+    },
+    "limit": "Can be used by",
+    "noLimit": "No limit",
+    "people": "{count, plural, one {# person} other {# people}}",
+    "left": "{count} left"
   },
   "rewards": {
     "title": "SpeedNet Coins and invites",

@@ -15,7 +15,7 @@ const AFTER_DAYS = 3;
 const BATCH = 5;
 const DAY = 86_400_000;
 
-interface Due extends RowDataPacket {
+export interface Due extends RowDataPacket {
   id: number;
   iccid: string;
   plan_id: string | null;
@@ -42,13 +42,17 @@ export function usedState(snapshot: SimSnapshot | null): "used" | "unused" | nul
   return null;
 }
 
-async function listDue(now: Date): Promise<Due[]> {
+/** Where each email notes which orders it has dealt with. */
+type Log = "unused_sim_reminders" | "outside_coverage_reminders";
+
+/** Delivered orders this email hasn't dealt with yet, delivered at least `afterDays` days ago. */
+export async function listDue(log: Log, afterDays: number, now: Date): Promise<Due[]> {
   const pool = await getPool();
   const [rows] = await pool.query<Due[]>(
     `SELECT o.id, o.iccid, o.plan_id, o.plan_name, o.customer_name, o.customer_email, o.access_token, o.locale,
             o.product_type, o.provisioned_at, o.delivered_at
      FROM orders o
-     LEFT JOIN unused_sim_reminders r ON r.order_id = o.id
+     LEFT JOIN ${log} r ON r.order_id = o.id
      WHERE o.status = 'completed' AND o.iccid IS NOT NULL AND o.product_type <> 'topup' AND o.no_reminders = 0
        AND LEFT(o.stripe_checkout_session_id, 8) = 'cs_live_'
        AND (r.order_id IS NULL OR (r.outcome = 'retry' AND r.checked_at < ?))
@@ -58,23 +62,23 @@ async function listDue(now: Date): Promise<Due[]> {
   return rows.filter((row) => {
     const stamp = row.product_type === "physical_sim" ? row.delivered_at : row.provisioned_at;
     const delivered = stamp ? new Date(fromMySQLDateTime(stamp)) : null;
-    return delivered !== null && delivered >= SINCE && now.getTime() - delivered.getTime() >= AFTER_DAYS * DAY;
+    return delivered !== null && delivered >= SINCE && now.getTime() - delivered.getTime() >= afterDays * DAY;
   });
 }
 
 /** Takes the order for this run, so two runs can't both email it. */
-async function claim(row: Due, now: Date): Promise<boolean> {
+export async function claim(log: Log, row: Due, now: Date): Promise<boolean> {
   const pool = await getPool();
   const at = toMySQLDateTime(now);
-  const [added] = await pool.query<ResultSetHeader>("INSERT IGNORE INTO unused_sim_reminders (order_id, outcome, checked_at) VALUES (?, 'checking', ?)", [row.id, at]);
+  const [added] = await pool.query<ResultSetHeader>(`INSERT IGNORE INTO ${log} (order_id, outcome, checked_at) VALUES (?, 'checking', ?)`, [row.id, at]);
   if (added.affectedRows === 1) return true;
-  const [again] = await pool.query<ResultSetHeader>("UPDATE unused_sim_reminders SET outcome = 'checking', checked_at = ? WHERE order_id = ? AND outcome = 'retry'", [at, row.id]);
+  const [again] = await pool.query<ResultSetHeader>(`UPDATE ${log} SET outcome = 'checking', checked_at = ? WHERE order_id = ? AND outcome = 'retry'`, [at, row.id]);
   return again.affectedRows === 1;
 }
 
-async function finish(orderId: number, outcome: "sent" | "used" | "retry"): Promise<void> {
+export async function finish(log: Log, orderId: number, outcome: "sent" | "used" | "retry"): Promise<void> {
   const pool = await getPool();
-  await pool.query("UPDATE unused_sim_reminders SET outcome = ?, checked_at = ? WHERE order_id = ?", [outcome, toMySQLDateTime(new Date()), orderId]);
+  await pool.query(`UPDATE ${log} SET outcome = ?, checked_at = ? WHERE order_id = ?`, [outcome, toMySQLDateTime(new Date()), orderId]);
 }
 
 /**
@@ -83,8 +87,8 @@ async function finish(orderId: number, outcome: "sent" | "used" | "retry"): Prom
  */
 export async function runUnusedSimReminders(now = new Date()): Promise<{ sent: number; used: number; retry: number }> {
   const result = { sent: 0, used: 0, retry: 0 };
-  for (const row of (await listDue(now)).slice(0, BATCH)) {
-    if (!(await claim(row, now))) continue;
+  for (const row of (await listDue("unused_sim_reminders", AFTER_DAYS, now)).slice(0, BATCH)) {
+    if (!(await claim("unused_sim_reminders", row, now))) continue;
     let outcome: "sent" | "used" | "retry" = "retry";
     const refreshed = await refreshSimStatus(row.iccid);
     const state = refreshed.ok ? usedState((await getSoldSimsByIccid(row.iccid))[0]?.snapshot ?? null) : null;
@@ -102,7 +106,7 @@ export async function runUnusedSimReminders(now = new Date()): Promise<{ sent: n
       const email = await sendEmail({ to: row.customer_email, ...content, idempotencyKey: `unused-sim-${row.id}` });
       if (email.ok) outcome = "sent";
     }
-    await finish(row.id, outcome);
+    await finish("unused_sim_reminders", row.id, outcome);
     result[outcome]++;
   }
   return result;
