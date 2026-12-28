@@ -33,6 +33,13 @@ const nextConfig = {
         statusCode: 301,
       },
       { source: "/", destination: "/en", permanent: false },
+      // Short address for the TikTok bio, so Google Analytics counts those visits
+      // as tiktok / social. Temporary, so the destination can still change.
+      {
+        source: "/tiktok",
+        destination: "/fr?utm_source=tiktok&utm_medium=social&utm_campaign=bio",
+        permanent: false,
+      },
       // Transatel's catalogue spelled Namibia "Nambia"; keep the old address working.
       { source: "/:locale/destinations/nambia", destination: "/:locale/destinations/namibia", permanent: true },
       { source: "/:locale/destinations/nambia/:path*", destination: "/:locale/destinations/namibia/:path*", permanent: true },
