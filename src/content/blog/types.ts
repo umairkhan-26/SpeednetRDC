@@ -3,6 +3,8 @@ export type BlogBlock =
   | { p: string }
   | { list: string[] }
   | { steps: string[] }
+  /** A comparison table: the first row holds the column titles, the first cell of each row its name. */
+  | { table: string[][] }
   /** The places one regional product covers, read from the plan data. */
   | { coverage: string }
   /** Links to every country of a region that has its own plans, with its lowest price. */

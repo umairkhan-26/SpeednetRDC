@@ -11,12 +11,15 @@ import { drCongoEsim } from "./esim-dr-congo";
 import { dominicanRepublicEsim } from "./esim-dominican-republic";
 import { egyptEsim } from "./esim-egypt";
 import { luxembourgVisitors } from "./internet-luxembourg-visitors";
+import { internetAbroad } from "./internet-abroad";
+import { moroccoEsim } from "./esim-morocco";
 import { switzerlandEsim } from "./esim-switzerland";
+import { thailandEsim } from "./esim-thailand";
 import { turkeyEsim } from "./esim-turkey";
 import { turnOffRoaming } from "./turn-off-data-roaming";
 import { warmInWinter } from "./warm-in-january-and-february";
 
-const POSTS: BlogPost[] = [switzerlandEsim, turnOffRoaming, bestTimeDominicanRepublic, usaEsim, whatIsEsim, installEsim, dataOnHoliday, drCongoEsim, luxembourgVisitors, caribbeanEsim, dominicanRepublicEsim, warmInWinter, egyptEsim, curacaoEsim, turkeyEsim, arubaEsim];
+const POSTS: BlogPost[] = [internetAbroad, thailandEsim, moroccoEsim, switzerlandEsim, turnOffRoaming, bestTimeDominicanRepublic, usaEsim, whatIsEsim, installEsim, dataOnHoliday, drCongoEsim, luxembourgVisitors, caribbeanEsim, dominicanRepublicEsim, warmInWinter, egyptEsim, curacaoEsim, turkeyEsim, arubaEsim];
 
 const visible = (post: BlogPost) => post.published || process.env.NODE_ENV !== "production";
 

@@ -66,6 +66,28 @@ export default async function BlogPostPage({ params }: Params) {
               if ("h2" in block) return <h2 key={i} className="pt-4 text-2xl font-semibold text-ink">{block.h2}</h2>;
               if ("p" in block) return <p key={i}>{block.p}</p>;
               if ("link" in block) return <p key={i}><Link href={block.link} className="inline-block rounded-full bg-orange px-5 py-2.5 text-sm font-semibold text-white">{block.label}</Link></p>;
+              if ("table" in block) {
+                const [head, ...rows] = block.table;
+                return (
+                  <div key={i} className="overflow-x-auto rounded-2xl border border-line bg-white">
+                    <table className="w-full min-w-[36rem] text-start text-sm">
+                      <thead>
+                        <tr className="border-b border-line">
+                          {head.map((cell, c) => cell ? <th key={c} scope="col" className="p-4 text-start font-semibold text-ink">{cell}</th> : <td key={c} />)}
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {rows.map(([name, ...cells]) => (
+                          <tr key={name} className="border-b border-line align-top last:border-0">
+                            <th scope="row" className="p-4 text-start font-semibold text-ink">{name}</th>
+                            {cells.map((cell, c) => <td key={c} className="p-4">{cell}</td>)}
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                );
+              }
               if ("coverage" in block) {
                 const places = getPlansForRegion(post.regionSlug!).find((plan) => plan.zone === block.coverage)?.countriesIncluded ?? [];
                 return <p key={i} className="rounded-2xl border border-line bg-white p-5 text-sm">{names.list(names.countryList(places))}</p>;
