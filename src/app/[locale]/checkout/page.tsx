@@ -16,7 +16,7 @@ type Query = Record<"plan" | "mode" | "cart" | "social" | "provider", string | s
 
 export default async function CheckoutPage({ searchParams }: { searchParams: Promise<Query> }) {
   if (!isEsimCheckoutEnabled()) return <EsimSalesPausedPage />;
-  // cart=1: paying for the cart. The rest is only set when coming back from "Continue with Google / Apple".
+  // cart=1: paying for the cart. plan / mode: the plan being bought. The rest is only set when coming back from "Continue with Google / Apple".
   const { plan: planId, mode, cart, social, provider } = await searchParams;
   const plan = typeof planId === "string" ? getPlanById(planId) : undefined;
   const failed = social === "failed" && typeof provider === "string" && isSocialProvider(provider) ? PROVIDER_NAMES[provider] : null;

@@ -61,7 +61,7 @@ export default function CheckoutClient({
   customer: CheckoutCustomer | null;
   /** The "Continue with …" buttons that are switched on. */
   providers: SocialProvider[];
-  /** Back from Google or Apple: the plan the visitor was buying (the page was reloaded, so the store is empty). */
+  /** The plan named in the address: the store is empty after a refresh, a dropped connection or a Google / Apple sign-in. */
   resume: { plan: Plan; topUp: boolean } | null;
   failedProvider: string | null;
   /** Paying for the cart rather than the one plan chosen with the buy button. */
@@ -82,7 +82,7 @@ export default function CheckoutClient({
   useFreshCart(fromCart);
 
   useEffect(() => {
-    if (!useCheckoutStore.getState().plan && resume) startCheckout(resume.plan, resume.topUp ? "topup" : "new");
+    if (resume && useCheckoutStore.getState().plan?.id !== resume.plan.id) startCheckout(resume.plan, resume.topUp ? "topup" : "new");
   }, [resume, startCheckout]);
 
   // Coins and the friend discount (the server decides again when paying).

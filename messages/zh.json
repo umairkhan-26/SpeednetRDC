@@ -1036,6 +1036,8 @@
     "textChange": "您可随时通过页面底部的“Cookie 设置”更改选择。",
     "accept": "接受",
     "reject": "拒绝",
+    "short": "我们可以使用 Cookie 来衡量广告效果并向您展示相关广告吗？如果您接受，数据会发送给 {partners}。",
+    "details": "详情",
     "learnMore": "隐私政策",
     "benefit": "接受后，我们可以为您展示适合行程的优惠，并持续改进 SpeedNetRDC。"
   },

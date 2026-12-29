@@ -1036,6 +1036,8 @@
     "textChange": "Wijzig je keuze wanneer je wilt via “Cookie-instellingen” onderaan de pagina.",
     "accept": "Accepteren",
     "reject": "Weigeren",
+    "short": "Mogen we cookies gebruiken om onze advertenties te meten en je relevante advertenties te tonen? Als je accepteert, gaan er gegevens naar {partners}.",
+    "details": "Details",
     "learnMore": "Privacybeleid",
     "benefit": "Accepteer ze en we kunnen je aanbiedingen tonen die bij je reis passen en SpeedNetRDC voor je blijven verbeteren."
   },

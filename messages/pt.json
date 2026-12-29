@@ -1036,6 +1036,8 @@
     "textChange": "Mude a sua escolha quando quiser em «Definições de cookies», no fundo da página.",
     "accept": "Aceitar",
     "reject": "Rejeitar",
+    "short": "Podemos usar cookies para medir os nossos anúncios e mostrar-lhe anúncios relevantes? Se aceitar, são enviados dados para {partners}.",
+    "details": "Detalhes",
     "learnMore": "Política de Privacidade",
     "benefit": "Aceite-os e poderemos mostrar-lhe ofertas adequadas à sua viagem e continuar a melhorar o SpeedNetRDC para si."
   },

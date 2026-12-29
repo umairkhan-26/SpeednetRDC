@@ -1036,6 +1036,8 @@
     "textChange": "Puoi cambiare scelta in qualsiasi momento da “Impostazioni cookie” in fondo alla pagina.",
     "accept": "Accetta",
     "reject": "Rifiuta",
+    "short": "Possiamo usare i cookie per misurare le nostre pubblicità e mostrartene di pertinenti? Se accetti, i dati vengono inviati a {partners}.",
+    "details": "Dettagli",
     "learnMore": "Informativa sulla privacy",
     "benefit": "Accettali e potremo mostrarti offerte adatte al tuo viaggio e continuare a migliorare SpeedNetRDC per te."
   },

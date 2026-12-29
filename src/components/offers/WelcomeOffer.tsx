@@ -12,6 +12,8 @@ const SHOW_AFTER_MS = 8000;
 const ASK_AGAIN_DAYS = 14;
 /** Pages where the pop-up would get in the way. */
 const QUIET_PAGES = ["/checkout", "/cart", "/offers", "/unsubscribe", "/order", "/login", "/account"];
+/** A plan's own page: the visitor is about to buy, so nothing may cover the button. */
+const PLAN_PAGE = /\/plans\/[^/]+$/;
 
 /** True when this visitor already signed up or closed the pop-up recently. */
 function alreadyAnswered(): boolean {
@@ -37,7 +39,8 @@ function remember(value: string) {
  * "10% off your first eSIM" pop-up. It signs people up for offer emails through
  * the same double opt-in as everywhere else; the code is emailed once they
  * confirm. It waits until the cookie banner has been answered and stays off
- * the cart, checkout and account pages.
+ * plan pages, the cart, checkout and account pages. On a phone it starts as a
+ * small bar and only fills the screen when tapped.
  */
 export default function WelcomeOffer() {
   const t = useTranslations("offers.welcome");
@@ -46,22 +49,26 @@ export default function WelcomeOffer() {
   const consent = useSyncExternalStore(subscribeConsent, readConsentCookie, () => "unknown" as const);
   const bannerOpen = consent !== "unknown" && consentChoice(consent) === null && enabledVendors().length > 0;
   const [ready, setReady] = useState(false);
+  const [expanded, setExpanded] = useState(false);
   const [dismissed, setDismissed] = useState(false);
   const [email, setEmail] = useState("");
   const [state, setState] = useState<"idle" | "sending" | "done" | "invalid" | "error">("idle");
   const inputRef = useRef<HTMLInputElement>(null);
-  const quiet = QUIET_PAGES.some((page) => pathname === page || pathname.startsWith(`${page}/`));
+  const quiet = PLAN_PAGE.test(pathname) || QUIET_PAGES.some((page) => pathname === page || pathname.startsWith(`${page}/`));
 
   useEffect(() => {
     if (alreadyAnswered()) return;
-    const timer = window.setTimeout(() => setReady(true), SHOW_AFTER_MS);
+    const timer = window.setTimeout(() => {
+      if (window.matchMedia("(min-width: 640px)").matches) setExpanded(true);
+      setReady(true);
+    }, SHOW_AFTER_MS);
     return () => window.clearTimeout(timer);
   }, []);
 
   const open = ready && !bannerOpen && !quiet && !dismissed;
 
   useEffect(() => {
-    if (!open) return;
+    if (!open || !expanded) return;
     inputRef.current?.focus();
     const onKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") close();
@@ -69,7 +76,7 @@ export default function WelcomeOffer() {
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [open]);
+  }, [open, expanded]);
 
   function close() {
     if (state !== "done") remember(String(Date.now()));
@@ -94,6 +101,21 @@ export default function WelcomeOffer() {
   }
 
   if (!open) return null;
+
+  if (!expanded) {
+    // Above the chat bubble and the snow button.
+    return (
+      <div className="fixed inset-x-3 bottom-24 z-[45] flex items-center rounded-2xl bg-ink text-white shadow-2xl">
+        <button type="button" onClick={() => setExpanded(true)} className="flex min-w-0 flex-1 items-center gap-3 py-3 ps-3 text-start text-sm font-semibold">
+          <span className="shrink-0 rounded-full bg-orange px-2.5 py-1 text-xs font-bold">−10%</span>
+          <span className="min-w-0">{t("title")}</span>
+        </button>
+        <button type="button" onClick={close} aria-label={t("close")} className="grid size-11 shrink-0 place-items-center text-xl text-white/70 hover:text-white">
+          ×
+        </button>
+      </div>
+    );
+  }
 
   return (
     <div className="fixed inset-0 z-[70] flex items-center justify-center bg-black/50 p-4" onClick={close}>

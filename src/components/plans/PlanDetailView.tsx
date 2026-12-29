@@ -54,7 +54,8 @@ export default function PlanDetailView({
     trackMeta("AddToCart", metaParams);
     countCartAdd(plan.id);
     startCheckout(plan, mode);
-    router.push("/checkout");
+    // The plan is in the address too, so a refresh or a dropped connection keeps it.
+    router.push(`/checkout?plan=${encodeURIComponent(plan.id)}${mode === "topup" ? "&mode=topup" : ""}`);
   }
 
   function handleAddToCart() {
