@@ -200,7 +200,23 @@ const previousGrid = fs.existsSync(PREVIOUS_GRID)
   ? new Map(JSON.parse(fs.readFileSync(PREVIOUS_GRID, "utf8")).map((p) => [p.technical_reference, p]))
   : new Map();
 const priceGuardKept = [];
+
+// Prices agreed by hand (30 Dec 2026) win over the rule. They already allow for
+// the 10% welcome discount. Stop if a new grid makes one of them sell at a loss.
+const { prices: AGREED_PRICES, keepHidden } = JSON.parse(fs.readFileSync(new URL("./agreed-prices.json", import.meta.url), "utf8"));
+const KEEP_HIDDEN = new Set(keepHidden);
+function agreedPrice(p) {
+  const price = AGREED_PRICES[p.technical_reference];
+  if (price === undefined) return undefined;
+  const paid = price * 0.9;
+  const kept = paid / 1.21 - p.wholesale_price_excl_vat_eur - (paid * 0.015 + 0.25);
+  if (!(kept > 0)) throw new Error(`Agreed price of ${p.technical_reference} (${price}) loses money after the 10% discount`);
+  return price;
+}
+
 function priceFor(p) {
+  const agreed = agreedPrice(p);
+  if (agreed !== undefined) return agreed;
   const fresh = ruleRetail(p);
   if (PRICING_RULE !== "tiered") return fresh;
   const prev = previousGrid.get(p.technical_reference);
@@ -286,7 +302,8 @@ for (const p of plans) {
     continue;
   }
 
-  const badge = p.status === "Price drop" ? "price-drop" : p.status === "New" ? "new" : undefined;
+  // A plan whose price was raised by hand must never be tagged as a price drop.
+  const badge = p.status === "Price drop" && AGREED_PRICES[p.technical_reference] === undefined ? "price-drop" : p.status === "New" ? "new" : undefined;
   // A handful of "One-Off" plans (long-validity global bundles) specify
   // duration_months instead of duration_days — normalize to days (×30).
   const validityDays = p.duration_days ?? p.duration_months * 30;
@@ -387,6 +404,11 @@ const effectiveGb = (p) => (p.dataAmountGb === "unlimited" ? p.fairUseGb ?? Infi
 const hiddenDominated = [];
 for (let i = outPlans.length - 1; i >= 0; i--) {
   const a = outPlans[i];
+  if (KEEP_HIDDEN.has(a.id)) {
+    hiddenDominated.push(`${a.name} (€${a.price}) — kept hidden (agreed-prices.json)`);
+    outPlans.splice(i, 1);
+    continue;
+  }
   const beatenBy = outPlans.find(
     (b) =>
       b !== a &&
