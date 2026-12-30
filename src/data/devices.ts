@@ -30,7 +30,7 @@ export const devices: DeviceModel[] = [
   { brand: "Samsung", model: "Galaxy S10 series or earlier", esimCompatible: false },
   { brand: "Samsung", model: "Galaxy A-series (budget line)", esimCompatible: false, notes: "Most A-series phones do not include an eSIM chip." },
 
-  // Google — Pixel 3 onward, with a 3a gap
+  // Google — Pixel 3 onward, 3 and 3a depending on where they were bought
   { brand: "Google", model: "Pixel 9 series", esimCompatible: true },
   { brand: "Google", model: "Pixel 8 series", esimCompatible: true },
   { brand: "Google", model: "Pixel 7 series", esimCompatible: true },
@@ -38,7 +38,7 @@ export const devices: DeviceModel[] = [
   { brand: "Google", model: "Pixel 5", esimCompatible: true },
   { brand: "Google", model: "Pixel 4 series", esimCompatible: true },
   { brand: "Google", model: "Pixel 3 / 3 XL", esimCompatible: true },
-  { brand: "Google", model: "Pixel 3a / 3a XL", esimCompatible: false, notes: "The 3a line shipped without an eSIM chip." },
+  { brand: "Google", model: "Pixel 3a / 3a XL", esimCompatible: false, notes: "It depends on where the phone was bought: some Pixel 3a phones, from one US operator or from Japan, don’t work with eSIM. Check for an EID in your settings." },
 
   // Xiaomi — limited, flagship-only, region dependent
   { brand: "Xiaomi", model: "Xiaomi 14 / 14 Ultra", esimCompatible: true, carrierLockWarning: true, notes: "eSIM support varies by region — confirm your unit was sold in an eSIM-enabled market." },

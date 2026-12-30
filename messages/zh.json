@@ -953,7 +953,7 @@
       {
         "model": "Pixel 3a / 3a XL",
         "label": "Pixel 3a / 3a XL",
-        "notes": "3a 系列出厂时不带 eSIM 芯片。"
+        "notes": "取决于购买地点：部分由某美国运营商销售或在日本购买的 Pixel 3a 不支持 eSIM。请在设置中查找 EID。"
       },
       {
         "model": "Xiaomi 14 / 14 Ultra",

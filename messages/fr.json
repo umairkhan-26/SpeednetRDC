@@ -1029,7 +1029,7 @@
       {
         "model": "Pixel 3a / 3a XL",
         "label": "Pixel 3a / 3a XL",
-        "notes": "La gamme 3a est sortie sans puce eSIM."
+        "notes": "Cela dépend du lieu d’achat : certains Pixel 3a, vendus par un opérateur américain ou au Japon, ne fonctionnent pas avec l’eSIM. Cherchez un EID dans les paramètres."
       },
       {
         "model": "Xiaomi 14 / 14 Ultra",

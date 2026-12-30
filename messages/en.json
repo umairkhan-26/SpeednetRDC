@@ -1029,7 +1029,7 @@
       {
         "model": "Pixel 3a / 3a XL",
         "label": "Pixel 3a / 3a XL",
-        "notes": "The 3a line shipped without an eSIM chip."
+        "notes": "It depends on where the phone was bought: some Pixel 3a phones, from one US operator or from Japan, don’t work with eSIM. Check for an EID in your settings."
       },
       {
         "model": "Xiaomi 14 / 14 Ultra",
