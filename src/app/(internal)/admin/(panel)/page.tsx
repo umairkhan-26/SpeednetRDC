@@ -1,8 +1,7 @@
 import {
   countActiveStaffNow,
   getOrderStats,
-  getOrdersByDay,
-  getRevenueByDay,
+  getSalesOverTime,
   getTopCountries,
   listRecentOrders,
 } from "@/lib/staff/repository";
@@ -12,6 +11,9 @@ import { countAvailableEsims } from "@/lib/transatel/inventory";
 import { formatPrice } from "@/lib/format";
 import { getPlanById } from "@/data/plans";
 import Flag from "@/components/ui/Flag";
+import { readDateFilter, resolveDateRange } from "@/lib/staff/date-range";
+import DateFields from "./DateFields";
+import QuickDates, { hasDates, periodLabel } from "./QuickDates";
 import StatCard from "./StatCard";
 import { OrdersChart, RevenueChart, TopCountriesDonut } from "./DashboardCharts";
 import RetryProvisioningButton from "./RetryProvisioningButton";
@@ -33,6 +35,7 @@ function formatDateTime(iso: string, locale: string): string {
     month: "short",
     hour: "2-digit",
     minute: "2-digit",
+    timeZone: "Europe/Brussels",
   });
 }
 
@@ -42,17 +45,21 @@ const TICKET_STYLES: Record<string, string> = {
   resolved: "bg-green-100 text-green-700",
 };
 
-export default async function AdminDashboardPage() {
+export default async function AdminDashboardPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const t = await getAdminT();
+  const filter = readDateFilter(await searchParams);
+  const range = resolveDateRange(filter);
+  const filtered = hasDates(filter);
+  const period = periodLabel(range, t);
+  const dateQuery = new URLSearchParams(Object.entries(filter).filter(([, value]) => value)).toString();
   const d = (key: string, values?: Record<string, string | number>) => t(`dashboard.${key}`, values);
-  const [orderStats, activeStaff, revenueByDay, ordersByDay, topCountries, recentOrders, needsProvisioning, activity] =
+  const [orderStats, activeStaff, sales, topCountries, recentOrders, needsProvisioning, activity] =
     await Promise.all([
-      getOrderStats(),
+      getOrderStats(range),
       countActiveStaffNow(),
-      getRevenueByDay(14),
-      getOrdersByDay(14),
-      getTopCountries(6),
-      listRecentOrders(8),
+      getSalesOverTime(range),
+      getTopCountries(6, range),
+      listRecentOrders(8, range),
       listOrdersNeedingProvisioning(),
       getShopActivity(),
     ]);
@@ -64,6 +71,12 @@ export default async function AdminDashboardPage() {
   // The business is in Belgium; the server's own clock may be on another time.
   const cartTime = (iso: string) =>
     new Date(iso).toLocaleString(adminDateLocale(t.locale), { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "Europe/Brussels" });
+  const chartData = sales.points.map(({ key, ...point }) => ({
+    ...point,
+    label: sales.byHour
+      ? new Date(key).toLocaleTimeString(adminDateLocale(t.locale), { hour: "2-digit", minute: "2-digit", timeZone: "Europe/Brussels" })
+      : new Date(`${key}T12:00:00Z`).toLocaleDateString(adminDateLocale(t.locale), { day: "2-digit", month: "short", timeZone: "UTC" }),
+  }));
   const planName = (id: string) => {
     const plan = getPlanById(id);
     return plan ? `${plan.name} · ${plan.dataAmountGb === "unlimited" ? "∞" : `${plan.dataAmountGb} GB`} · ${plan.validityDays} d` : id;
@@ -84,6 +97,20 @@ export default async function AdminDashboardPage() {
         <h1 className="text-2xl font-bold text-ink">{d("title")}</h1>
         <p className="mt-1 text-sm text-muted">{d("intro")}</p>
         <p className="mt-1 text-xs text-muted">{d("liveOnly")}</p>
+      </div>
+
+      <div className="space-y-3 rounded-2xl border border-line bg-white p-5">
+        <form method="get" className="flex flex-wrap items-end gap-3">
+          <DateFields key={dateQuery} initial={filter} />
+          <button type="submit" className="rounded-lg bg-ink px-4 py-2 text-sm font-semibold text-white hover:opacity-90">
+            {t("dates.show")}
+          </button>
+        </form>
+        <QuickDates path="/admin" filter={filter} t={t} />
+        <p className="text-sm text-ink">
+          {t("dates.showing")} <span className="font-semibold">{period}</span>
+        </p>
+        <p className="text-xs text-muted">{t("dates.dashboardNote")}</p>
       </div>
 
       {needsProvisioning.length > 0 && (
@@ -163,7 +190,7 @@ export default async function AdminDashboardPage() {
           warn={esimStock !== null && esimStock < LOW_ESIM_STOCK}
           note={esimStock === null ? d("esimStockUnknown") : esimStock < LOW_ESIM_STOCK ? d("esimStockLow", { limit: LOW_ESIM_STOCK }) : d("esimStockNote")}
         />
-        <StatCard label={d("totalOrders")} value={String(orderStats.totalOrders)} />
+        <StatCard label={d("totalOrders")} value={String(orderStats.totalOrders)} note={t("dates.paidOf", { paid: orderStats.paidOrders, refunded: orderStats.refundedOrders })} />
         <StatCard label={d("activeStaff")} value={String(activeStaff)} />
         <StatCard label={d("conversionRate")} value={`${orderStats.conversionRate.toFixed(1)}%`} />
       </div>
@@ -181,12 +208,12 @@ export default async function AdminDashboardPage() {
 
       <div className="grid gap-5 lg:grid-cols-2">
         <div className="rounded-2xl border border-line bg-white p-5">
-          <p className="text-sm font-semibold text-ink">{d("revenueChart")}</p>
-          <RevenueChart data={revenueByDay} />
+          <p className="text-sm font-semibold text-ink">{filtered ? t("dates.revenueChart", { period }) : d("revenueChart")}</p>
+          <RevenueChart data={chartData} />
         </div>
         <div className="rounded-2xl border border-line bg-white p-5">
-          <p className="text-sm font-semibold text-ink">{d("ordersChart")}</p>
-          <OrdersChart data={ordersByDay} />
+          <p className="text-sm font-semibold text-ink">{filtered ? t("dates.ordersChart", { period }) : d("ordersChart")}</p>
+          <OrdersChart data={chartData} />
         </div>
       </div>
 
@@ -255,11 +282,12 @@ export default async function AdminDashboardPage() {
         <div className="rounded-2xl border border-line bg-white">
           <div className="flex items-center justify-between border-b border-line px-5 py-4">
             <p className="text-sm font-semibold text-ink">{d("recentOrders")}</p>
-            <Link href="/admin/orders" className="text-xs font-semibold text-orange hover:underline">
+            <Link href={dateQuery ? `/admin/orders?${dateQuery}` : "/admin/orders"} className="text-xs font-semibold text-orange hover:underline">
               {d("allOrders")}
             </Link>
           </div>
           <div className="divide-y divide-line">
+            {recentOrders.length === 0 && <p className="px-5 py-4 text-sm text-muted">{d("noOrders")}</p>}
             {recentOrders.map((order) => (
               <div key={order.id} className="flex items-center justify-between gap-3 px-5 py-3 text-sm">
                 <div className="flex min-w-0 items-center gap-2">

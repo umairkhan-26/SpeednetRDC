@@ -871,5 +871,40 @@
     "autoText": "每人只发送一次：确认邮箱后立即发送（尚未购买时）专属 {percent}% 优惠码，限用一次，{days} 天内有效。利润不足 €1 的套餐不适用。",
     "autoSent": "已发送：{count}",
     "autoCron": "仅当在主机面板中将此命令设为每小时运行的定时任务（cron）后才会运行。请勿外传此行。"
+  },
+  "dates": {
+    "month": "月份",
+    "from": "从",
+    "fromTime": "开始时间",
+    "to": "到",
+    "toTime": "结束时间",
+    "show": "显示",
+    "quick": "快速筛选：",
+    "clear": "显示全部日期",
+    "allTime": "全部时间",
+    "since": "自 {date} 起",
+    "until": "截至 {date}",
+    "showing": "当前显示的销售时段：",
+    "range": {
+      "7": "近 7 天",
+      "30": "近 30 天",
+      "today": "今天",
+      "yesterday": "昨天",
+      "thisMonth": "本月",
+      "lastMonth": "上月"
+    },
+    "dashboardNote": "比利时时间。日期会影响收入、成本、利润、订单、转化率、图表、热门国家和最近订单。eSIM 库存、员工和商店动态始终显示当前情况。",
+    "paidOf": "已付款 {paid}，已退款 {refunded}",
+    "revenueChart": "收入和利润：{period}",
+    "ordersChart": "订单：{period}",
+    "salesTitle": "销售：{period}",
+    "revenue": "收入",
+    "revenueNote": "客户实付金额，不含退款",
+    "revenueNoteRefunds": "不含退款（已退款 {amount}）",
+    "costMissing": "{count} 个订单的成本尚不清楚",
+    "paidOrders": "已付款订单",
+    "average": "平均每单 {amount}",
+    "ordersNote": "仅计真实付款，按下单日期（比利时时间）。随搜索和日期变化。已归档的付款订单也计算在内。",
+    "ordersNoteArchived": "仅计真实付款，按下单日期（比利时时间）。仅限已归档订单。"
   }
 }

@@ -871,5 +871,40 @@
     "autoText": "Inviata una sola volta a ciascuno non appena conferma l'e-mail, se non ha acquistato: un codice personale del {percent}%, utilizzabile una volta, valido {days} giorni. Non vale sui piani che lascerebbero meno di 1 €.",
     "autoSent": "Inviate finora: {count}",
     "autoCron": "Funziona solo se questo comando è impostato come attività cron ogni ora nel pannello di hosting. Tieni la riga privata."
+  },
+  "dates": {
+    "month": "Mese",
+    "from": "Dal",
+    "fromTime": "Ora di inizio",
+    "to": "Al",
+    "toTime": "Ora di fine",
+    "show": "Mostra",
+    "quick": "Filtro rapido:",
+    "clear": "Mostra tutte le date",
+    "allTime": "Tutto il periodo",
+    "since": "Dal {date}",
+    "until": "Fino al {date}",
+    "showing": "Vendite mostrate:",
+    "range": {
+      "7": "Ultimi 7 giorni",
+      "30": "Ultimi 30 giorni",
+      "today": "Oggi",
+      "yesterday": "Ieri",
+      "thisMonth": "Questo mese",
+      "lastMonth": "Mese scorso"
+    },
+    "dashboardNote": "Ora belga. Le date modificano ricavi, costi, profitto, ordini, conversione, grafici, paesi principali e ordini recenti. Le eSIM disponibili, il personale e l’attività del negozio mostrano sempre la situazione attuale.",
+    "paidOf": "{paid} pagati, {refunded} rimborsati",
+    "revenueChart": "Ricavi e profitto: {period}",
+    "ordersChart": "Ordini: {period}",
+    "salesTitle": "Vendite: {period}",
+    "revenue": "Ricavi",
+    "revenueNote": "Pagato dai clienti, rimborsi esclusi",
+    "revenueNoteRefunds": "Rimborsi esclusi ({amount} rimborsati)",
+    "costMissing": "Ordini con un costo ancora sconosciuto: {count}",
+    "paidOrders": "Ordini pagati",
+    "average": "In media {amount} per ordine",
+    "ordersNote": "Solo pagamenti reali, in base alla data dell’ordine (ora belga). Segue la ricerca e le date. Sono contati anche gli ordini pagati archiviati.",
+    "ordersNoteArchived": "Solo pagamenti reali, in base alla data dell’ordine (ora belga). Solo ordini archiviati."
   }
 }

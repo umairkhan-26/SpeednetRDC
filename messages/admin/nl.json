@@ -871,5 +871,40 @@
     "autoText": "Eén keer per persoon, zodra die het e-mailadres bevestigt, als er niets gekocht is: een eigen code van {percent}%, één keer te gebruiken, {days} dagen geldig. Niet geldig op bundels die minder dan € 1 zouden overlaten.",
     "autoSent": "Tot nu toe verzonden: {count}",
     "autoCron": "Werkt alleen als deze opdracht elk uur als cronjob in het hostingpaneel is ingesteld. Houd de regel privé."
+  },
+  "dates": {
+    "month": "Maand",
+    "from": "Van",
+    "fromTime": "Begintijd",
+    "to": "Tot en met",
+    "toTime": "Eindtijd",
+    "show": "Tonen",
+    "quick": "Snelfilter:",
+    "clear": "Alle datums tonen",
+    "allTime": "Hele periode",
+    "since": "Sinds {date}",
+    "until": "Tot en met {date}",
+    "showing": "Verkopen voor:",
+    "range": {
+      "7": "Laatste 7 dagen",
+      "30": "Laatste 30 dagen",
+      "today": "Vandaag",
+      "yesterday": "Gisteren",
+      "thisMonth": "Deze maand",
+      "lastMonth": "Vorige maand"
+    },
+    "dashboardNote": "Belgische tijd. De datums gelden voor omzet, kosten, winst, bestellingen, conversie, grafieken, toplanden en recente bestellingen. eSIM-voorraad, personeel en winkelactiviteit tonen altijd de huidige situatie.",
+    "paidOf": "{paid} betaald, {refunded} terugbetaald",
+    "revenueChart": "Omzet en winst: {period}",
+    "ordersChart": "Bestellingen: {period}",
+    "salesTitle": "Verkopen: {period}",
+    "revenue": "Omzet",
+    "revenueNote": "Betaald door klanten, zonder terugbetalingen",
+    "revenueNoteRefunds": "Zonder terugbetalingen ({amount} terugbetaald)",
+    "costMissing": "Bestellingen met nog onbekende kosten: {count}",
+    "paidOrders": "Betaalde bestellingen",
+    "average": "Gemiddeld {amount} per bestelling",
+    "ordersNote": "Alleen echte betalingen, op besteldatum (Belgische tijd). Volgt je zoekopdracht en datums. Gearchiveerde betaalde bestellingen tellen ook mee.",
+    "ordersNoteArchived": "Alleen echte betalingen, op besteldatum (Belgische tijd). Alleen gearchiveerde bestellingen."
   }
 }

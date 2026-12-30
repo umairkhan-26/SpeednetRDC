@@ -238,18 +238,8 @@
     "addedToSim": "{country} · added to SIM …{last4}",
     "simCostParts": "Plan {plan} · Card {card} · Postage {postage}",
     "partUnknown": "unknown",
-    "month": "Month",
-    "fromDay": "From day",
-    "toDay": "To day",
     "shownActive": "Orders in the list",
-    "shownArchived": "Archived orders",
-    "quick": "Quick filter:",
-    "range": {
-      "7": "Last 7 days",
-      "30": "Last 30 days",
-      "today": "Today"
-    },
-    "clearDates": "Show all dates"
+    "shownArchived": "Archived orders"
   },
   "sims": {
     "title": "SIMs",
@@ -946,5 +936,40 @@
     "failed": "The email could not be sent.",
     "skipped": "Not sent: this isn’t a paid, real order.",
     "notFound": "Order not found."
+  },
+  "dates": {
+    "month": "Month",
+    "from": "From",
+    "fromTime": "From time",
+    "to": "To",
+    "toTime": "To time",
+    "show": "Show",
+    "quick": "Quick filter:",
+    "clear": "Show all dates",
+    "allTime": "All time",
+    "since": "Since {date}",
+    "until": "Until {date}",
+    "showing": "Showing sales for:",
+    "range": {
+      "7": "Last 7 days",
+      "30": "Last 30 days",
+      "today": "Today",
+      "yesterday": "Yesterday",
+      "thisMonth": "This month",
+      "lastMonth": "Last month"
+    },
+    "dashboardNote": "Belgian time. The dates change revenue, cost, profit, orders, conversion, the charts, top countries and recent orders. eSIM stock, staff and shop activity always show the current situation.",
+    "paidOf": "{paid} paid, {refunded} refunded",
+    "revenueChart": "Revenue and profit: {period}",
+    "ordersChart": "Orders: {period}",
+    "salesTitle": "Sales: {period}",
+    "revenue": "Revenue",
+    "revenueNote": "Paid by customers, refunds not included",
+    "revenueNoteRefunds": "Refunds not included ({amount} refunded)",
+    "costMissing": "{count, plural, one {# order has} other {# orders have}} a cost we don’t know yet",
+    "paidOrders": "Paid orders",
+    "average": "Average {amount} per order",
+    "ordersNote": "Real payments only, by the date the order was placed (Belgian time). Follows your search and dates. Paid orders you archived are counted too.",
+    "ordersNoteArchived": "Real payments only, by the date the order was placed (Belgian time). Archived orders only."
   }
 }

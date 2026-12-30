@@ -2,8 +2,9 @@ import type { ResultSetHeader, RowDataPacket } from "mysql2/promise";
 import { orderPlanName } from "@/data/plans";
 import { fromMySQLDateTime, getPool, toMySQLDateTime } from "./db";
 import { LIVE_ORDER_SQL, orderKind } from "@/lib/checkout/order-kind";
-import { ensurePlanCostsBackfilled } from "@/lib/checkout/orders-repository";
+import { adminOrderConditions, ensurePlanCostsBackfilled, type AdminOrderFilters } from "@/lib/checkout/orders-repository";
 import { getSimCardCostEur } from "@/lib/physical-sim";
+import { addDays, brusselsDayStart, brusselsToday, salesSeries, type SalesPoint } from "./date-range";
 
 /** A paid order whose plan was delivered: the only kind that has a cost. */
 const DELIVERED_SQL = "status = 'completed' AND provisioning_status = 'provisioned'";
@@ -300,12 +301,20 @@ function toOrder(row: OrderRow): StoreOrder {
 }
 
 /** Newest orders of every kind (live, test, demo) — each is labelled in the UI. */
-export async function listRecentOrders(limit = 8): Promise<StoreOrder[]> {
+export async function listRecentOrders(limit = 8, range: DateRange = {}): Promise<StoreOrder[]> {
   const pool = await getPool();
-  const [rows] = await pool.query<OrderRow[]>("SELECT * FROM orders WHERE archived_at IS NULL ORDER BY created_at DESC LIMIT ?", [
-    limit,
-  ]);
+  const { conditions, params } = adminOrderConditions("", "all", { ...range, archived: "hide" });
+  const [rows] = await pool.query<OrderRow[]>(`SELECT * FROM orders WHERE ${conditions.join(" AND ")} ORDER BY created_at DESC LIMIT ?`, [...params, limit]);
   return rows.map(toOrder);
+}
+
+/** Orders placed from (inclusive) to (exclusive); empty = all time. */
+export type DateRange = Pick<AdminOrderFilters, "from" | "to">;
+
+/** Live orders matching the filters. Archived ones count too, unless the filters say otherwise. */
+function liveOrdersWhere(filters: AdminOrderFilters & { query?: string }): { where: string; params: (string | number)[] } {
+  const { conditions, params } = adminOrderConditions(filters.query ?? "", "all", { ...filters, archived: filters.archived ?? "all" });
+  return { where: [LIVE_ORDER_SQL, ...conditions].join(" AND "), params };
 }
 
 // Every business figure below counts live (real-money) orders only — never
@@ -323,9 +332,13 @@ export async function listRecentOrders(limit = 8): Promise<StoreOrder[]> {
  * revenue - cost, before Stripe fees and VAT. Costs that are not known are
  * not invented: those orders go into ordersWithoutCost.
  */
-export async function getOrderStats(): Promise<{
+export async function getOrderStats(filters: AdminOrderFilters & { query?: string } = {}): Promise<{
   totalRevenue: number;
   totalOrders: number;
+  /** Orders paid and not refunded: the ones in totalRevenue. */
+  paidOrders: number;
+  refundedOrders: number;
+  refundedAmount: number;
   conversionRate: number;
   totalCost: number;
   totalProfit: number;
@@ -346,12 +359,15 @@ export async function getOrderStats(): Promise<{
 }> {
   await ensurePlanCostsBackfilled();
   const cardCost = getSimCardCostEur();
+  const { where, params } = liveOrdersWhere(filters);
   const cardCostLiteral = cardCost === null ? 0 : cardCost; // our own number, never user input
   const pool = await getPool();
   const [rows] = await pool.query<
     (RowDataPacket & {
       total: number;
       completed: string | number | null;
+      refunded: string | number | null;
+      refunded_amount: string | null;
       revenue: string | null;
       cost: string | null;
       cost_unknown: string | number | null;
@@ -365,6 +381,8 @@ export async function getOrderStats(): Promise<{
   >(
     `SELECT COUNT(*) AS total,
             SUM(status = 'completed') AS completed,
+            SUM(status = 'refunded') AS refunded,
+            SUM(CASE WHEN status = 'refunded' THEN amount_eur ELSE 0 END) AS refunded_amount,
             SUM(CASE WHEN status = 'completed' THEN amount_eur ELSE 0 END) AS revenue,
             SUM(CASE WHEN status = 'completed' AND ${DATA_PLAN_SQL} THEN amount_eur ELSE 0 END) AS plan_revenue,
             SUM(CASE WHEN ${DELIVERED_SQL} THEN COALESCE(plan_cost_eur, 0) ELSE 0 END) AS cost,
@@ -375,7 +393,8 @@ export async function getOrderStats(): Promise<{
             SUM(CASE WHEN ${CARD_SHIPPED_SQL} THEN 1 ELSE 0 END) AS cards_shipped,
             SUM(CASE WHEN status = 'completed' THEN COALESCE(stripe_fee_eur, 0) ELSE 0 END) AS fees,
             SUM(CASE WHEN status = 'completed' AND stripe_fee_eur IS NULL THEN 1 ELSE 0 END) AS fees_missing
-     FROM orders WHERE ${LIVE_ORDER_SQL}`
+     FROM orders WHERE ${where}`,
+    params
   );
   const r = rows[0];
   const revenue = Number(r.revenue ?? 0);
@@ -387,6 +406,9 @@ export async function getOrderStats(): Promise<{
   return {
     totalRevenue: revenue,
     totalOrders: r.total,
+    paidOrders: completed,
+    refundedOrders: Number(r.refunded ?? 0),
+    refundedAmount: Number(r.refunded_amount ?? 0),
     conversionRate: r.total > 0 ? (completed / r.total) * 100 : 0,
     totalCost: cost,
     totalProfit: profit,
@@ -401,54 +423,51 @@ export async function getOrderStats(): Promise<{
   };
 }
 
-/** Revenue and profit per day (live orders), on the same basis as getOrderStats. */
-export async function getRevenueByDay(days = 14): Promise<{ date: string; revenue: number; profit: number }[]> {
+const DEFAULT_CHART_DAYS = 14;
+
+/**
+ * Revenue, profit and orders over the period (live orders), on the same basis
+ * as getOrderStats: per Belgian day, or per hour within a single day. Without
+ * dates: the last 14 days.
+ */
+export async function getSalesOverTime(range: DateRange = {}): Promise<{ byHour: boolean; points: SalesPoint[] }> {
   await ensurePlanCostsBackfilled();
   const cardCost = getSimCardCostEur() ?? 0;
   const pool = await getPool();
-  const [rows] = await pool.query<(RowDataPacket & { date: string; revenue: string | null; cost: string | null })[]>(
-    `SELECT DATE(created_at) AS date, SUM(amount_eur) AS revenue,
-            SUM(CASE WHEN provisioning_status = 'provisioned' THEN COALESCE(plan_cost_eur, 0) ELSE 0 END)
-              + SUM(CASE WHEN ${CARD_SHIPPED_SQL} THEN COALESCE(shipping_cost_eur, 0) + ${cardCost} ELSE 0 END) AS cost
-     FROM orders
-     WHERE status = 'completed' AND ${LIVE_ORDER_SQL} AND created_at >= DATE_SUB(NOW(), INTERVAL ? DAY)
-     GROUP BY date
-     ORDER BY date ASC`,
-    [days]
+  const from = range.from ?? (range.to ? undefined : (brusselsDayStart(addDays(brusselsToday(), 1 - DEFAULT_CHART_DAYS)) ?? undefined));
+  const { where, params } = liveOrdersWhere({ from, to: range.to });
+  const [rows] = await pool.query<(RowDataPacket & { created_at: string; status: OrderStatus; amount: string; cost: string })[]>(
+    `SELECT created_at, status, amount_eur AS amount,
+            (CASE WHEN ${DELIVERED_SQL} THEN COALESCE(plan_cost_eur, 0) ELSE 0 END)
+              + (CASE WHEN ${CARD_SHIPPED_SQL} THEN COALESCE(shipping_cost_eur, 0) + ${cardCost} ELSE 0 END) AS cost
+     FROM orders WHERE ${where} ORDER BY created_at ASC`,
+    params
   );
-  return rows.map((r) => {
-    const revenue = r.revenue ? Number(r.revenue) : 0;
-    return { date: r.date, revenue, profit: Math.round((revenue - Number(r.cost ?? 0)) * 100) / 100 };
-  });
-}
-
-export async function getOrdersByDay(days = 14): Promise<{ date: string; orders: number }[]> {
-  const pool = await getPool();
-  const [rows] = await pool.query<(RowDataPacket & { date: string; orders: number })[]>(
-    `SELECT DATE(created_at) AS date, COUNT(*) AS orders
-     FROM orders
-     WHERE ${LIVE_ORDER_SQL} AND created_at >= DATE_SUB(NOW(), INTERVAL ? DAY)
-     GROUP BY date
-     ORDER BY date ASC`,
-    [days]
-  );
-  return rows.map((r) => ({ date: r.date, orders: r.orders }));
+  const sales = rows.map((r) => ({ at: new Date(fromMySQLDateTime(r.created_at)), paid: r.status === "completed", revenue: Number(r.amount), cost: Number(r.cost) }));
+  // Never draw days that haven't come yet, nor empty years before the first order.
+  const endOfToday = brusselsDayStart(addDays(brusselsToday(), 1)) ?? new Date();
+  const end = range.to && range.to < endOfToday ? range.to : endOfToday;
+  const first = sales[0]?.at ?? end;
+  const tooLong = !from || end.getTime() - from.getTime() > 370 * 86_400_000;
+  return salesSeries(sales, tooLong ? first : from, end);
 }
 
 export async function getTopCountries(
-  limit = 6
+  limit = 6,
+  range: DateRange = {}
 ): Promise<{ countryName: string; countryCode: string; orders: number }[]> {
   const pool = await getPool();
+  const { where, params } = liveOrdersWhere(range);
   const [rows] = await pool.query<
     (RowDataPacket & { countryName: string; countryCode: string; orders: number })[]
   >(
     `SELECT country_name AS countryName, country_code AS countryCode, COUNT(*) AS orders
      FROM orders
-     WHERE status = 'completed' AND ${LIVE_ORDER_SQL} AND ${DATA_PLAN_SQL}
+     WHERE status = 'completed' AND ${where} AND ${DATA_PLAN_SQL}
      GROUP BY country_code, country_name
      ORDER BY orders DESC
      LIMIT ?`,
-    [limit]
+    [...params, limit]
   );
   return rows.map((r) => ({ countryName: r.countryName, countryCode: r.countryCode, orders: r.orders }));
 }

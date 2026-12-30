@@ -554,9 +554,8 @@ export interface AdminOrderFilters {
   archived?: "hide" | "only" | "all";
 }
 
-export async function searchOrdersForAdmin(query: string, kind: OrderKind | "all", filters: AdminOrderFilters = {}): Promise<CheckoutOrder[]> {
-  await ensurePlanCostsBackfilled();
-  const pool = await getPool();
+/** The admin order filters as SQL conditions, shared by the list and its totals. */
+export function adminOrderConditions(query: string, kind: OrderKind | "all", filters: AdminOrderFilters = {}): { conditions: string[]; params: (string | number)[] } {
   const conditions: string[] = [];
   const params: (string | number)[] = [];
 
@@ -583,6 +582,13 @@ export async function searchOrdersForAdmin(query: string, kind: OrderKind | "all
   const archived = filters.archived ?? "hide";
   if (archived === "hide") conditions.push("archived_at IS NULL");
   if (archived === "only") conditions.push("archived_at IS NOT NULL");
+  return { conditions, params };
+}
+
+export async function searchOrdersForAdmin(query: string, kind: OrderKind | "all", filters: AdminOrderFilters = {}): Promise<CheckoutOrder[]> {
+  await ensurePlanCostsBackfilled();
+  const pool = await getPool();
+  const { conditions, params } = adminOrderConditions(query, kind, filters);
 
   const [rows] = await pool.query<OrderRow[]>(
     `SELECT * FROM orders ${conditions.length ? `WHERE ${conditions.join(" AND ")}` : ""}

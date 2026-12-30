@@ -871,5 +871,40 @@
     "autoText": "Enviada uma vez a cada pessoa assim que confirma o e-mail, se não tiver comprado: um código próprio de {percent}%, de uso único, válido por {days} dias. Não vale para planos que deixariam menos de 1 €.",
     "autoSent": "Enviadas até agora: {count}",
     "autoCron": "Só funciona se este comando estiver configurado como tarefa cron de hora em hora no painel de hospedagem. Mantenha a linha privada."
+  },
+  "dates": {
+    "month": "Mês",
+    "from": "De",
+    "fromTime": "Hora de início",
+    "to": "Até",
+    "toTime": "Hora de fim",
+    "show": "Mostrar",
+    "quick": "Filtro rápido:",
+    "clear": "Mostrar todas as datas",
+    "allTime": "Todo o período",
+    "since": "Desde {date}",
+    "until": "Até {date}",
+    "showing": "Vendas mostradas:",
+    "range": {
+      "7": "Últimos 7 dias",
+      "30": "Últimos 30 dias",
+      "today": "Hoje",
+      "yesterday": "Ontem",
+      "thisMonth": "Este mês",
+      "lastMonth": "Mês passado"
+    },
+    "dashboardNote": "Hora belga. As datas alteram a receita, o custo, o lucro, as encomendas, a conversão, os gráficos, os principais países e as encomendas recentes. O stock de eSIM, a equipa e a atividade da loja mostram sempre a situação atual.",
+    "paidOf": "{paid} pagas, {refunded} reembolsadas",
+    "revenueChart": "Receita e lucro: {period}",
+    "ordersChart": "Encomendas: {period}",
+    "salesTitle": "Vendas: {period}",
+    "revenue": "Receita",
+    "revenueNote": "Pago pelos clientes, sem reembolsos",
+    "revenueNoteRefunds": "Sem reembolsos ({amount} reembolsados)",
+    "costMissing": "Encomendas com custo ainda desconhecido: {count}",
+    "paidOrders": "Encomendas pagas",
+    "average": "Média de {amount} por encomenda",
+    "ordersNote": "Apenas pagamentos reais, pela data da encomenda (hora belga). Segue a sua pesquisa e as datas. As encomendas pagas arquivadas também contam.",
+    "ordersNoteArchived": "Apenas pagamentos reais, pela data da encomenda (hora belga). Apenas encomendas arquivadas."
   }
 }

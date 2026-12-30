@@ -15,23 +15,23 @@ import {
   Legend,
   CartesianGrid,
 } from "recharts";
-import { useLocale, useTranslations } from "next-intl";
-import { adminDateLocale } from "@/i18n/admin-locale";
+import { useTranslations } from "next-intl";
 
 const PIE_COLORS = ["#F06104", "#F48406", "#0A0A0A", "#6B6560", "#9C948D", "#E7DCCF"];
 
-function formatShortDate(iso: string, locale: string): string {
-  return new Date(iso).toLocaleDateString(adminDateLocale(locale), { day: "2-digit", month: "short" });
+export interface ChartPoint {
+  label: string;
+  revenue: number;
+  profit: number;
+  orders: number;
 }
 
-export function RevenueChart({ data }: { data: { date: string; revenue: number; profit: number }[] }) {
-  const locale = useLocale();
+export function RevenueChart({ data }: { data: ChartPoint[] }) {
   const t = useTranslations("admin.dashboard");
-  const chartData = data.map((d) => ({ ...d, label: formatShortDate(d.date, locale) }));
 
   return (
     <ResponsiveContainer width="100%" height={260}>
-      <LineChart data={chartData} margin={{ top: 10, right: 10, left: 0, bottom: 0 }}>
+      <LineChart data={data} margin={{ top: 10, right: 10, left: 0, bottom: 0 }}>
         <CartesianGrid strokeDasharray="3 3" stroke="#E7DCCF" />
         <XAxis dataKey="label" tick={{ fontSize: 12, fill: "#6B6560" }} axisLine={false} tickLine={false} />
         <YAxis tick={{ fontSize: 12, fill: "#6B6560" }} axisLine={false} tickLine={false} width={40} />
@@ -47,14 +47,12 @@ export function RevenueChart({ data }: { data: { date: string; revenue: number; 
   );
 }
 
-export function OrdersChart({ data }: { data: { date: string; orders: number }[] }) {
-  const locale = useLocale();
+export function OrdersChart({ data }: { data: ChartPoint[] }) {
   const t = useTranslations("admin.dashboard");
-  const chartData = data.map((d) => ({ ...d, label: formatShortDate(d.date, locale) }));
 
   return (
     <ResponsiveContainer width="100%" height={260}>
-      <BarChart data={chartData} margin={{ top: 10, right: 10, left: 0, bottom: 0 }}>
+      <BarChart data={data} margin={{ top: 10, right: 10, left: 0, bottom: 0 }}>
         <CartesianGrid strokeDasharray="3 3" stroke="#E7DCCF" />
         <XAxis dataKey="label" tick={{ fontSize: 12, fill: "#6B6560" }} axisLine={false} tickLine={false} />
         <YAxis tick={{ fontSize: 12, fill: "#6B6560" }} axisLine={false} tickLine={false} width={30} allowDecimals={false} />

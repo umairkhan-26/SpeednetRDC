@@ -871,5 +871,40 @@
     "autoText": "Geht einmal an jede Person, sobald sie ihre E-Mail-Adresse bestätigt, falls sie nichts gekauft hat: ein eigener {percent}-%-Code, einmal einlösbar, {days} Tage gültig. Er gilt nicht für Tarife, bei denen weniger als 1 € übrig bliebe.",
     "autoSent": "Bisher gesendet: {count}",
     "autoCron": "Läuft nur, wenn dieser Befehl im Hosting-Panel als stündlicher Cronjob eingerichtet ist. Halten Sie die Zeile geheim."
+  },
+  "dates": {
+    "month": "Monat",
+    "from": "Von",
+    "fromTime": "Uhrzeit von",
+    "to": "Bis",
+    "toTime": "Uhrzeit bis",
+    "show": "Anzeigen",
+    "quick": "Schnellfilter:",
+    "clear": "Alle Daten anzeigen",
+    "allTime": "Gesamter Zeitraum",
+    "since": "Seit {date}",
+    "until": "Bis {date}",
+    "showing": "Verkäufe für:",
+    "range": {
+      "7": "Letzte 7 Tage",
+      "30": "Letzte 30 Tage",
+      "today": "Heute",
+      "yesterday": "Gestern",
+      "thisMonth": "Dieser Monat",
+      "lastMonth": "Letzter Monat"
+    },
+    "dashboardNote": "Belgische Zeit. Der Zeitraum gilt für Umsatz, Kosten, Gewinn, Bestellungen, Konversion, Diagramme, Top-Länder und neueste Bestellungen. eSIM-Bestand, Team und Shop-Aktivität zeigen immer den aktuellen Stand.",
+    "paidOf": "{paid} bezahlt, {refunded} erstattet",
+    "revenueChart": "Umsatz und Gewinn: {period}",
+    "ordersChart": "Bestellungen: {period}",
+    "salesTitle": "Verkäufe: {period}",
+    "revenue": "Umsatz",
+    "revenueNote": "Von Kunden bezahlt, ohne Erstattungen",
+    "revenueNoteRefunds": "Ohne Erstattungen ({amount} erstattet)",
+    "costMissing": "Bestellungen mit noch unbekannten Kosten: {count}",
+    "paidOrders": "Bezahlte Bestellungen",
+    "average": "Durchschnittlich {amount} pro Bestellung",
+    "ordersNote": "Nur echte Zahlungen, nach Bestelldatum (belgische Zeit). Richtet sich nach Suche und Zeitraum. Archivierte bezahlte Bestellungen zählen mit.",
+    "ordersNoteArchived": "Nur echte Zahlungen, nach Bestelldatum (belgische Zeit). Nur archivierte Bestellungen."
   }
 }

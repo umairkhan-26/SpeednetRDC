@@ -871,5 +871,40 @@
     "autoText": "Se envía una sola vez a cada persona en cuanto confirma su correo, si no ha comprado: su propio código del {percent} %, de un solo uso, válido {days} días. No se aplica a planes que dejarían menos de 1 €.",
     "autoSent": "Enviadas hasta ahora: {count}",
     "autoCron": "Solo funciona si este comando está programado cada hora (tarea cron) en el panel de alojamiento. Mantén la línea en privado."
+  },
+  "dates": {
+    "month": "Mes",
+    "from": "Desde",
+    "fromTime": "Hora de inicio",
+    "to": "Hasta",
+    "toTime": "Hora de fin",
+    "show": "Mostrar",
+    "quick": "Filtro rápido:",
+    "clear": "Mostrar todas las fechas",
+    "allTime": "Todo el periodo",
+    "since": "Desde el {date}",
+    "until": "Hasta el {date}",
+    "showing": "Ventas mostradas:",
+    "range": {
+      "7": "Últimos 7 días",
+      "30": "Últimos 30 días",
+      "today": "Hoy",
+      "yesterday": "Ayer",
+      "thisMonth": "Este mes",
+      "lastMonth": "Mes pasado"
+    },
+    "dashboardNote": "Hora belga. Las fechas cambian los ingresos, el coste, el beneficio, los pedidos, la conversión, los gráficos, los países principales y los pedidos recientes. Las eSIM en stock, el equipo y la actividad de la tienda muestran siempre la situación actual.",
+    "paidOf": "{paid} pagados, {refunded} reembolsados",
+    "revenueChart": "Ingresos y beneficio: {period}",
+    "ordersChart": "Pedidos: {period}",
+    "salesTitle": "Ventas: {period}",
+    "revenue": "Ingresos",
+    "revenueNote": "Pagado por los clientes, sin contar reembolsos",
+    "revenueNoteRefunds": "Sin contar reembolsos ({amount} reembolsados)",
+    "costMissing": "Pedidos con un coste aún desconocido: {count}",
+    "paidOrders": "Pedidos pagados",
+    "average": "Media de {amount} por pedido",
+    "ordersNote": "Solo pagos reales, según la fecha del pedido (hora belga). Sigue tu búsqueda y tus fechas. Los pedidos pagados archivados también cuentan.",
+    "ordersNoteArchived": "Solo pagos reales, según la fecha del pedido (hora belga). Solo pedidos archivados."
   }
 }

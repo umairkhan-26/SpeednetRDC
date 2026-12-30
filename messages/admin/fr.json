@@ -871,5 +871,40 @@
     "autoText": "Envoyée une seule fois à chaque personne dès qu’elle confirme son e-mail, si elle n’a rien acheté : un code personnel de {percent} %, utilisable une fois, valable {days} jours. Il ne s’applique pas aux forfaits qui laisseraient moins de 1 €.",
     "autoSent": "Envoyées jusqu’ici : {count}",
     "autoCron": "Elle ne fonctionne que si cette commande est programmée toutes les heures (tâche cron) dans le panneau d’hébergement. Gardez cette ligne privée."
+  },
+  "dates": {
+    "month": "Mois",
+    "from": "Du",
+    "fromTime": "Heure de début",
+    "to": "Au",
+    "toTime": "Heure de fin",
+    "show": "Afficher",
+    "quick": "Filtre rapide :",
+    "clear": "Afficher toutes les dates",
+    "allTime": "Depuis le début",
+    "since": "Depuis le {date}",
+    "until": "Jusqu’au {date}",
+    "showing": "Ventes affichées :",
+    "range": {
+      "7": "7 derniers jours",
+      "30": "30 derniers jours",
+      "today": "Aujourd’hui",
+      "yesterday": "Hier",
+      "thisMonth": "Ce mois-ci",
+      "lastMonth": "Mois dernier"
+    },
+    "dashboardNote": "Heure belge. Les dates modifient le chiffre d’affaires, le coût, le bénéfice, les commandes, la conversion, les graphiques, les principaux pays et les commandes récentes. Le stock d’eSIM, l’équipe et l’activité de la boutique montrent toujours la situation actuelle.",
+    "paidOf": "{paid} payées, {refunded} remboursées",
+    "revenueChart": "Chiffre d’affaires et bénéfice : {period}",
+    "ordersChart": "Commandes : {period}",
+    "salesTitle": "Ventes : {period}",
+    "revenue": "Chiffre d’affaires",
+    "revenueNote": "Payé par les clients, hors remboursements",
+    "revenueNoteRefunds": "Hors remboursements ({amount} remboursés)",
+    "costMissing": "Commandes dont le coût est encore inconnu : {count}",
+    "paidOrders": "Commandes payées",
+    "average": "En moyenne {amount} par commande",
+    "ordersNote": "Paiements réels uniquement, selon la date de la commande (heure belge). Suit votre recherche et vos dates. Les commandes payées archivées sont aussi comptées.",
+    "ordersNoteArchived": "Paiements réels uniquement, selon la date de la commande (heure belge). Commandes archivées uniquement."
   }
 }

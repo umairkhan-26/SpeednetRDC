@@ -871,5 +871,40 @@
     "autoText": "メール確認の直後に、購入のない人へ1人1回だけ送ります。1回限り・{days}日間有効の専用{percent}%コードです。利益が€1未満になるプランには使えません。",
     "autoSent": "これまでの送信数：{count}",
     "autoCron": "このコマンドをホスティングの管理画面で毎時のcronジョブに設定した場合のみ実行されます。この行は公開しないでください。"
+  },
+  "dates": {
+    "month": "月",
+    "from": "開始日",
+    "fromTime": "開始時刻",
+    "to": "終了日",
+    "toTime": "終了時刻",
+    "show": "表示",
+    "quick": "クイックフィルター：",
+    "clear": "すべての日付を表示",
+    "allTime": "全期間",
+    "since": "{date} 以降",
+    "until": "{date} まで",
+    "showing": "表示中の売上期間：",
+    "range": {
+      "7": "直近7日間",
+      "30": "直近30日間",
+      "today": "今日",
+      "yesterday": "昨日",
+      "thisMonth": "今月",
+      "lastMonth": "先月"
+    },
+    "dashboardNote": "ベルギー時間です。日付は、売上、原価、利益、注文、コンバージョン率、グラフ、上位の国、最近の注文に反映されます。eSIM在庫、スタッフ、ショップの動きは常に現在の状況を表示します。",
+    "paidOf": "支払い済み {paid}件、返金済み {refunded}件",
+    "revenueChart": "売上と利益：{period}",
+    "ordersChart": "注文数：{period}",
+    "salesTitle": "売上：{period}",
+    "revenue": "売上",
+    "revenueNote": "お客様の支払額（返金分を除く）",
+    "revenueNoteRefunds": "返金分を除く（返金額 {amount}）",
+    "costMissing": "原価が未確定の注文：{count}件",
+    "paidOrders": "支払い済み注文",
+    "average": "1注文あたり平均 {amount}",
+    "ordersNote": "実際の支払いのみ、注文日で集計（ベルギー時間）。検索と日付に連動します。アーカイブした支払い済み注文も含みます。",
+    "ordersNoteArchived": "実際の支払いのみ、注文日で集計（ベルギー時間）。アーカイブ済みの注文のみ。"
   }
 }

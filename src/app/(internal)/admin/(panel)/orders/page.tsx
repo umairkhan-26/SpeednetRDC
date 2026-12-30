@@ -4,8 +4,11 @@ import { formatPrice } from "@/lib/format";
 import { KindBadge, OrderDeliveryBadge, PaymentBadge } from "../Badges";
 import ResendEmailButton from "./ResendEmailButton";
 import OrderRowActions from "../OrderRowActions";
-import { resolveDateRange } from "@/lib/staff/date-range";
-import Link from "next/link";
+import { readDateFilter, resolveDateRange } from "@/lib/staff/date-range";
+import { getOrderStats } from "@/lib/staff/repository";
+import DateFields from "../DateFields";
+import QuickDates, { periodLabel } from "../QuickDates";
+import StatCard from "../StatCard";
 import FetchFeesButton from "./FetchFeesButton";
 import { orderProfit } from "@/lib/checkout/order-profit";
 import { getSimCardCostEur } from "@/lib/physical-sim";
@@ -15,11 +18,11 @@ import { adminDateLocale } from "@/i18n/admin-locale";
 const KIND_FILTERS: (OrderKind | "all")[] = ["all", "live", "test", "demo"];
 
 function formatDateTime(iso: string, locale: string): string {
-  return new Date(iso).toLocaleString(adminDateLocale(locale), { day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" });
+  return new Date(iso).toLocaleString(adminDateLocale(locale), { day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit", timeZone: "Europe/Brussels" });
 }
 
 function formatShortDate(iso: string, locale: string): string {
-  return new Date(iso).toLocaleDateString(adminDateLocale(locale), { day: "2-digit", month: "short" });
+  return new Date(iso).toLocaleDateString(adminDateLocale(locale), { day: "2-digit", month: "short", timeZone: "Europe/Brussels" });
 }
 
 function ProfitCell({ order, t }: { order: Parameters<typeof orderProfit>[0]; t: AdminTranslator }) {
@@ -66,13 +69,15 @@ export default async function AdminOrdersPage({
   const kindParam = typeof params.kind === "string" ? params.kind : "all";
   const kind = KIND_FILTERS.includes(kindParam as OrderKind | "all") ? (kindParam as OrderKind | "all") : "all";
   const one = (v: string | string[] | undefined) => (typeof v === "string" ? v : "");
-  const range = one(params.range);
-  const month = one(params.month);
-  const from = one(params.from);
-  const to = one(params.to);
+  const dates = readDateFilter(params);
+  const range = resolveDateRange(dates);
   const shown = one(params.shown) === "archived" ? "only" : "hide";
-  const orders = await searchOrdersForAdmin(q, kind, { ...resolveDateRange({ range, month, from, to }), archived: shown });
-  const t = await getAdminT();
+  // Only real money is counted, so test and demo orders have no totals.
+  const [orders, stats, t] = await Promise.all([
+    searchOrdersForAdmin(q, kind, { ...range, archived: shown }),
+    kind === "all" || kind === "live" ? getOrderStats({ query: q, ...range, archived: shown === "only" ? "only" : "all" }) : null,
+    getAdminT(),
+  ]);
 
   return (
     <div className="space-y-6">
@@ -100,18 +105,7 @@ export default async function AdminOrdersPage({
             </option>
           ))}
         </select>
-        <label className="flex flex-col gap-1 text-xs text-muted">
-          {t("orders.month")}
-          <input type="month" name="month" defaultValue={month} className="rounded-lg border border-line bg-white px-3 py-1.5 text-sm text-ink outline-none focus:border-orange" />
-        </label>
-        <label className="flex flex-col gap-1 text-xs text-muted">
-          {t("orders.fromDay")}
-          <input type="date" name="from" defaultValue={from} className="rounded-lg border border-line bg-white px-3 py-1.5 text-sm text-ink outline-none focus:border-orange" />
-        </label>
-        <label className="flex flex-col gap-1 text-xs text-muted">
-          {t("orders.toDay")}
-          <input type="date" name="to" defaultValue={to} className="rounded-lg border border-line bg-white px-3 py-1.5 text-sm text-ink outline-none focus:border-orange" />
-        </label>
+        <DateFields key={JSON.stringify(dates)} initial={dates} />
         <select name="shown" defaultValue={shown === "only" ? "archived" : "active"} className="rounded-lg border border-line bg-white px-3 py-2 text-sm outline-none focus:border-orange">
           <option value="active">{t("orders.shownActive")}</option>
           <option value="archived">{t("orders.shownArchived")}</option>
@@ -120,19 +114,37 @@ export default async function AdminOrdersPage({
           {t("orders.search")}
         </button>
       </form>
-      <div className="flex flex-wrap items-center gap-2 text-xs">
-        <span className="text-muted">{t("orders.quick")}</span>
-        {(["today", "7", "30"] as const).map((r) => (
-          <Link key={r} href={`/admin/orders?range=${r}${shown === "only" ? "&shown=archived" : ""}`} className={`rounded-full border px-3 py-1 font-medium ${range === r ? "border-ink bg-ink text-white" : "border-line bg-white text-ink hover:border-orange"}`}>
-            {t(`orders.range.${r}`)}
-          </Link>
-        ))}
-        {(range || month || from || to) && (
-          <Link href="/admin/orders" className="font-semibold text-orange hover:underline">
-            {t("orders.clearDates")}
-          </Link>
-        )}
-      </div>
+      <QuickDates path="/admin/orders" filter={dates} keep={{ q, kind: kind === "all" ? "" : kind, shown: shown === "only" ? "archived" : "" }} t={t} />
+
+      {stats && (
+        <section className="space-y-3">
+          <h2 className="text-lg font-bold text-ink">{t("dates.salesTitle", { period: periodLabel(range, t) })}</h2>
+          <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+            <StatCard
+              label={t("dates.revenue")}
+              value={formatPrice(stats.totalRevenue)}
+              note={stats.refundedOrders > 0 ? t("dates.revenueNoteRefunds", { amount: formatPrice(stats.refundedAmount) }) : t("dates.revenueNote")}
+            />
+            <StatCard label={t("dashboard.totalCost")} value={formatPrice(stats.totalCost)} note={stats.ordersWithoutCost > 0 ? t("dates.costMissing", { count: stats.ordersWithoutCost }) : undefined} />
+            <StatCard
+              label={t("dashboard.totalProfit")}
+              value={formatPrice(stats.totalProfit)}
+              note={
+                <>
+                  {t("dashboard.afterStripeFees")} <span className="font-semibold text-ink">{formatPrice(stats.totalProfit - stats.stripeFees)}</span>
+                  {stats.ordersWithoutStripeFee > 0 && <> {t("dashboard.feesNotFetched", { count: stats.ordersWithoutStripeFee })}</>}
+                </>
+              }
+            />
+            <StatCard
+              label={t("dates.paidOrders")}
+              value={String(stats.paidOrders)}
+              note={stats.paidOrders > 0 ? t("dates.average", { amount: formatPrice(stats.totalRevenue / stats.paidOrders) }) : undefined}
+            />
+          </div>
+          <p className="text-xs text-muted">{t(shown === "only" ? "dates.ordersNoteArchived" : "dates.ordersNote")}</p>
+        </section>
+      )}
 
       <p className="text-xs text-muted">
         {orders.length === 0
