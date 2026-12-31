@@ -9,19 +9,22 @@ import { whatIsEsim } from "./what-is-an-esim";
 import { arubaEsim } from "./esim-aruba";
 import { caribbeanEsim } from "./esim-caribbean";
 import { curacaoEsim } from "./esim-curacao";
+import { dominicanRepublicETicket } from "./dominican-republic-e-ticket";
 import { drCongoEsim } from "./esim-dr-congo";
 import { dominicanRepublicEsim } from "./esim-dominican-republic";
 import { egyptEsim } from "./esim-egypt";
 import { luxembourgVisitors } from "./internet-luxembourg-visitors";
 import { internetAbroad } from "./internet-abroad";
+import { japanEsim } from "./esim-japan";
 import { moroccoEsim } from "./esim-morocco";
+import { southAfricaEsim } from "./esim-south-africa";
 import { switzerlandEsim } from "./esim-switzerland";
 import { thailandEsim } from "./esim-thailand";
 import { turkeyEsim } from "./esim-turkey";
 import { turnOffRoaming } from "./turn-off-data-roaming";
 import { warmInWinter } from "./warm-in-january-and-february";
 
-const POSTS: BlogPost[] = [esimOrSim, phonesWithEsim, internetAbroad, thailandEsim, moroccoEsim, switzerlandEsim, turnOffRoaming, bestTimeDominicanRepublic, usaEsim, whatIsEsim, installEsim, dataOnHoliday, drCongoEsim, luxembourgVisitors, caribbeanEsim, dominicanRepublicEsim, warmInWinter, egyptEsim, curacaoEsim, turkeyEsim, arubaEsim];
+const POSTS: BlogPost[] = [dominicanRepublicETicket, japanEsim, southAfricaEsim, esimOrSim, phonesWithEsim, internetAbroad, thailandEsim, moroccoEsim, switzerlandEsim, turnOffRoaming, bestTimeDominicanRepublic, usaEsim, whatIsEsim, installEsim, dataOnHoliday, drCongoEsim, luxembourgVisitors, caribbeanEsim, dominicanRepublicEsim, warmInWinter, egyptEsim, curacaoEsim, turkeyEsim, arubaEsim];
 
 const visible = (post: BlogPost) => post.published || process.env.NODE_ENV !== "production";
 
