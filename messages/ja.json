@@ -267,7 +267,7 @@
     "subtitle": "SIMロックのない端末で使える実物のSIMカード。国際データ付き。手元に置いて、旅行のたびに当サイトでデータを追加できます。",
     "priceTitle": "料金",
     "simLine": "SIMカード＋{gb}のデータ",
-    "shippingLine": "世界への送料",
+    "shippingLine": "全世界への送料",
     "feesLine": "税・手数料",
     "total": "合計",
     "taxFinal": "VAT込み（{vat}）。",
@@ -677,7 +677,7 @@
       "pay": "安全な決済へ進む · {total}",
       "errorPaused": "eSIMの注文は一時的に停止しています。まもなく再開しますので、後ほどお試しください。",
       "errorDetails": "氏名、有効なメールアドレス、電話番号を入力してください。",
-      "errorPlan": "不明なプランです",
+      "errorPlan": "このプランは現在ご利用いただけません。別のプランをお選びください。",
       "errorConsent": "eSIMの即時提供を確認するチェックボックスにチェックを入れてください。",
       "errorGeneric": "購入手続きを開始できませんでした。もう一度お試しください。",
       "consentTopUp": "支払い後すぐにデータプランを提供してください。提供後は通常の14日間の撤回権が適用されなくなることを理解しました。<refunds>返金ポリシー</refunds>に記載の場合は引き続き返金を受けられます。",
@@ -1221,11 +1221,11 @@
       "reviewLater": "商品の到着後にレビューを投稿できます。メールでお知らせします。",
       "reviewSite": "当サイトでレビュー",
       "reviewGoogle": "Googleでレビュー",
-      "cartCoins": "SpeedNet Coinsを{coins}枚獲得！次回のご注文が{value}お得になります。下のeSIMを開いて友達を招待しましょう。",
+      "cartCoins": "SpeedNetコインを{coins}枚獲得！次回のご注文が{value}お得になります。下のeSIMを開いて友達を招待しましょう。",
       "coinsLabel": "獲得コイン",
       "worthLabel": "次回の割引額",
       "useNow": "今すぐ使う",
-      "won": "SpeedNet Coinsを{coins}枚獲得！次回のご注文が{value}お得になります。今すぐ使えます。"
+      "won": "SpeedNetコインを{coins}枚獲得！次回のご注文が{value}お得になります。今すぐ使えます。"
     },
     "stop": {
       "title": "コインのメール",

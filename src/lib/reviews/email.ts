@@ -86,7 +86,7 @@ const TEXTS: Record<AppLocale, Texts> = {
     whyReminder: "Recebe este e-mail porque fez uma compra na SpeedNetRDC. É o nosso único lembrete e não voltaremos a pedir.",
   },
   nl: {
-    subject: "Hoe beviel je databundel van SpeedNetRDC?",
+    subject: "Hoe beviel je datapakket van SpeedNetRDC?",
     heading: "Hoe ging het?",
     hi: (name) => `Hallo ${name},`,
     intro: (plan, order) => `bedankt dat je ${plan} bij ons hebt gekocht (bestelling ${order}).`,
@@ -125,10 +125,10 @@ const TEXTS: Record<AppLocale, Texts> = {
     website: "Recensisci sul nostro sito",
     google: "Recensisci su Google",
     help: (email) => `Qualcosa non funziona? Scrivi a ${email} e ti aiutiamo.`,
-    why: "Ricevi questa email perché hai acquistato da SpeedNetRDC. Inviamo una richiesta e, al massimo, un promemoria.",
+    why: "Ricevi questa e-mail perché hai acquistato da SpeedNetRDC. Inviamo una richiesta e, al massimo, un promemoria.",
     stop: "Non ricevere più richieste di recensione",
     reminder: "Promemoria",
-    whyReminder: "Ricevi questa email perché hai acquistato da SpeedNetRDC. È il nostro unico promemoria e non lo chiederemo più.",
+    whyReminder: "Ricevi questa e-mail perché hai acquistato da SpeedNetRDC. È il nostro unico promemoria e non lo chiederemo più.",
   },
   ar: {
     subject: "كيف كانت تجربتك مع باقة بيانات SpeedNetRDC؟",

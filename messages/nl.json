@@ -125,7 +125,7 @@
       "sentBody": "Als {email} bij ons heeft besteld, hebben we er een inloglink naartoe gestuurd. Die werkt één keer en verloopt na 15 minuten.",
       "tooMany": "Te veel pogingen. Probeer het later opnieuw.",
       "useDifferent": "Ander e-mailadres gebruiken",
-      "unavailable": "Inloggen lukt nu niet. Je eSIM-link staat in de e-mail met je orderbevestiging, of neem contact op met ons."
+      "unavailable": "Inloggen lukt nu niet. Je eSIM-link staat in de e-mail met je orderbevestiging, of neem contact met ons op."
     },
     "verify": {
       "title": "Inloggen bij SpeedNetRDC",
@@ -136,7 +136,7 @@
       "invalidBody": "Inloglinks werken één keer en verlopen na 15 minuten.",
       "newLink": "Nieuwe inloglink aanvragen",
       "tooMany": "Te veel pogingen. Probeer het later opnieuw.",
-      "unavailable": "Inloggen lukt nu niet. Je eSIM-link staat in de e-mail met je orderbevestiging, of neem contact op met ons."
+      "unavailable": "Inloggen lukt nu niet. Je eSIM-link staat in de e-mail met je orderbevestiging, of neem contact met ons op."
     },
     "social": {
       "or": "of",
@@ -205,7 +205,7 @@
     "dataLeft": "{left} van {total} over",
     "expires": "Verloopt op {date}",
     "buyMore": "Meer data kopen",
-    "checkedAt": "Gecontroleerd om {time}",
+    "checkedAt": "Laatst gecontroleerd: {time}",
     "viewOrder": "Bestelling bekijken",
     "recharge": "Opladen",
     "emptyOtherEmail": "Met een ander e-mailadres besteld? Log uit en vraag een inloglink aan voor dat adres."
@@ -319,7 +319,7 @@
       "dataQ": "Hoe voeg ik meer data toe?",
       "dataA": "Kies een pakket op onze site, selecteer “Aan mijn simkaart toevoegen” en voer het nummer op je simkaart in, of kies ze bij Mijn simkaarten als je bent ingelogd.",
       "startQ": "Wanneer start een pakket?",
-      "startA": "De eerste keer dat je telefoon verbinding maakt in een gedekt land {window}.",
+      "startA": "De eerste keer dat je telefoon verbinding maakt in een gedekt land, {window}.",
       "twoQ": "Wat als ik twee pakketten voor hetzelfde land heb?",
       "twoA": "Pakketten stapelen: elk behoudt zijn eigen data en vervaldatum. {priority}",
       "returnsQ": "Kan ik de simkaart terugsturen?",
@@ -671,13 +671,13 @@
     "paymentStep": {
       "title": "Betaling",
       "intro": "Je voert je kaartgegevens in op de beveiligde betaalpagina van Stripe: wij zien of bewaren je kaartnummer nooit.",
-      "methods": "Kaart, Apple Pay, Google Pay en andere methodes op ons account worden op het volgende scherm aangeboden. Stripe verwerkt de betaling; er wordt niets aangerekend voor je daar bevestigt.",
+      "methods": "Op het volgende scherm kies je kaart, Apple Pay, Google Pay of een andere betaalmethode. Stripe verwerkt de betaling; er wordt niets afgeschreven voordat je daar bevestigt.",
       "consent": "Lever mijn eSIM meteen na betaling. Ik begrijp dat na levering het gebruikelijke herroepingsrecht van 14 dagen niet meer geldt. Ik kan nog wel mijn geld terugkrijgen in de gevallen uit het <refunds>terugbetalingsbeleid</refunds>.",
       "legal": "Door verder te gaan ga je akkoord met onze <terms>algemene voorwaarden</terms> en ons <refunds>terugbetalingsbeleid</refunds>. Lees in ons <privacy>privacybeleid</privacy> hoe we je gegevens gebruiken.",
       "pay": "Verder naar veilig betalen · {total}",
       "errorPaused": "eSIM-bestellingen zijn tijdelijk niet mogelijk. We zijn snel terug: probeer het later opnieuw.",
       "errorDetails": "Vul je volledige naam, een geldig e-mailadres en je telefoonnummer in.",
-      "errorPlan": "Onbekend pakket",
+      "errorPlan": "Dit pakket is niet meer beschikbaar. Kies een ander pakket.",
       "errorConsent": "Vink het vakje aan om de onmiddellijke levering van je eSIM te bevestigen.",
       "errorGeneric": "Afrekenen kon niet starten. Probeer het opnieuw.",
       "consentTopUp": "Lever mijn datapakket meteen na betaling. Ik begrijp dat na levering het gebruikelijke herroepingsrecht van 14 dagen niet meer geldt. Ik kan nog wel mijn geld terugkrijgen in de gevallen uit het <refunds>terugbetalingsbeleid</refunds>.",
@@ -689,7 +689,7 @@
       "errorCart": "Je winkelmandje kan zo niet worden betaald. Controleer het en probeer het opnieuw.",
       "errorCartPlan": "Een pakket in je winkelmandje is niet meer beschikbaar. Controleer je winkelmandje.",
       "errorStock": "We hebben nu niet zoveel eSIM’s beschikbaar. Koop er minder of neem contact op.",
-      "errorPromo": "Deze kortingscode kan niet meer worden gebruikt. Ze is verwijderd; controleer het totaal en betaal opnieuw."
+      "errorPromo": "Deze kortingscode kan niet meer worden gebruikt. De code is verwijderd; controleer het totaal en betaal opnieuw."
     },
     "summary": {
       "title": "Besteloverzicht",
@@ -717,7 +717,7 @@
       "fewSeconds": "Dit duurt meestal enkele seconden. Sluit deze pagina niet.",
       "needsMomentTitle": "Betaling ontvangen: je eSIM heeft nog even nodig",
       "stillPreparingTitle": "Betaling ontvangen: we maken je eSIM nog klaar",
-      "needsMomentText": "Het automatisch aanmaken van je eSIM is niet gelukt. Ons team is verwittigd en werkt het voor je af.",
+      "needsMomentText": "Het automatisch aanmaken van je eSIM is niet gelukt. Ons team is op de hoogte en werkt het voor je af.",
       "stillPreparingText": "Dit duurt langer dan normaal.",
       "orderPageNote": "Je eSIM en QR-code verschijnen op je privébestelpagina. Bewaar ze als bladwijzer: iedereen met de link kan je eSIM zien.",
       "openOrderPage": "Mijn bestelpagina openen",
@@ -725,7 +725,7 @@
       "paymentFailedTitle": "De betaling is niet gelukt",
       "notConfirmedTitle": "We konden je betaling nog niet bevestigen",
       "paymentFailedText": "Je kaart is niet belast. Probeer opnieuw of gebruik een andere betaalmethode.",
-      "notConfirmedText": "Dit kan gebeuren als de bevestiging langer duurt dan normaal. Is er toch aangerekend, neem dan contact op en we lossen het op.",
+      "notConfirmedText": "Dit kan gebeuren als de bevestiging langer duurt dan normaal. Is er toch geld afgeschreven, neem dan contact op en we lossen het op.",
       "missingSession": "Betaalsessie ontbreekt.",
       "somethingWrong": "Er ging iets mis.",
       "backToPlans": "Terug naar pakketten",
@@ -772,14 +772,14 @@
     "keepPrivate": "Houd deze pagina privé: iedereen met deze link of QR-code kan je eSIM installeren, en dat kan maar één keer. Bewaar ze als bladwijzer.",
     "failedTitle": "Je eSIM heeft iets meer tijd nodig",
     "settingUpTitle": "We maken je eSIM klaar",
-    "failedText": "Je betaling is gelukt, maar de eSIM kon niet automatisch worden aangemaakt. Ons team is verwittigd, werkt het af en contacteert je indien nodig op {email}.",
+    "failedText": "Je betaling is gelukt, maar de eSIM kon niet automatisch worden aangemaakt. Ons team is op de hoogte, werkt het af en neemt indien nodig contact met je op via {email}.",
     "settingUpText": "Je betaling is gelukt. Dit duurt meestal minder dan een minuut: ververs de pagina zo meteen.",
     "qrWillAppear": "Je QR-code verschijnt hier zodra hij klaar is, dus bewaar deze pagina.",
     "yourEmail": "je e-mailadres",
     "questions": "Vragen?",
     "getHelp": "Hulp krijgen",
     "sim": {
-      "awaitingTitle": "Je simkaart is onderweg",
+      "awaitingTitle": "Bestelling ontvangen",
       "shippedTitle": "Je simkaart is op de post",
       "deliveredTitle": "Je simkaart is geleverd",
       "awaitingText": "We maken je simkaart klaar. Ze wordt vanuit België verzonden en komt meestal binnen 3–5 werkdagen na verzending aan. We mailen je zodra ze op de post is.",
@@ -801,21 +801,21 @@
     },
     "topup": {
       "readyTitle": "Je pakket staat op je simkaart",
-      "readyText": "{plan} is toegevoegd aan je simkaart eindigend op {ending}. Je hoeft niets te installeren: het pakket start bij de eerste verbinding in een gedekt land {window}. Zet dataroaming aan voor deze simkaart.",
+      "readyText": "{plan} is toegevoegd aan je simkaart eindigend op {ending}. Je hoeft niets te installeren: het pakket start bij de eerste verbinding in een gedekt land, {window}. Zet dataroaming aan voor deze simkaart.",
       "failedTitle": "Je pakket heeft iets meer tijd nodig",
       "addingTitle": "Pakket toevoegen aan simkaart eindigend op {ending}",
-      "failedText": "Je betaling is gelukt, maar het pakket kon niet automatisch worden toegevoegd. Ons team is verwittigd, werkt het af en contacteert je indien nodig op {email}.",
+      "failedText": "Je betaling is gelukt, maar het pakket kon niet automatisch worden toegevoegd. Ons team is op de hoogte, werkt het af en neemt indien nodig contact met je op via {email}.",
       "addingText": "Je betaling is gelukt. Dit duurt meestal minder dan een minuut: ververs de pagina zo meteen."
     },
     "coverageTitle": "Waar dit pakket werkt",
     "coverageText": "Je data werkt alleen in deze landen. Daarbuiten heb je geen internet, ook al toont je telefoon signaal.",
-    "coverageTextSingle": "Je data werkt alleen in {country}. Elders heb je geen internet, ook al toont je telefoon signaal.",
+    "coverageTextSingle": "Je data werkt alleen in dit land of gebied: {country}. Elders heb je geen internet, ook al toont je telefoon signaal.",
     "noInternetTitle": "Geen internet?",
-    "noInternet1": "Zet de eSIM-lijn aan: Instellingen → Mobiele data → selecteer deze eSIM.",
+    "noInternet1": "Zet de eSIM-lijn aan: Instellingen → Mobiel netwerk → selecteer deze eSIM.",
     "noInternet2": "Kies deze eSIM voor mobiele data en zet Dataroaming aan voor die lijn.",
     "noInternet3": "Controleer of je in een van de landen hierboven bent.",
-    "noInternet4": "Herstart je telefoon en wacht een minuut. Werkt het nog niet, contacteer ons met je bestelnummer.",
-    "keepEsim": "Verwijder de eSIM niet van je telefoon, ook niet als ze niet werkt: ze kan niet opnieuw worden geïnstalleerd. Contacteer ons eerst.",
+    "noInternet4": "Herstart je telefoon en wacht een minuut. Werkt het nog niet, neem dan contact met ons op en vermeld je bestelnummer.",
+    "keepEsim": "Verwijder de eSIM niet van je telefoon, ook niet als hij niet werkt: hij kan niet opnieuw worden geïnstalleerd. Neem eerst contact met ons op.",
     "reportIntro": "Nog steeds geen internet?",
     "reportLink": "Meld een probleem via je account"
   },
@@ -1061,7 +1061,7 @@
   "recharge": {
     "coverage": {
       "generic": "Vóór je betaalt: een pakket werkt alleen in de gedekte landen. Controleer of het land waar je deze simkaart gebruikt erbij zit.",
-      "warning": "Let op: dit pakket lijkt {country} niet te dekken, het land waarvoor deze simkaart is gekocht. Ben je in {country}, kies dan een pakket dat het dekt, anders werkt de data daar niet."
+      "warning": "Let op: dit pakket lijkt {country} niet te dekken, het land waarvoor deze simkaart is gekocht. Ben je daar, kies dan een pakket dat dit land wel dekt, anders werkt de data niet."
     },
     "how": {
       "title": "Je eSIM opladen",
@@ -1091,7 +1091,7 @@
     "send": "Naar ons team sturen",
     "sending": "Verzenden…",
     "cancel": "Annuleren",
-    "sent": "Bedankt. Ons team is verwittigd en antwoordt hier en per e-mail.",
+    "sent": "Bedankt. Ons team is op de hoogte en antwoordt hier en per e-mail.",
     "yourRequests": "Je meldingen",
     "status": {
       "open": "Wacht op ons",

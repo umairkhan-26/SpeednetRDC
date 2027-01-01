@@ -395,7 +395,7 @@
       "dataQ": "How do I add more data?",
       "dataA": "Pick any plan on our site and choose “Add to my SIM”, then enter the number printed on your SIM card — or pick it from My SIMs when signed in.",
       "startQ": "When does a plan start?",
-      "startA": "The first time your phone connects in a country the plan covers {window}.",
+      "startA": "The first time your phone connects in a country the plan covers, {window}.",
       "twoQ": "What if I have two plans for the same country?",
       "twoA": "Plans stack: each keeps its own data and expiry. {priority}",
       "returnsQ": "Can I return the SIM card?",
@@ -753,7 +753,7 @@
       "pay": "Continue to secure payment · {total}",
       "errorPaused": "eSIM orders are temporarily unavailable. We'll be back soon — please try again later.",
       "errorDetails": "Enter your full name, a valid email address and your phone number.",
-      "errorPlan": "Unknown plan",
+      "errorPlan": "This plan is no longer available. Please choose another one.",
       "errorConsent": "Please tick the box to confirm immediate delivery of your eSIM.",
       "errorGeneric": "Could not start checkout. Please try again.",
       "consentTopUp": "Deliver my data plan right after payment. I understand that once it is delivered, the usual 14-day right to cancel no longer applies. I can still get a refund in the cases listed in the <refunds>Refund Policy</refunds>.",
@@ -855,7 +855,7 @@
     "questions": "Questions?",
     "getHelp": "Get help",
     "sim": {
-      "awaitingTitle": "Your SIM is on its way",
+      "awaitingTitle": "Order received",
       "shippedTitle": "Your SIM is in the post",
       "deliveredTitle": "Your SIM has been delivered",
       "awaitingText": "We’re preparing your SIM card. It ships from Belgium and usually arrives within 3–5 working days of posting. We’ll email you when it’s posted.",
@@ -877,7 +877,7 @@
     },
     "topup": {
       "readyTitle": "Your plan is on your SIM",
-      "readyText": "{plan} has been added to your SIM ending {ending}. There’s nothing to install: the plan starts the first time your phone connects in a country it covers {window}. Make sure data roaming is on for this SIM.",
+      "readyText": "{plan} has been added to your SIM ending {ending}. There’s nothing to install: the plan starts the first time your phone connects in a country it covers, {window}. Make sure data roaming is on for this SIM.",
       "failedTitle": "Your plan needs a little more time",
       "addingTitle": "Adding your plan to SIM ending {ending}",
       "failedText": "Your payment went through, but we hit a snag adding the plan automatically. It’s been flagged for our team, who will finish it and contact you at {email} if needed.",
@@ -885,7 +885,7 @@
     },
     "coverageTitle": "Where this plan works",
     "coverageText": "Your data only works in these countries. Outside them you will have no internet, even if your phone shows a signal.",
-    "coverageTextSingle": "Your data only works in {country}. Anywhere else you will have no internet, even if your phone shows a signal.",
+    "coverageTextSingle": "Your data only works in this country or territory: {country}. Anywhere else you will have no internet, even if your phone shows a signal.",
     "noInternetTitle": "No internet?",
     "noInternet1": "Turn the eSIM line on: Settings → Mobile data (Cellular) → select this eSIM.",
     "noInternet2": "Choose this eSIM for mobile data and turn on Data roaming for that line.",
@@ -1137,7 +1137,7 @@
   "recharge": {
     "coverage": {
       "generic": "Before you pay: a plan only works in the countries it covers. Make sure it covers the country where you are using this SIM.",
-      "warning": "Warning: this plan does not seem to cover {country}, the country this SIM was bought for. If you are in {country}, choose a plan that covers it, otherwise the data will not work there."
+      "warning": "Warning: this plan does not seem to cover {country}, the country this SIM was bought for. If you are there, choose a plan that covers it, otherwise the data will not work."
     },
     "how": {
       "title": "How to recharge your eSIM",

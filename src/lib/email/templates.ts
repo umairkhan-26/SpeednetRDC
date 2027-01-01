@@ -138,7 +138,7 @@ export function orderReadyEmail(opts: {
         title: "Where this plan works",
         text:
           covered.length === 1
-            ? `Your data only works in ${covered[0]}. Anywhere else you will have no internet, even if your phone shows a signal.`
+            ? `Your data only works in this country or territory: ${covered[0]}. Anywhere else you will have no internet, even if your phone shows a signal.`
             : `Your data only works in these ${covered.length} places: ${covered.join(", ")}. Anywhere else you will have no internet, even if your phone shows a signal.`,
       }
     : undefined;
@@ -255,11 +255,11 @@ export function simOnItsWayEmail(opts: {
   returnsText: string;
 }): EmailContent {
   const intro = `Hi ${opts.customerName}, thanks for your order ORD-${opts.orderNumber}. Your SpeedNetRDC SIM card is being prepared and ships from ${opts.shipsFrom}.`;
-  const when = `It usually arrives within ${opts.deliveryEstimate} of posting. We'll email you again when it's on its way.`;
+  const when = `It usually arrives within ${opts.deliveryEstimate} of posting. We'll email you again when it has been posted.`;
   const next = "It comes with 1 GB of international data. When it arrives: insert it in any unlocked phone and turn on data roaming. Need more data later? Buy a plan on our site and choose “Add to my SIM”.";
   return {
-    subject: `Your SIM is on its way — order ORD-${opts.orderNumber}`,
-    html: layout({ heading: "Your SIM is on its way", paragraphs: [intro, when, next], sections: rewardsSections(opts.rewards), button: { label: "View my order", url: opts.orderUrl }, footnote: opts.returnsText }),
+    subject: `We're preparing your SIM card — order ORD-${opts.orderNumber}`,
+    html: layout({ heading: "We're preparing your SIM card", paragraphs: [intro, when, next], sections: rewardsSections(opts.rewards), button: { label: "View my order", url: opts.orderUrl }, footnote: opts.returnsText }),
     text: plain([intro, when, next, `Your order: ${opts.orderUrl}`, rewardsPlain(opts.rewards), opts.returnsText]),
   };
 }
@@ -292,7 +292,7 @@ export function topUpReadyEmail(opts: {
   withdrawalConsentAt?: string | null;
 }): EmailContent {
   const intro = `Hi ${opts.customerName}, your ${opts.planName} plan (order ORD-${opts.orderNumber}) has been added to your SIM ending ${opts.simEnding}.`;
-  const how = `There's nothing to install: the plan starts the first time your phone connects in a country it covers ${opts.startWindowText}. Make sure data roaming is on for this SIM.`;
+  const how = `There's nothing to install: the plan starts the first time your phone connects in a country it covers, ${opts.startWindowText}. Make sure data roaming is on for this SIM.`;
   const consent = opts.withdrawalConsentAt
     ? "At checkout you asked for your plan to be delivered immediately and acknowledged that you lose your 14-day right of withdrawal once it has been delivered."
     : undefined;

@@ -281,7 +281,7 @@
     "dataLeft": "{left} von {total} übrig",
     "expires": "Läuft ab am {date}",
     "buyMore": "Mehr Daten kaufen",
-    "checkedAt": "Geprüft um {time}",
+    "checkedAt": "Zuletzt geprüft: {time}",
     "viewOrder": "Bestellung ansehen",
     "recharge": "Aufladen",
     "emptyOtherEmail": "Mit einer anderen E-Mail-Adresse bestellt? Melden Sie sich ab und fordern Sie einen Anmeldelink für diese Adresse an."
@@ -395,7 +395,7 @@
       "dataQ": "Wie buche ich mehr Daten?",
       "dataA": "Wählen Sie einen Tarif, dann „Zu meiner SIM hinzufügen“ und geben Sie die Nummer auf Ihrer SIM ein – oder wählen Sie sie angemeldet unter „Meine SIM-Karten“.",
       "startQ": "Wann beginnt ein Tarif?",
-      "startA": "Wenn sich Ihr Handy zum ersten Mal in einem abgedeckten Land verbindet {window}.",
+      "startA": "Wenn sich Ihr Handy zum ersten Mal in einem abgedeckten Land verbindet, {window}.",
       "twoQ": "Was, wenn ich zwei Tarife für dasselbe Land habe?",
       "twoA": "Tarife werden addiert: Jeder behält eigenes Volumen und Ablaufdatum. {priority}",
       "returnsQ": "Kann ich die SIM-Karte zurückgeben?",
@@ -753,7 +753,7 @@
       "pay": "Weiter zur sicheren Zahlung · {total}",
       "errorPaused": "eSIM-Bestellungen sind vorübergehend nicht möglich. Wir sind bald zurück – bitte versuchen Sie es später.",
       "errorDetails": "Geben Sie Ihren vollständigen Namen, eine gültige E-Mail-Adresse und Ihre Telefonnummer ein.",
-      "errorPlan": "Unbekannter Tarif",
+      "errorPlan": "Dieser Tarif ist nicht mehr verfügbar. Bitte wählen Sie einen anderen.",
       "errorConsent": "Bitte bestätigen Sie die sofortige Lieferung Ihrer eSIM per Häkchen.",
       "errorGeneric": "Der Bezahlvorgang konnte nicht gestartet werden. Bitte erneut versuchen.",
       "consentTopUp": "Liefern Sie meinen Datentarif sofort nach der Zahlung. Mir ist bewusst, dass nach der Lieferung das übliche 14-tägige Widerrufsrecht erlischt. In den Fällen der <refunds>Erstattungsrichtlinie</refunds> kann ich weiterhin eine Erstattung erhalten.",
@@ -855,7 +855,7 @@
     "questions": "Fragen?",
     "getHelp": "Hilfe erhalten",
     "sim": {
-      "awaitingTitle": "Ihre SIM ist unterwegs",
+      "awaitingTitle": "Bestellung eingegangen",
       "shippedTitle": "Ihre SIM ist in der Post",
       "deliveredTitle": "Ihre SIM wurde zugestellt",
       "awaitingText": "Wir bereiten Ihre SIM-Karte vor. Sie wird aus Belgien versendet und kommt meist 3–5 Werktage nach Versand an. Wir informieren Sie per E-Mail.",
@@ -873,11 +873,11 @@
       "step2": "Ihre internationalen Daten sind bereits auf der Karte. Später mehr nötig? Wählen Sie einen Tarif und „Zu meiner SIM hinzufügen“.",
       "step3": "Aktivieren Sie das Datenroaming für diese SIM. Ihr Tarif startet bei der ersten Verbindung in einem abgedeckten Land.",
       "keep": "Sie bleibt Ihnen: Buchen Sie auf Reisen Daten nach. Eine SIM, die {period} ungenutzt bleibt, wird deaktiviert.",
-      "productName": "SpeedNetRDC SIM-Karte"
+      "productName": "SpeedNetRDC-SIM-Karte"
     },
     "topup": {
       "readyTitle": "Ihr Tarif ist auf Ihrer SIM",
-      "readyText": "{plan} wurde auf Ihre SIM mit Endziffern {ending} gebucht. Nichts zu installieren: Der Tarif startet bei der ersten Verbindung in einem abgedeckten Land {window}. Datenroaming für diese SIM aktivieren.",
+      "readyText": "{plan} wurde auf Ihre SIM mit Endziffern {ending} gebucht. Nichts zu installieren: Der Tarif startet bei der ersten Verbindung in einem abgedeckten Land, {window}. Aktivieren Sie Datenroaming für diese SIM.",
       "failedTitle": "Ihr Tarif braucht etwas länger",
       "addingTitle": "Tarif wird auf SIM {ending} gebucht",
       "failedText": "Ihre Zahlung war erfolgreich, aber der Tarif konnte nicht automatisch gebucht werden. Unser Team kümmert sich darum und meldet sich bei Bedarf unter {email}.",
@@ -885,9 +885,9 @@
     },
     "coverageTitle": "Wo dieser Tarif funktioniert",
     "coverageText": "Ihre Daten funktionieren nur in diesen Ländern. Außerhalb haben Sie kein Internet, auch wenn Ihr Handy Empfang anzeigt.",
-    "coverageTextSingle": "Ihre Daten funktionieren nur in {country}. Anderswo haben Sie kein Internet, auch wenn Empfang angezeigt wird.",
+    "coverageTextSingle": "Ihre Daten funktionieren nur in diesem Land oder Gebiet: {country}. Anderswo haben Sie kein Internet, auch wenn Empfang angezeigt wird.",
     "noInternetTitle": "Kein Internet?",
-    "noInternet1": "eSIM-Leitung einschalten: Einstellungen → Mobile Daten → diese eSIM auswählen.",
+    "noInternet1": "eSIM-Leitung einschalten: Einstellungen → Mobilfunk → diese eSIM auswählen.",
     "noInternet2": "Wählen Sie diese eSIM für mobile Daten und aktivieren Sie Datenroaming für diese Leitung.",
     "noInternet3": "Prüfen Sie, ob Sie in einem der oben genannten Länder sind.",
     "noInternet4": "Starten Sie das Handy neu und warten Sie eine Minute. Falls es weiter nicht geht, kontaktieren Sie uns mit Ihrer Bestellnummer.",
@@ -1137,7 +1137,7 @@
   "recharge": {
     "coverage": {
       "generic": "Vor der Zahlung: Ein Tarif funktioniert nur in den abgedeckten Ländern. Prüfen Sie, ob Ihr Nutzungsland dabei ist.",
-      "warning": "Achtung: Dieser Tarif deckt {country} offenbar nicht ab, das Land, für das diese SIM gekauft wurde. Wenn Sie in {country} sind, wählen Sie einen passenden Tarif, sonst funktionieren die Daten dort nicht."
+      "warning": "Achtung: Dieser Tarif deckt {country} offenbar nicht ab, das Land, für das diese SIM gekauft wurde. Wenn Sie sich dort befinden, wählen Sie einen passenden Tarif, sonst funktionieren die Daten nicht."
     },
     "how": {
       "title": "So laden Sie Ihre eSIM auf",
@@ -1261,7 +1261,7 @@
   },
   "rewards": {
     "banner": {
-      "text": "Eine Einladung von Freunden: 10 % Rabatt auf deine erste Datentarif-Bestellung ab 10 €. Nicht für alle Tarife.",
+      "text": "Eine Einladung von Freunden: 10 % Rabatt auf Ihre erste Datentarif-Bestellung ab 10 €. Nicht für alle Tarife.",
       "close": "Schließen"
     },
     "invite": {
@@ -1275,17 +1275,17 @@
       "balance": "{coins} Coins",
       "pending": "{coins} weitere Coins sind unterwegs.",
       "nextArrival": "Die nächsten kommen am {date}.",
-      "expires": "Ein Teil deiner Coins verfällt am {date}.",
+      "expires": "Ein Teil Ihrer Coins verfällt am {date}.",
       "how": "100 Coins = 1 €. Sie erhalten 5 % Ihrer Zahlung, sofort einlösbar, {months} Monate lang gültig. Bestellungen mit Aktionscode oder Einladungsrabatt bringen keine.",
       "earned": "Mit dieser Bestellung haben Sie {coins} Coins ({value}) erhalten. Sie können sie sofort einlösen.",
       "inviteTitle": "Freunde einladen",
       "inviteText": "Die eingeladene Person erhält {percent} % Rabatt auf die erste Datentarif-Bestellung ab 10 € (nicht für alle Tarife). Sie erhalten {coins} Coins ({value})."
     },
     "checkout": {
-      "useCoins": "{coins} Coins einlösen (−{value}). Du hast {balance}.",
+      "useCoins": "{coins} Coins einlösen (−{value}). Sie haben {balance}.",
       "coinsLine": "Coins",
-      "signIn": "Melde dich mit deiner E-Mail an, um deine Coins zu nutzen",
-      "friendApplied": "Dein Einladungsrabatt von {percent} % ist angewendet.",
+      "signIn": "Melden Sie sich mit Ihrer E-Mail an, um Ihre Coins zu nutzen",
+      "friendApplied": "Ihr Einladungsrabatt von {percent} % ist angewendet.",
       "friendCustomer": "Der Einladungsrabatt gilt nur für die erste Bestellung und nicht mit dem eigenen Link.",
       "friendOrder": "Der Einladungsrabatt gilt für diese Bestellung nicht. Er braucht mindestens 10 € und gilt nicht für alle Tarife."
     },
@@ -1311,7 +1311,7 @@
   },
   "offers": {
     "signup": {
-      "label": "Schickt mir Angebote und Rabatte per E-Mail.",
+      "label": "Schicken Sie mir Angebote und Rabatte per E-Mail.",
       "email": "Ihre E-Mail-Adresse",
       "button": "Anmelden",
       "done": "Bitte prüfen Sie Ihr Postfach: Falls diese Adresse noch nicht angemeldet ist, haben wir einen Bestätigungslink geschickt.",

@@ -142,10 +142,10 @@
       "or": "oppure",
       "continueGoogle": "Continua con Google",
       "continueApple": "Continua con Apple",
-      "failed": "Non è stato possibile accedere con {provider}. Riprova o usa il link via email.",
+      "failed": "Non è stato possibile accedere con {provider}. Riprova o usa il link via e-mail.",
       "linkTitle": "Ancora un passaggio",
-      "linkRelayBody": "La tua email Apple è nascosta e non abbiamo trovato ordini associati. Se hai già ordinato da noi, inserisci l'email che hai usato. Ti invieremo un link di accesso e, da quel momento, Apple aprirà quell'account.",
-      "linkConfirmBody": "Per proteggere i tuoi ordini, conferma la tua email una volta: le invieremo un link di accesso. Poi {provider} ti farà accedere direttamente.",
+      "linkRelayBody": "La tua e-mail Apple è nascosta e non abbiamo trovato ordini associati. Se hai già ordinato da noi, inserisci l'e-mail che hai usato. Ti invieremo un link di accesso e, da quel momento, Apple aprirà quell'account.",
+      "linkConfirmBody": "Per proteggere i tuoi ordini, conferma la tua e-mail una volta: le invieremo un link di accesso. Poi {provider} ti farà accedere direttamente.",
       "linkSubmit": "Inviami un link di accesso",
       "linkSentBody": "Se l'indirizzo può essere usato, gli abbiamo inviato un link di accesso. Aprilo in questo stesso browser entro 15 minuti per completare.",
       "continueWithout": "Sono nuovo: continua con questo account Apple",
@@ -186,10 +186,10 @@
     "emptyBody": "Gli ordini compaiono qui dopo il pagamento.",
     "emptyCta": "Sfoglia i piani eSIM",
     "orderNumber": "Ordine ORD-{id}",
-    "bought": "Acquistato il {date}",
+    "bought": "Acquistata il {date}",
     "statusReady": "Pronta da installare",
     "statusPreparing": "In preparazione",
-    "statusRefunded": "Rimborsato",
+    "statusRefunded": "Rimborsata",
     "viewEsim": "Vedi eSIM e codice QR",
     "preparingNote": "Ti scriveremo appena è pronta.",
     "help": "Manca un ordine? È registrato con l’e-mail usata per l’acquisto. Serve aiuto?",
@@ -205,10 +205,10 @@
     "dataLeft": "{left} rimanenti su {total}",
     "expires": "Scade il {date}",
     "buyMore": "Acquista altri dati",
-    "checkedAt": "Controllato alle {time}",
+    "checkedAt": "Ultimo controllo: {time}",
     "viewOrder": "Vedi ordine",
     "recharge": "Ricarica",
-    "emptyOtherEmail": "Hai ordinato con un'altra email? Esci e richiedi un link di accesso per quell'indirizzo."
+    "emptyOtherEmail": "Hai ordinato con un'altra e-mail? Esci e richiedi un link di accesso per quell'indirizzo."
   },
   "homePhysicalSim": {
     "eyebrow": "SIM fisica · Disponibile ora",
@@ -319,7 +319,7 @@
       "dataQ": "Come aggiungo altri dati?",
       "dataA": "Scegli un piano sul sito, seleziona “Aggiungi alla mia SIM” e inserisci il numero stampato sulla SIM, oppure sceglila in “Le mie SIM” dopo l’accesso.",
       "startQ": "Quando inizia un piano?",
-      "startA": "La prima volta che il telefono si connette in un paese coperto dal piano {window}.",
+      "startA": "La prima volta che il telefono si connette in un paese coperto dal piano, {window}.",
       "twoQ": "E se ho due piani per lo stesso paese?",
       "twoA": "I piani si sommano: ognuno mantiene i propri dati e la propria scadenza. {priority}",
       "returnsQ": "Posso restituire la SIM?",
@@ -364,7 +364,7 @@
     "cart": "Il tuo carrello",
     "reviews": "Recensioni dei clienti",
     "review": "Scrivi una recensione",
-    "unsubscribe": "Email di recensione",
+    "unsubscribe": "E-mail di recensione",
     "offers": "Offerte via e-mail"
   },
   "format": {
@@ -677,7 +677,7 @@
       "pay": "Vai al pagamento sicuro · {total}",
       "errorPaused": "Gli ordini eSIM sono temporaneamente sospesi. Torneremo presto: riprova più tardi.",
       "errorDetails": "Inserisci nome e cognome, un indirizzo e-mail valido e il tuo numero di telefono.",
-      "errorPlan": "Piano sconosciuto",
+      "errorPlan": "Questo piano non è più disponibile. Scegline un altro.",
       "errorConsent": "Spunta la casella per confermare la consegna immediata dell’eSIM.",
       "errorGeneric": "Impossibile avviare il pagamento. Riprova.",
       "consentTopUp": "Consegnate il mio piano dati subito dopo il pagamento. Comprendo che, una volta consegnato, il consueto diritto di recesso di 14 giorni non si applica più. Posso comunque ottenere un rimborso nei casi previsti dalla <refunds>Politica di rimborso</refunds>.",
@@ -730,11 +730,11 @@
       "somethingWrong": "Qualcosa è andato storto.",
       "backToPlans": "Torna ai piani",
       "cartTitle": "Pagamento ricevuto: le tue {count} eSIM",
-      "cartText": "Ogni eSIM ha la propria pagina con il codice QR e ti inviamo via email un link per ciascuna. Condividi un link solo con la persona che installerà quella eSIM.",
+      "cartText": "Ogni eSIM ha la propria pagina con il codice QR e ti inviamo via e-mail un link per ciascuna. Condividi un link solo con la persona che installerà quella eSIM.",
       "esimNumber": "eSIM {number} · Ordine ORD-{id}",
       "esimReady": "Pronta da installare",
       "esimPreparing": "In preparazione…",
-      "esimDelayed": "Serve un po' più di tempo: ti avvisiamo via email",
+      "esimDelayed": "Serve un po' più di tempo: ti avvisiamo via e-mail",
       "openEsim": "Apri questa eSIM"
     },
     "cartStep": {
@@ -779,7 +779,7 @@
     "questions": "Domande?",
     "getHelp": "Ottieni aiuto",
     "sim": {
-      "awaitingTitle": "La tua SIM è in arrivo",
+      "awaitingTitle": "Ordine ricevuto",
       "shippedTitle": "La tua SIM è stata spedita",
       "deliveredTitle": "La tua SIM è stata consegnata",
       "awaitingText": "Stiamo preparando la tua SIM. Parte dal Belgio e arriva di solito entro 3–5 giorni lavorativi dalla spedizione. Ti scriveremo quando sarà spedita.",
@@ -801,7 +801,7 @@
     },
     "topup": {
       "readyTitle": "Il piano è sulla tua SIM",
-      "readyText": "{plan} è stato aggiunto alla SIM che termina con {ending}. Non c’è nulla da installare: il piano inizia alla prima connessione in un paese coperto {window}. Verifica che il roaming dati sia attivo.",
+      "readyText": "{plan} è stato aggiunto alla SIM che termina con {ending}. Non c’è nulla da installare: il piano inizia alla prima connessione in un paese coperto, {window}. Verifica che il roaming dati sia attivo.",
       "failedTitle": "Il piano richiede ancora un po’ di tempo",
       "addingTitle": "Aggiunta del piano alla SIM {ending}",
       "failedText": "Il pagamento è andato a buon fine, ma l’aggiunta automatica del piano non è riuscita. Il team la completerà e, se serve, ti contatterà a {email}.",
@@ -809,9 +809,9 @@
     },
     "coverageTitle": "Dove funziona questo piano",
     "coverageText": "I dati funzionano solo in questi paesi. Altrove non avrai internet, anche se il telefono mostra segnale.",
-    "coverageTextSingle": "I dati funzionano solo in {country}. Altrove non avrai internet, anche se il telefono mostra segnale.",
+    "coverageTextSingle": "I dati funzionano solo in questo paese o territorio: {country}. Altrove non avrai internet, anche se il telefono mostra segnale.",
     "noInternetTitle": "Niente internet?",
-    "noInternet1": "Attiva la linea eSIM: Impostazioni → Dati cellulare → seleziona questa eSIM.",
+    "noInternet1": "Attiva la linea eSIM: Impostazioni → Cellulare → seleziona questa eSIM.",
     "noInternet2": "Scegli questa eSIM per i dati mobili e attiva il Roaming dati per la linea.",
     "noInternet3": "Controlla di trovarti in uno dei paesi elencati sopra.",
     "noInternet4": "Riavvia il telefono e attendi un minuto. Se ancora non funziona, contattaci con il numero d’ordine.",
@@ -1061,7 +1061,7 @@
   "recharge": {
     "coverage": {
       "generic": "Prima di pagare: un piano funziona solo nei paesi coperti. Verifica che includa il paese in cui usi questa SIM.",
-      "warning": "Attenzione: questo piano non sembra coprire {country}, il paese per cui è stata acquistata la SIM. Se sei in {country}, scegli un piano che lo copra, altrimenti i dati non funzioneranno."
+      "warning": "Attenzione: questo piano non sembra coprire {country}, il paese per cui è stata acquistata la SIM. Se ti trovi lì, scegli un piano che lo copra, altrimenti i dati non funzioneranno."
     },
     "how": {
       "title": "Come ricaricare la tua eSIM",
@@ -1144,7 +1144,7 @@
     "empty": "Ancora nessuna recensione.",
     "simCard": "Scheda SIM",
     "rulesTitle": "Come funzionano le recensioni",
-    "rule1": "Solo i clienti che hanno pagato un ordine possono scrivere una recensione, una per ordine, tramite il link privato nella nostra email o nella pagina dell’ordine.",
+    "rule1": "Solo i clienti che hanno pagato un ordine possono scrivere una recensione, una per ordine, tramite il link privato nella nostra e-mail o nella pagina dell’ordine.",
     "rule2": "Non paghiamo né premiamo nessuno per una recensione.",
     "rule3": "Controlliamo ogni recensione prima di mostrarla. Pubblichiamo voti positivi e negativi e non modifichiamo mai ciò che hai scritto.",
     "rule4": "Non pubblichiamo recensioni con insulti o linguaggio d’odio, dati personali (come numeri di telefono, indirizzi o numeri SIM), pubblicità o spam, né testi che non riguardano il nostro servizio.",
@@ -1176,10 +1176,10 @@
       "button": "Scrivi una recensione"
     },
     "stop": {
-      "title": "Email di recensione",
+      "title": "E-mail di recensione",
       "text": "Non inviare più richieste di recensione a {email}?",
-      "button": "Interrompi queste email",
-      "done": "Fatto. Non ti chiederemo più recensioni via email.",
+      "button": "Interrompi queste e-mail",
+      "done": "Fatto. Non ti chiederemo più recensioni via e-mail.",
       "error": "Non ha funzionato. Riprova."
     }
   },
@@ -1195,7 +1195,7 @@
       "shareText": "Prendi la tua eSIM da viaggio su SpeedNetRDC con il mio invito:"
     },
     "card": {
-      "title": "Monete SpeedNet",
+      "title": "SpeedNet Coins",
       "balance": "{coins} monete",
       "pending": "Altre {coins} monete in arrivo.",
       "nextArrival": "Le prossime arrivano il {date}.",
@@ -1208,7 +1208,7 @@
     "checkout": {
       "useCoins": "Usa {coins} monete (−{value}). Ne hai {balance}.",
       "coinsLine": "Monete",
-      "signIn": "Accedi con la tua email per usare le monete",
+      "signIn": "Accedi con la tua e-mail per usare le monete",
       "friendApplied": "Lo sconto del {percent}% del tuo amico è applicato.",
       "friendCustomer": "Lo sconto invito vale solo per il primo ordine, e non con il proprio link.",
       "friendOrder": "Lo sconto invito non si applica a questo ordine. Servono almeno 10 € e non vale su tutti i piani."
@@ -1228,8 +1228,8 @@
       "won": "Hai vinto {coins} SpeedNet Coins: {value} di sconto sul prossimo ordine. Usali subito."
     },
     "stop": {
-      "title": "Email sui Coins",
-      "text": "Interrompere le email sui tuoi Coins a {email}?",
+      "title": "E-mail sui Coins",
+      "text": "Interrompere le e-mail sui tuoi Coins a {email}?",
       "done": "Fatto. Non ti scriveremo più sui tuoi Coins."
     }
   },

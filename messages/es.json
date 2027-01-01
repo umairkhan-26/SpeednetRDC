@@ -205,7 +205,7 @@
     "dataLeft": "Quedan {left} de {total}",
     "expires": "Caduca el {date}",
     "buyMore": "Comprar más datos",
-    "checkedAt": "Comprobado {time}",
+    "checkedAt": "Última comprobación: {time}",
     "viewOrder": "Ver pedido",
     "recharge": "Recargar",
     "emptyOtherEmail": "¿Compraste con otro correo? Cierra sesión y pide un enlace de acceso para esa dirección."
@@ -319,7 +319,7 @@
       "dataQ": "¿Cómo añado más datos?",
       "dataA": "Elige cualquier plan en nuestra web y selecciona «Añadir a mi SIM»; después introduce el número impreso en tu tarjeta SIM, o elígela en Mis SIM con la sesión iniciada.",
       "startQ": "¿Cuándo empieza un plan?",
-      "startA": "La primera vez que tu móvil se conecta en un país que cubre el plan {window}.",
+      "startA": "La primera vez que tu móvil se conecta en un país que cubre el plan, {window}.",
       "twoQ": "¿Y si tengo dos planes para el mismo país?",
       "twoA": "Los planes se acumulan: cada uno conserva sus datos y su caducidad. {priority}",
       "returnsQ": "¿Puedo devolver la tarjeta SIM?",
@@ -779,7 +779,7 @@
     "questions": "¿Tienes dudas?",
     "getHelp": "Obtener ayuda",
     "sim": {
-      "awaitingTitle": "Tu SIM está en camino",
+      "awaitingTitle": "Pedido recibido",
       "shippedTitle": "Tu SIM ya está en el correo",
       "deliveredTitle": "Tu SIM ha sido entregada",
       "awaitingText": "Estamos preparando tu tarjeta SIM. Sale desde Bélgica y suele llegar entre 3 y 5 días hábiles después del envío. Te escribiremos cuando la enviemos.",
@@ -801,7 +801,7 @@
     },
     "topup": {
       "readyTitle": "Tu plan ya está en tu SIM",
-      "readyText": "{plan} se ha añadido a tu SIM terminada en {ending}. No hay nada que instalar: el plan empieza la primera vez que tu teléfono se conecte en un país incluido {window}. Asegúrate de tener activada la itinerancia de datos para esta SIM.",
+      "readyText": "{plan} se ha añadido a tu SIM terminada en {ending}. No hay nada que instalar: el plan empieza la primera vez que tu teléfono se conecte en un país incluido, {window}. Asegúrate de tener activada la itinerancia de datos para esta SIM.",
       "failedTitle": "Tu plan necesita un poco más de tiempo",
       "addingTitle": "Añadiendo tu plan a la SIM terminada en {ending}",
       "failedText": "Tu pago se ha realizado, pero hubo un problema al añadir el plan automáticamente. Nuestro equipo ya está avisado: lo terminará y te contactará en {email} si hace falta.",
@@ -809,10 +809,10 @@
     },
     "coverageTitle": "Dónde funciona este plan",
     "coverageText": "Tus datos solo funcionan en estos países. Fuera de ellos no tendrás internet, aunque tu teléfono muestre cobertura.",
-    "coverageTextSingle": "Tus datos solo funcionan en {country}. En cualquier otro lugar no tendrás internet, aunque tu teléfono muestre cobertura.",
+    "coverageTextSingle": "Tus datos solo funcionan en este país o territorio: {country}. En cualquier otro lugar no tendrás internet, aunque tu teléfono muestre cobertura.",
     "noInternetTitle": "¿Sin internet?",
-    "noInternet1": "Activa la línea eSIM: Ajustes → Datos móviles (Celular) → selecciona esta eSIM.",
-    "noInternet2": "Elige esta eSIM para los datos móviles y activa el roaming de datos en esa línea.",
+    "noInternet1": "Activa la línea eSIM: Ajustes → Datos móviles → selecciona esta eSIM.",
+    "noInternet2": "Elige esta eSIM para los datos móviles y activa la itinerancia de datos en esa línea.",
     "noInternet3": "Comprueba que estás en uno de los países de la lista anterior.",
     "noInternet4": "Reinicia el teléfono y espera un minuto. Si sigue sin funcionar, contáctanos con tu número de pedido.",
     "keepEsim": "No elimines la eSIM del teléfono, aunque no funcione: no se puede volver a instalar. Contáctanos primero.",
@@ -1195,7 +1195,7 @@
       "shareText": "Consigue tu eSIM de viaje en SpeedNetRDC con mi invitación:"
     },
     "card": {
-      "title": "Monedas SpeedNet",
+      "title": "SpeedNet Coins",
       "balance": "{coins} monedas",
       "pending": "{coins} monedas más en camino.",
       "nextArrival": "Las próximas llegan el {date}.",

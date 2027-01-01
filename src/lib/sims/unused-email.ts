@@ -54,7 +54,7 @@ const TEXTS: Record<AppLocale, Texts> = {
   fr: {
     subject: "Tout va bien avec votre SIM ?",
     heading: "Tout va bien ?",
-    hello: (n, p) => `Bonjour ${n}, nous avons remarqué que votre ${p} n’a pas encore été utilisé.`,
+    hello: (n, p) => `Bonjour ${n}, nous avons remarqué que votre forfait ${p} n’a pas encore été utilisé.`,
     ask: "Si quelque chose ne fonctionne pas, contactez-nous. Pour une aide prioritaire, écrivez-nous sur WhatsApp.",
     later: "Si vous ne voyagez pas encore, vous n’avez rien à faire. Votre forfait ne fonctionne que dans les pays qu’il couvre.",
     whatsapp: "Aide prioritaire sur WhatsApp",
@@ -98,7 +98,7 @@ const TEXTS: Record<AppLocale, Texts> = {
   es: {
     subject: "¿Va todo bien con tu SIM?",
     heading: "¿Va todo bien?",
-    hello: (n, p) => `Hola ${n}, hemos visto que todavía no has usado tu ${p}.`,
+    hello: (n, p) => `Hola ${n}, hemos visto que todavía no has usado tu plan ${p}.`,
     ask: "Si algo no funciona, contáctanos. Para ayuda prioritaria, escríbenos por WhatsApp.",
     later: "Si todavía no has viajado, no tienes que hacer nada. Tu plan solo funciona en los países que cubre.",
     whatsapp: "Ayuda prioritaria por WhatsApp",
@@ -120,7 +120,7 @@ const TEXTS: Record<AppLocale, Texts> = {
   it: {
     subject: "Va tutto bene con la tua SIM?",
     heading: "Va tutto bene?",
-    hello: (n, p) => `Ciao ${n}, abbiamo notato che non hai ancora usato il tuo ${p}.`,
+    hello: (n, p) => `Ciao ${n}, abbiamo notato che non hai ancora usato il tuo piano ${p}.`,
     ask: "Se qualcosa non funziona, contattaci. Per un aiuto prioritario, scrivici su WhatsApp.",
     later: "Se semplicemente non sei ancora partito, non devi fare nulla. Il tuo piano funziona solo nei paesi coperti.",
     whatsapp: "Aiuto prioritario su WhatsApp",
@@ -137,14 +137,14 @@ const TEXTS: Record<AppLocale, Texts> = {
     guideData: "Quanti dati servono in vacanza?",
     guidePhone: "Verifica che il tuo telefono sia compatibile",
     guideAll: "Vedi tutte le guide",
-    why: (o) => `Ricevi questa email per il tuo ordine ${o} su SpeedNetRDC.`,
+    why: (o) => `Ricevi questa e-mail per il tuo ordine ${o} su SpeedNetRDC.`,
   },
   nl: {
     subject: "Is alles in orde met je simkaart?",
     heading: "Is alles in orde?",
-    hello: (n, p) => `Hallo ${n}, we zagen dat je ${p} nog niet is gebruikt.`,
+    hello: (n, p) => `Hallo ${n}, we zagen dat je pakket ${p} nog niet is gebruikt.`,
     ask: "Werkt er iets niet, neem dan contact met ons op. Voor snelle hulp stuur je ons een WhatsApp-bericht.",
-    later: "Ben je gewoon nog niet op reis, dan hoef je niets te doen. Je bundel werkt alleen in de gedekte landen.",
+    later: "Ben je gewoon nog niet op reis, dan hoef je niets te doen. Je pakket werkt alleen in de gedekte landen.",
     whatsapp: "Snelle hulp via WhatsApp",
     whatsappMessage: (o) => `Hallo SpeedNetRDC, ik heb hulp nodig bij bestelling ${o}.`,
     order: "Mijn bestelling openen",
@@ -164,7 +164,7 @@ const TEXTS: Record<AppLocale, Texts> = {
   pt: {
     subject: "Está tudo bem com o seu SIM?",
     heading: "Está tudo bem?",
-    hello: (n, p) => `Olá ${n}, reparámos que o seu ${p} ainda não foi utilizado.`,
+    hello: (n, p) => `Olá ${n}, reparámos que o seu plano ${p} ainda não foi utilizado.`,
     ask: "Se algo não estiver a funcionar, contacte-nos. Para ajuda prioritária, envie-nos uma mensagem no WhatsApp.",
     later: "Se ainda não viajou, não precisa de fazer nada. O seu plano funciona apenas nos países abrangidos.",
     whatsapp: "Ajuda prioritária no WhatsApp",
@@ -356,9 +356,9 @@ const OUTSIDE: Record<AppLocale, { subject: string; heading: string; body: (name
     how: "Fuori dai paesi coperti non avrai internet con questa SIM. Non è un guasto e non serve sostituirla. I paesi coperti sono elencati nella pagina del tuo ordine.",
   },
   nl: {
-    subject: "Je bundel werkt alleen in de gedekte landen",
-    heading: "Waar je bundel werkt",
-    body: (n, p) => `Hallo ${n}, je simkaart met de bundel ${p} is gezien in een land dat niet onder de bundel valt.`,
+    subject: "Je pakket werkt alleen in de gedekte landen",
+    heading: "Waar je pakket werkt",
+    body: (n, p) => `Hallo ${n}, je simkaart met het pakket ${p} is gezien in een land dat niet onder het pakket valt.`,
     how: "Buiten de gedekte landen heb je er geen internet mee. Dat is geen storing en de simkaart hoeft niet vervangen te worden. De gedekte landen staan op je bestelpagina.",
   },
   pt: {

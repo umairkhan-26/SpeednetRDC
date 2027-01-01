@@ -1,6 +1,7 @@
 import { getAppUrl } from "@/lib/checkout/stripe";
 import { SUPPORT_EMAIL } from "@/lib/contact";
 import { sendEmail } from "@/lib/email/send";
+import { textDirection } from "@/i18n/routing";
 import type { SupportCategory } from "./categories";
 
 // Best-effort emails: a failed email never stops a request or a reply
@@ -36,7 +37,7 @@ const REPLY_COPY: Record<string, { subject: (id: number) => string; intro: (id: 
   fr: { subject: (id) => `SpeedNetRDC a répondu à votre demande (ORD-${id})`, intro: (id) => `Notre équipe a répondu à votre demande concernant la commande ORD-${id} :`, cta: "Ouvrez votre compte pour répondre" },
   es: { subject: (id) => `SpeedNetRDC ha respondido a tu solicitud (ORD-${id})`, intro: (id) => `Nuestro equipo ha respondido a tu solicitud sobre el pedido ORD-${id}:`, cta: "Abre tu cuenta para responder" },
   pt: { subject: (id) => `A SpeedNetRDC respondeu ao seu pedido (ORD-${id})`, intro: (id) => `A nossa equipa respondeu ao seu pedido sobre a encomenda ORD-${id}:`, cta: "Abra a sua conta para responder" },
-  nl: { subject: (id) => `SpeedNetRDC heeft op je melding geantwoord (ORD-${id})`, intro: (id) => `Ons team heeft je vraag over bestelling ORD-${id} beantwoord:`, cta: "Open je account om te antwoorden" },
+  nl: { subject: (id) => `SpeedNetRDC heeft op je melding geantwoord (ORD-${id})`, intro: (id) => `Ons team heeft je melding over bestelling ORD-${id} beantwoord:`, cta: "Open je account om te antwoorden" },
   de: { subject: (id) => `SpeedNetRDC hat auf Ihre Anfrage geantwortet (ORD-${id})`, intro: (id) => `Unser Team hat Ihre Anfrage zur Bestellung ORD-${id} beantwortet:`, cta: "Konto öffnen und antworten" },
   it: { subject: (id) => `SpeedNetRDC ha risposto alla tua richiesta (ORD-${id})`, intro: (id) => `Il nostro team ha risposto alla tua richiesta sull'ordine ORD-${id}:`, cta: "Apri il tuo account per rispondere" },
   ar: { subject: (id) => `ردّت SpeedNetRDC على طلبك (ORD-${id})`, intro: (id) => `ردّ فريقنا على استفسارك بشأن الطلب ORD-${id}:`, cta: "افتح حسابك للرد" },
@@ -54,6 +55,6 @@ export async function notifyCustomerOfReply(input: { ticketId: number; orderId: 
     to: input.to,
     subject: copy.subject(input.orderId),
     text: `${copy.intro(input.orderId)}\n\n${input.reply}\n\n${copy.cta}: ${link}`,
-    html: `<p>${esc(copy.intro(input.orderId))}</p><blockquote style="margin:12px 0;padding:8px 12px;border-left:3px solid #f97316">${esc(input.reply).replace(/\n/g, "<br>")}</blockquote><p><a href="${link}">${esc(copy.cta)}</a></p>`,
+    html: `<div dir="${textDirection(locale)}"><p>${esc(copy.intro(input.orderId))}</p><blockquote style="margin:12px 0;padding:8px 12px;border-inline-start:3px solid #f97316">${esc(input.reply).replace(/\n/g, "<br>")}</blockquote><p><a href="${link}">${esc(copy.cta)}</a></p></div>`,
   });
 }

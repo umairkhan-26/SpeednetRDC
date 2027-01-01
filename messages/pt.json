@@ -205,7 +205,7 @@
     "dataLeft": "Restam {left} de {total}",
     "expires": "Expira a {date}",
     "buyMore": "Comprar mais dados",
-    "checkedAt": "Verificado às {time}",
+    "checkedAt": "Última verificação: {time}",
     "viewOrder": "Ver encomenda",
     "recharge": "Recarregar",
     "emptyOtherEmail": "Encomendou com outro e-mail? Termine a sessão e peça uma ligação de acesso para esse endereço."
@@ -264,7 +264,7 @@
     "metaTitle": "Cartão SIM físico — SpeedNetRDC",
     "eyebrow": "Cartão SIM físico",
     "title": "O seu telemóvel não tem eSIM? Peça um cartão SIM SpeedNetRDC",
-    "subtitle": "Um cartão SIM a sério para qualquer telemóvel desbloqueado, com dados internacionais incluídos. Fica consigo, e pode adicionar mais dados no nosso site sempre que viajar.",
+    "subtitle": "Um verdadeiro cartão SIM para qualquer telemóvel desbloqueado, com dados internacionais incluídos. Fica consigo, e pode adicionar mais dados no nosso site sempre que viajar.",
     "priceTitle": "Preço",
     "simLine": "Cartão SIM + {gb} de dados",
     "shippingLine": "Envio para todo o mundo",
@@ -319,7 +319,7 @@
       "dataQ": "Como adiciono mais dados?",
       "dataA": "Escolha qualquer plano no nosso site e selecione «Adicionar ao meu SIM». Depois introduza o número impresso no seu cartão SIM, ou escolha-o em Os meus SIM com a sessão iniciada.",
       "startQ": "Quando começa um plano?",
-      "startA": "Na primeira vez que o seu telemóvel se ligar num país abrangido pelo plano {window}.",
+      "startA": "Na primeira vez que o seu telemóvel se ligar num país abrangido pelo plano, {window}.",
       "twoQ": "E se tiver dois planos para o mesmo país?",
       "twoA": "Os planos acumulam-se: cada um mantém os seus dados e a sua validade. {priority}",
       "returnsQ": "Posso devolver o cartão SIM?",
@@ -729,12 +729,12 @@
       "missingSession": "Sessão de pagamento em falta.",
       "somethingWrong": "Ocorreu um erro.",
       "backToPlans": "Voltar aos planos",
-      "cartTitle": "Pagamento recebido: as suas {count} eSIM",
+      "cartTitle": "Pagamento recebido: os seus {count} eSIM",
       "cartText": "Cada eSIM tem a sua própria página com o código QR, e enviamos-lhe por e-mail uma ligação para cada um. Partilhe uma ligação apenas com a pessoa que vai instalar esse eSIM.",
       "esimNumber": "eSIM {number} · Encomenda ORD-{id}",
-      "esimReady": "Pronta a instalar",
-      "esimPreparing": "A ser preparada…",
-      "esimDelayed": "Demora um pouco mais: avisamo-lo por e-mail",
+      "esimReady": "Pronto a instalar",
+      "esimPreparing": "A ser preparado…",
+      "esimDelayed": "Demora um pouco mais: enviamos-lhe um e-mail",
       "openEsim": "Abrir este eSIM"
     },
     "cartStep": {
@@ -751,7 +751,7 @@
       "errorInvalid": "Este código não é válido, expirou ou já foi usado.",
       "errorTooMany": "Demasiadas tentativas. Tente novamente mais tarde.",
       "errorGeneric": "Não foi possível verificar o código. Tente novamente.",
-      "errorOrder": "Este código não se aplica a este pedido."
+      "errorOrder": "Este código não se aplica a esta encomenda."
     }
   },
   "orderPage": {
@@ -779,7 +779,7 @@
     "questions": "Tem dúvidas?",
     "getHelp": "Obter ajuda",
     "sim": {
-      "awaitingTitle": "O seu SIM está a caminho",
+      "awaitingTitle": "Encomenda recebida",
       "shippedTitle": "O seu SIM já foi enviado",
       "deliveredTitle": "O seu SIM foi entregue",
       "awaitingText": "Estamos a preparar o seu cartão SIM. É enviado da Bélgica e costuma chegar 3 a 5 dias úteis depois do envio. Avisamos por e-mail quando for enviado.",
@@ -787,7 +787,7 @@
       "deliveredText": "O seu cartão SIM chegou. Insira-o e adicione-lhe um plano de dados.",
       "shippingTo": "Envio para",
       "status": "Estado",
-      "paid": "Paga · {date}",
+      "paid": "Pago · {date}",
       "posted": "Enviado · {date}",
       "tracking": "Número de seguimento:",
       "delivered": "Entregue · {date}",
@@ -801,7 +801,7 @@
     },
     "topup": {
       "readyTitle": "O seu plano já está no seu SIM",
-      "readyText": "{plan} foi adicionado ao seu SIM terminado em {ending}. Não há nada para instalar: o plano começa na primeira vez que o seu telemóvel se ligar num país abrangido {window}. Confirme que o roaming de dados está ativo para este SIM.",
+      "readyText": "{plan} foi adicionado ao seu SIM terminado em {ending}. Não há nada para instalar: o plano começa na primeira vez que o seu telemóvel se ligar num país abrangido, {window}. Confirme que o roaming de dados está ativo para este SIM.",
       "failedTitle": "O seu plano precisa de mais algum tempo",
       "addingTitle": "A adicionar o plano ao SIM terminado em {ending}",
       "failedText": "O seu pagamento foi efetuado, mas houve um problema ao adicionar o plano automaticamente. A nossa equipa já foi avisada: vai concluí-lo e contactá-lo em {email} se for preciso.",
@@ -809,11 +809,11 @@
     },
     "coverageTitle": "Onde este plano funciona",
     "coverageText": "Os seus dados só funcionam nestes países. Fora deles não terá internet, mesmo que o telemóvel mostre rede.",
-    "coverageTextSingle": "Os seus dados só funcionam em {country}. Em qualquer outro lugar não terá internet, mesmo que o telemóvel mostre rede.",
+    "coverageTextSingle": "Os seus dados só funcionam neste país ou território: {country}. Em qualquer outro lugar não terá internet, mesmo que o telemóvel mostre rede.",
     "noInternetTitle": "Sem internet?",
-    "noInternet1": "Ative a linha eSIM: Definições → Dados móveis (Celular) → selecione este eSIM.",
+    "noInternet1": "Ative a linha eSIM: Definições → Dados móveis → selecione este eSIM.",
     "noInternet2": "Escolha este eSIM para os dados móveis e ative o roaming de dados nessa linha.",
-    "noInternet3": "Verifique que está num dos países listados acima.",
+    "noInternet3": "Verifique se está num dos países listados acima.",
     "noInternet4": "Reinicie o telemóvel e aguarde um minuto. Se continuar sem funcionar, contacte-nos com o seu número de encomenda.",
     "keepEsim": "Não elimine o eSIM do telemóvel, mesmo que não funcione: não pode ser instalado de novo. Contacte-nos primeiro.",
     "reportIntro": "Ainda sem internet?",
@@ -1185,33 +1185,33 @@
   },
   "rewards": {
     "banner": {
-      "text": "Um amigo convidou você: 10% de desconto no primeiro pedido de plano de dados a partir de 10 €. Não vale para todos os planos.",
+      "text": "Recebeu um convite de um amigo: 10% de desconto na sua primeira encomenda de um plano de dados a partir de 10 €. Não se aplica a todos os planos.",
       "close": "Fechar"
     },
     "invite": {
-      "copy": "Copiar link",
+      "copy": "Copiar ligação",
       "copied": "Copiado",
-      "whatsapp": "Compartilhar no WhatsApp",
-      "shareText": "Pegue seu eSIM de viagem na SpeedNetRDC com o meu convite:"
+      "whatsapp": "Partilhar no WhatsApp",
+      "shareText": "Obtém o teu eSIM de viagem na SpeedNetRDC com o meu convite:"
     },
     "card": {
-      "title": "Moedas SpeedNet",
+      "title": "SpeedNet Coins",
       "balance": "{coins} moedas",
       "pending": "Mais {coins} moedas a caminho.",
-      "nextArrival": "As próximas chegam em {date}.",
-      "expires": "Parte das suas moedas expira em {date}.",
-      "how": "100 moedas = 1 €. Ganha 5% do que paga, utilizável de imediato, durante {months} meses. Pedidos com código promocional ou desconto de convite não geram moedas.",
+      "nextArrival": "As próximas chegam a {date}.",
+      "expires": "Parte das suas moedas expira a {date}.",
+      "how": "100 moedas = 1 €. Ganha 5% do que paga, utilizável de imediato, durante {months} meses. As encomendas com código promocional ou desconto de convite não geram moedas.",
       "earned": "Esta encomenda rendeu {coins} moedas ({value}). Pode usá-las já.",
       "inviteTitle": "Convide um amigo",
-      "inviteText": "Seu amigo ganha {percent}% de desconto no primeiro pedido de plano de dados a partir de 10 € (não vale para todos os planos). Você ganha {coins} moedas ({value})."
+      "inviteText": "O seu amigo recebe {percent}% de desconto na primeira encomenda de um plano de dados a partir de 10 € (não se aplica a todos os planos). Em troca, ganha {coins} moedas ({value})."
     },
     "checkout": {
-      "useCoins": "Usar {coins} moedas (−{value}). Você tem {balance}.",
+      "useCoins": "Usar {coins} moedas (−{value}). Tem {balance}.",
       "coinsLine": "Moedas",
-      "signIn": "Entre com seu e-mail para usar suas moedas",
+      "signIn": "Inicie sessão com o seu e-mail para usar as suas moedas",
       "friendApplied": "O desconto de {percent}% do seu amigo foi aplicado.",
-      "friendCustomer": "O desconto de convite é só para o primeiro pedido, e não com o próprio link.",
-      "friendOrder": "O desconto de convite não se aplica a este pedido. É preciso 10 € ou mais e não vale para todos os planos."
+      "friendCustomer": "O desconto de convite é só para a primeira encomenda, e não com a sua própria ligação.",
+      "friendOrder": "O desconto de convite não se aplica a esta encomenda. São necessários 10 € ou mais e não se aplica a todos os planos."
     },
     "congrats": {
       "title": "Parabéns, a sua encomenda está feita!",
@@ -1267,15 +1267,15 @@
       "shop": "Ver os planos",
       "why": "Recebe este e-mail porque pediu ofertas à SpeedNetRDC.",
       "stop": "Anular subscrição",
-      "autoSubject": "Seu código de {percent}% da SpeedNetRDC",
-      "autoPlan": "Você estava vendo {plan}. Aqui está um desconto de {percent}% para você.",
-      "autoGeneral": "Aqui está um desconto de {percent}% no seu próximo plano de dados.",
-      "autoTerms": "Seu código: {code}. Vale uma vez, até {date}, em planos de dados (não em todos, nem em cartões SIM). Digite-o no pagamento.",
+      "autoSubject": "O seu código de {percent}% da SpeedNetRDC",
+      "autoPlan": "Esteve a ver {plan}. Aqui tem {percent}% de desconto.",
+      "autoGeneral": "Aqui tem {percent}% de desconto no seu próximo plano de dados.",
+      "autoTerms": "O seu código: {code}. Vale uma vez, até {date}, em planos de dados (não em todos, nem em cartões SIM). Introduza-o no pagamento.",
       "autoButton": "Ver o plano",
       "remind1": "Ainda a planear a viagem? Aqui tem {percent}% de desconto no seu plano de dados.",
       "remind2": "O seu código de {percent}% ainda está à sua espera",
       "remind3": "Última oportunidade: o seu código de {percent}% está quase a expirar",
-      "whyCheckout": "Recebe este e-mail porque começou uma encomenda no SpeedNetRDC."
+      "whyCheckout": "Recebe este e-mail porque começou uma encomenda na SpeedNetRDC."
     },
     "welcome": {
       "title": "10% de desconto no seu primeiro eSIM",
