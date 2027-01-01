@@ -1,11 +1,16 @@
 import { getTranslations } from "next-intl/server";
 import { layout, plain, type EmailContent } from "@/lib/email/templates";
-import { textDirection } from "@/i18n/routing";
+import { ORDER_TEXTS } from "@/lib/email/order-texts";
+import { hasLocale } from "next-intl";
+import { routing, textDirection } from "@/i18n/routing";
 import { COMPANY } from "@/lib/legal";
 import { planHref } from "@/lib/plan-href";
 import { SITE_URL } from "@/lib/site";
 import type { Plan } from "@/lib/types";
 import { offerToken } from "./tokens";
+
+/** "Or copy this link into your browser", in their language. */
+const copyLinkText = (locale: string) => ORDER_TEXTS[hasLocale(routing.locales, locale) ? locale : routing.defaultLocale].copyLink;
 
 /** Who sends it, as commercial emails must say. */
 const sender = () => `${COMPANY.legalName} · ${COMPANY.address}`;
@@ -17,7 +22,7 @@ export async function confirmationEmail(id: number, locale: string): Promise<Ema
   const url = `${SITE_URL}/${locale}/offers/${token}`;
   return {
     subject: t("subject"),
-    html: layout({ heading: t("subject"), paragraphs: [t("body")], button: { label: t("button"), url }, footnote: `${t("ignore")} ${sender()}`, dir: textDirection(locale) }),
+    html: layout({ heading: t("subject"), paragraphs: [t("body")], button: { label: t("button"), url }, copyLinkText: copyLinkText(locale), footnote: `${t("ignore")} ${sender()}`, dir: textDirection(locale) }),
     text: plain([t("body"), `${t("button")}: ${url}`, t("ignore"), sender()]),
   };
 }
@@ -40,6 +45,7 @@ export async function offerEmail(
       heading: offer.subject,
       paragraphs,
       button: { label: t("shop"), url },
+      copyLinkText: copyLinkText(locale),
       footnote: `${t("why")} ${sender()}`,
       footerLink: { label: t("stop"), url: stopUrl },
       dir: textDirection(locale),
@@ -78,6 +84,7 @@ export async function autoOfferEmail(
       heading: subject,
       paragraphs,
       button: { label: button, url },
+      copyLinkText: copyLinkText(locale),
       footnote: `${why} ${sender()}`,
       footerLink: { label: t("stop"), url: stopUrl },
       dir: textDirection(locale),

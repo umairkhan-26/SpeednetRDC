@@ -121,8 +121,6 @@ export function physicalSimPricing(mode: PhysicalSimTaxMode): PhysicalSimPricing
 
 // --- Shipping -------------------------------------------------------------------
 
-export const SHIPS_FROM = "Belgium";
-
 /**
  * Worldwide: every country Stripe can collect a shipping address for, except
  * Russia and Belarus (EU sanctions; Belgian post doesn't deliver there) and

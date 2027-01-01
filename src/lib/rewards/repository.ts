@@ -157,8 +157,8 @@ export async function recordReferral(orderId: number, referrer: string, friend: 
   ]);
 }
 
-/** Once per invite, after the friend paid: who to tell. Null if nobody. */
-export async function claimReferralNotice(orderId: number): Promise<string | null> {
+/** Once per invite, after the friend paid: who to tell, and the language of their own last order. Null if nobody. */
+export async function claimReferralNotice(orderId: number): Promise<{ email: string; locale: string | null } | null> {
   const pool = await getPool();
   const [result] = await pool.query<ResultSetHeader>(
     `UPDATE referrals SET notified_at = ? WHERE order_id = ? AND notified_at IS NULL
@@ -167,7 +167,13 @@ export async function claimReferralNotice(orderId: number): Promise<string | nul
   );
   if (result.affectedRows !== 1) return null;
   const [rows] = await pool.query<(RowDataPacket & { referrer_email: string })[]>("SELECT referrer_email FROM referrals WHERE order_id = ?", [orderId]);
-  return rows[0]?.referrer_email ?? null;
+  const email = rows[0]?.referrer_email;
+  if (!email) return null;
+  const [orders] = await pool.query<(RowDataPacket & { locale: string | null })[]>(
+    "SELECT locale FROM orders WHERE LOWER(customer_email) = ? AND status = 'completed' AND locale IS NOT NULL ORDER BY id DESC LIMIT 1",
+    [email.trim().toLowerCase()]
+  );
+  return { email, locale: orders[0]?.locale ?? null };
 }
 
 /** The coins one payment's orders earn. */

@@ -1,15 +1,14 @@
 import { hasLocale } from "next-intl";
-import { routing } from "@/i18n/routing";
+import { getNames } from "@/i18n/get-names";
+import { languageTag, routing } from "@/i18n/routing";
 import { getOrderById, markConfirmationEmailSent, type CheckoutOrder } from "@/lib/checkout/orders-repository";
 import { getAppUrl } from "@/lib/checkout/stripe";
-import { pendingAnswer, SHIPS_FROM } from "@/lib/physical-sim";
+import { pendingAnswer } from "@/lib/physical-sim";
 import { getPlanForOrder } from "@/data/plans";
 import { coveredPlaces } from "@/lib/plan-coverage";
 import { sendEmail } from "./send";
 import { coinsEarnedByOrders, getReferralCode, isRewardsEnabled } from "@/lib/rewards/repository";
 import { orderReadyEmail, simOnItsWayEmail, simShippedEmail, topUpReadyEmail } from "./templates";
-
-const DELIVERY_ESTIMATE = "3–5 working days";
 
 type EmailResult = { ok: boolean; message: string };
 
@@ -26,10 +25,16 @@ function reportProblemUrl(order: Pick<CheckoutOrder, "locale">): string {
   return `${getAppUrl()}/${orderLocale(order)}/account#support`;
 }
 
-/** Every place the order's plan works in. Empty when the plan is no longer in the catalogue. */
-function coveredCountryNames(planId: string | null): string[] {
-  const plan = planId ? getPlanForOrder(planId) : undefined;
-  return plan ? coveredPlaces(plan).map((p) => p.name) : [];
+/** The order's plan and every place it works in, named in the customer's language. Only the saved name when the plan is no longer in the catalogue. */
+async function planInTheirLanguage(order: CheckoutOrder): Promise<{ planName: string; covered?: { count: number; names: string } }> {
+  const plan = order.planId ? getPlanForOrder(order.planId) : undefined;
+  if (!plan) return { planName: order.planName };
+  const locale = orderLocale(order);
+  const names = await getNames(locale);
+  const places = coveredPlaces(plan)
+    .map((p) => names.country({ name: p.name, iso: p.iso ?? "" }))
+    .sort((a, b) => a.localeCompare(b, languageTag(locale)));
+  return { planName: names.planName(plan), covered: places.length ? { count: places.length, names: names.list(places) } : undefined };
 }
 
 export interface OrderEmailResult {
@@ -72,13 +77,13 @@ export async function sendOrderReadyEmail(orderId: number, opts: { resend?: bool
     if (!url) return { ok: false, code: "noLink", message: "Order has no private link." };
 
     const email = orderReadyEmail({
+      locale: orderLocale(order),
       rewards: await emailRewards(order),
       customerName: order.customerName,
-      planName: order.planName,
+      ...(await planInTheirLanguage(order)),
       orderNumber: order.id,
       orderUrl: url,
       reportProblemUrl: reportProblemUrl(order),
-      coveredCountries: coveredCountryNames(order.planId),
       withdrawalConsentAt: order.withdrawalConsentAt,
     });
     const result = await sendEmail({
@@ -95,7 +100,7 @@ export async function sendOrderReadyEmail(orderId: number, opts: { resend?: bool
   }
 }
 
-/** "Your SIM is on its way" — sent once, when a SIM card order is paid. Never throws. */
+/** "We're preparing your SIM card" — sent once, when a SIM card order is paid. Never throws. */
 export async function sendSimOnItsWayEmail(orderId: number): Promise<EmailResult> {
   try {
     const order = await getOrderById(orderId);
@@ -103,13 +108,13 @@ export async function sendSimOnItsWayEmail(orderId: number): Promise<EmailResult
     if (order.confirmationEmailSentAt) return { ok: true, message: "Already sent." };
     const url = orderPageUrl(order);
     if (!url) return { ok: false, message: "Order has no private link." };
-    const email = simOnItsWayEmail({ rewards: await emailRewards(order),
+    const email = simOnItsWayEmail({
+      locale: orderLocale(order),
+      rewards: await emailRewards(order),
       customerName: order.customerName,
       orderNumber: order.id,
       orderUrl: url,
-      deliveryEstimate: DELIVERY_ESTIMATE,
-      shipsFrom: SHIPS_FROM,
-      returnsText: pendingAnswer("returns", "en"),
+      returnsText: pendingAnswer("returns", orderLocale(order)),
     });
     const result = await sendEmail({ to: order.customerEmail, ...email, idempotencyKey: `sim-on-its-way-${order.id}` });
     if (!result.ok) return { ok: false, message: `Email not sent: ${result.error}` };
@@ -129,11 +134,11 @@ export async function sendSimShippedEmail(orderId: number): Promise<EmailResult>
     const url = orderPageUrl(order);
     if (!url) return { ok: false, message: "Order has no private link." };
     const email = simShippedEmail({
+      locale: orderLocale(order),
       customerName: order.customerName,
       orderNumber: order.id,
       orderUrl: url,
       trackingNumber: order.trackingNumber,
-      deliveryEstimate: DELIVERY_ESTIMATE,
     });
     const result = await sendEmail({ to: order.customerEmail, ...email, idempotencyKey: `sim-shipped-${order.id}` });
     return result.ok ? { ok: true, message: `Shipping email sent to ${order.customerEmail}.` } : { ok: false, message: `Shipping email not sent: ${result.error}` };
@@ -152,13 +157,15 @@ export async function sendTopUpReadyEmail(orderId: number, opts: { resend?: bool
     if (order.confirmationEmailSentAt && !opts.resend) return { ok: true, code: "alreadySent", message: "Already sent." };
     const url = orderPageUrl(order);
     if (!url || !order.iccid) return { ok: false, code: "noLink", message: "Order has no private link." };
-    const email = topUpReadyEmail({ rewards: await emailRewards(order),
+    const email = topUpReadyEmail({
+      locale: orderLocale(order),
+      rewards: await emailRewards(order),
       customerName: order.customerName,
-      planName: order.planName,
+      planName: (await planInTheirLanguage(order)).planName,
       orderNumber: order.id,
       simEnding: order.iccid.slice(-4),
       orderUrl: url,
-      startWindowText: pendingAnswer("startWindow", "en"),
+      startWindowText: pendingAnswer("startWindow", orderLocale(order)),
       withdrawalConsentAt: order.withdrawalConsentAt,
     });
     const result = await sendEmail({

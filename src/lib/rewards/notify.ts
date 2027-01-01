@@ -1,3 +1,5 @@
+import { hasLocale } from "next-intl";
+import { routing } from "@/i18n/routing";
 import { sendEmail } from "@/lib/email/send";
 import { referralOrderedEmail } from "@/lib/email/templates";
 import { SITE_URL } from "@/lib/site";
@@ -10,8 +12,9 @@ export async function sendReferralNotice(orderId: number): Promise<void> {
     if (!isRewardsEnabled()) return;
     const referrer = await claimReferralNotice(orderId);
     if (!referrer) return;
-    const content = referralOrderedEmail({ coins: REFERRER_COINS, accountUrl: `${SITE_URL}/en/account` });
-    const result = await sendEmail({ to: referrer, ...content });
+    const locale = hasLocale(routing.locales, referrer.locale) ? referrer.locale : routing.defaultLocale;
+    const content = referralOrderedEmail({ locale, coins: REFERRER_COINS, accountUrl: `${SITE_URL}/${locale}/account` });
+    const result = await sendEmail({ to: referrer.email, ...content });
     if (!result.ok) console.error(`[rewards] Order ${orderId}: couldn't email the inviter: ${result.error}`);
   } catch (error) {
     console.error(`[rewards] Order ${orderId}: invite notice failed:`, error);

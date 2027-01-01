@@ -3,7 +3,7 @@
 import { randomBytes } from "node:crypto";
 import { redirect } from "next/navigation";
 import { hasLocale } from "next-intl";
-import { routing } from "@/i18n/routing";
+import { routing, type AppLocale } from "@/i18n/routing";
 import { getAppUrl } from "@/lib/checkout/stripe";
 import { customerHasOrders } from "@/lib/checkout/orders-repository";
 import { isEmailConfigured, sendEmail } from "@/lib/email/send";
@@ -26,9 +26,9 @@ const pickLocale = (value: FormDataEntryValue | null) => {
   return hasLocale(routing.locales, locale) ? locale : routing.defaultLocale;
 };
 
-async function sendLoginLink(email: string, token: string, locale: string): Promise<void> {
+async function sendLoginLink(email: string, token: string, locale: AppLocale): Promise<void> {
   const url = `${getAppUrl()}/${locale}/login/verify?token=${encodeURIComponent(token)}`;
-  await sendEmail({ to: email, ...customerLoginEmail({ url }) });
+  await sendEmail({ to: email, ...customerLoginEmail({ locale, url }) });
 }
 
 /** Counts a request for a link: "limited" once one address has asked too often, "tooMany" once one visitor has. */
