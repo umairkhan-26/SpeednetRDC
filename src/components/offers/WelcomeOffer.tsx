@@ -103,7 +103,7 @@ export default function WelcomeOffer() {
   if (!open) return null;
 
   if (!expanded) {
-    // Above the chat bubble and the snow button.
+    // Above the chat bubble.
     return (
       <div className="fixed inset-x-3 bottom-24 z-[45] flex items-center rounded-2xl bg-ink text-white shadow-2xl">
         <button type="button" onClick={() => setExpanded(true)} className="flex min-w-0 flex-1 items-center gap-3 py-3 ps-3 text-start text-sm font-semibold">
