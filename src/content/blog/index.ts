@@ -25,8 +25,11 @@ import { turkeyEsim } from "./esim-turkey";
 import { turnOffRoaming } from "./turn-off-data-roaming";
 import { warmInWinter } from "./warm-in-january-and-february";
 import { whatsappAbroad } from "./whatsapp-abroad";
+import { mexicoEsim } from "./esim-mexico";
+import { powerBankPlane } from "./power-bank-on-a-plane";
+import { warmInMarch } from "./warm-in-march";
 
-const POSTS: BlogPost[] = [esimNotWorking, whatsappAbroad, dominicanRepublicETicket, japanEsim, southAfricaEsim, esimOrSim, phonesWithEsim, internetAbroad, thailandEsim, moroccoEsim, switzerlandEsim, turnOffRoaming, bestTimeDominicanRepublic, usaEsim, whatIsEsim, installEsim, dataOnHoliday, drCongoEsim, luxembourgVisitors, caribbeanEsim, dominicanRepublicEsim, warmInWinter, egyptEsim, curacaoEsim, turkeyEsim, arubaEsim];
+const POSTS: BlogPost[] = [powerBankPlane, warmInMarch, mexicoEsim, esimNotWorking, whatsappAbroad, dominicanRepublicETicket, japanEsim, southAfricaEsim, esimOrSim, phonesWithEsim, internetAbroad, thailandEsim, moroccoEsim, switzerlandEsim, turnOffRoaming, bestTimeDominicanRepublic, usaEsim, whatIsEsim, installEsim, dataOnHoliday, drCongoEsim, luxembourgVisitors, caribbeanEsim, dominicanRepublicEsim, warmInWinter, egyptEsim, curacaoEsim, turkeyEsim, arubaEsim];
 
 const visible = (post: BlogPost) => post.published || process.env.NODE_ENV !== "production";
 
