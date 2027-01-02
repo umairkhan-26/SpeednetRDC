@@ -36,8 +36,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     ...(await pageMetadata(locale, "destination", { country: names.country(country) })),
     ...(await pageUrls(locale, `/destinations/${country.slug}`, { key: "destination", values: { country: names.country(country) } })),
   };
-  if (!getDestinationText(slug, plans, names)) return page;
-  // Countries with their own text also show their lowest price in the search result.
+  if (!plans.length) return page;
+  // The lowest price is part of the title in the search result.
   const t = await getTranslations({ locale });
   const from = t("regionalPlans.from", { price: names.price(Math.min(...plans.map((p) => p.price))) });
   const title = `${t("meta.destination", { country: names.country(country) })} ${from} — SpeedNetRDC`;
@@ -62,7 +62,7 @@ export default async function DestinationPage({ params }: { params: Promise<{ sl
   const plans = getPlansForCountry(country.slug);
   const otherPlans = getMultiCountryPlansCovering(country.name);
   const guides = getPostsForCountry(locale, country);
-  const text = getDestinationText(country.slug, plans, names);
+  const text = getDestinationText(country, plans, otherPlans, names);
   const faq = [...(text?.faq ?? []), ...(tFaq.raw("destination") as FaqItem[])];
   const photoIsOurs = country.heroImage.startsWith("/");
 
@@ -143,7 +143,7 @@ export default async function DestinationPage({ params }: { params: Promise<{ sl
           <div className="container-page">
             <div className="mx-auto max-w-3xl">
               <SectionHeading title={text.title} />
-              <p className="mt-5 leading-relaxed text-ink/85">{text.intro}</p>
+              {text.intro && <p className="mt-5 leading-relaxed text-ink/85">{text.intro}</p>}
               {text.faq.map((item) => (
                 <div key={item.id} className="mt-8">
                   <h3 className="text-xl font-semibold text-ink">{item.question}</h3>

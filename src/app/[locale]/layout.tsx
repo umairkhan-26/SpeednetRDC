@@ -6,7 +6,7 @@ import "../globals.css";
 import SiteChrome from "@/components/layout/SiteChrome";
 import Providers from "../providers";
 import { LOGO_URL, SHARE_IMAGE, SITE_URL } from "@/lib/site";
-import { SOCIAL_LINKS, SUPPORT_EMAIL } from "@/lib/contact";
+import { SOCIAL_LINKS, SUPPORT_EMAIL, SUPPORT_PHONE } from "@/lib/contact";
 import { languageTag, routing, textDirection } from "@/i18n/routing";
 import { getTranslations } from "next-intl/server";
 import { loadMessages } from "@/i18n/messages";
@@ -83,7 +83,8 @@ export default async function LocaleRootLayout({
     url: SITE_URL,
     logo: LOGO_URL,
     email: SUPPORT_EMAIL,
-    contactPoint: { "@type": "ContactPoint", contactType: "customer support", email: SUPPORT_EMAIL },
+    telephone: SUPPORT_PHONE,
+    contactPoint: { "@type": "ContactPoint", contactType: "customer support", email: SUPPORT_EMAIL, telephone: SUPPORT_PHONE },
     sameAs: SOCIAL_LINKS.map((s) => s.href),
   };
   const website = {

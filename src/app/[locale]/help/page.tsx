@@ -7,6 +7,7 @@ import SectionHeading from "@/components/ui/SectionHeading";
 import type { FaqItem } from "@/lib/types";
 import { pageMetadata, pageUrls } from "@/i18n/metadata";
 import { SUPPORT_EMAIL, whatsappUrl } from "@/lib/contact";
+import { faqPage, JsonLd } from "@/lib/jsonld";
 import { isTopUpEnabled } from "@/lib/topup";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
@@ -27,8 +28,10 @@ export default async function HelpPage({ params }: { params: Promise<{ locale: s
   const tFaq = await getTranslations({ locale, namespace: "faq" });
   const tChat = await getTranslations({ locale, namespace: "chat" });
   const whatsapp = whatsappUrl(tChat("whatsappMessage"));
+  const faq = (tFaq.raw("help") as FaqItem[]).filter((item) => isTopUpEnabled() || item.id !== "recharge");
   return (
     <div className="container-page py-14">
+      <JsonLd data={faqPage(faq)} />
       <div className="mx-auto max-w-2xl text-center">
         <h1 className="text-4xl font-light tracking-tight text-ink sm:text-5xl">{t("title")}</h1>
         <p className="mt-3 text-muted">{t("subtitle")}</p>
@@ -85,7 +88,7 @@ export default async function HelpPage({ params }: { params: Promise<{ locale: s
       <div id="faq" className="mx-auto mt-16 max-w-3xl scroll-mt-24">
         <SectionHeading eyebrow={tFaq("eyebrow")} title={tFaq("title")} />
         <div className="mt-6">
-          <Accordion items={(tFaq.raw("help") as FaqItem[]).filter((item) => isTopUpEnabled() || item.id !== "recharge")} />
+          <Accordion items={faq} />
         </div>
       </div>
     </div>
